@@ -81,8 +81,8 @@ table th { background:#0a1a3a; color:#fff; }
 .url-box { background:#e8f5e9; border:2px solid #0a7a00; padding:12px; border-radius:10px; margin:6px 0; }
 .rashi-grid { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:10px; margin-top:12px; }
 .rashi-item { border-radius:10px; padding:12px; text-align:center; cursor:pointer; }
-@media(max-width:900px){ .hero{grid-template-columns:1fr} .grid{grid-template-columns:1fr 1fr} .flex{grid-template-columns:1fr} .stock-grid{grid-template-columns:1fr 1fr} .rashi-grid{grid-template-columns:1fr 1fr} }
-@media(max-width:500px){ .grid{grid-template-columns:1fr} .rashi-grid{grid-template-columns:1fr 1fr} }
+@media(max-width:900px){ .hero{grid-template-columns:1fr} .grid{grid-template-columns:1fr 1fr} .flex{grid-template-columns:1fr} .stock-grid{grid-template-columns:1fr 1fr} .rashi-grid{grid-template-columns:1fr 1fr} nav{ flex-wrap:nowrap; overflow-x:auto; white-space:nowrap; padding-bottom:4px; } nav a{ white-space:nowrap; } .contact-box{ width:100%; } }
+@media(max-width:500px){ .grid{grid-template-columns:1fr} }
 </style>
 </head>
 <body>
@@ -168,7 +168,7 @@ table th { background:#0a1a3a; color:#fff; }
     </div>
   </div>
 
-  <!-- ===== 📅 পঞ্জিকা ===== -->
+  <!-- ===== 📅 পঞ্জিকা - হোমে ===== -->
   <div style="background:#fff8e1;border:2px solid #e6a800;border-radius:12px;padding:16px;margin:14px 0">
     <h3 style="border:none;padding:0;margin:0;text-align:center;font-size:20px;color:#7a4a00">🕉️ আজকের পঞ্জিকা • <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></h3>
     <p style="border:none;text-align:center;color:#666;font-size:13px">📍 ঢাকা, বাংলাদেশ • সূর্যোদয় ও সূর্যাস্ত ঢাকার সময় অনুযায়ী</p>
@@ -187,11 +187,10 @@ table th { background:#0a1a3a; color:#fff; }
       <b>📜 আজকের বিশেষ:</b> আজ শ্রী শ্রী কালী পূজার প্রস্তুতি শুরু। ব্যবসা ও নতুন কাজের জন্য শুভ দিন।<br>
       <span style="color:#666">নামাজের সময় - ফজর: ৫:০৫ • যোহর: ১১:৫৮ • আসর: ৩:৪২ • মাগরিব: ৫:১২ • এশা: ৬:৩২</span>
     </div>
-    <p style="border:none;text-align:center;font-size:12px;color:#888;margin-top:8px">⚠️ পঞ্জিকা: <span class="todayFull">১০ ডিসেম্বর ২০২৬</span> • দৈনিক কবলা-৭১</p>
-    <div style="text-align:center;margin-top:8px"><button onclick="showPage('panjika')">📅 পঞ্জিকার পুরা পেজ দেখুন →</button></div>
+    <div style="text-align:center;margin-top:10px"><button onclick="showPage('panjika')">📅 পঞ্জিকার পুরা পেজ দেখুন →</button></div>
   </div>
 
-  <!-- ===== 🔮 রাশিফল ===== -->
+  <!-- ===== 🔮 রাশিফল - হোমে ===== -->
   <div style="background:#fff;border:2px solid #6a1b9a;border-radius:12px;padding:16px;margin:14px 0">
     <h3 style="border:none;padding:0;margin:0;text-align:center;font-size:22px;color:#6a1b9a">🔮 আজকের রাশিফল</h3>
     <p style="border:none;text-align:center;color:#666;font-size:14px">📅 <span class="todayFull">১০ ডিসেম্বর ২০২৬</span> • বৃহস্পতিবার • আপনার রাশিতে চাপ দিন</p>
@@ -204,5 +203,4 @@ table th { background:#0a1a3a; color:#fff; }
       <div class="rashi-item" onclick="openNews('কন্যা রাশির রাশিফল','রাশিফল','https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?w=800','কন্যা রাশির জাতকদের আজ কাজের চাপ একটু বেশি থাকবে। তবে ধৈর্য ধরলে সফল হবেন। স্বাস্থ্যের দিকে নজর দিন। শুভ রং: নীল, শুভ সংখ্যা: ৫।')" style="background:#f3e5f5;border:1px solid #ce93d8"><div style="font-size:28px">♍</div><b>কন্যা</b><br><span style="font-size:12px;color:#666">২৩ আগস্ট - ২২ সেপ্টেম্বর</span><br><span style="color:#ff9800">⭐⭐⭐</span><br><span style="font-size:12px;color:#0a7a00;font-weight:700">ধৈর্য ধরুন • নীল</span><br><span style="font-size:12px;color:#c00">👉 দেখুন →</span></div>
       <div class="rashi-item" onclick="openNews('তুলা রাশির রাশিফল','রাশিফল','https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?w=800','তুলা রাশির জাতকদের আজ প্রেমে সফলতা আসবে। দাম্পত্য জীবন সুখের হবে। নতুন ব্যবসা শুরু করতে পারেন। শুভ রং: গোলাপি, শুভ সংখ্যা: ৬।')" style="background:#fce4ec;border:1px solid #f48fb1"><div style="font-size:28px">♎</div><b>তুলা</b><br><span style="font-size:12px;color:#666">২৩ সেপ্টে - ২২ অক্টো</span><br><span style="color:#ff9800">⭐⭐⭐⭐</span><br><span style="font-size:12px;color:#0a7a00;font-weight:700">প্রেমে সফলতা • গোলাপি</span><br><span style="font-size:12px;color:#c00">👉 দেখুন →</span></div>
       <div class="rashi-item" onclick="openNews('বৃশ্চিক রাশির রাশিফল','রাশিফল','https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?w=800','বৃশ্চিক রাশির জাতকদের আজ গোপন শত্রু থেকে সাবধান থাকুন। টাকা ধার দেওয়া থেকে বিরত থাকুন। তবে সন্ধ্যার পর ভালো খবর পাবেন। শুভ রং: লাল, শুভ সংখ্যা: ৯।')" style="background:#ffebee;border:1px solid #ef9a9a"><div style="font-size:28px">♏</div><b>বৃশ্চিক</b><br><span style="font-size:12px;color:#666">২৩ অক্টো - ২১ নভে</span><br><span style="color:#ff9800">⭐⭐⭐</span><br><span style="font-size:12px;color:#c00;font-weight:700">সাবধান • লাল</span><br><span style="font-size:12px;color:#c00">👉 দেখুন →</span></div>
-      <div class="rashi-item" onclick="openNews('ধনু রাশির রাশিফল','রাশিফল','https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?w=800','ধনু রাশির জাতকদের আজ ভ্রমণের যোগ আছে। বিদেশ থেকে ভালো খবর আসতে পারে। চাকরির ইন্টারভিউতে সফল হবেন। শুভ রং: হলুদ, শুভ সংখ্যা: ৩।')" style="background:#fffde7;border:1px solid #fff59d"><div style="font-size:28px">♐</div><b>ধনু</b><br><span style="font-size:12px;color:#666">২২ নভে - ২১ ডিসে</span><br><span style="color:#ff9800">⭐⭐⭐⭐⭐</span><br><span style="font-size:12px;color:#0a7a00;font-weight:700">ভ্রমণ যোগ • হলুদ</span><br><span style="font-size:12px;color:#c00">👉 দেখুন →</span></div>
-      <div class="rashi-item" onclick="openNews('মকর রাশির রাশিফল','রাশিফল','https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?w=800','মকর রাশির জাতকদের আজ পরিশ্রমের ফল পাবেন। বসের প্রশংসা পাবেন। জমি-জমা সংক্রান্ত কাজে সফল হবেন। শুভ রং: কালো, শুভ সংখ্যা: ৮।')" style="background:#eceff1;border:1px solid #b
+      <div class="rashi-item" onclick="openNews('ধনু রাশির রাশিফল','রাশিফল','https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?w=800','ধনু রাশির জাতকদের আজ ভ্রমণের যোগ আছে। বিদেশ থেকে ভালো খবর আসতে পারে। চাকরির ইন্টারভিউতে সফল হবেন। শুভ রং: হলুদ, শুভ সংখ্যা: ৩।')" style="background:#fffde7;border:1px solid #fff59d"><div style="font-size:28px">♐</div><b>ধনু</b><br><span style="font-size:12px;color:#666
