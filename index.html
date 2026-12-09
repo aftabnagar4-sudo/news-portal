@@ -1,63 +1,620 @@
-<!DOCTYPE html><html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>দৈনিক কবলা-৭১</title><style>@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap');*{margin:0;padding:0;box-sizing:border-box;font-family:'Hind Siliguri',sans-serif}body{background:#f1f1f1}a{cursor:pointer;text-decoration:none;color:inherit}.topbar{background:#0a1a3a;color:#fff;padding:8px 5%;font-size:13px;display:flex;justify-content:space-between;flex-wrap:wrap}.topbar b{color:#ffeb00}header{background:#fff;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #c00;flex-wrap:wrap;gap:10px}.logo{display:flex;align-items:center;gap:12px}.logo-box{width:66px;height:66px;border:2.5px solid #0a1a3a;border-radius:14px;display:flex;align-items:center;justify-content:center;position:relative;background:#fff}.logo-badge{position:absolute;bottom:-8px;right:-10px;background:#e60000;color:#fff;font-size:14px;font-weight:700;width:32px;height:32px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2.5px solid #fff}.logo-text h1{font-size:34px;line-height:.95;color:#0a1a3a}.logo-text h1 small{font-size:14px;display:block;color:#555}.logo-text h1 b{color:#e60000}.logo-text p{font-size:12px;color:#666}.contact-box{background:#0a1a3a;color:#fff;padding:10px 14px;border-radius:10px;text-align:center}.contact-box b{font-size:18px;color:#ffeb00}nav{background:#0a1a3a;color:#fff;padding:0 5%;display:flex;gap:2px;flex-wrap:wrap;position:sticky;top:0;z-index:50}nav a{padding:12px 11px;font-weight:600;font-size:14px}nav a:hover{background:#c00}nav a.admin{background:#ffeb00;color:#000}.live-bar{background:#c00;color:#fff;padding:9px 5%;display:flex;gap:10px;align-items:center}.live-bar span{background:#fff;color:#c00;padding:4px 12px;border-radius:20px;font-weight:700;white-space:nowrap}.live-bar marquee{font-weight:600;flex:1}.container{max-width:1220px;margin:14px auto;padding:0 12px}.hero{background:#fff;border-radius:12px;overflow:hidden;display:grid;grid-template-columns:1.6fr 1fr;cursor:pointer}.hero img,.hero video{width:100%;height:100%;min-height:300px;object-fit:cover}.hero div{padding:18px}.tag{background:#c00;color:#fff;padding:3px 10px;border-radius:4px;font-size:13px}.tag2{background:#0a1a3a;color:#fff;padding:3px 10px;border-radius:4px;font-size:13px}.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-top:14px}.card{background:#fff;border-radius:12px;overflow:hidden;cursor:pointer;position:relative}.card img,.card video{width:100%;height:150px;object-fit:cover}.card div{padding:12px}.card h3{font-size:15px;line-height:1.5}.card .actions{position:absolute;top:8px;right:8px;display:flex;gap:5px}.card .actions button{padding:5px 8px;font-size:12px;border-radius:6px}.btn-del{background:#000}.btn-edit{background:#0a7a00}.flex{display:grid;grid-template-columns:2fr 1fr;gap:16px;margin-top:16px}.box{background:#fff;padding:15px;border-radius:12px;margin-bottom:13px}.box h3{border-bottom:3px solid #c00;padding-bottom:8px;margin-bottom:10px}.box p{padding:7px 0;border-bottom:1px solid #eee}input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:9px;font-size:15px}button{background:#c00;color:#fff;border:none;padding:11px 16px;border-radius:9px;font-weight:700;cursor:pointer}.upload-box{border:2px dashed #c00;padding:14px;text-align:center;border-radius:12px;background:#fff5f5;cursor:pointer;margin:6px 0}.upload-box img,.upload-box video{width:100%;max-height:240px;object-fit:cover;border-radius:10px;margin-top:8px;display:none}.my-badge{background:#ffeb00;color:#000;padding:2px 8px;border-radius:4px;font-size:12px;font-weight:700}.correction{background:#fff3cd;border-left:4px solid #ff9800;padding:8px;border-radius:8px;margin-top:8px;font-size:13px}.contact-section{background:#0a1a3a;color:#fff;padding:20px;border-radius:12px}.contact-section a{color:#ffeb00;font-weight:700}footer{background:#0a1a3a;color:#ccc;padding:28px 5%;margin-top:20px;text-align:center}.page{display:none}.page.active{display:block}.page-head{background:#fff;padding:20px;border-radius:12px;margin:14px 0;text-align:center}.page-head h2{font-size:28px;color:#0a1a3a}.editorial{background:#fff8e1;border:2px solid #ffb300;border-radius:12px;padding:18px;margin:14px 0}.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);z-index:999;display:none;overflow:auto;padding:15px}.modal-box{background:#fff;max-width:750px;margin:20px auto;border-radius:14px;overflow:hidden}.modal-box img{width:100%;max-height:360px;object-fit:cover}.modal-box .mbody{padding:20px}.modal-box .mbody h2{font-size:24px;line-height:1.5;margin:10px 0}.modal-box .mbody p{font-size:16px;line-height:1.9;color:#333;border:none}.read-more{color:#c00;font-weight:700;font-size:13px}@media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.flex{grid-template-columns:1fr}}@media(max-width:500px){.grid{grid-template-columns:1fr}}</style></head><body>
-<div class="topbar"><span>আজ • ঢাকা, <span id="todayDate"></span></span><span>📞 <b>01873-832238</b> | kobla71@gmail.com</span><span>🟢 LIVE</span></div>
-<header><div class="logo"><div class="logo-box"><svg width="50" height="50" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="#f1f5f9" stroke="#0a1a3a"/><rect x="5.5" y="5.5" width="7" height="4.5" fill="#94a3b8"/><rect x="5.5" y="12" width="13" height="1.2" fill="#94a3b8"/><rect x="5.5" y="14.2" width="13" height="1.2" fill="#94a3b8"/></svg><div class="logo-badge">৭১</div></div><div class="logo-text"><h1><small>দৈনিক</small>কবলা-<b>৭১</b></h1><p>সত্যের সাথে, সাহসের সাথে • Since 1971</p></div></div><div class="contact-box"><p>খবর / বিজ্ঞাপন</p><b>01873-832238</b><p>WhatsApp • Call • Imo</p></div></header>
-<nav><a onclick="showPage('home')">🏠 হোম</a><a onclick="showPage('jatiyo')">জাতীয়</a><a onclick="showPage('rajniti')">রাজনীতি</a><a onclick="showPage('ortho')">অর্থনীতি</a><a onclick="showPage('khela')">খেলাধুলা</a><a onclick="showPage('binodon')">বিনোদন</a><a onclick="showPage('projukti')">প্রযুক্তি</a><a onclick="showPage('antorjatik')">আন্তর্জাতিক</a><a onclick="showPage('editorial')">✍️ সম্পাদকীয়</a><a onclick="showPage('contact')">📞 যোগাযোগ</a><a class="admin" href="#adminBox">✍️ খবর লিখুন</a></nav>
-<div class="live-bar"><span>🔴 LIVE</span><marquee scrollamount="5">ঢাকায় নতুন ফ্লাইওভার উদ্বোধন ••• শেয়ারবাজারে উত্থান ••• টি-টোয়েন্টিতে বাংলাদেশের জয় ••• দেশে প্রথম চিপ ফ্যাক্টরি হচ্ছে •••</marquee><button onclick="location.reload()" style="background:#fff;color:#c00;padding:6px 12px">🔄 আপডেট</button></div>
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>দৈনিক কবলা-৭১</title>
 
-<div id="detailModal" class="modal" onclick="if(event.target===this)closeDetail()"><div class="modal-box"><div id="detailImg"></div><div class="mbody"><span class="tag" id="detailCat">জাতীয়</span> <span style="color:#888;font-size:13px" id="detailTime">আজ • ঢাকা</span><h2 id="detailTitle"></h2><p id="detailBody"></p><div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap"><button onclick="closeDetail()" style="background:#333">✖️ বন্ধ করুন</button><a href="tel:01873832238"><button style="background:#0a7a00">📞 01873-832238</button></a><button onclick="shareDetail()">📤 শেয়ার</button></div></div></div></div>
+<!-- ============ CSS - ডিজাইন ============ -->
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap');
+* { margin:0; padding:0; box-sizing:border-box; font-family:'Hind Siliguri',sans-serif; }
+body { background:#f1f1f1; }
+a { cursor:pointer; text-decoration:none; color:inherit; }
 
-<div id="homePage"><div class="container">
-<div class="hero" onclick="openNews('ঢাকায় নতুন ফ্লাইওভার উদ্বোধন, যানজট কমবে ৪০%','জাতীয়','https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200','রাজধানীর ব্যস্ততম সড়কে নতুন ফ্লাইওভার চালু হয়েছে। আজ সকালে আনুষ্ঠানিকভাবে উদ্বোধন করা হয়। কর্তৃপক্ষ জানিয়েছে, এই ফ্লাইওভার চালুর ফলে অফিস টাইমে যানজট ৪০ শতাংশ কমবে। প্রতিদিন প্রায় ১ লাখ যানবাহন এই ফ্লাইওভার ব্যবহার করতে পারবে। সাধারণ মানুষের যাতায়াত এখন অনেক সহজ হবে। এলাকাবাসী এই উদ্যোগকে স্বাগত জানিয়েছেন।')"><div><img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200"></div><div><span class="tag">প্রধান খবর • LIVE</span> <span class="tag2">জাতীয়</span><h2 style="font-size:26px;line-height:1.4;margin:10px 0">ঢাকায় নতুন ফ্লাইওভার উদ্বোধন, যানজট কমবে ৪০%</h2><p style="color:#555">রাজধানীর ব্যস্ততম সড়কে নতুন ফ্লাইওভার চালু হয়েছে। এখন থেকে অফিস টাইমে যানজট অনেক কমবে।</p><p style="color:#c00;font-weight:700;margin-top:10px">👉 পুরা খবর পড়তে এখানে চাপ দিন</p></div></div>
+/* উপরের বার */
+.topbar { background:#0a1a3a; color:#fff; padding:8px 5%; font-size:13px; display:flex; justify-content:space-between; flex-wrap:wrap; }
+.topbar b { color:#ffeb00; }
 
-<div class="editorial"><h3>✍️ আজকের সম্পাদকীয় - <span id="ediDate"></span></h3><h2 id="ediTitleView">সত্য বলার সাহসই আমাদের শক্তি</h2><p id="ediBodyView" style="border:none;line-height:1.8">একটি দেশ তখনই এগিয়ে যায়, যখন তার মানুষ সত্য জানতে পারে। দৈনিক কবলা-৭১ প্রতিদিন সেই সত্যটাই আপনাদের সামনে তুলে ধরতে চায় - ভয় ছাড়া, পক্ষপাত ছাড়া।</p><p style="border:none;text-align:right;font-weight:700">- সম্পাদক, দৈনিক কবলা-৭১</p><button onclick="editEditorial()">✏️ সম্পাদকীয় বদলান</button><div id="ediEdit" style="display:none"><input id="ediTitle" placeholder="সম্পাদকীয় শিরোনাম"><textarea id="ediBody" rows="5" placeholder="আজকের সম্পাদকীয় লিখুন..."></textarea><button onclick="saveEditorial()">💾 সেভ করুন</button></div></div>
+/* হেডার / লোগো */
+header { background:#fff; padding:12px 5%; display:flex; justify-content:space-between; align-items:center; border-bottom:4px solid #c00; flex-wrap:wrap; gap:10px; }
+.logo { display:flex; align-items:center; gap:12px; }
+.logo-box { width:66px; height:66px; border:2.5px solid #0a1a3a; border-radius:14px; display:flex; align-items:center; justify-content:center; position:relative; background:#fff; }
+.logo-badge { position:absolute; bottom:-8px; right:-10px; background:#e60000; color:#fff; font-size:14px; font-weight:700; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:2.5px solid #fff; }
+.logo-text h1 { font-size:34px; line-height:.95; color:#0a1a3a; }
+.logo-text h1 small { font-size:14px; display:block; color:#555; }
+.logo-text h1 b { color:#e60000; }
+.logo-text p { font-size:12px; color:#666; }
+.contact-box { background:#0a1a3a; color:#fff; padding:10px 14px; border-radius:10px; text-align:center; }
+.contact-box b { font-size:18px; color:#ffeb00; }
 
-<h2 style="margin:10px 0">📰 সর্বশেষ খবর - হেডলাইনে চাপ দিলে পুরা খবর খুলবে</h2>
-<div class="grid">
-<div class="card" onclick="openNews('ঢাকায় নতুন ফ্লাইওভার উদ্বোধন','জাতীয়','https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800','রাজধানীর ব্যস্ততম সড়কে নতুন ফ্লাইওভার চালু হয়েছে। আজ সকালে আনুষ্ঠানিকভাবে উদ্বোধন করা হয়। কর্তৃপক্ষ জানিয়েছে, এই ফ্লাইওভার চালুর ফলে অফিস টাইমে যানজট ৪০ শতাংশ কমবে। প্রতিদিন প্রায় ১ লাখ যানবাহন এই ফ্লাইওভার ব্যবহার করতে পারবে। সাধারণ মানুষের যাতায়াত এখন অনেক সহজ হবে।')"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600"><div><span class="tag">জাতীয়</span><h3>ঢাকায় নতুন ফ্লাইওভার উদ্বোধন</h3><p>যানজট কমবে ৪০%</p><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div>
-<div class="card" onclick="openNews('শেয়ারবাজারে উত্থান, সূচক ৫৩ পয়েন্ট বাড়ল','অর্থনীতি','https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800','আজ শেয়ারবাজারে বড় উত্থান হয়েছে। প্রধান সূচক ৫৩ পয়েন্ট বেড়ে দিন শেষ করেছে। ব্যাংক, ওষুধ ও তথ্যপ্রযুক্তি খাতের শেয়ারের দাম বেড়েছে। বিনিয়োগকারীদের মধ্যে আস্থা ফিরেছে বলে মনে করছেন বিশ্লেষকরা। লেনদেনও আগের দিনের তুলনায় বেড়েছে।')"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600"><div><span class="tag">অর্থনীতি</span><h3>শেয়ারবাজারে উত্থান, সূচক ৫৩ পয়েন্ট বাড়ল</h3><p>বিনিয়োগকারীদের মধ্যে আস্থা ফিরেছে।</p><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div>
-<div class="card" onclick="openNews('টি-টোয়েন্টিতে বাংলাদেশের রোমাঞ্চকর জয়','খেলাধুলা','https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800','টি-টোয়েন্টি ম্যাচে শেষ ওভারে রোমাঞ্চকর জয় পেয়েছে বাংলাদেশ। শেষ ৬ বলে দরকার ছিল ৯ রান। ব্যাটাররা ঠান্ডা মাথায় খেলে জয় নিশ্চিত করেন। অধিনায়ক বলেন, দলের সবাই অনেক পরিশ্রম করেছে। এই জয়ে সিরিজে এগিয়ে গেল টাইগাররা।')"><img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=600"><div><span class="tag">খেলাধুলা</span><h3>টি-টোয়েন্টিতে বাংলাদেশের রোমাঞ্চকর জয়</h3><p>শেষ ওভারে জয় নিশ্চিত করল টাইগাররা।</p><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div>
-<div class="card" onclick="openNews('দেশে প্রথম চিপ ফ্যাক্টরি হচ্ছে','প্রযুক্তি','https://images.unsplash.com/photo-1518770660439-4636190af475?w=800','বাংলাদেশে প্রথমবারের মতো সেমিকন্ডাক্টর চিপ ফ্যাক্টরি হচ্ছে। এই ফ্যাক্টরিতে দেশীয় প্রকৌশলীরা কাজ করবেন। এতে হাজারো তরুণের চাকরির সুযোগ তৈরি হবে। বিশেষজ্ঞরা বলছেন, এটি দেশের প্রযুক্তি খাতে নতুন যুগের সূচনা করবে।')"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600"><div><span class="tag">প্রযুক্তি</span><h3>দেশে প্রথম চিপ ফ্যাক্টরি হচ্ছে</h3><p>সেমিকন্ডাক্টর শিল্পে নতুন যুগ।</p><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div>
-<div class="card" onclick="openNews('নতুন সিনেমার ট্রেলার ভাইরাল, ১ কোটি ভিউ','বিনোদন','https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800','নতুন সিনেমার ট্রেলার মুক্তির ২৪ ঘণ্টার মধ্যে ১ কোটি ভিউ পার করেছে। দর্শকরা ট্রেলারের প্রশংসা করছেন। সিনেমাটি আগামী মাসে মুক্তি পাবে। পরিচালক জানিয়েছেন, গল্পটি সত্য ঘটনা অবলম্বনে তৈরি।')"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600"><div><span class="tag">বিনোদন</span><h3>নতুন সিনেমার ট্রেলার ভাইরাল, ১ কোটি ভিউ</h3><p>মুক্তির আগেই আলোচনায় নতুন ছবি।</p><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div>
-<div class="card" onclick="openNews('সংসদে আজ গুরুত্বপূর্ণ বিল নিয়ে আলোচনা','রাজনীতি','https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800','আজ সংসদে গুরুত্বপূর্ণ বিল নিয়ে আলোচনা হয়েছে। সরকারি দল ও বিরোধী দলের মধ্যে উত্তপ্ত বিতর্ক হয়। সংসদ সদস্যরা নিজেদের মতামত তুলে ধরেন। শেষ পর্যন্ত বিলটি পাস হয়েছে।')"><img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600"><div><span class="tag">রাজনীতি</span><h3>সংসদে আজ গুরুত্বপূর্ণ বিল নিয়ে আলোচনা</h3><p>বিরোধী দল ও সরকারি দলের মধ্যে উত্তপ্ত বিতর্ক।</p><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div>
-<div class="card" onclick="openNews('বিশ্ব জলবায়ু সম্মেলনে বড় চুক্তি','আন্তর্জাতিক','https://images.unsplash.com/photo-1569163139394-de4e4f43e4e3?w=800','বিশ্ব জলবায়ু সম্মেলনে কার্বন নিঃসরণ কমাতে ১৯০ দেশ একমত হয়েছে। বাংলাদেশের পক্ষ থেকে ক্ষতিগ্রস্ত দেশগুলোর জন্য ক্ষতিপূরণের দাবি জানানো হয়েছে। সম্মেলনে আগামী ১০ বছরের লক্ষ্য নির্ধারণ করা হয়েছে।')"><img src="https://images.unsplash.com/photo-1569163139394-de4e4f43e4e3?w=600"><div><span class="tag">আন্তর্জাতিক</span><h3>বিশ্ব জলবায়ু সম্মেলনে বড় চুক্তি</h3><p>কার্বন নিঃসরণ কমাতে একমত ১৯০ দেশ।</p><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div>
-<div class="card" onclick="openNews('দেশজুড়ে বৃষ্টির পূর্বাভাস','জাতীয়','https://images.unsplash.com/photo-1428592953211-077101b2021b?w=800','আবহাওয়া অফিস জানিয়েছে, আগামী ৩ দিন দেশজুড়ে ভারী বৃষ্টি হতে পারে। ঢাকা, চট্টগ্রাম ও সিলেটে বেশি বৃষ্টির সম্ভাবনা রয়েছে। নদ-নদীর পানি বাড়তে পারে। সবাইকে সতর্ক থাকতে বলা হয়েছে।')"><img src="https://images.unsplash.com/photo-1428592953211-077101b2021b?w=600"><div><span class="tag">জাতীয়</span><h3>দেশজুড়ে বৃষ্টির পূর্বাভাস</h3><p>আগামী ৩ দিন ভারী বৃষ্টি হতে পারে।</p><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div>
+/* মেনু */
+nav { background:#0a1a3a; color:#fff; padding:0 5%; display:flex; gap:2px; flex-wrap:wrap; position:sticky; top:0; z-index:50; }
+nav a { padding:12px 11px; font-weight:600; font-size:14px; }
+nav a:hover { background:#c00; }
+nav a.admin { background:#ffeb00; color:#000; }
+
+/* লাইভ স্ক্রল */
+.live-bar { background:#c00; color:#fff; padding:9px 5%; display:flex; gap:10px; align-items:center; }
+.live-bar span { background:#fff; color:#c00; padding:4px 12px; border-radius:20px; font-weight:700; white-space:nowrap; }
+.live-bar marquee { font-weight:600; flex:1; }
+
+.container { max-width:1220px; margin:14px auto; padding:0 12px; }
+
+/* প্রধান খবর */
+.hero { background:#fff; border-radius:12px; overflow:hidden; display:grid; grid-template-columns:1.6fr 1fr; cursor:pointer; }
+.hero img { width:100%; height:100%; min-height:300px; object-fit:cover; }
+.hero div { padding:18px; }
+.tag { background:#c00; color:#fff; padding:3px 10px; border-radius:4px; font-size:13px; }
+.tag2 { background:#0a1a3a; color:#fff; padding:3px 10px; border-radius:4px; font-size:13px; }
+.date-line { color:#666; font-size:13px; margin-top:6px; }
+.date-badge { background:#fff3cd; color:#000; padding:3px 9px; border-radius:20px; font-size:12px; font-weight:700; display:inline-block; margin-top:6px; }
+
+/* খবরের কার্ড */
+.grid { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:12px; margin-top:14px; }
+.card { background:#fff; border-radius:12px; overflow:hidden; cursor:pointer; position:relative; }
+.card img, .card video { width:100%; height:150px; object-fit:cover; }
+.card div { padding:12px; }
+.card h3 { font-size:15px; line-height:1.5; }
+.card .actions { position:absolute; top:8px; right:8px; display:flex; gap:5px; }
+.card .actions button { padding:5px 8px; font-size:12px; border-radius:6px; }
+.btn-del { background:#000; }
+.btn-edit { background:#0a7a00; }
+.read-more { color:#c00; font-weight:700; font-size:13px; }
+
+/* লেআউট */
+.flex { display:grid; grid-template-columns:2fr 1fr; gap:16px; margin-top:16px; }
+.box { background:#fff; padding:15px; border-radius:12px; margin-bottom:13px; }
+.box h3 { border-bottom:3px solid #c00; padding-bottom:8px; margin-bottom:10px; }
+.box p { padding:7px 0; border-bottom:1px solid #eee; }
+input, textarea, select { width:100%; padding:11px; margin:6px 0; border:1px solid #ddd; border-radius:9px; font-size:15px; }
+button { background:#c00; color:#fff; border:none; padding:11px 16px; border-radius:9px; font-weight:700; cursor:pointer; }
+
+/* আপলোড বক্স */
+.upload-box { border:2px dashed #c00; padding:14px; text-align:center; border-radius:12px; background:#fff5f5; cursor:pointer; margin:6px 0; }
+.upload-box img, .upload-box video { width:100%; max-height:240px; object-fit:cover; border-radius:10px; margin-top:8px; display:none; }
+.my-badge { background:#ffeb00; color:#000; padding:2px 8px; border-radius:4px; font-size:12px; font-weight:700; }
+.correction { background:#fff3cd; border-left:4px solid #ff9800; padding:8px; border-radius:8px; margin-top:8px; font-size:13px; }
+.contact-section { background:#0a1a3a; color:#fff; padding:20px; border-radius:12px; }
+.contact-section a { color:#ffeb00; font-weight:700; }
+footer { background:#0a1a3a; color:#ccc; padding:28px 5%; margin-top:20px; text-align:center; }
+
+/* পেজ */
+.page { display:none; }
+.page.active { display:block; }
+.page-head { background:#fff; padding:20px; border-radius:12px; margin:14px 0; text-align:center; }
+.page-head h2 { font-size:28px; color:#0a1a3a; }
+.editorial { background:#fff8e1; border:2px solid #ffb300; border-radius:12px; padding:18px; margin:14px 0; }
+
+/* পুরা খবর দেখার বক্স */
+.modal { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.8); z-index:999; display:none; overflow:auto; padding:15px; }
+.modal-box { background:#fff; max-width:750px; margin:20px auto; border-radius:14px; overflow:hidden; }
+.modal-box img { width:100%; max-height:360px; object-fit:cover; }
+.modal-box .mbody { padding:20px; }
+.modal-box .mbody h2 { font-size:24px; line-height:1.5; margin:10px 0; }
+.modal-box .mbody p { font-size:16px; line-height:1.9; color:#333; border:none; }
+
+/* শেয়ারবাজার */
+.stock-box { background:#fff; border-radius:12px; padding:16px; margin:14px 0; border:2px solid #0a7a00; }
+.stock-grid { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:10px; margin:12px 0; }
+.stock-item { background:#f8f9fa; border-radius:10px; padding:12px; text-align:center; border:1px solid #eee; }
+.stock-item b { font-size:18px; display:block; }
+.up { color:#0a7a00; }
+.down { color:#c00; }
+table { width:100%; border-collapse:collapse; font-size:14px; }
+table th, table td { padding:9px; border-bottom:1px solid #eee; text-align:left; }
+table th { background:#0a1a3a; color:#fff; }
+
+@media(max-width:900px){ .hero{grid-template-columns:1fr} .grid{grid-template-columns:1fr 1fr} .flex{grid-template-columns:1fr} .stock-grid{grid-template-columns:1fr 1fr} }
+@media(max-width:500px){ .grid{grid-template-columns:1fr} }
+</style>
+</head>
+<body>
+
+<!-- ============ উপরের বার - তারিখ ============ -->
+<div class="topbar">
+  <span>📅 <span id="todayDate">বুধবার, ১০ ডিসেম্বর ২০২৬</span> • ঢাকা</span>
+  <span>📞 <b>01873-832238</b> | kobla71@gmail.com</span>
+  <span>🟢 LIVE</span>
 </div>
 
-<div class="flex"><main>
-<div class="box"><h3>📋 আরও খবর</h3><p onclick="openNews('ঢাকায় নতুন ফ্লাইওভার উদ্বোধন','জাতীয়','https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800','রাজধানীতে নতুন ফ্লাইওভার চালু হয়েছে। যানজট ৪০% কমবে।')">• ঢাকায় নতুন ফ্লাইওভার উদ্বোধন</p><p>• শেয়ারবাজারে উত্থান</p><p>• টি-টোয়েন্টিতে বাংলাদেশের জয়</p></div>
-<div class="box" id="adminBox" style="border:3px solid #0a1a3a"><h3>✍️ এডমিন - ছবি / ভিডিও সহ খবর</h3><input type="hidden" id="editId"><input id="nTitle" placeholder="খবরের শিরোনাম *"><select id="nCat"><option>জাতীয়</option><option>রাজনীতি</option><option>অর্থনীতি</option><option>খেলাধুলা</option><option>বিনোদন</option><option>প্রযুক্তি</option><option>আন্তর্জাতিক</option></select><select id="nType"><option value="normal">সাধারণ খবর</option><option value="breaking">🚨 ব্রেকিং নিউজ</option><option value="hero">⭐ প্রধান খবর</option></select><div class="upload-box" onclick="document.getElementById('nImage').click()"><div style="font-size:36px">📷</div><b>ছবি আপলোড</b><img id="previewImg"><input type="file" id="nImage" accept="image/*" style="display:none" onchange="previewMedia(event,'image')"></div><div class="upload-box" onclick="document.getElementById('nVideo').click()" style="border-color:#0a1a3a;background:#eef2ff"><div style="font-size:36px">🎥</div><b>ভিডিও আপলোড</b><video id="previewVideo" controls></video><input type="file" id="nVideo" accept="video/*" style="display:none" onchange="previewMedia(event,'video')"></div><p id="mediaStatus" style="font-size:13px;color:green;text-align:center"></p><textarea id="nBody" rows="5" placeholder="পুরো খবর লিখুন... এখানে যা লিখবেন, সেটাই হেডলাইনে চাপ দিলে পুরা খবর হিসেবে খুলবে"></textarea><textarea id="nCorrection" rows="2" placeholder="সংশোধনী থাকলে লিখুন..."></textarea><button onclick="publishNews()" id="publishBtn" style="width:100%;padding:14px;font-size:17px">📰 খবর প্রকাশ করুন →</button><button onclick="clearForm()" style="width:100%;background:#555;margin-top:8px">ফর্ম পরিষ্কার</button><div id="myNews"></div></div>
-<div class="box"><h3>🗂️ আপনার খবর (Edit / Delete) - চাপ দিলে পুরা খবর খুলবে</h3><div id="myList"></div><div id="myGrid" class="grid"></div></div>
-</main><aside><div class="box"><h3>🌤️ আবহাওয়া - ঢাকা</h3><h2>২৬°C • মেঘলা</h2><p>আর্দ্রতা ৮২%</p></div><div class="box"><h3>🔥 সর্বাধিক পঠিত</h3><p>১. ঢাকায় নতুন ফ্লাইওভার উদ্বোধন</p><p>২. শেয়ারবাজারে উত্থান</p><p>৩. টি-টোয়েন্টিতে বাংলাদেশের জয়</p></div><div class="box" style="background:#ffeb00;text-align:center"><h3>📢 বিজ্ঞাপন দিন</h3><p style="font-weight:700">মাত্র ৫০০ টাকা থেকে</p><a href="tel:01873832238"><button>📞 01873-832238</button></a></div><div class="contact-section"><h3 style="color:#ffeb00">📞 যোগাযোগ</h3><p style="border:none">মোবাইল: <a href="tel:01873832238">01873-832238</a></p><p style="border:none">WhatsApp: <a href="https://wa.me/8801873832238">মেসেজ করুন</a></p><p style="border:none">ইমেইল: kobla71@gmail.com</p></div></aside></div></div></div>
+<!-- ============ হেডার / লোগো ============ -->
+<header>
+  <div class="logo">
+    <div class="logo-box">
+      <svg width="50" height="50" viewBox="0 0 24 24">
+        <rect x="3" y="3" width="18" height="18" rx="2" fill="#f1f5f9" stroke="#0a1a3a"/>
+        <rect x="5.5" y="5.5" width="7" height="4.5" fill="#94a3b8"/>
+        <rect x="5.5" y="12" width="13" height="1.2" fill="#94a3b8"/>
+        <rect x="5.5" y="14.2" width="13" height="1.2" fill="#94a3b8"/>
+      </svg>
+      <div class="logo-badge">৭১</div>
+    </div>
+    <div class="logo-text">
+      <h1><small>দৈনিক</small>কবলা-<b>৭১</b></h1>
+      <p>সত্যের সাথে, সাহসের সাথে • প্রতিষ্ঠা: ১৯৭১ • <span id="headerDate">১০ ডিসেম্বর ২০২৬</span></p>
+    </div>
+  </div>
+  <div class="contact-box">
+    <p>খবর / বিজ্ঞাপন</p><b>01873-832238</b><p>WhatsApp • Call • Imo</p>
+  </div>
+</header>
 
-<div id="page-jatiyo" class="page container"><div class="page-head"><h2>🇧🇩 জাতীয়</h2><p>বাংলাদেশের সব জাতীয় খবর - হেডলাইনে চাপ দিন</p></div><div class="grid"><div class="card" onclick="openNews('ঢাকায় নতুন ফ্লাইওভার উদ্বোধন','জাতীয়','https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800','রাজধানীতে নতুন ফ্লাইওভার চালু হয়েছে। যানজট ৪০% কমবে। প্রতিদিন ১ লাখ যানবাহন ব্যবহার করতে পারবে।')"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600"><div><span class="tag">জাতীয়</span><h3>ঢাকায় নতুন ফ্লাইওভার উদ্বোধন</h3><p>যানজট কমবে ৪০%</p><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div><div class="card" onclick="openNews('দেশজুড়ে বৃষ্টির পূর্বাভাস','জাতীয়','https://images.unsplash.com/photo-1428592953211-077101b2021b?w=800','আগামী ৩ দিন দেশজুড়ে ভারী বৃষ্টি হতে পারে। ঢাকা, চট্টগ্রাম ও সিলেটে বেশি বৃষ্টির সম্ভাবনা। সবাইকে সতর্ক থাকতে বলা হয়েছে।')"><img src="https://images.unsplash.com/photo-1428592953211-077101b2021b?w=600"><div><span class="tag">জাতীয়</span><h3>দেশজুড়ে বৃষ্টির পূর্বাভাস</h3><p>আগামী ৩ দিন ভারী বৃষ্টি</p><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div><div class="card" onclick="openNews('নতুন শিক্ষা কারিকুলামে বড় পরিবর্তন','জাতীয়','https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=800','আগামী বছর থেকে নতুন বই দেওয়া হবে। পরীক্ষা পদ্ধতিতেও পরিবর্তন আসছে। শিক্ষার্থীদের হাতে-কলমে শেখার উপর জোর দেওয়া হবে।')"><img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600"><div><span class="tag">জাতীয়</span><h3>নতুন শিক্ষা কারিকুলামে বড় পরিবর্তন</h3><p>আগামী বছর থেকে নতুন বই</p><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div></div></div>
-<div id="page-rajniti" class="page container"><div class="page-head"><h2>🏛️ রাজনীতি</h2><p>রাজনীতির সব খবর</p></div><div class="grid"><div class="card" onclick="openNews('সংসদে বিল নিয়ে আলোচনা','রাজনীতি','https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800','আজ সংসদে গুরুত্বপূর্ণ বিল নিয়ে আলোচনা হয়েছে। সরকারি দল ও বিরোধী দলের মধ্যে উত্তপ্ত বিতর্ক হয়। শেষ পর্যন্ত বিলটি পাস হয়েছে।')"><img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600"><div><span class="tag">রাজনীতি</span><h3>সংসদে বিল নিয়ে আলোচনা</h3><p>উত্তপ্ত বিতর্ক</p><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div></div></div>
-<div id="page-ortho" class="page container"><div class="page-head"><h2>💰 অর্থনীতি</h2><p>বাজার, ব্যবসা</p></div><div class="grid"><div class="card" onclick="openNews('শেয়ারবাজারে উত্থান','অর্থনীতি','https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800','আজ শেয়ারবাজারে বড় উত্থান হয়েছে। প্রধান সূচক ৫৩ পয়েন্ট বেড়েছে। বিনিয়োগকারীদের মধ্যে আস্থা ফিরেছে।')"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600"><div><span class="tag">অর্থনীতি</span><h3>শেয়ারবাজারে উত্থান</h3><p>সূচক ৫৩ পয়েন্ট বাড়ল</p><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div></div></div>
-<div id="page-khela" class="page container"><div class="page-head"><h2>🏏 খেলাধুলা</h2><p>ক্রিকেট, ফুটবল</p></div><div class="grid"><div class="card" onclick="openNews('টি-টোয়েন্টিতে বাংলাদেশের জয়','খেলাধুলা','https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800','টি-টোয়েন্টি ম্যাচে শেষ ওভারে রোমাঞ্চকর জয় পেয়েছে বাংলাদেশ। শেষ ৬ বলে দরকার ছিল ৯ রান। ব্যাটাররা ঠান্ডা মাথায় খেলে জয় নিশ্চিত করেন।')"><img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=600"><div><span class="tag">খেলাধুলা</span><h3>টি-টোয়েন্টিতে বাংলাদেশের জয়</h3><p>শেষ ওভারে জয়</p><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div></div></div>
-<div id="page-binodon" class="page container"><div class="page-head"><h2>🎬 বিনোদন</h2><p>নাটক, সিনেমা</p></div><div class="grid"><div class="card" onclick="openNews('নতুন সিনেমার ট্রেলার ভাইরাল','বিনোদন','https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800','নতুন সিনেমার ট্রেলার মুক্তির ২৪ ঘণ্টার মধ্যে ১ কোটি ভিউ পার করেছে। সিনেমাটি আগামী মাসে মুক্তি পাবে।')"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600"><div><span class="tag">বিনোদন</span><h3>নতুন সিনেমার ট্রেলার ভাইরাল</h3><p>১ কোটি ভিউ</p><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div></div></div>
-<div id="page-projukti" class="page container"><div class="page-head"><h2>💻 প্রযুক্তি</h2><p>মোবাইল, AI</p></div><div class="grid"><div class="card" onclick="openNews('দেশে প্রথম চিপ ফ্যাক্টরি','প্রযুক্তি','https://images.unsplash.com/photo-1518770660439-4636190af475?w=800','বাংলাদেশে প্রথমবারের মতো সেমিকন্ডাক্টর চিপ ফ্যাক্টরি হচ্ছে। এতে হাজারো তরুণের চাকরির সুযোগ তৈরি হবে।')"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600"><div><span class="tag">প্রযুক্তি</span><h3>দেশে প্রথম চিপ ফ্যাক্টরি</h3><p>নতুন যুগ</p><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div></div></div>
-<div id="page-antorjatik" class="page container"><div class="page-head"><h2>🌍 আন্তর্জাতিক</h2><p>বিশ্বের খবর</p></div><div class="grid"><div class="card" onclick="openNews('জলবায়ু সম্মেলনে চুক্তি','আন্তর্জাতিক','https://images.unsplash.com/photo-1569163139394-de4e4f43e4e3?w=800','বিশ্ব জলবায়ু সম্মেলনে কার্বন নিঃসরণ কমাতে ১৯০ দেশ একমত হয়েছে। বাংলাদেশের পক্ষ থেকে ক্ষতিপূরণের দাবি জানানো হয়েছে।')"><img src="https://images.unsplash.com/photo-1569163139394-de4e4f43e4e3?w=600"><div><span class="tag">আন্তর্জাতিক</span><h3>জলবায়ু সম্মেলনে চুক্তি</h3><p>১৯০ দেশ একমত</p><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div></div></div>
-<div id="page-editorial" class="page container"><div class="page-head"><h2>✍️ সম্পাদকীয়</h2><p>প্রতিদিনের সম্পাদকীয়</p></div><div class="editorial"><h2 id="ediTitleView2">সত্য বলার সাহসই আমাদের শক্তি</h2><p id="ediBodyView2" style="line-height:1.8">একটি দেশ তখনই এগিয়ে যায়, যখন তার মানুষ সত্য জানতে পারে। দৈনিক কবলা-৭১ প্রতিদিন সেই সত্যটাই আপনাদের সামনে তুলে ধরতে চায়।</p><button onclick="showPage('home')">✏️ বদলাতে হোমে যান</button></div></div>
-<div id="page-contact" class="page container"><div class="page-head"><h2>📞 যোগাযোগ</h2><p>খবর / বিজ্ঞাপন দিতে</p><h1 style="color:#c00;margin:12px 0">01873-832238</h1><a href="tel:01873832238"><button>📞 কল করুন</button></a> <a href="https://wa.me/8801873832238"><button style="background:#0a7a00">💬 WhatsApp</button></a><p style="margin-top:12px">ইমেইল: kobla71@gmail.com<br>ঢাকা, বাংলাদেশ</p></div></div>
+<!-- ============ মেনু ============ -->
+<nav>
+  <a onclick="showPage('home')">🏠 হোম</a>
+  <a onclick="showPage('jatiyo')">জাতীয়</a>
+  <a onclick="showPage('rajniti')">রাজনীতি</a>
+  <a onclick="showPage('ortho')">অর্থনীতি</a>
+  <a onclick="showPage('khela')">খেলাধুলা</a>
+  <a onclick="showPage('binodon')">বিনোদন</a>
+  <a onclick="showPage('projukti')">প্রযুক্তি</a>
+  <a onclick="showPage('antorjatik')">আন্তর্জাতিক</a>
+  <a onclick="showPage('editorial')">✍️ সম্পাদকীয়</a>
+  <a onclick="showPage('contact')">📞 যোগাযোগ</a>
+  <a class="admin" href="#adminBox">✍️ খবর লিখুন</a>
+</nav>
 
-<footer><b>দৈনিক কবলা-৭১</b><p>সত্যের সাথে, সাহসের সাথে • © ২০২৬</p><p>যোগাযোগ: 01873-832238 | kobla71@gmail.com</p></footer>
+<!-- ============ লাইভ স্ক্রল ============ -->
+<div class="live-bar">
+  <span>🔴 LIVE</span>
+  <marquee scrollamount="5"><span id="marqueeDate">১০ ডিসেম্বর ২০২৬</span> • DSE সূচক ৫,৩২৪ • +৫৩ পয়েন্ট ••• ঢাকায় নতুন ফ্লাইওভার উদ্বোধন ••• শেয়ারবাজারে উত্থান ••• টি-টোয়েন্টিতে বাংলাদেশের জয় •••</marquee>
+  <button onclick="location.reload()" style="background:#fff;color:#c00;padding:6px 12px">🔄 আপডেট</button>
+</div>
+
+<!-- ============ পুরা খবর দেখার বক্স ============ -->
+<div id="detailModal" class="modal" onclick="if(event.target===this)closeDetail()">
+  <div class="modal-box">
+    <div id="detailImg"></div>
+    <div class="mbody">
+      <span class="tag" id="detailCat">জাতীয়</span>
+      <span style="color:#888;font-size:13px">📅 <span id="detailTime">১০ ডিসেম্বর ২০২৬</span> • ঢাকা</span>
+      <h2 id="detailTitle"></h2>
+      <p style="color:#888;font-size:13px;border:none">প্রকাশ: <span class="detailDateFull">১০ ডিসেম্বর ২০২৬, সকাল ১০:৩০</span> • দৈনিক কবলা-৭১</p>
+      <p id="detailBody"></p>
+      <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap">
+        <button onclick="closeDetail()" style="background:#333">✖️ বন্ধ করুন</button>
+        <a href="tel:01873832238"><button style="background:#0a7a00">📞 01873-832238</button></a>
+        <button onclick="shareDetail()">📤 শেয়ার</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ হোম পেজ ============ -->
+<div id="homePage">
+<div class="container">
+
+  <!-- প্রধান খবর -->
+  <div class="hero" onclick="openNews('ঢাকায় নতুন ফ্লাইওভার উদ্বোধন, যানজট কমবে ৪০%','জাতীয়','https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200','রাজধানীর ব্যস্ততম সড়কে নতুন ফ্লাইওভার চালু হয়েছে। আজ সকালে আনুষ্ঠানিকভাবে উদ্বোধন করা হয়। কর্তৃপক্ষ জানিয়েছে, এই ফ্লাইওভার চালুর ফলে অফিস টাইমে যানজট ৪০ শতাংশ কমবে। প্রতিদিন প্রায় ১ লাখ যানবাহন এই ফ্লাইওভার ব্যবহার করতে পারবে।')">
+    <div><img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200"></div>
+    <div>
+      <span class="tag">প্রধান খবর • LIVE</span> <span class="tag2">জাতীয়</span>
+      <h2 style="font-size:26px;line-height:1.4;margin:10px 0">ঢাকায় নতুন ফ্লাইওভার উদ্বোধন, যানজট কমবে ৪০%</h2>
+      <p style="color:#555">রাজধানীর ব্যস্ততম সড়কে নতুন ফ্লাইওভার চালু হয়েছে। এখন থেকে অফিস টাইমে যানজট অনেক কমবে।</p>
+      <p class="date-line">📅 প্রকাশ: <b><span class="todayFull">১০ ডিসেম্বর ২০২৬</span></b> • সকাল ১০:৩০ • ঢাকা</p>
+      <p style="color:#c00;font-weight:700;margin-top:10px">👉 পুরা খবর পড়তে এখানে চাপ দিন</p>
+    </div>
+  </div>
+
+  <!-- ===== শেয়ারবাজার - গ্রাফ + ডিটেইলস ===== -->
+  <!-- এখানে শেয়ারবাজারের সংখ্যা বদলাতে পারবেন -->
+  <div class="stock-box">
+    <h3 style="border:none;padding:0">📈 শেয়ারবাজার - DSE • <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></h3>
+    <p style="border:none;color:#666;font-size:13px">📅 তারিখ: <b><span class="todayFull">বুধবার, ১০ ডিসেম্বর ২০২৬</span></b> • সময়: সকাল ১০:০০ - বিকাল ৩:৩০ • <span class="up">▲ বাজার ঊর্ধ্বমুখী</span></p>
+
+    <div class="stock-grid">
+      <div class="stock-item"><span>DSEX সূচক</span><b>৫,৩২৪.৬০</b><span class="up">▲ +৫৩.২১ (+১.০১%)</span><span style="font-size:12px;color:#888">১০ ডিসেম্বর ২০২৬</span></div>
+      <div class="stock-item"><span>মোট লেনদেন</span><b>৮৯২ কোটি ৳</b><span class="up">▲ গতকালের চেয়ে বেশি</span><span style="font-size:12px;color:#888">১০ ডিসেম্বর ২০২৬</span></div>
+      <div class="stock-item"><span>বাড়ছে</span><b class="up">২১৫ টি</b><span>কোম্পানি</span><span style="font-size:12px;color:#888">আজ</span></div>
+      <div class="stock-item"><span>কমছে</span><b class="down">১৩২ টি</b><span>কোম্পানি</span><span style="font-size:12px;color:#888">আজ</span></div>
+    </div>
+
+    <canvas id="stockChart" width="800" height="220" style="width:100%;height:220px;background:#f8fff8;border-radius:10px;border:1px solid #d4edda"></canvas>
+    <p style="border:none;font-size:13px;color:#666;text-align:center">📅 <span class="todayFull">১০ ডিসেম্বর ২০২৬</span> • সকাল ১০টা → বিকাল ৩:৩০ পর্যন্ত সূচকের উঠানামা</p>
+
+    <table>
+      <tr><th>কোম্পানি</th><th>দাম (৳)</th><th>পরিবর্তন</th><th>তারিখ</th></tr>
+      <tr><td><b>【entity-গ্রামীণফোন¦canonical_name=গ্রামীণফোন】</b></td><td>৩২৫.৪০</td><td class="up">▲ +৪.২০ (+১.৩%)</td><td>১০ ডিসেম্বর ২০২৬</td></tr>
+      <tr><td><b>বেক্সিমকো</b></td><td>১১২.৮০</td><td class="up">▲ +৩.৬০ (+৩.৩%)</td><td>১০ ডিসেম্বর ২০২৬</td></tr>
+      <tr><td><b>স্কয়ার ফার্মা</b></td><td>২১০.৫০</td><td class="up">▲ +২.১০ (+১.০%)</td><td>১০ ডিসেম্বর ২০২৬</td></tr>
+      <tr><td><b>ব্র্যাক ব্যাংক</b></td><td>৪৫.২০</td><td class="down">▼ -০.৮০ (-১.৭%)</td><td>১০ ডিসেম্বর ২০২৬</td></tr>
+      <tr><td><b>ওয়ালটন</b></td><td>১,০৮৫.০০</td><td class="up">▲ +১২.৫০ (+১.২%)</td><td>১০ ডিসেম্বর ২০২৬</td></tr>
+    </table>
+
+    <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
+      <button onclick="openNews('শেয়ারবাজারে বড় উত্থান, সূচক ৫৩ পয়েন্ট বাড়ল','অর্থনীতি','https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800','আজ ১০ ডিসেম্বর ২০২৬ শেয়ারবাজারে বড় উত্থান হয়েছে। DSEX সূচক ৫৩.২১ পয়েন্ট বেড়ে ৫,৩২৪.৬০ পয়েন্টে দাঁড়িয়েছে। মোট লেনদেন হয়েছে ৮৯২ কোটি টাকা। ২১৫টি কোম্পানির দাম বেড়েছে, ১৩২টির কমেছে।')">📊 শেয়ারবাজারের পুরা খবর পড়ুন</button>
+      <button onclick="updateStock()" style="background:#0a7a00">🔄 গ্রাফ আপডেট করুন</button>
+    </div>
+    <p style="border:none;font-size:12px;color:#888">⚠️ তথ্য: <span class="todayFull">১০ ডিসেম্বর ২০২৬</span> এর ডেমো / দৈনিক কবলা-৭১ রিসার্চ। বিনিয়োগের আগে নিজে যাচাই করুন।</p>
+  </div>
+
+  <!-- ===== সম্পাদকীয় ===== -->
+  <div class="editorial">
+    <h3>✍️ আজকের সম্পাদকীয় - 📅 <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></h3>
+    <h2 id="ediTitleView">সত্য বলার সাহসই আমাদের শক্তি</h2>
+    <p id="ediBodyView" style="border:none;line-height:1.8">একটি দেশ তখনই এগিয়ে যায়, যখন তার মানুষ সত্য জানতে পারে। দৈনিক কবলা-৭১ প্রতিদিন সেই সত্যটাই আপনাদের সামনে তুলে ধরতে চায় - ভয় ছাড়া, পক্ষপাত ছাড়া।</p>
+    <p style="border:none;text-align:right;font-weight:700">- সম্পাদক, দৈনিক কবলা-৭১ • <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></p>
+    <button onclick="editEditorial()">✏️ সম্পাদকীয় বদলান</button>
+    <div id="ediEdit" style="display:none">
+      <input id="ediTitle" placeholder="সম্পাদকীয় শিরোনাম">
+      <textarea id="ediBody" rows="5" placeholder="আজকের সম্পাদকীয় লিখুন..."></textarea>
+      <button onclick="saveEditorial()">💾 সেভ করুন</button>
+    </div>
+  </div>
+
+  <!-- ===== সর্বশেষ খবর ===== -->
+  <!-- খবর এডিট করতে: নিচের প্রতিটা card এর h3 আর p বদলান -->
+  <h2 style="margin:10px 0">📰 সর্বশেষ খবর • <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></h2>
+  <div class="grid">
+
+    <div class="card" onclick="openNews('ঢাকায় নতুন ফ্লাইওভার উদ্বোধন','জাতীয়','https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800','রাজধানীর ব্যস্ততম সড়কে নতুন ফ্লাইওভার চালু হয়েছে। আজ সকালে আনুষ্ঠানিকভাবে উদ্বোধন করা হয়। কর্তৃপক্ষ জানিয়েছে, এই ফ্লাইওভার চালুর ফলে অফিস টাইমে যানজট ৪০ শতাংশ কমবে।')">
+      <img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600">
+      <div><span class="tag">জাতীয়</span><h3>ঢাকায় নতুন ফ্লাইওভার উদ্বোধন</h3><p>যানজট কমবে ৪০%</p><span class="date-badge">📅 <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></span><p class="read-more">👉 পুরা খবর পড়ুন →</p></div>
+    </div>
+
+    <div class="card" onclick="openNews('শেয়ারবাজারে উত্থান, সূচক ৫৩ পয়েন্ট বাড়ল','অর্থনীতি','https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800','আজ ১০ ডিসেম্বর ২০২৬ শেয়ারবাজারে বড় উত্থান হয়েছে। DSEX সূচক ৫৩ পয়েন্ট বেড়ে ৫,৩২৪ পয়েন্টে দাঁড়িয়েছে। মোট লেনদেন ৮৯২ কোটি টাকা।')">
+      <img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600">
+      <div><span class="tag">অর্থনীতি</span><h3>শেয়ারবাজারে উত্থান, সূচক ৫৩ পয়েন্ট বাড়ল</h3><p>বিনিয়োগকারীদের মধ্যে আস্থা ফিরেছে।</p><span class="date-badge">📅 <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></span><p class="read-more">👉 পুরা খবর পড়ুন →</p></div>
+    </div>
+
+    <div class="card" onclick="openNews('টি-টোয়েন্টিতে বাংলাদেশের রোমাঞ্চকর জয়','খেলাধুলা','https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800','টি-টোয়েন্টি ম্যাচে শেষ ওভারে রোমাঞ্চকর জয় পেয়েছে বাংলাদেশ। শেষ ৬ বলে দরকার ছিল ৯ রান।')">
+      <img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=600">
+      <div><span class="tag">খেলাধুলা</span><h3>টি-টোয়েন্টিতে বাংলাদেশের রোমাঞ্চকর জয়</h3><p>শেষ ওভারে জয় নিশ্চিত করল টাইগাররা।</p><span class="date-badge">📅 <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></span><p class="read-more">👉 পুরা খবর পড়ুন →</p></div>
+    </div>
+
+    <div class="card" onclick="openNews('দেশে প্রথম চিপ ফ্যাক্টরি হচ্ছে','প্রযুক্তি','https://images.unsplash.com/photo-1518770660439-4636190af475?w=800','বাংলাদেশে প্রথমবারের মতো সেমিকন্ডাক্টর চিপ ফ্যাক্টরি হচ্ছে। এতে হাজারো তরুণের চাকরির সুযোগ তৈরি হবে।')">
+      <img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600">
+      <div><span class="tag">প্রযুক্তি</span><h3>দেশে প্রথম চিপ ফ্যাক্টরি হচ্ছে</h3><p>সেমিকন্ডাক্টর শিল্পে নতুন যুগ।</p><span class="date-badge">📅 <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></span><p class="read-more">👉 পুরা খবর পড়ুন →</p></div>
+    </div>
+
+  </div>
+
+  <div class="flex">
+  <main>
+    <div class="box">
+      <h3>📋 আরও খবর • <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></h3>
+      <p>• ঢাকায় নতুন ফ্লাইওভার উদ্বোধন - ১০ ডিসেম্বর ২০২৬</p>
+      <p>• শেয়ারবাজারে উত্থান - ১০ ডিসেম্বর ২০২৬</p>
+      <p>• টি-টোয়েন্টিতে বাংলাদেশের জয় - ১০ ডিসেম্বর ২০২৬</p>
+    </div>
+
+    <!-- ===== এডমিন - খবর লেখার জায়গা ===== -->
+    <div class="box" id="adminBox" style="border:3px solid #0a1a3a">
+      <h3>✍️ এডমিন - ছবি / ভিডিও সহ খবর • <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></h3>
+      <input type="hidden" id="editId">
+      <input id="nTitle" placeholder="খবরের শিরোনাম *">
+      <select id="nCat"><option>জাতীয়</option><option>রাজনীতি</option><option>অর্থনীতি</option><option>খেলাধুলা</option><option>বিনোদন</option><option>প্রযুক্তি</option><option>আন্তর্জাতিক</option></select>
+      <select id="nType"><option value="normal">সাধারণ খবর</option><option value="breaking">🚨 ব্রেকিং নিউজ</option><option value="hero">⭐ প্রধান খবর</option></select>
+      <div class="upload-box" onclick="document.getElementById('nImage').click()"><div style="font-size:36px">📷</div><b>ছবি আপলোড</b><img id="previewImg"><input type="file" id="nImage" accept="image/*" style="display:none" onchange="previewMedia(event,'image')"></div>
+      <div class="upload-box" onclick="document.getElementById('nVideo').click()" style="border-color:#0a1a3a;background:#eef2ff"><div style="font-size:36px">🎥</div><b>ভিডিও আপলোড</b><video id="previewVideo" controls></video><input type="file" id="nVideo" accept="video/*" style="display:none" onchange="previewMedia(event,'video')"></div>
+      <p id="mediaStatus" style="font-size:13px;color:green;text-align:center"></p>
+      <textarea id="nBody" rows="5" placeholder="পুরো খবর লিখুন..."></textarea>
+      <textarea id="nCorrection" rows="2" placeholder="সংশোধনী থাকলে লিখুন..."></textarea>
+      <button onclick="publishNews()" id="publishBtn" style="width:100%;padding:14px;font-size:17px">📰 খবর প্রকাশ করুন →</button>
+      <button onclick="clearForm()" style="width:100%;background:#555;margin-top:8px">ফর্ম পরিষ্কার</button>
+    </div>
+
+    <div class="box">
+      <h3>🗂️ আপনার খবর (Edit / Delete)</h3>
+      <div id="myList"></div>
+      <div id="myGrid" class="grid"></div>
+    </div>
+  </main>
+
+  <aside>
+    <div class="box"><h3>🌤️ আবহাওয়া - ঢাকা • <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></h3><h2>২৬°C • মেঘলা</h2><p>আর্দ্রতা ৮২%</p></div>
+    <div class="box"><h3>🔥 সর্বাধিক পঠিত • <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></h3><p>১. ঢাকায় নতুন ফ্লাইওভার উদ্বোধন</p><p>২. শেয়ারবাজারে উত্থান</p><p>৩. টি-টোয়েন্টিতে বাংলাদেশের জয়</p></div>
+    <div class="box" style="background:#ffeb00;text-align:center"><h3>📢 বিজ্ঞাপন দিন</h3><p style="font-weight:700">মাত্র ৫০০ টাকা থেকে • ডিসেম্বর ২০২৬ অফার</p><a href="tel:01873832238"><button>📞 01873-832238</button></a></div>
+    <div class="contact-section"><h3 style="color:#ffeb00">📞 যোগাযোগ</h3><p style="border:none">মোবাইল: <a href="tel:01873832238">01873-832238</a></p><p style="border:none">WhatsApp: <a href="https://wa.me/8801873832238">মেসেজ করুন</a></p><p style="border:none">ইমেইল: kobla71@gmail.com</p></div>
+  </aside>
+  </div>
+
+</div>
+</div>
+
+<!-- ============ জাতীয় পেজ ============ -->
+<div id="page-jatiyo" class="page container">
+  <div class="page-head"><h2>🇧🇩 জাতীয়</h2><p>বাংলাদেশের সব জাতীয় খবর • <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></p></div>
+  <div class="grid">
+    <div class="card" onclick="openNews('ঢাকায় নতুন ফ্লাইওভার উদ্বোধন','জাতীয়','https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=800','রাজধানীতে নতুন ফ্লাইওভার চালু হয়েছে। যানজট ৪০% কমবে।')"><img src="https://images.unsplash.com/photo-1449824913935-59a10b8d2000?w=600"><div><span class="tag">জাতীয়</span><h3>ঢাকায় নতুন ফ্লাইওভার উদ্বোধন</h3><p>যানজট কমবে ৪০%</p><span class="date-badge">📅 ১০ ডিসেম্বর ২০২৬</span><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div>
+  </div>
+</div>
+
+<!-- ============ রাজনীতি পেজ ============ -->
+<div id="page-rajniti" class="page container">
+  <div class="page-head"><h2>🏛️ রাজনীতি</h2><p>রাজনীতির সব খবর • <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></p></div>
+  <div class="grid">
+    <div class="card" onclick="openNews('সংসদে বিল নিয়ে আলোচনা','রাজনীতি','https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=800','আজ সংসদে গুরুত্বপূর্ণ বিল নিয়ে আলোচনা হয়েছে।')"><img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?w=600"><div><span class="tag">রাজনীতি</span><h3>সংসদে বিল নিয়ে আলোচনা</h3><p>উত্তপ্ত বিতর্ক</p><span class="date-badge">📅 ১০ ডিসেম্বর ২০২৬</span><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div>
+  </div>
+</div>
+
+<!-- ============ অর্থনীতি পেজ - শেয়ারবাজার গ্রাফ সহ ============ -->
+<div id="page-ortho" class="page container">
+  <div class="page-head"><h2>💰 অর্থনীতি</h2><p>বাজার, ব্যবসা + শেয়ারবাজার গ্রাফ • <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></p></div>
+  <div class="stock-box">
+    <h3 style="border:none;padding:0">📈 DSE - অর্থনীতি পেজ • <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></h3>
+    <p style="border:none">DSEX: <b>৫,৩২৪.৬০</b> <span class="up">▲ +৫৩.২১</span> | লেনদেন: <b>৮৯২ কোটি ৳</b> | তারিখ: <b>১০ ডিসেম্বর ২০২৬</b></p>
+    <canvas id="stockChart2" width="800" height="180" style="width:100%;height:180px;background:#f8fff8;border-radius:10px;border:1px solid #d4edda"></canvas>
+    <table><tr><th>কোম্পানি</th><th>দাম</th><th>পরিবর্তন</th><th>তারিখ</th></tr>
+    <tr><td>গ্রামীণফোন</td><td>৩২৫.৪০</td><td class="up">▲ +১.৩%</td><td>১০ ডিসেম্বর ২০২৬</td></tr>
+    <tr><td>বেক্সিমকো</td><td>১১২.৮০</td><td class="up">▲ +৩.৩%</td><td>১০ ডিসেম্বর ২০২৬</td></tr>
+    <tr><td>স্কয়ার ফার্মা</td><td>২১০.৫০</td><td class="up">▲ +১.০%</td><td>১০ ডিসেম্বর ২০২৬</td></tr>
+    <tr><td>ব্র্যাক ব্যাংক</td><td>৪৫.২০</td><td class="down">▼ -১.৭%</td><td>১০ ডিসেম্বর ২০২৬</td></tr></table>
+  </div>
+  <div class="grid">
+    <div class="card" onclick="openNews('শেয়ারবাজারে উত্থান','অর্থনীতি','https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=800','আজ শেয়ারবাজারে বড় উত্থান হয়েছে। DSEX সূচক ৫৩ পয়েন্ট বেড়েছে।')"><img src="https://images.unsplash.com/photo-1611974789855-9c2a0a7236a3?w=600"><div><span class="tag">অর্থনীতি</span><h3>শেয়ারবাজারে উত্থান</h3><p>সূচক ৫৩ পয়েন্ট বাড়ল</p><span class="date-badge">📅 ১০ ডিসেম্বর ২০২৬</span><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div>
+  </div>
+</div>
+
+<!-- ============ খেলাধুলা পেজ ============ -->
+<div id="page-khela" class="page container">
+  <div class="page-head"><h2>🏏 খেলাধুলা</h2><p>ক্রিকেট, ফুটবল • <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></p></div>
+  <div class="grid">
+    <div class="card" onclick="openNews('টি-টোয়েন্টিতে বাংলাদেশের জয়','খেলাধুলা','https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800','টি-টোয়েন্টি ম্যাচে শেষ ওভারে রোমাঞ্চকর জয় পেয়েছে বাংলাদেশ।')"><img src="https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=600"><div><span class="tag">খেলাধুলা</span><h3>টি-টোয়েন্টিতে বাংলাদেশের জয়</h3><p>শেষ ওভারে জয়</p><span class="date-badge">📅 ১০ ডিসেম্বর ২০২৬</span><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div>
+  </div>
+</div>
+
+<!-- ============ বিনোদন পেজ ============ -->
+<div id="page-binodon" class="page container">
+  <div class="page-head"><h2>🎬 বিনোদন</h2><p>নাটক, সিনেমা • <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></p></div>
+  <div class="grid">
+    <div class="card" onclick="openNews('নতুন সিনেমার ট্রেলার ভাইরাল','বিনোদন','https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=800','নতুন সিনেমার ট্রেলার ১ কোটি ভিউ পার করেছে।')"><img src="https://images.unsplash.com/photo-1489599849927-2ee91cede3ba?w=600"><div><span class="tag">বিনোদন</span><h3>নতুন সিনেমার ট্রেলার ভাইরাল</h3><p>১ কোটি ভিউ</p><span class="date-badge">📅 ১০ ডিসেম্বর ২০২৬</span><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div>
+  </div>
+</div>
+
+<!-- ============ প্রযুক্তি পেজ ============ -->
+<div id="page-projukti" class="page container">
+  <div class="page-head"><h2>💻 প্রযুক্তি</h2><p>মোবাইল, AI • <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></p></div>
+  <div class="grid">
+    <div class="card" onclick="openNews('দেশে প্রথম চিপ ফ্যাক্টরি','প্রযুক্তি','https://images.unsplash.com/photo-1518770660439-4636190af475?w=800','বাংলাদেশে প্রথমবারের মতো চিপ ফ্যাক্টরি হচ্ছে।')"><img src="https://images.unsplash.com/photo-1518770660439-4636190af475?w=600"><div><span class="tag">প্রযুক্তি</span><h3>দেশে প্রথম চিপ ফ্যাক্টরি</h3><p>নতুন যুগ</p><span class="date-badge">📅 ১০ ডিসেম্বর ২০২৬</span><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div>
+  </div>
+</div>
+
+<!-- ============ আন্তর্জাতিক পেজ ============ -->
+<div id="page-antorjatik" class="page container">
+  <div class="page-head"><h2>🌍 আন্তর্জাতিক</h2><p>বিশ্বের খবর • <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></p></div>
+  <div class="grid">
+    <div class="card" onclick="openNews('জলবায়ু সম্মেলনে চুক্তি','আন্তর্জাতিক','https://images.unsplash.com/photo-1569163139394-de4e4f43e4e3?w=800','বিশ্ব জলবায়ু সম্মেলনে ১৯০ দেশ একমত হয়েছে।')"><img src="https://images.unsplash.com/photo-1569163139394-de4e4f43e4e3?w=600"><div><span class="tag">আন্তর্জাতিক</span><h3>জলবায়ু সম্মেলনে চুক্তি</h3><p>১৯০ দেশ একমত</p><span class="date-badge">📅 ১০ ডিসেম্বর ২০২৬</span><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div>
+  </div>
+</div>
+
+<!-- ============ সম্পাদকীয় পেজ ============ -->
+<div id="page-editorial" class="page container">
+  <div class="page-head"><h2>✍️ সম্পাদকীয়</h2><p>প্রতিদিনের সম্পাদকীয় • <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></p></div>
+  <div class="editorial">
+    <h2 id="ediTitleView2">সত্য বলার সাহসই আমাদের শক্তি</h2>
+    <p id="ediBodyView2" style="line-height:1.8">একটি দেশ তখনই এগিয়ে যায়, যখন তার মানুষ সত্য জানতে পারে।</p>
+    <p style="border:none">📅 <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></p>
+    <button onclick="showPage('home')">✏️ বদলাতে হোমে যান</button>
+  </div>
+</div>
+
+<!-- ============ যোগাযোগ পেজ ============ -->
+<div id="page-contact" class="page container">
+  <div class="page-head"><h2>📞 যোগাযোগ</h2><p>খবর / বিজ্ঞাপন দিতে • <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></p>
+  <h1 style="color:#c00;margin:12px 0">01873-832238</h1>
+  <a href="tel:01873832238"><button>📞 কল করুন</button></a>
+  <a href="https://wa.me/8801873832238"><button style="background:#0a7a00">💬 WhatsApp</button></a>
+  <p style="margin-top:12px">ইমেইল: kobla71@gmail.com<br>ঢাকা, বাংলাদেশ • <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></p>
+  </div>
+</div>
+
+<!-- ============ ফুটার ============ -->
+<footer>
+  <b>দৈনিক কবলা-৭১</b>
+  <p>সত্যের সাথে, সাহসের সাথে • <span class="todayFull">১০ ডিসেম্বর ২০২৬</span> • © ২০২৬</p>
+  <p>যোগাযোগ: 01873-832238 | kobla71@gmail.com | ঢাকা, বাংলাদেশ</p>
+  <p style="font-size:12px">প্রতিষ্ঠা: ১৯৭১ • আজ: <span class="todayFull">বুধবার, ১০ ডিসেম্বর ২০২৬</span></p>
+</footer>
+
+<!-- ============ JavaScript - সব কাজ ============ -->
 <script>
-try{document.getElementById('todayDate').innerText=new Date().toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'});document.getElementById('ediDate').innerText=new Date().toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'});}catch(e){}
-var myNewsArr=[];try{myNewsArr=JSON.parse(localStorage.getItem('kobla71_news')||'[]');}catch(e){myNewsArr=[];}
-var ediSaved=null;try{ediSaved=JSON.parse(localStorage.getItem('kobla71_edi')||'null');}catch(e){}
-if(ediSaved){try{document.getElementById('ediTitleView').innerText=ediSaved.t;document.getElementById('ediBodyView').innerText=ediSaved.b;document.getElementById('ediTitleView2').innerText=ediSaved.t;document.getElementById('ediBodyView2').innerText=ediSaved.b;}catch(e){}}
-var uploadedImage="",uploadedVideo="",currentTitle="";
-function showPage(p){var home=document.getElementById('homePage');if(home)home.style.display=(p==='home'?'block':'none');var pages=document.querySelectorAll('.page');for(var i=0;i<pages.length;i++){pages[i].style.display='none';pages[i].classList.remove('active');}if(p==='home'){window.scrollTo(0,0);return;}var pg=document.getElementById('page-'+p);if(pg){pg.style.display='block';pg.classList.add('active');window.scrollTo(0,0);}}
-function openNews(title,cat,img,body){currentTitle=title;document.getElementById('detailCat').innerText=cat;document.getElementById('detailTitle').innerText=title;document.getElementById('detailBody').innerText=body;document.getElementById('detailTime').innerText='আজ • ঢাকা';var d=document.getElementById('detailImg');if(img){d.innerHTML='<img src="'+img+'">';}else{d.innerHTML='';}document.getElementById('detailModal').style.display='block';document.body.style.overflow='hidden';}
-function closeDetail(){document.getElementById('detailModal').style.display='none';document.body.style.overflow='auto';}
-function shareDetail(){if(navigator.share){navigator.share({title:currentTitle,url:location.href});}else{alert('লিংক: '+location.href);}}
-function editEditorial(){document.getElementById('ediEdit').style.display='block';document.getElementById('ediTitle').value=document.getElementById('ediTitleView').innerText;document.getElementById('ediBody').value=document.getElementById('ediBodyView').innerText;}
-function saveEditorial(){var t=document.getElementById('ediTitle').value||'সম্পাদকীয়';var b=document.getElementById('ediBody').value||'';try{localStorage.setItem('kobla71_edi',JSON.stringify({t:t,b:b}));}catch(e){}document.getElementById('ediTitleView').innerText=t;document.getElementById('ediBodyView').innerText=b;document.getElementById('ediTitleView2').innerText=t;document.getElementById('ediBodyView2').innerText=b;document.getElementById('ediEdit').style.display='none';alert('✅ সম্পাদকীয় সেভ হয়েছে!');}
-function previewMedia(e,type){var f=e.target.files[0];if(!f)return;var r=new FileReader();r.onload=function(ev){if(type==='image'){uploadedImage=ev.target.result;var im=document.getElementById('previewImg');im.src=uploadedImage;im.style.display='block';}else{uploadedVideo=ev.target.result;var v=document.getElementById('previewVideo');v.src=uploadedVideo;v.style.display='block';}document.getElementById('mediaStatus').innerText='✅ সিলেক্ট হয়েছে';};r.readAsDataURL(f);}
-function clearForm(){document.getElementById('editId').value='';document.getElementById('nTitle').value='';document.getElementById('nBody').value='';document.getElementById('nCorrection').value='';uploadedImage='';uploadedVideo='';document.getElementById('previewImg').style.display='none';document.getElementById('previewVideo').style.display='none';document.getElementById('publishBtn').innerText='📰 খবর প্রকাশ করুন →';}
-function esc(s){return String(s).replace(/'/g,"\\'").replace(/\n/g," ");}
-function publishNews(){var title=document.getElementById('nTitle').value.trim();if(!title){alert('শিরোনাম লিখুন!');return;}var cat=document.getElementById('nCat').value;var type=document.getElementById('nType').value;var body=document.getElementById('nBody').value||'বিস্তারিত আসছে...';var corr=document.getElementById('nCorrection').value;var editId=document.getElementById('editId').value;var obj={id:editId||Date.now().toString(),title:title,cat:cat,type:type,body:body,corr:corr,image:uploadedImage,video:uploadedVideo,time:new Date().toLocaleString('bn-BD')};if(editId){for(var i=0;i<myNewsArr.length;i++){if(myNewsArr[i].id===editId){myNewsArr[i]=obj;}}alert('✅ সংশোধন হয়েছে!');}else{myNewsArr.unshift(obj);alert('✅ প্রকাশ হয়েছে! আপনার খবরের হেডলাইনে চাপ দিলে এখন পুরা খবর খুলবে।');}try{localStorage.setItem('kobla71_news',JSON.stringify(myNewsArr));}catch(e){}clearForm();renderMyNews();}
-function editNews(id){var n=null;for(var i=0;i<myNewsArr.length;i++){if(myNewsArr[i].id===id){n=myNewsArr[i];}}if(!n)return;document.getElementById('editId').value=n.id;document.getElementById('nTitle').value=n.title;document.getElementById('nCat').value=n.cat;document.getElementById('nType').value=n.type;document.getElementById('nBody').value=n.body;document.getElementById('nCorrection').value=n.corr||'';uploadedImage=n.image||'';uploadedVideo=n.video||'';if(uploadedImage){var im=document.getElementById('previewImg');im.src=uploadedImage;im.style.display='block';}if(uploadedVideo){var v=document.getElementById('previewVideo');v.src=uploadedVideo;v.style.display='block';}document.getElementById('publishBtn').innerText='✏️ সংশোধন সেভ করুন';document.getElementById('adminBox').scrollIntoView();}
-function deleteNews(id){if(!confirm('ডিলিট করবেন?'))return;var arr=[];for(var i=0;i<myNewsArr.length;i++){if(myNewsArr[i].id!==id){arr.push(myNewsArr[i]);}}myNewsArr=arr;try{localStorage.setItem('kobla71_news',JSON.stringify(myNewsArr));}catch(e){}renderMyNews();}
-function renderMyNews(){var box=document.getElementById('myList');var grid=document.getElementById('myGrid');if(myNewsArr.length===0){if(box)box.innerHTML='<p>এখনো খবর লিখেননি।</p>';if(grid)grid.innerHTML='';return;}var h='';for(var i=0;i<myNewsArr.length;i++){var n=myNewsArr[i];h+='<div style="border:1px solid #ddd;padding:12px;border-radius:10px;margin-bottom:10px"><b>'+n.title+'</b> <span class="my-badge">'+n.cat+'</span><p style="font-size:13px;color:#888;border:none">'+n.time+'</p><div style="display:flex;gap:6px"><button class="btn-edit" onclick="editNews(\''+n.id+'\')">✏️ Edit</button><button class="btn-del" onclick="deleteNews(\''+n.id+'\')">🗑️ Delete</button></div></div>';}if(box)box.innerHTML=h;var g='';for(var j=0;j<myNewsArr.length;j++){var m=myNewsArr[j];var safeBody=m.body.replace(/'/g,"\\'").replace(/\n/g," ");var safeTitle=m.title.replace(/'/g,"\\'");var media=m.video?'<video src="'+m.video+'" controls style="width:100%;height:150px;object-fit:cover"></video>':m.image?'<img src="'+m.image+'">':'<img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600">';g+='<div class="card" onclick="openNews(\''+safeTitle+'\',\''+m.cat+'\',\''+(m.image||'')+'\',\''+safeBody+(m.corr?('\\n\\n⚠️ সংশোধনী: '+m.corr.replace(/'/g,"\\'")):'')+'\')"><div class="actions"><button class="btn-edit" onclick="event.stopPropagation();editNews(\''+m.id+'\')">Edit</button><button class="btn-del" onclick="event.stopPropagation();deleteNews(\''+m.id+'\')">Del</button></div>'+media+'<div><span class="tag">'+m.cat+'</span> <span class="my-badge">আপনার খবর</span><h3>'+m.title+'</h3><p style="color:#555;font-size:13px;border:none">'+m.body.slice(0,80)+'...</p><p class="read-more">👉 পুরা খবর পড়ুন →</p>'+(m.corr?'<div class="correction">⚠️ '+m.corr+'</div>':'')+'</div></div>';}if(grid)grid.innerHTML=g;}
+// তারিখ অটো - প্রতিদিন নিজে নিজে বদলাবে
+function bnDate(d){ try{ return d.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'}); }catch(e){ return '১০ ডিসেম্বর ২০২৬'; } }
+function bnDateShort(d){ try{ return d.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'}); }catch(e){ return '১০ ডিসেম্বর ২০২৬'; } }
+
+try{
+  var now = new Date();
+  var full = bnDate(now);
+  var shortD = bnDateShort(now);
+  document.getElementById('todayDate').innerText = full;
+  document.getElementById('headerDate').innerText = shortD;
+  document.getElementById('marqueeDate').innerText = shortD;
+  var els = document.querySelectorAll('.todayFull');
+  for(var i=0;i<els.length;i++){ els[i].innerText = shortD; }
+  document.getElementById('detailTime').innerText = shortD;
+}catch(e){}
+
+var myNewsArr = [];
+try{ myNewsArr = JSON.parse(localStorage.getItem('kobla71_news')||'[]'); }catch(e){ myNewsArr=[]; }
+var ediSaved = null;
+try{ ediSaved = JSON.parse(localStorage.getItem('kobla71_edi')||'null'); }catch(e){}
+if(ediSaved){
+  try{
+    document.getElementById('ediTitleView').innerText = ediSaved.t;
+    document.getElementById('ediBodyView').innerText = ediSaved.b;
+    document.getElementById('ediTitleView2').innerText = ediSaved.t;
+    document.getElementById('ediBodyView2').innerText = ediSaved.b;
+  }catch(e){}
+}
+
+var uploadedImage = "", uploadedVideo = "", currentTitle = "";
+
+// পেজ বদলানো
+function showPage(p){
+  var home = document.getElementById('homePage');
+  if(home) home.style.display = (p==='home' ? 'block' : 'none');
+  var pages = document.querySelectorAll('.page');
+  for(var i=0;i<pages.length;i++){ pages[i].style.display='none'; pages[i].classList.remove('active'); }
+  if(p==='home'){ window.scrollTo(0,0); return; }
+  var pg = document.getElementById('page-'+p);
+  if(pg){ pg.style.display='block'; pg.classList.add('active'); window.scrollTo(0,0);
+    if(p==='ortho'){ setTimeout(function(){ drawChart('stockChart2'); },200); }
+  }
+}
+
+// পুরা খবর খোলা
+function openNews(title,cat,img,body){
+  currentTitle = title;
+  document.getElementById('detailCat').innerText = cat;
+  document.getElementById('detailTitle').innerText = title;
+  document.getElementById('detailBody').innerText = body;
+  try{ document.getElementById('detailTime').innerText = bnDateShort(new Date()); document.querySelector('.detailDateFull').innerText = bnDateShort(new Date())+', সকাল ১০:৩০'; }catch(e){}
+  var d = document.getElementById('detailImg');
+  if(img){ d.innerHTML = '<img src="'+img+'">'; } else { d.innerHTML=''; }
+  document.getElementById('detailModal').style.display='block';
+  document.body.style.overflow='hidden';
+}
+function closeDetail(){ document.getElementById('detailModal').style.display='none'; document.body.style.overflow='auto'; }
+function shareDetail(){
+  if(navigator.share){ navigator.share({title:currentTitle,url:location.href}); }
+  else{ alert('লিংক: '+location.href); }
+}
+
+// সম্পাদকীয়
+function editEditorial(){
+  document.getElementById('ediEdit').style.display='block';
+  document.getElementById('ediTitle').value = document.getElementById('ediTitleView').innerText;
+  document.getElementById('ediBody').value = document.getElementById('ediBodyView').innerText;
+}
+function saveEditorial(){
+  var t = document.getElementById('ediTitle').value || 'সম্পাদকীয়';
+  var b = document.getElementById('ediBody').value || '';
+  try{ localStorage.setItem('kobla71_edi', JSON.stringify({t:t,b:b})); }catch(e){}
+  document.getElementById('ediTitleView').innerText = t;
+  document.getElementById('ediBodyView').innerText = b;
+  document.getElementById('ediTitleView2').innerText = t;
+  document.getElementById('ediBodyView2').innerText = b;
+  document.getElementById('ediEdit').style.display='none';
+  alert('✅ সম্পাদকীয় সেভ হয়েছে!');
+}
+
+// ছবি / ভিডিও আপলোড
+function previewMedia(e,type){
+  var f = e.target.files[0]; if(!f) return;
+  var r = new FileReader();
+  r.onload = function(ev){
+    if(type==='image'){ uploadedImage = ev.target.result; var im=document.getElementById('previewImg'); im.src=uploadedImage; im.style.display='block'; }
+    else{ uploadedVideo = ev.target.result; var v=document.getElementById('previewVideo'); v.src=uploadedVideo; v.style.display='block'; }
+    document.getElementById('mediaStatus').innerText='✅ সিলেক্ট হয়েছে';
+  };
+  r.readAsDataURL(f);
+}
+function clearForm(){
+  document.getElementById('editId').value='';
+  document.getElementById('nTitle').value='';
+  document.getElementById('nBody').value='';
+  document.getElementById('nCorrection').value='';
+  uploadedImage=''; uploadedVideo='';
+  document.getElementById('previewImg').style.display='none';
+  document.getElementById('previewVideo').style.display='none';
+  document.getElementById('publishBtn').innerText='📰 খবর প্রকাশ করুন →';
+}
+
+// খবর প্রকাশ / Edit / Delete
+function publishNews(){
+  var title = document.getElementById('nTitle').value.trim();
+  if(!title){ alert('শিরোনাম লিখুন!'); return; }
+  var cat = document.getElementById('nCat').value;
+  var type = document.getElementById('nType').value;
+  var body = document.getElementById('nBody').value || 'বিস্তারিত আসছে...';
+  var corr = document.getElementById('nCorrection').value;
+  var editId = document.getElementById('editId').value;
+  var obj = { id: editId || Date.now().toString(), title:title, cat:cat, type:type, body:body, corr:corr, image:uploadedImage, video:uploadedVideo, time:new Date().toLocaleString('bn-BD',{day:'numeric',month:'long',year:'numeric',hour:'numeric',minute:'numeric'}) };
+  if(editId){
+    for(var i=0;i<myNewsArr.length;i++){ if(myNewsArr[i].id===editId){ myNewsArr[i]=obj; } }
+    alert('✅ সংশোধন হয়েছে!');
+  } else {
+    myNewsArr.unshift(obj);
+    alert('✅ প্রকাশ হয়েছে! তারিখ: '+obj.time);
+  }
+  try{ localStorage.setItem('kobla71_news', JSON.stringify(myNewsArr)); }catch(e){}
+  clearForm(); renderMyNews();
+}
+function editNews(id){
+  var n=null;
+  for(var i=0;i<myNewsArr.length;i++){ if(myNewsArr[i].id===id){ n=myNewsArr[i]; } }
+  if(!n) return;
+  document.getElementById('editId').value=n.id;
+  document.getElementById('nTitle').value=n.title;
+  document.getElementById('nCat').value=n.cat;
+  document.getElementById('nType').value=n.type;
+  document.getElementById('nBody').value=n.body;
+  document.getElementById('nCorrection').value=n.corr||'';
+  uploadedImage=n.image||''; uploadedVideo=n.video||'';
+  if(uploadedImage){ var im=document.getElementById('previewImg'); im.src=uploadedImage; im.style.display='block'; }
+  if(uploadedVideo){ var v=document.getElementById('previewVideo'); v.src=uploadedVideo; v.style.display='block'; }
+  document.getElementById('publishBtn').innerText='✏️ সংশোধন সেভ করুন';
+  document.getElementById('adminBox').scrollIntoView();
+}
+function deleteNews(id){
+  if(!confirm('ডিলিট করবেন?')) return;
+  var arr=[];
+  for(var i=0;i<myNewsArr.length;i++){ if(myNewsArr[i].id!==id){ arr.push(myNewsArr[i]); } }
+  myNewsArr=arr;
+  try{ localStorage.setItem('kobla71_news', JSON.stringify(myNewsArr)); }catch(e){}
+  renderMyNews();
+}
+function renderMyNews(){
+  var box=document.getElementById('myList');
+  var grid=document.getElementById('myGrid');
+  if(myNewsArr.length===0){ if(box) box.innerHTML='<p>এখনো খবর লিখেননি।</p>'; if(grid) grid.innerHTML=''; return; }
+  var h='';
+  for(var i=0;i<myNewsArr.length;i++){
+    var n=myNewsArr[i];
+    h+='<div style="border:1px solid #ddd;padding:12px;border-radius:10px;margin-bottom:10px"><b>'+n.title+'</b> <span class="my-badge">'+n.cat+'</span><p style="font-size:13px;color:#888;border:none">📅 '+n.time+'</p><div style="display:flex;gap:6px"><button class="btn-edit" onclick="editNews(\''+n.id+'\')">✏️ Edit</button><button class="btn-del" onclick="deleteNews(\''+n.id+'\')">🗑️ Delete</button></div></div>';
+  }
+  if(box) box.innerHTML=h;
+  var g='';
+  for(var j=0;j<myNewsArr.length;j++){
+    var m=myNewsArr[j];
+    var safeBody=m.body.replace(/'/g,"\\'").replace(/\n/g," ");
+    var safeTitle=m.title.replace(/'/g,"\\'");
+    var media=m.video?'<video src="'+m.video+'" controls style="width:100%;height:150px;object-fit:cover"></video>':m.image?'<img src="'+m.image+'">':'<img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600">';
+    g+='<div class="card" onclick="openNews(\''+safeTitle+'\',\''+m.cat+'\',\''+(m.image||'')+'\',\''+safeBody+'\')"><div class="actions"><button class="btn-edit" onclick="event.stopPropagation();editNews(\''+m.id+'\')">Edit</button><button class="btn-del" onclick="event.stopPropagation();deleteNews(\''+m.id+'\')">Del</button></div>'+media+'<div><span class="tag">'+m.cat+'</span> <span class="my-badge">আপনার খবর</span><h3>'+m.title+'</h3><p style="color:#555;font-size:13px;border:none">'+m.body.slice(0,80)+'...</p><span class="date-badge">📅 '+m.time+'</span><p class="read-more">👉 পুরা খবর পড়ুন →</p></div></div>';
+  }
+  if(grid) grid.innerHTML=g;
+}
+
+// শেয়ারবাজার গ্রাফ
+function drawChart(id){
+  var c=document.getElementById(id); if(!c) return;
+  var ctx=c.getContext('2d');
+  var W=c.width, H=c.height;
+  ctx.clearRect(0,0,W,H);
+  ctx.fillStyle='#f8fff8'; ctx.fillRect(0,0,W,H);
+  var data=[5270,5285,5278,5300,5292,5315,5308,5324,5318,5330];
+  var min=5260, max=5345;
+  ctx.beginPath(); ctx.strokeStyle='#e0e0e0'; ctx.lineWidth=1;
+  for(var y=0;y<4;y++){ var yy=20+y*(H-40)/3; ctx.moveTo(40,yy); ctx.lineTo(W-10,yy); ctx.stroke(); }
+  ctx.beginPath(); ctx.strokeStyle='#0a7a00'; ctx.lineWidth=3; ctx.fillStyle='rgba(10,122,0,0.12)';
+  for(var i=0;i<data.length;i++){
+    var x=40+i*(W-60)/(data.length-1);
+    var yy=H-20-((data[i]-min)/(max-min))*(H-40);
+    if(i===0){ ctx.moveTo(x,yy); } else { ctx.lineTo(x,yy); }
+  }
+  ctx.stroke();
+  ctx.lineTo(40+(data.length-1)*(W-60)/(data.length-1),H-20);
+  ctx.lineTo(40,H-20); ctx.closePath(); ctx.fill();
+  ctx.fillStyle='#0a7a00'; ctx.font='bold 13px sans-serif';
+  for(var j=0;j<data.length;j++){
+    var xj=40+j*(W-60)/(data.length-1);
+    var yj=H-20-((data[j]-min)/(max-min))*(H-40);
+    ctx.beginPath(); ctx.arc(xj,yj,4,0,Math.PI*2); ctx.fill();
+  }
+  ctx.fillStyle='#333'; ctx.font='12px sans-serif';
+  ctx.fillText('10:00',40,H-5);
+  ctx.fillText('12:00',W/2-20,H-5);
+  ctx.fillText('15:30',W-60,H-5);
+  ctx.fillText('5,345',5,30);
+  ctx.fillText('5,270',5,H-25);
+}
+function updateStock(){ drawChart('stockChart'); drawChart('stockChart2'); alert('✅ গ্রাফ আপডেট হয়েছে! তারিখ: '+bnDateShort(new Date())); }
+
 renderMyNews();
-</script></body></html>
+drawChart('stockChart');
+drawChart('stockChart2');
+</script>
+</body>
+</html>
