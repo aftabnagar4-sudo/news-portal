@@ -1,0 +1,52 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>দৈনিক কবলা-৭১</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{background:#f1f1f1}
+.topbar{background:#0a1a3a;color:#fff;padding:8px 5%;display:flex;justify-content:space-between}
+.topbar b{color:#ffeb00}
+header{background:#fff;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #c00;gap:10px;flex-wrap:wrap}
+.logo{display:flex;gap:10px;align-items:center}
+.logo-box{width:60px;height:60px;border:2.5px solid #0a1a3a;border-radius:12px;display:flex;align-items:center;justify-content:center;position:relative;background:#fff;font-size:28px}
+.logo-badge{position:absolute;bottom:-8px;right:-8px;background:#e60000;color:#fff;font-size:13px;font-weight:700;width:28px;height:28px;border-radius:50%;display:flex;align-items:center;justify-content:center;border:2px solid #fff}
+.logo h1{font-size:30px;color:#0a1a3a}
+.logo h1 b{color:#e60000}
+.contact-box{background:#0a1a3a;color:#fff;padding:8px 12px;border-radius:10px;text-align:center}
+.contact-box b{color:#ffeb00}
+nav{background:#0a1a3a;color:#fff;display:flex;overflow-x:auto;white-space:nowrap;position:sticky;top:0;z-index:50}
+nav a{padding:12px 12px;font-weight:700;white-space:nowrap;cursor:pointer}
+.live{background:#c00;color:#fff;padding:8px 5%;display:flex;gap:8px}
+.box{background:#fff;padding:14px;border-radius:12px;margin:12px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.card{background:#fff;border-radius:12px;overflow:hidden;cursor:pointer;box-shadow:0 2px 6px #0001}
+.card img{width:100%;height:140px;object-fit:cover}
+.card div{padding:10px}
+button{background:#c00;color:#fff;border:0;padding:10px 14px;border-radius:8px;font-weight:700;cursor:pointer}
+input,textarea,select{width:100%;padding:10px;margin:5px 0;border:1px solid #ddd;border-radius:8px}
+.page{display:none}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.85);display:none;padding:12px;z-index:99;overflow:auto}
+.modal-box{background:#fff;max-width:700px;margin:20px auto;border-radius:12px;padding:16px}
+.rashi{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:8px}
+.rashi div{border:1px solid #ddd;border-radius:10px;padding:10px;text-align:center;cursor:pointer}
+footer{background:#0a1a3a;color:#fff;padding:20px;text-align:center}
+.stock-wrap{background:#f8fff8;border-radius:10px;padding:10px}
+.stock-bar{display:flex;align-items:flex-end;gap:6px;height:120px;margin-top:10px}
+.stock-bar div{flex:1;background:#0a7a00;border-radius:6px 6px 0 0;text-align:center;color:#fff;font-size:11px;padding-top:4px}
+</style>
+</head>
+<body>
+<div class="topbar"><span>📅 <span id="todayDate">১০ ডিসেম্বর ২০২৬</span></span><span>📞 <b>01873-832238</b></span></div>
+<header><div class="logo"><div class="logo-box">📰<div class="logo-badge">৭১</div></div><div><h1>দৈনিক কবলা-<b>৭১</b></h1><p>সত্যের সাথে, সাহসের সাথে</p></div></div><div class="contact-box"><p>খবর / বিজ্ঞাপন</p><b>01873-832238</b></div></header>
+<nav><a onclick="showPage('home')">🏠 হোম</a><a onclick="showPage('panjika')">🕉️ পঞ্জিকা</a><a onclick="showPage('rashi')">🔮 রাশিফল</a><a onclick="showPage('jatiyo')">জাতীয়</a><a onclick="showPage('ortho')">অর্থনীতি</a><a onclick="showPage('khela')">🏏 খেলাধুলা</a><a onclick="showPage('antorjatik')">🌍 আন্তর্জাতিক</a><a onclick="showPage('editorial')">✍️ সম্পাদকীয়</a><a onclick="showPage('video')">🎥 ভিডিও</a><a onclick="showPage('online')">🌐 অনলাইন</a><a onclick="showPage('contact')">📞 যোগাযোগ</a></nav>
+<div class="live"><span>🔴 LIVE</span><marquee>ঢাকায় নতুন ফ্লাইওভার উদ্বোধন ••• শেয়ারবাজারে উত্থান ••• বাংলাদেশের জয় •••</marquee></div>
+<div id="detailModal" class="modal" onclick="if(event.target===this)closeDetail()"><div class="modal-box"><div id="detailImg"></div><span id="detailCat">জাতীয়</span><h2 id="detailTitle"></h2><p id="detailBody"></p><div id="detailExtra"></div><button onclick="closeDetail()">✖️ বন্ধ</button></div></div>
+<div id="homePage">
+<div class="box"><h2>ঢাকায় নতুন ফ্লাইওভার উদ্বোধন, যানজট কমবে ৪০%</h2><p>📅 <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></p><img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1000" style="width:100%;height:200px;object-fit:cover;border-radius:10px"><p onclick="openNews('ঢাকায় নতুন ফ্লাইওভার উদ্বোধন','জাতীয়','https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1000','ঢাকায় নতুন ফ্লাইওভার চালু হয়েছে। এতে যানজট ৪০% কমবে বলে আশা করা হচ্ছে।')" style="cursor:pointer;color:#c00;font-weight:700">👉 পুরা খবর পড়ুন</p></div>
+<div class="box"><h3>📰 হেডলাইন</h3><p onclick="openNews('ফ্লাইওভার উদ্বোধন','জাতীয়','','ফ্লাইওভার চালু হয়েছে।')">🔴 ফ্লাইওভার উদ্বোধন</p><p onclick="openNews('শেয়ারবাজারে উত্থান','অর্থনীতি','','DSEX ৫৩ পয়েন্ট বেড়েছে।')">🔴 শেয়ারবাজারে উত্থান</p><p onclick="openNews('বাংলাদেশের জয়','খেলাধুলা','','শেষ ওভারে জয়।')">🔴 বাংলাদেশের জয়</p></div>
+<div class="box" style="background:#fff8e1"><h3>🕉️ আজকের পঞ্জিকা</h3><p>বাংলা: <b>২৭ অগ্রহায়ণ ১৪৩৩</b><br>তিথি: <b>কৃষ্ণ পক্ষ - সপ্তমী</b><br>নক্ষত্র: <b>মঘা</b><br>সূর্যোদয়: <b>৬:৩৪</b> • সূর্যাস্ত: <b>৫:১২</b><br>রাহুকাল: <b>১:৩০ - ৩:০০</b><br>নামাজ: ফজর ৫:০৫ • যোহর ১১:৫৮ • আসর ৩:৪২ • মাগরিব ৫:১২ • এশা ৬:৩২</p><button onclick="showPage('panjika')">📅 পঞ্জিকার ডিটেইলস →</button></div>
+<div class="box" style="border:2px solid #6a1b9a"><h3>🔮 আজকের রাশিফল</h3><div class="rashi"><div onclick="showRashi('মেষ','২১ মার্চ - ১৯ এপ্রিল','আজ শুভ দিন। নতুন সুযোগ আসবে।','লাল','৯','⭐⭐⭐⭐')">♈<br><b>মেষ</b></div><div onclick="showRashi('বৃষ','২০ এপ্রিল - ২০ মে','আজ অর্থ লাভ।','সাদা','৬','⭐⭐⭐⭐⭐')">♉<br><b>বৃষ</b></div><div onclick="showRashi('মিথুন','২১ মে - ২০ জুন','নতুন বন্ধু হবে।','সবুজ','৫','⭐⭐⭐')">♊<br><b>মিথুন</b></div><div onclick="showRashi('কর্কট','২১ জুন - ২২ জুলাই','পরিবারে শান্তি।','সাদা','২','⭐⭐⭐⭐')">♋<br><b>কর্কট</b></div><div onclick="showRashi('সিংহ','২৩ জুলাই - ২২ আগস্ট','সাফল্য আসবে।','সোনালি','১','⭐⭐⭐⭐⭐')">♌<br><b>সিংহ</b></div><div onclick="showRashi('কন্যা','২৩ আগস্ট - ২২ সেপ্টে','ধৈর্য ধরুন।','নীল','৫','⭐⭐⭐')">♍<br><b>কন্যা</b></div><div onclick="showRashi('তুলা','২৩ সেপ্টে - ২২ অক্টো','প্রেমে সফলতা।','গোলাপি','৬','⭐⭐⭐⭐')">♎<br><b>তুলা</b></div><div onclick="showRashi('বৃশ্চিক','২৩ অক্টো - ২১ নভে','সাবধান থাকুন।','লাল','৯','⭐⭐⭐')">♏<br><b>বৃশ্চিক</b></div><div onclick="showRashi('ধনু','২২ নভে - ২১ ডিসে','ভ্রমণ যোগ।','হলুদ','৩','⭐⭐⭐⭐⭐')">♐<br><b>ধনু</b></div><div onclick="showRashi('মকর','২২ ডিসে - ১৯ জানু','পরিশ্রমের ফল।','কালো','৮','⭐⭐⭐⭐')">♑<br><b>মকর</b></div><div onclick="showRashi('কুম্ভ','২০ জানু - ১৮ ফেব্রু','নতুন আইডিয়া।','নীল','৪','⭐⭐⭐⭐')">♒<br><b>কুম্ভ</b></div><div onclick="showRashi('মীন','১৯ ফেব্রু - ২০ মার্চ','মন ভালো থাকবে।','সাদা','৭','⭐⭐⭐⭐⭐')">♓<br><b>মীন</b></div></div><button onclick="showPage('rashi')">🔮 রাশিফলের পুরা পেজ →</button></div>
+<div class="box" style="border:2px solid #0a7a00"><h3>📈 শেয়ারবাজার - DSEX</h3><p>DSEX: <b>৫,৩২৪.৬০</b> <span style="color:#0a7a00">▲ +৫৩.২১ (+১.০১%)</span></p><p>লেনদেন: <b>৮৯২ কোটি ৳</b> • আপ: ১৮২ • ডাউন: ৯৫</p><div class="stock-wrap"><canvas id="stockChart" width="800" height="140" style="width:100%;height:140px"></canvas><div class="stock-bar"><div style="height:30%">৫,১০০</div><div style="height:45%">৫,১৫০</div><div style="height:38%">৫,১২০</div><div style="height:60%">৫,২০০</div><div style="height:55%">৫,১৮০</div><div style="height:75%">৫,২৫০</div><div style="height:70%">৫,২৩০</div><div style="height:90%">৫,৩০০</div><div style="height:85%">৫,২৮০</div><div style="height:100%">৫,৩২৪</div></div><p style="font-size:12px;color:#666">গত ১০ দিনের গ্রাফ • স
