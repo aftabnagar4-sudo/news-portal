@@ -6,7 +6,7 @@
   <title>দৈনিক কবলা-৭১ | লাইভ নিউজ পোর্টাল</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Arial, sans-serif; background: #f1f5f9; color: #0f172a; line-height: 1.55; }
+    body { font-family: Arial, sans-serif; background: #f1f5f9; color: #0f172a; line-height: 1.65; }
     .topbar { background: #0c2340; color: #fff; padding: 12px; border-bottom: 4px solid #c8102e; }
     .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
     .brand h1 { font-size: 20px; }
@@ -30,7 +30,7 @@
     .ticker-txt span { margin-right: 32px; }
     @keyframes slideText { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
-    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
+    .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 14px; margin-bottom: 12px; }
     .dash-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-top: 8px; }
     .stat { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px; text-align: center; }
     .stat strong { display: block; font-size: 18px; color: #0c2340; }
@@ -38,6 +38,8 @@
     .auto-banner { background: linear-gradient(135deg, #0c2340, #1e3a8a); color: #fff; border-left: 5px solid #c8102e; border-radius: 6px; padding: 12px; margin: 8px 0; }
     .auto-banner .tag { display: inline-block; background: #c8102e; font-size: 11px; padding: 2px 7px; border-radius: 4px; margin-bottom: 5px; }
     .media { width: 100%; max-height: 220px; object-fit: cover; border-radius: 6px; margin: 8px 0; display: block; }
+    .news-body { margin-top: 8px; padding-top: 8px; border-top: 1px dashed #cbd5e1; color: #1e293b; font-size: 14px; }
+    .news-body p { margin-bottom: 8px; }
 
     label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; }
     input, select, textarea { width: 100%; padding: 8px; border: 1px solid #cbd5e1; border-radius: 5px; margin-bottom: 8px; font-size: 14px; }
@@ -104,7 +106,7 @@
       </select>
       <label>ছবির লিংক</label><input type="text" id="eImg" />
       <label>ভিডিও লিংক (.mp4)</label><input type="text" id="eVid" />
-      <label>বিস্তারিত</label><textarea id="eBody" rows="3"></textarea>
+      <label>বিস্তারিত সংবাদ</label><textarea id="eBody" rows="4"></textarea>
       <div class="row-btns">
         <button class="btn btn-blue" onclick="saveEdit()">সেভ করুন</button>
         <button class="btn btn-gray" onclick="document.getElementById('editPanel').style.display='none'">বাতিল</button>
@@ -128,7 +130,7 @@
         <label>অথবা ফোন থেকে ছবি বাছুন</label><input type="file" id="nImgFile" accept="image/*" />
         <label>ভিডিও লিংক .mp4 (ঐচ্ছিক)</label><input type="text" id="nVid" placeholder="ভিডিও লিংক (.mp4)" />
         <label>অথবা ফোন থেকে ভিডিও বাছুন</label><input type="file" id="nVidFile" accept="video/*" />
-        <label>বিস্তারিত সংবাদ</label><textarea id="nBody" rows="3" placeholder="বিস্তারিত লিখুন..." required></textarea>
+        <label>বিস্তারিত সংবাদ (ভেতরের পূর্ণাঙ্গ খবর লিখুন)</label><textarea id="nBody" rows="4" placeholder="খবরের ভেতরের বিস্তারিত তথ্য লিখুন..." required></textarea>
         <button type="submit" class="btn">খবর প্রকাশ করুন</button>
       </form>
     </div>
@@ -137,12 +139,40 @@
   <div id="toast"></div>
 
   <script>
-    const KEY = "kobla71_v25";
+    const KEY = "kobla71_v26";
     const demo = [
-      { id: 1, cat: "জাতীয়", title: "দেশব্যাপী স্বাস্থ্যসেবা ও আধুনিক যন্ত্রপাতি সরবরাহ জোরদার", img: "", vid: "", body: "উপজেলা ও জেলা পর্যায়ের হাসপাতালগুলোতে চিকিৎসা সরঞ্জাম ও অক্সিজেন ব্যবস্থা জোরদার করা হচ্ছে।" },
-      { id: 2, cat: "আন্তর্জাতিক", title: "সীমান্ত ও আঞ্চলিক পরিস্থিতি নিয়ে সর্বশেষ আপডেট", img: "", vid: "", body: "আঞ্চলিক নিরাপত্তা ও সীমান্ত পরিস্থিতি নিয়ে সংশ্লিষ্ট দপ্তরগুলোর সর্বশেষ তথ্য পর্যালোচনা চলছে।" },
-      { id: 3, cat: "খেলাধুলা", title: "আন্তর্জাতিক সিরিজ ও ঘরোয়া আসরে নতুন প্রস্তুতি শুরু", img: "", vid: "", body: "আগামী টুর্নামেন্ট সামনে রেখে খেলোয়াড়দের অনুশীলন ও প্রস্তুতি চলছে।" },
-      { id: 4, cat: "সম্পাদকীয়", title: "সম্পাদকীয়: স্বচ্ছতা, দায়বদ্ধতা ও জনসেবার মানোন্নয়ন", img: "", vid: "", body: "সঠিক তথ্য ও জবাবদিহিতা নিশ্চিত করলে জনসেবার মান আরও উন্নত হয়।" }
+      {
+        id: 1,
+        cat: "জাতীয়",
+        title: "দেশব্যাপী স্বাস্থ্যসেবা ও আধুনিক যন্ত্রপাতি সরবরাহ জোরদার",
+        img: "",
+        vid: "",
+        body: "উপজেলা ও জেলা পর্যায়ের হাসপাতালগুলোতে জরুরি চিকিৎসা সেবা সচল রাখতে সেন্ট্রাল অক্সিজেন লাইন, অক্সিজেন ব্যাংক, হাই-ফ্লো ন্যাজাল ক্যানুলা এবং আধুনিক ডায়াগনস্টিক যন্ত্রপাতি সরবরাহের কার্যক্রম জোরদার করা হয়েছে। সংশ্লিষ্ট কর্মকর্তারা জানান, প্রতিটি ইউনিটে যন্ত্রপাতির কারিগরি সচলতা ও নিয়মিত রক্ষণাবেক্ষণ নিশ্চিত করতে মাঠপর্যায়ে তদারকি বাড়ানো হয়েছে।\n\nস্থানীয় স্বাস্থ্য প্রশাসনের মতে, সময়মতো যন্ত্রপাতি ও প্রয়োজনীয় সরঞ্জাম পৌঁছানোয় জটিল রোগীদের রেফারেল কমানো সম্ভব হচ্ছে এবং সাধারণ মানুষ হাতের কাছেই উন্নত সেবা পাচ্ছেন।"
+      },
+      {
+        id: 2,
+        cat: "আন্তর্জাতিক",
+        title: "সীমান্ত ও আঞ্চলিক পরিস্থিতি নিয়ে সর্বশেষ আপডেট",
+        img: "",
+        vid: "",
+        body: "আঞ্চলিক নিরাপত্তা, স্থলবন্দর ও সীমান্তবর্তী এলাকার সাম্প্রতিক পরিস্থিতি নিয়ে সংশ্লিষ্ট দপ্তরগুলো নিয়মিত তথ্য সংগ্রহ ও সমন্বয় করছে। কূটনৈতিক ও প্রশাসনিক পর্যায়ে পরিস্থিতি শান্তিপূর্ণ ও স্বাভাবিক রাখতে প্রয়োজনীয় যোগাযোগ অব্যাহত রয়েছে।\n\nআন্তর্জাতিক বাণিজ্য ও যাত্রী যাতায়াত নির্বিঘ্ন রাখতে সংশ্লিষ্ট কর্তৃপক্ষ সতর্কতামূলক ব্যবস্থা ও নিয়মিত পর্যবেক্ষণ জোরদার করেছে।"
+      },
+      {
+        id: 3,
+        cat: "খেলাধুলা",
+        title: "আন্তর্জাতিক সিরিজ ও ঘরোয়া আসরে নতুন প্রস্তুতি শুরু",
+        img: "",
+        vid: "",
+        body: "আগামী আন্তর্জাতিক সিরিজ ও ঘরোয়া ক্রীড়া আসরকে সামনে রেখে খেলোয়াড়দের ফিটনেস, স্কিল অনুশীলন ও কৌশলগত প্রস্তুতি জোরেশোরে শুরু হয়েছে। কোচিং স্টাফ ও টিম ম্যানেজমেন্ট ম্যাচের কন্ডিশন অনুযায়ী অনুশীলন সাজাচ্ছেন।\n\nতরুণ প্রতিভাবান খেলোয়াড়দের সুযোগ দেওয়া এবং দলীয় সমন্বয় আরও দৃঢ় করাই এবারের প্রস্তুতির মূল লক্ষ্য বলে জানিয়েছেন সংশ্লিষ্টরা।"
+      },
+      {
+        id: 4,
+        cat: "সম্পাদকীয়",
+        title: "সম্পাদকীয়: স্বচ্ছতা, দায়বদ্ধতা ও জনসেবার মানোন্নয়ন",
+        img: "",
+        vid: "",
+        body: "যে কোনো রাষ্ট্রীয় বা প্রাতিষ্ঠানিক সেবার মান তখনই টেকসই হয়, যখন পরিকল্পনা থেকে বাস্তবায়ন পর্যন্ত প্রতিটি ধাপে স্বচ্ছতা ও জবাবদিহিতা বজায় থাকে। সঠিক প্রাক্কলন, মানসম্মত সরবরাহ এবং সময়োপযোগী সিদ্ধান্ত গ্রহণের মাধ্যমে জনস্বার্থ রক্ষা করা সম্ভব।\n\nদৈনিক কবলা-৭১ মনে করে, যাচাইকৃত তথ্য, দায়িত্বশীল সাংবাদিকতা এবং নাগরিক সচেতনতা একসাথে যুক্ত হলে সমাজ ও উন্নয়ন অগ্রযাত্রা আরও গতিশীল হবে।"
+      }
     ];
 
     let curCat = "সব";
@@ -202,141 +232,5 @@
       renderAll();
     }
 
-    function renderTicker() {
-      const list = items.length ? items : demo;
-      document.getElementById("tickerTxt").innerHTML = list.map(x => `<span>● [${x.cat}] ${x.title}</span>`).join("");
-    }
-
-    function renderAll() {
-      document.getElementById("cAll").textContent = items.length;
-      document.getElementById("cImg").textContent = items.filter(x => (x.img || "").trim()).length;
-      document.getElementById("cVid").textContent = items.filter(x => (x.vid || "").trim()).length;
-
-      const list = curCat === "সব" ? items : items.filter(x => x.cat === curCat);
-      const box = document.getElementById("listBox");
-      if (!list.length) {
-        box.innerHTML = `<div class="card">এই বিভাগে কোনো খবর নেই।</div>`;
-        return;
-      }
-
-      box.innerHTML = list.map(p => {
-        const hasImg = Boolean((p.img || "").trim());
-        const hasVid = Boolean((p.vid || "").trim());
-        return `
-          <div class="card" id="p-${p.id}">
-            <strong>[${p.cat}]</strong>
-            <h3 style="margin-top:4px;">${p.title}</h3>
-            ${hasVid ? `<video class="media" src="${p.vid.trim()}" controls playsinline></video>` : ""}
-            ${hasImg
-              ? `<img class="media" src="${p.img.trim()}" alt="" onerror="this.style.display='none';" />`
-              : `<div class="auto-banner"><div class="tag">${p.cat} • অটো ব্যানার</div><div style="font-weight:bold;">${p.title}</div></div>`
-            }
-            <p style="margin-top:6px;">${p.body}</p>
-            <div class="row-btns" style="margin-top:8px;">
-              <button class="btn btn-blue" onclick="openEdit(${p.id})">সম্পাদনা / কারেকশন</button>
-              ${hasImg ? `<button class="btn btn-warn" onclick="delMedia(${p.id},'img')">ছবি মুছুন</button>` : ""}
-              ${hasVid ? `<button class="btn btn-warn" onclick="delMedia(${p.id},'vid')">ভিডিও মুছুন</button>` : ""}
-              <button class="btn btn-blue" onclick="copyLink('https://aftabnagar4-sudo.github.io/news-portal/#p-${p.id}', 'খবরের লিংক কপি হয়েছে')">লিংক কপি</button>
-              <button class="btn btn-gray" onclick="delItem(${p.id})">খবর মুছুন</button>
-            </div>
-          </div>
-        `;
-      }).join("");
-    }
-
-    function openEdit(id) {
-      const p = items.find(x => x.id === id);
-      if (!p) return;
-      document.getElementById("eId").value = p.id;
-      document.getElementById("eTitle").value = p.title;
-      document.getElementById("eCat").value = p.cat;
-      document.getElementById("eImg").value = p.img || "";
-      document.getElementById("eVid").value = p.vid || "";
-      document.getElementById("eBody").value = p.body;
-      const ep = document.getElementById("editPanel");
-      ep.style.display = "block";
-      ep.scrollIntoView({ behavior: "smooth" });
-    }
-
-    function saveEdit() {
-      const id = Number(document.getElementById("eId").value);
-      const title = document.getElementById("eTitle").value.trim();
-      const cat = document.getElementById("eCat").value;
-      const img = document.getElementById("eImg").value.trim();
-      const vid = document.getElementById("eVid").value.trim();
-      const body = document.getElementById("eBody").value.trim();
-      if (!title || !body) return;
-      items = items.map(x => x.id === id ? { ...x, title, cat, img, vid, body } : x);
-      persist();
-      renderTicker();
-      renderAll();
-      document.getElementById("editPanel").style.display = "none";
-      toast("কারেকশন সেভ হয়েছে");
-    }
-
-    function delMedia(id, type) {
-      items = items.map(x => x.id === id ? (type === "img" ? { ...x, img: "" } : { ...x, vid: "" }) : x);
-      persist();
-      renderAll();
-      toast(type === "img" ? "ছবি মুছে ফেলা হয়েছে" : "ভিডিও মুছে ফেলা হয়েছে");
-    }
-
-    function delItem(id) {
-      items = items.filter(x => x.id !== id);
-      persist();
-      renderTicker();
-      renderAll();
-      toast("খবর মুছে ফেলা হয়েছে");
-    }
-
-    function resetDemo() {
-      items = demo.slice();
-      curCat = "সব";
-      document.querySelectorAll(".catbtn").forEach((b, i) => b.classList.toggle("active", i === 0));
-      persist();
-      renderTicker();
-      renderAll();
-      toast("ডিফল্ট খবর রিসেট হয়েছে");
-    }
-
-    document.getElementById("nImgFile").addEventListener("change", e => {
-      const f = e.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = () => { upImg = String(r.result || ""); document.getElementById("nImg").value = "ফাইল যুক্ত হয়েছে"; };
-      r.readAsDataURL(f);
-    });
-
-    document.getElementById("nVidFile").addEventListener("change", e => {
-      const f = e.target.files[0];
-      if (!f) return;
-      const r = new FileReader();
-      r.onload = () => { upVid = String(r.result || ""); document.getElementById("nVid").value = "ভিডিও যুক্ত হয়েছে"; };
-      r.readAsDataURL(f);
-    });
-
-    document.getElementById("newsForm").addEventListener("submit", function(e) {
-      e.preventDefault();
-      const title = document.getElementById("nTitle").value.trim();
-      const cat = document.getElementById("nCat").value;
-      const rawImg = document.getElementById("nImg").value.trim();
-      const rawVid = document.getElementById("nVid").value.trim();
-      const img = upImg || (rawImg === "ফাইল যুক্ত হয়েছে" ? "" : rawImg);
-      const vid = upVid || (rawVid === "ভিডিও যুক্ত হয়েছে" ? "" : rawVid);
-      const body = document.getElementById("nBody").value.trim();
-      if (!title || !body) return;
-      items.unshift({ id: Date.now(), cat, title, img, vid, body });
-      persist();
-      renderTicker();
-      renderAll();
-      upImg = "";
-      upVid = "";
-      this.reset();
-      toast("খবর প্রকাশ হয়েছে");
-    });
-
-    renderTicker();
-    renderAll();
-  </script>
-</body>
-</html>
+    function formatParagraphs(text) {
+      return String(text || "")
