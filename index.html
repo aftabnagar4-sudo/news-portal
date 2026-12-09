@@ -3,390 +3,427 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>দৈনিক কবলা-৭১ | অনলাইন নিউজ পোর্টাল</title>
+  <title>দৈনিক কবলা-৭১ | লাইভ নিউজ পোর্টাল</title>
   <style>
-    :root {
-      --navy: #0c2340;
-      --crimson: #c8102e;
-      --blue: #1d4ed8;
-      --slate: #475569;
-      --bg: #f1f5f9;
-      --card: #ffffff;
-      --border: #cbd5e1;
-      --text: #0f172a;
-    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Hind Siliguri", "Noto Sans Bengali", Arial, sans-serif;
-      background: var(--bg);
-      color: var(--text);
+      background: #f1f5f9;
+      color: #0f172a;
       line-height: 1.55;
     }
     .topbar {
-      background: var(--navy);
+      background: #0c2340;
       color: #fff;
       padding: 12px 14px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
-      border-bottom: 4px solid var(--crimson);
+      border-bottom: 4px solid #c8102e;
     }
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 10px;
-    }
-    .brand h1 { font-size: 20px; line-height: 1.2; }
+    .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
+    .brand h1 { font-size: 20px; }
     .brand small { color: #cbd5e1; font-size: 12px; display: block; }
+    .top-btns { display: flex; flex-wrap: wrap; gap: 8px; }
 
-    .cat-nav {
-      background: #132f54;
-      border-bottom: 2px solid var(--crimson);
+    .catbar {
+      background: #17365d;
       padding: 8px 12px;
       display: flex;
       flex-wrap: wrap;
       gap: 6px;
-      position: sticky;
-      top: 0;
-      z-index: 90;
+      border-bottom: 2px solid #c8102e;
     }
-    .cat-btn {
-      background: rgba(255, 255, 255, 0.12);
+    .catbtn {
+      background: #284b7a;
       color: #fff;
-      border: 1px solid rgba(255, 255, 255, 0.2);
-      border-radius: 999px;
+      border: none;
+      border-radius: 20px;
       padding: 6px 12px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: bold;
       cursor: pointer;
       font-family: inherit;
     }
-    .cat-btn.active {
-      background: var(--crimson);
-      border-color: var(--crimson);
-      color: #fff;
-    }
+    .catbtn.active { background: #c8102e; }
 
     .btn {
       border: none;
       border-radius: 6px;
       padding: 8px 12px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: bold;
       cursor: pointer;
       color: #fff;
-      background: var(--crimson);
+      background: #c8102e;
       font-family: inherit;
     }
-    .btn-blue { background: var(--blue); }
-    .btn-gray { background: var(--slate); }
+    .btn-blue { background: #1d4ed8; }
+    .btn-gray { background: #475569; }
     .btn-warn { background: #b45309; }
-    .wrap { max-width: 980px; margin: 14px auto; padding: 0 12px; }
 
-    .ticker-box {
+    .wrap { max-width: 920px; margin: 12px auto; padding: 0 12px; }
+
+    .ticker {
       display: flex;
-      background: var(--card);
-      border: 1px solid var(--border);
+      align-items: center;
+      background: #fff;
+      border: 1px solid #cbd5e1;
       border-radius: 6px;
       overflow: hidden;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .ticker-tag {
-      background: var(--crimson);
+    .ticker-label {
+      background: #c8102e;
       color: #fff;
-      font-weight: 700;
+      font-weight: bold;
       padding: 10px 12px;
-      white-space: nowrap;
       font-size: 13px;
-    }
-    .ticker-area {
-      overflow: hidden;
-      flex: 1;
-      display: flex;
-      align-items: center;
-    }
-    .ticker-move {
-      display: inline-flex;
       white-space: nowrap;
-      gap: 28px;
-      padding-left: 12px;
-      animation: moveLeft 26s linear infinite;
+      z-index: 2;
     }
-    @keyframes moveLeft {
+    .ticker-track {
+      flex: 1;
+      overflow: hidden;
+      padding: 8px 0;
+    }
+    .ticker-items {
+      display: inline-block;
+      white-space: nowrap;
+      padding-left: 100%;
+      animation: tickerScroll 22s linear infinite;
+      font-weight: 600;
+    }
+    .ticker-items span { margin-right: 32px; }
+    @keyframes tickerScroll {
       0% { transform: translateX(0); }
-      100% { transform: translateX(-50%); }
-    }
-
-    .section-head {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin: 8px 0 12px;
-      padding-bottom: 6px;
-      border-bottom: 2px solid var(--navy);
-    }
-    .section-head h2 {
-      font-size: 18px;
-      color: var(--navy);
+      100% { transform: translateX(-100%); }
     }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
+      background: #fff;
+      border: 1px solid #cbd5e1;
       border-radius: 8px;
       padding: 14px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
-    .editorial-card {
-      border-left: 5px solid var(--crimson);
-      background: #fffdf7;
-    }
-    label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 4px;
-      color: #334155;
-    }
+    label { display: block; font-size: 13px; font-weight: bold; margin-bottom: 4px; }
     input, select, textarea {
       width: 100%;
-      padding: 9px 10px;
-      border: 1px solid var(--border);
+      padding: 8px 10px;
+      border: 1px solid #cbd5e1;
       border-radius: 6px;
       margin-bottom: 10px;
       font-size: 14px;
       font-family: inherit;
       background: #fff;
     }
-    .media-block {
+    .banner-box {
       margin: 10px 0;
-      border: 1px solid #e2e8f0;
+      padding: 14px;
       border-radius: 8px;
-      padding: 8px;
-      background: #f8fafc;
+      background: linear-gradient(135deg, #0c2340, #1e3a8a);
+      color: #fff;
+      border-left: 5px solid #c8102e;
     }
-    .media-block img, .media-block video {
+    .banner-box .b-cat {
+      display: inline-block;
+      background: #c8102e;
+      color: #fff;
+      font-size: 12px;
+      font-weight: bold;
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 6px;
+    }
+    .banner-box .b-title { font-size: 17px; font-weight: bold; }
+    .banner-box .b-sub { font-size: 12px; color: #cbd5e1; margin-top: 6px; }
+
+    .media-wrap { margin: 10px 0; }
+    .media-wrap img, .media-wrap video {
       width: 100%;
-      height: 220px;
+      max-height: 240px;
       object-fit: cover;
       border-radius: 6px;
       display: block;
-      background: #0c2340;
     }
-    .media-actions {
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-      margin-top: 8px;
-    }
-    .actions {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      margin-top: 10px;
-    }
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
     .badge {
       display: inline-block;
-      background: var(--navy);
+      background: #0c2340;
       color: #fff;
       font-size: 12px;
-      font-weight: 700;
-      padding: 2px 9px;
+      font-weight: bold;
+      padding: 2px 8px;
       border-radius: 999px;
     }
-    .badge-ed {
-      background: var(--crimson);
-    }
 
-    .modal-backdrop {
-      position: fixed;
-      inset: 0;
-      background: rgba(15, 23, 42, 0.65);
+    #editBox {
       display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 12px;
-      z-index: 120;
+      background: #fff8eb;
+      border: 2px solid #b45309;
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 14px;
     }
-    .modal-box {
-      background: #fff;
-      border-radius: 10px;
-      max-width: 560px;
-      width: 100%;
-      max-height: 90vh;
-      overflow-y: auto;
-      padding: 16px;
-    }
-
-    #msgBox {
+    #toast {
       position: fixed;
       bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
-      background: var(--text);
+      background: #0f172a;
       color: #fff;
       padding: 8px 16px;
       border-radius: 6px;
       font-size: 13px;
       display: none;
-      z-index: 150;
+      z-index: 99;
     }
   </style>
 </head>
 <body>
   <div class="topbar">
     <div class="brand">
-      <svg width="42" height="42" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="দৈনিক কবলা-৭১ লোগো">
-        <rect width="64" height="64" rx="12" fill="#ffffff"/>
-        <rect x="4" y="4" width="56" height="34" rx="8" fill="#0c2340"/>
-        <text x="32" y="27" fill="#ffffff" font-size="18" font-weight="bold" font-family="Arial, sans-serif" text-anchor="middle">৭১</text>
-        <rect x="4" y="41" width="56" height="19" rx="6" fill="#c8102e"/>
-        <text x="32" y="54" fill="#ffffff" font-size="11" font-weight="bold" font-family="Arial, sans-serif" text-anchor="middle">KOBLA-71</text>
+      <svg width="40" height="40" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg">
+        <rect width="64" height="64" rx="10" fill="#ffffff"/>
+        <rect x="4" y="4" width="56" height="32" rx="6" fill="#0c2340"/>
+        <text x="32" y="26" fill="#ffffff" font-size="18" font-weight="bold" font-family="Arial" text-anchor="middle">৭১</text>
+        <rect x="4" y="40" width="56" height="20" rx="6" fill="#c8102e"/>
+        <text x="32" y="54" fill="#ffffff" font-size="10" font-weight="bold" font-family="Arial" text-anchor="middle">KOBLA-71</text>
       </svg>
       <div>
         <h1>দৈনিক কবলা-৭১</h1>
-        <small>সত্যের সাথে, সাহসের সাথে • যোগাযোগ: 01873832238</small>
+        <small>সত্যের সাথে, সাহসের সাথে • 01873832238</small>
       </div>
     </div>
-    <div class="actions" style="margin-top:0;">
-      <button class="btn" onclick="toggleFormBox()">+ খবর লিখুন</button>
-      <button class="btn btn-blue" onclick="copySiteUrl()">সাইট লিংক কপি</button>
-      <button class="btn btn-gray" onclick="resetAll()">রিসেট</button>
+    <div class="top-btns">
+      <button class="btn" onclick="showAddForm()">+ নতুন খবর</button>
+      <button class="btn btn-blue" onclick="copySiteLink()">সাইট লিংক কপি</button>
+      <button class="btn btn-gray" onclick="resetNews()">রিসেট</button>
     </div>
   </div>
 
-  <nav id="catNav" class="cat-nav" aria-label="সংবাদ বিভাগ">
-    <button class="cat-btn active" data-cat="সব">সব খবর</button>
-    <button class="cat-btn" data-cat="জাতীয়">জাতীয়</button>
-    <button class="cat-btn" data-cat="আন্তর্জাতিক">আন্তর্জাতিক</button>
-    <button class="cat-btn" data-cat="খেলাধুলা">খেলাধুলা</button>
-    <button class="cat-btn" data-cat="সম্পাদকীয়">সম্পাদকীয়</button>
-    <button class="cat-btn" data-cat="রাজনীতি">রাজনীতি</button>
-    <button class="cat-btn" data-cat="অর্থনীতি">অর্থনীতি</button>
-    <button class="cat-btn" data-cat="প্রযুক্তি">প্রযুক্তি</button>
-  </nav>
+  <div class="catbar" id="catBar">
+    <button class="catbtn active" onclick="filterCat('সব', this)">সব খবর</button>
+    <button class="catbtn" onclick="filterCat('জাতীয়', this)">জাতীয়</button>
+    <button class="catbtn" onclick="filterCat('আন্তর্জাতিক', this)">আন্তর্জাতিক</button>
+    <button class="catbtn" onclick="filterCat('খেলাধুলা', this)">খেলাধুলা</button>
+    <button class="catbtn" onclick="filterCat('সম্পাদকীয়', this)">সম্পাদকীয়</button>
+  </div>
 
   <div class="wrap">
-    <div class="ticker-box">
-      <div class="ticker-tag">ব্রেকিং নিউজ</div>
-      <div class="ticker-area">
-        <div id="tickerMove" class="ticker-move"></div>
+    <div class="ticker">
+      <div class="ticker-label">ব্রেকিং নিউজ</div>
+      <div class="ticker-track">
+        <div class="ticker-items" id="tickerItems"></div>
       </div>
     </div>
 
-    <div class="section-head">
-      <h2 id="activeSectionTitle">সর্বশেষ সংবাদ ও সম্পাদকীয়</h2>
-      <small id="postCountText"></small>
+    <div id="editBox">
+      <h3 style="margin-bottom:8px;">খবর কারেকশন / এডিট</h3>
+      <input type="hidden" id="eId" />
+      <label>শিরোনাম</label>
+      <input type="text" id="eTitle" />
+      <label>বিভাগ</label>
+      <select id="eCat">
+        <option value="জাতীয়">জাতীয়</option>
+        <option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
+        <option value="খেলাধুলা">খেলাধুলা</option>
+        <option value="সম্পাদকীয়">সম্পাদকীয়</option>
+      </select>
+      <label>ছবির লিংক</label>
+      <input type="text" id="eImg" />
+      <label>ভিডিও লিংক (.mp4)</label>
+      <input type="text" id="eVid" />
+      <label>বিস্তারিত</label>
+      <textarea id="eBody" rows="3"></textarea>
+      <div class="actions">
+        <button class="btn btn-blue" onclick="saveEdit()">সেভ করুন</button>
+        <button class="btn btn-gray" onclick="closeEdit()">বাতিল</button>
+      </div>
     </div>
-    <div id="newsList"></div>
 
-    <div id="formCard" class="card">
-      <h3 style="margin-bottom:10px;">নতুন খবর / সম্পাদকীয় প্রকাশ করুন</h3>
-      <form id="newsForm">
-        <label for="titleInput">খবরের শিরোনাম</label>
-        <input type="text" id="titleInput" placeholder="খবরের শিরোনাম লিখুন" required />
+    <div id="feed"></div>
 
-        <label for="catInput">বিভাগ</label>
-        <select id="catInput">
+    <div class="card" id="addCard">
+      <h3 style="margin-bottom:8px;">নতুন খবর প্রকাশ করুন</h3>
+      <form id="addForm">
+        <label>শিরোনাম</label>
+        <input type="text" id="nTitle" placeholder="খবরের শিরোনাম লিখুন" required />
+
+        <label>বিভাগ</label>
+        <select id="nCat">
           <option value="জাতীয়">জাতীয়</option>
           <option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
           <option value="খেলাধুলা">খেলাধুলা</option>
           <option value="সম্পাদকীয়">সম্পাদকীয়</option>
-          <option value="রাজনীতি">রাজনীতি</option>
-          <option value="অর্থনীতি">অর্থনীতি</option>
-          <option value="প্রযুক্তি">প্রযুক্তি</option>
         </select>
 
-        <label for="imgInput">ছবির লিংক (ঐচ্ছিক - ফাঁকা রাখলে অটো ব্যানার ছবি আসবে)</label>
-        <input type="text" id="imgInput" placeholder="ছবির লিংক দিন (ঐচ্ছিক)" />
+        <label>ছবির লিংক (ঐচ্ছিক - ফাঁকা রাখলে অটো ব্যানার আসবে)</label>
+        <input type="text" id="nImg" placeholder="ছবির লিংক" />
 
-        <label for="imgFileInput">অথবা ফোন/গ্যালারি থেকে ছবি বাছুন</label>
-        <input type="file" id="imgFileInput" accept="image/*" />
+        <label>অথবা ফোন থেকে ছবি বাছুন</label>
+        <input type="file" id="nImgFile" accept="image/*" />
 
-        <label for="vidInput">ভিডিও লিংক .mp4 (ঐচ্ছিক)</label>
-        <input type="text" id="vidInput" placeholder="ভিডিও লিংক (.mp4) দিন অথবা নিচ থেকে ভিডিও বাছুন" />
+        <label>ভিডিও লিংক .mp4 (ঐচ্ছিক)</label>
+        <input type="text" id="nVid" placeholder="ভিডিও লিংক (.mp4)" />
 
-        <label for="vidFileInput">অথবা ফোন থেকে ছোট ভিডিও ফাইল বাছুন</label>
-        <input type="file" id="vidFileInput" accept="video/*" />
+        <label>অথবা ফোন থেকে ভিডিও বাছুন</label>
+        <input type="file" id="nVidFile" accept="video/*" />
 
-        <label for="bodyInput">বিস্তারিত সংবাদ / সম্পাদকীয় বক্তব্য</label>
-        <textarea id="bodyInput" rows="3" placeholder="বিস্তারিত লিখুন..." required></textarea>
+        <label>বিস্তারিত সংবাদ</label>
+        <textarea id="nBody" rows="3" placeholder="বিস্তারিত লিখুন..." required></textarea>
 
         <button type="submit" class="btn">খবর প্রকাশ করুন</button>
       </form>
     </div>
   </div>
 
-  <div id="editModal" class="modal-backdrop">
-    <div class="modal-box">
-      <h3 style="margin-bottom:10px;">খবর কারেকশন / সম্পাদনা</h3>
-      <form id="editForm">
-        <input type="hidden" id="editId" />
-        <label for="editTitle">শিরোনাম</label>
-        <input type="text" id="editTitle" required />
-
-        <label for="editCat">বিভাগ</label>
-        <select id="editCat">
-          <option value="জাতীয়">জাতীয়</option>
-          <option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
-          <option value="খেলাধুলা">খেলাধুলা</option>
-          <option value="সম্পাদকীয়">সম্পাদকীয়</option>
-          <option value="রাজনীতি">রাজনীতি</option>
-          <option value="অর্থনীতি">অর্থনীতি</option>
-          <option value="প্রযুক্তি">প্রযুক্তি</option>
-        </select>
-
-        <label for="editImg">ছবির লিংক বা ডেটা</label>
-        <input type="text" id="editImg" placeholder="ছবির লিংক" />
-
-        <label for="editImgFile">নতুন ছবি ফাইল বদলান</label>
-        <input type="file" id="editImgFile" accept="image/*" />
-
-        <label for="editVid">ভিডিও লিংক বা ডেটা</label>
-        <input type="text" id="editVid" placeholder="ভিডিও লিংক (.mp4)" />
-
-        <label for="editVidFile">নতুন ভিডিও ফাইল বদলান</label>
-        <input type="file" id="editVidFile" accept="video/*" />
-
-        <label for="editBody">বিস্তারিত সংবাদ</label>
-        <textarea id="editBody" rows="4" required></textarea>
-
-        <div class="actions">
-          <button type="submit" class="btn btn-blue">পরিবর্তন সেভ করুন</button>
-          <button type="button" class="btn btn-gray" onclick="closeEditModal()">বাতিল</button>
-        </div>
-      </form>
-    </div>
-  </div>
-
-  <div id="msgBox"></div>
+  <div id="toast"></div>
 
   <script>
-    const KEY = "kobla71_portal_v7";
-    const LIVE_SITE_URL = "https://aftabnagar4-sudo.github.io/news-portal/";
+    const STORAGE_KEY = "kobla71_simple_v18";
+    const SITE_URL = "https://aftabnagar4-sudo.github.io/news-portal/";
 
-    const catThemes = {
-      "জাতীয়": { bg1: "#0c2340", bg2: "#14532d", tag: "#c8102e" },
-      "আন্তর্জাতিক": { bg1: "#0c2340", bg2: "#1d4ed8", tag: "#c8102e" },
-      "খেলাধুলা": { bg1: "#064e3b", bg2: "#0f766e", tag: "#ea580c" },
-      "সম্পাদকীয়": { bg1: "#450a0a", bg2: "#991b1b", tag: "#0c2340" },
-      "রাজনীতি": { bg1: "#1e1b4b", bg2: "#7f1d1d", tag: "#dc2626" },
-      "অর্থনীতি": { bg1: "#0f172a", bg2: "#1e3a8a", tag: "#0284c7" },
-      "প্রযুক্তি": { bg1: "#111827", bg2: "#312e81", tag: "#2563eb" }
-    };
+    const initialPosts = [
+      { id: 1, cat: "জাতীয়", title: "দেশব্যাপী স্বাস্থ্যসেবা ও আধুনিক যন্ত্রপাতি সরবরাহ জোরদার", img: "", vid: "", body: "উপজেলা ও জেলা পর্যায়ের হাসপাতালগুলোতে চিকিৎসা সরঞ্জাম সরবরাহে নতুন উদ্যোগ নেওয়া হয়েছে।" },
+      { id: 2, cat: "আন্তর্জাতিক", title: "সীমান্ত ও আঞ্চলিক পরিস্থিতি নিয়ে সর্বশেষ আপডেট", img: "", vid: "", body: "আঞ্চলিক নিরাপত্তা ও সীমান্ত পরিস্থিতি নিয়ে সংশ্লিষ্ট দপ্তরগুলোর সর্বশেষ তথ্য পর্যালোচনা চলছে।" },
+      { id: 3, cat: "খেলাধুলা", title: "আন্তর্জাতিক সিরিজ ও ঘরোয়া আসরে নতুন প্রস্তুতি শুরু", img: "", vid: "", body: "আগামী টুর্নামেন্ট সামনে রেখে খেলোয়াড়দের অনুশীলন ও প্রস্তুতি চলছে।" },
+      { id: 4, cat: "সম্পাদকীয়", title: "সম্পাদকীয়: স্বচ্ছতা, দায়বদ্ধতা ও জনসেবার মানোন্নয়ন", img: "", vid: "", body: "সঠিক তথ্য ও জবাবদিহিতা নিশ্চিত করলে জনসেবার মান আরও উন্নত হয়।" }
+    ];
 
-    const defaults = [
-      { id: 101, title: "দেশব্যাপী স্বাস্থ্যসেবা ও আধুনিক যন্ত্রপাতি সরবরাহ জোরদার", cat: "জাতীয়", img: "", vid: "", body: "জেলা ও উপজেলা পর্যায়ের হাসপাতালগুলোতে আধুনিক চিকিৎসা সরঞ্জাম ও সেন্ট্রাল অক্সিজেন ব্যবস্থা জোরদারে নতুন পদক্ষেপ নেওয়া হয়েছে।" },
-      { id: 102, title: "উপজেলা স্বাস্থ্য কমপ্লেক্সে জরুরি চিকিৎসা সেবায় নতুন গতি", cat: "জাতীয়", img: "", vid: "", body: "প্রান্তিক জনগোষ্ঠীর দোরগোড়ায় দ্রুত স্বাস্থ্যসেবা পৌঁছে দিতে লজিস্টিকস ও সরবরাহ ব্যবস্থা পর্যালোচনা করা হচ্ছে।" },
-      { id: 201, title: "সীমান্ত ও আঞ্চলিক পরিস্থিতি নিয়ে সর্বশেষ কূটনৈতিক আপডেট", cat: "আন্তর্জাতিক", img: "", vid: "", body: "আঞ্চলিক নিরাপত্তা, দ্বিপক্ষীয় বাণিজ্য ও সীমান্ত পরিস্থিতি নিয়ে সংশ্লিষ্ট দপ্তরগুলোর সর্বশেষ আপডেট পর্যালোচনা করা হচ্ছে।" },
-      { id: 202, title: "বৈশ্বিক সরবরাহ চেইন ও স্বাস্থ্য খাতে আন্তর্জাতিক সহযোগিতা", cat: "আন্তর্জাতিক", img: "", vid: "", body: "আন্তর্জাতিক উন্নয়ন সহযোগীদের সহায়তায় কারিগরি ও চিকিৎসা সরঞ্জাম বিনিময় নিয়ে নতুন আলোচনা চলছে।" },
-      { id: 301, title: "আন্তর্জাতিক সিরিজ ও ঘরোয়া আসরে নতুন প্রস্তুতি শুরু", cat: "খেলাধুলা", img: "", vid: "", body: "আগামী টুর্নামেন্ট সামনে রেখে খেলোয়াড়দের ফিটনেস, কৌশলগত অনুশীলন ও স্কোয়াড গোছানোর কাজ চলছে।" },
-      { id: 302, title: "তরুণদের ক্রীড়া প্রশিক্ষণ ও জেলা পর্যায়ে মাঠ সংস্কার উদ্যোগ", cat: "খেলাধুলা", img: "", vid: "", body: "তৃণমূল থেকে প্রতিভাবান খেলোয়াড় তুলে আনতে নিয়মিত অনুশীলন ক্যাম্প ও ক্রীড়া সামগ্রী বিতরণের পরিকল্পনা নেওয়া হয়েছে।" },
-      { id: 401, title: "সম্পাদকীয়: স্বচ্ছতা, দায়বদ্ধতা ও জনসেবার মানোন্নয়ন", cat: "সম্পাদকীয়", img: "", vid: "", body: "প্রতিষ্ঠানের দক্ষতা ও জনসেবার মান বাড়াতে সময়োপযোগী সিদ্ধান্ত, সঠিক প্রাক্কলন এবং জবাবদিহিতা নিশ্চিত করা জরুরি।" },
-      { id: 402, title: "সম্পাদকীয়: তথ্যপ্রযুক্তি ও নির্ভরযোগ্য সংবাদ পরিবেশন", cat: "সম্পাদকীয়", img: "", vid: "", body: "দ্রুততম সময়ে যাচাইকৃত তথ্য মানুষের কাছে পৌঁছে দেওয়াই আধুনিক সংবাদমাধ্যমের মূল দায়িত্ব।" },
-      { id: 501, title: "জনস্বার্থসংশ্লিষ্ট নীতিমালা ও প্রশাসনিক সংস্কার নিয়ে আলোচনা", cat: "রাজনীতি", img: "", vid: "", body: "প্রশাসনিক স্বচ্ছতা ও নাগরিক সেবার গতি বাড়াতে বিভিন্ন মহলের মতামত ও প্রস্তাবনা খতিয়ে দেখা হচ্ছে।" },
-      { id: 502, title: "স্থানীয় উন্নয়ন পরিকল্পনা ও বাজেট বাস্তবায়ন পর্যালোচনা", cat: "রাজনীতি", img: "", vid: "", body: "উন্নয়ন প্রকল্পগুলোর সময়মতো বাস্তবায়ন ও তদারকি জোরদার করার ওপর গুরুত্ব দেওয়া হয়েছে।" },
-      { id: 60
+    let activeCat = "সব";
+    let uploadedImg = "";
+    let uploadedVid = "";
+    let posts = loadPosts();
+
+    function loadPosts() {
+      try {
+        const saved = JSON.parse(localStorage.getItem(STORAGE_KEY));
+        if (Array.isArray(saved) && saved.length) return saved;
+      } catch (e) {}
+      return initialPosts.slice();
+    }
+
+    function savePosts() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(posts));
+      } catch (e) {
+        notify("ফাইল বড় হওয়ায় সেভ করা যায়নি, লিংক দিন");
+      }
+    }
+
+    function notify(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.display = "block";
+      clearTimeout(window._t);
+      window._t = setTimeout(() => { t.style.display = "none"; }, 2000);
+    }
+
+    function copyText(txt, msg) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(txt).then(() => notify(msg)).catch(() => fallbackCopy(txt, msg));
+      } else {
+        fallbackCopy(txt, msg);
+      }
+    }
+
+    function fallbackCopy(txt, msg) {
+      const ta = document.createElement("textarea");
+      ta.value = txt;
+      document.body.appendChild(ta);
+      ta.select();
+      document.execCommand("copy");
+      document.body.removeChild(ta);
+      notify(msg);
+    }
+
+    function copySiteLink() {
+      copyText(SITE_URL, "সাইট লিংক কপি হয়েছে");
+    }
+
+    function copyPostLink(id) {
+      copyText(SITE_URL + "#p-" + id, "খবরের লিংক কপি হয়েছে");
+    }
+
+    function showAddForm() {
+      const el = document.getElementById("addCard");
+      el.style.display = "block";
+      el.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function filterCat(cat, btn) {
+      activeCat = cat;
+      document.querySelectorAll(".catbtn").forEach(b => b.classList.remove("active"));
+      if (btn) btn.classList.add("active");
+      renderFeed();
+    }
+
+    function renderTicker() {
+      const box = document.getElementById("tickerItems");
+      const list = posts.length ? posts : initialPosts;
+      box.innerHTML = list.map(p => `<span>● [${p.cat}] ${p.title}</span>`).join("");
+    }
+
+    function renderFeed() {
+      const list = activeCat === "সব" ? posts : posts.filter(p => p.cat === activeCat);
+      const feed = document.getElementById("feed");
+
+      if (!list.length) {
+        feed.innerHTML = `<div class="card"><p>এই বিভাগে কোনো খবর নেই। উপরে <strong>+ নতুন খবর</strong> বাটনে চাপুন।</p></div>`;
+        return;
+      }
+
+      feed.innerHTML = list.map(p => {
+        const hasImg = Boolean((p.img || "").trim());
+        const hasVid = Boolean((p.vid || "").trim());
+
+        const visualHtml = hasImg
+          ? `<div class="media-wrap"><img src="${p.img.trim()}" alt="${p.title}" onerror="this.style.display='none';" /></div>`
+          : `<div class="banner-box"><div class="b-cat">${p.cat} • অটো ব্যানার</div><div class="b-title">${p.title}</div><div class="b-sub">দৈনিক কবলা-৭১ • লাইভ সংবাদ</div></div>`;
+
+        const videoHtml = hasVid
+          ? `<div class="media-wrap"><video src="${p.vid.trim()}" controls playsinline></video></div>`
+          : "";
+
+        return `
+          <div class="card" id="p-${p.id}">
+            <span class="badge">${p.cat}</span>
+            <h3 style="margin-top:6px;">${p.title}</h3>
+            ${videoHtml}
+            ${visualHtml}
+            <p style="margin-top:6px;">${p.body}</p>
+            <div class="actions">
+              <button class="btn btn-blue" onclick="openEdit(${p.id})">সম্পাদনা / কারেকশন</button>
+              ${hasImg ? `<button class="btn btn-warn" onclick="delMedia(${p.id},'img')">ছবি মুছুন</button>` : ""}
+              ${hasVid ? `<button class="btn btn-warn" onclick="delMedia(${p.id},'vid')">ভিডিও মুছুন</button>` : ""}
+              <button class="btn btn-blue" onclick="copyPostLink(${p.id})">লিংক কপি</button>
+              <button class="btn btn-gray" onclick="delPost(${p.id})">খবর মুছুন</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function openEdit(id) {
+      const p = posts.find(item => item.id === id);
+      if (!p) return;
+      document.getElementById("eId").value = p.id;
+      document.getElementById("eTitle").value = p.title;
+      document.getElementById("eCat").value = p.cat;
+      document.getElementById("eImg").value = p.img || "";
+      document.getElementById("eVid").value = p.vid || "";
+      document.getElementById("eBody").value = p.body;
+      const box = document.getElementById("editBox");
+      box.style.display = "block";
+      box.scrollIntoView({ behavior: "smooth" });
+    }
+
+    function closeEdit() {
+      document.getElementById("editBox").style.display = "none";
+    }
+
+    function saveEdit() {
+      const id = Number(document.getElementById("eId").value);
+      const title = document.getElementById("eTitle").value.trim();
+      const cat = document.getElementById("eCat").value;
+      const img = document.getElementById("eImg").value.trim();
+      const vid = document.getElementById("eVid").value.trim
