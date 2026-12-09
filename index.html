@@ -1,206 +1,57 @@
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>দৈনিক কবলা-৭১</title>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>দৈনিক কবলা-৭১</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;600;700&display=swap');
-* { margin:0; padding:0; box-sizing:border-box; font-family:'Hind Siliguri',sans-serif; }
-body { background:#f1f1f1; }
-a { cursor:pointer; text-decoration:none; color:inherit; }
-.topbar { background:#0a1a3a; color:#fff; padding:8px 5%; font-size:13px; display:flex; justify-content:space-between; flex-wrap:wrap; }
-.topbar b { color:#ffeb00; }
-header { background:#fff; padding:12px 5%; display:flex; justify-content:space-between; align-items:center; border-bottom:4px solid #c00; flex-wrap:wrap; gap:10px; }
-.logo { display:flex; align-items:center; gap:12px; }
-.logo-box { width:66px; height:66px; border:2.5px solid #0a1a3a; border-radius:14px; display:flex; align-items:center; justify-content:center; position:relative; background:#fff; }
-.logo-badge { position:absolute; bottom:-8px; right:-10px; background:#e60000; color:#fff; font-size:14px; font-weight:700; width:32px; height:32px; border-radius:50%; display:flex; align-items:center; justify-content:center; border:2.5px solid #fff; }
-.logo-text h1 { font-size:34px; line-height:.95; color:#0a1a3a; }
-.logo-text h1 small { font-size:14px; display:block; color:#555; }
-.logo-text h1 b { color:#e60000; }
-.logo-text p { font-size:12px; color:#666; }
-.contact-box { background:#0a1a3a; color:#fff; padding:10px 14px; border-radius:10px; text-align:center; }
-.contact-box b { font-size:18px; color:#ffeb00; }
-nav { background:#0a1a3a; color:#fff; padding:0 5%; display:flex; gap:2px; flex-wrap:wrap; position:sticky; top:0; z-index:50; }
-nav a { padding:12px 11px; font-weight:600; font-size:14px; }
-nav a:hover { background:#c00; }
-nav a.admin { background:#ffeb00; color:#000; }
-.live-bar { background:#c00; color:#fff; padding:9px 5%; display:flex; gap:10px; align-items:center; }
-.live-bar span { background:#fff; color:#c00; padding:4px 12px; border-radius:20px; font-weight:700; white-space:nowrap; }
-.live-bar marquee { font-weight:600; flex:1; }
-.container { max-width:1220px; margin:14px auto; padding:0 12px; }
-.hero { background:#fff; border-radius:12px; overflow:hidden; display:grid; grid-template-columns:1.6fr 1fr; cursor:pointer; }
-.hero img { width:100%; height:100%; min-height:300px; object-fit:cover; }
-.hero div { padding:18px; }
-.tag { background:#c00; color:#fff; padding:3px 10px; border-radius:4px; font-size:13px; }
-.tag2 { background:#0a1a3a; color:#fff; padding:3px 10px; border-radius:4px; font-size:13px; }
-.date-line { color:#666; font-size:13px; margin-top:6px; }
-.date-badge { background:#fff3cd; color:#000; padding:3px 9px; border-radius:20px; font-size:12px; font-weight:700; display:inline-block; margin-top:6px; }
-.grid { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:12px; margin-top:14px; }
-.card { background:#fff; border-radius:12px; overflow:hidden; cursor:pointer; position:relative; }
-.card img, .card video { width:100%; height:150px; object-fit:cover; }
-.card div { padding:12px; }
-.card h3 { font-size:15px; line-height:1.5; }
-.card .actions { position:absolute; top:8px; right:8px; display:flex; gap:5px; }
-.card .actions button { padding:5px 8px; font-size:12px; border-radius:6px; }
-.btn-del { background:#000; }
-.btn-edit { background:#0a7a00; }
-.read-more { color:#c00; font-weight:700; font-size:13px; }
-.flex { display:grid; grid-template-columns:2fr 1fr; gap:16px; margin-top:16px; }
-.box { background:#fff; padding:15px; border-radius:12px; margin-bottom:13px; }
-.box h3 { border-bottom:3px solid #c00; padding-bottom:8px; margin-bottom:10px; }
-.box p { padding:7px 0; border-bottom:1px solid #eee; }
-input, textarea, select { width:100%; padding:11px; margin:6px 0; border:1px solid #ddd; border-radius:9px; font-size:15px; }
-button { background:#c00; color:#fff; border:none; padding:11px 16px; border-radius:9px; font-weight:700; cursor:pointer; }
-.upload-box { border:2px dashed #c00; padding:14px; text-align:center; border-radius:12px; background:#fff5f5; cursor:pointer; margin:6px 0; }
-.upload-box img, .upload-box video { width:100%; max-height:240px; object-fit:cover; border-radius:10px; margin-top:8px; display:none; }
-.my-badge { background:#ffeb00; color:#000; padding:2px 8px; border-radius:4px; font-size:12px; font-weight:700; }
-.contact-section { background:#0a1a3a; color:#fff; padding:20px; border-radius:12px; }
-.contact-section a { color:#ffeb00; font-weight:700; }
-footer { background:#0a1a3a; color:#ccc; padding:28px 5%; margin-top:20px; text-align:center; }
-.page { display:none; }
-.page.active { display:block; }
-.page-head { background:#fff; padding:20px; border-radius:12px; margin:14px 0; text-align:center; }
-.page-head h2 { font-size:28px; color:#0a1a3a; }
-.editorial { background:#fff8e1; border:2px solid #ffb300; border-radius:12px; padding:18px; margin:14px 0; }
-.modal { position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,.8); z-index:999; display:none; overflow:auto; padding:15px; }
-.modal-box { background:#fff; max-width:750px; margin:20px auto; border-radius:14px; overflow:hidden; }
-.modal-box img { width:100%; max-height:360px; object-fit:cover; }
-.modal-box .mbody { padding:20px; }
-.modal-box .mbody h2 { font-size:24px; line-height:1.5; margin:10px 0; }
-.modal-box .mbody p { font-size:16px; line-height:1.9; color:#333; border:none; }
-.stock-box { background:#fff; border-radius:12px; padding:16px; margin:14px 0; border:2px solid #0a7a00; }
-.stock-grid { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:10px; margin:12px 0; }
-.stock-item { background:#f8f9fa; border-radius:10px; padding:12px; text-align:center; border:1px solid #eee; }
-.stock-item b { font-size:18px; display:block; }
-.up { color:#0a7a00; }
-.down { color:#c00; }
-table { width:100%; border-collapse:collapse; font-size:14px; }
-table th, table td { padding:9px; border-bottom:1px solid #eee; text-align:left; }
-table th { background:#0a1a3a; color:#fff; }
-.url-box { background:#e8f5e9; border:2px solid #0a7a00; padding:12px; border-radius:10px; margin:6px 0; }
-.rashi-grid { display:grid; grid-template-columns:1fr 1fr 1fr 1fr; gap:10px; margin-top:12px; }
-.rashi-item { border-radius:10px; padding:12px; text-align:center; cursor:pointer; }
-@media(max-width:900px){ .hero{grid-template-columns:1fr} .grid{grid-template-columns:1fr 1fr} .flex{grid-template-columns:1fr} .stock-grid{grid-template-columns:1fr 1fr} .rashi-grid{grid-template-columns:1fr 1fr} nav{ flex-wrap:nowrap; overflow-x:auto; white-space:nowrap; padding-bottom:4px; } nav a{ white-space:nowrap; } .contact-box{ width:100%; } }
-@media(max-width:500px){ .grid{grid-template-columns:1fr} }
-</style>
-</head>
-<body>
+*{margin:0;padding:0;box-sizing:border-box;font-family:sans-serif}
+body{background:#f1f1f1}
+.topbar{background:#0a1a3a;color:#fff;padding:8px 5%;font-size:13px;display:flex;justify-content:space-between}
+.topbar b{color:#ffeb00}
+header{background:#fff;padding:12px 5%;display:flex;justify-content:space-between;align-items:center;border-bottom:4px solid #c00;flex-wrap:wrap;gap:10px}
+.logo h1{font-size:34px;color:#0a1a3a}.logo h1 b{color:#e60000}.logo p{font-size:12px;color:#666}
+.contact-box{background:#0a1a3a;color:#fff;padding:10px 14px;border-radius:10px;text-align:center}.contact-box b{font-size:18px;color:#ffeb00}
+nav{background:#0a1a3a;color:#fff;padding:0 5%;display:flex;gap:2px;overflow-x:auto;white-space:nowrap;position:sticky;top:0;z-index:50}
+nav a{padding:12px 11px;font-weight:700;font-size:14px;white-space:nowrap;cursor:pointer}
+nav a:hover{background:#c00}nav a.admin{background:#ffeb00;color:#000}
+.live-bar{background:#c00;color:#fff;padding:9px 5%;display:flex;gap:10px}.live-bar marquee{flex:1;font-weight:700}
+.container{max-width:1220px;margin:14px auto;padding:0 12px}
+.hero{background:#fff;border-radius:12px;overflow:hidden;display:grid;grid-template-columns:1.6fr 1fr;cursor:pointer}
+.hero img{width:100%;height:100%;min-height:280px;object-fit:cover}.hero div{padding:18px}
+.tag{background:#c00;color:#fff;padding:3px 10px;border-radius:4px;font-size:13px}
+.grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:12px;margin-top:14px}
+.card{background:#fff;border-radius:12px;overflow:hidden;cursor:pointer}.card img{width:100%;height:150px;object-fit:cover}.card div{padding:12px}
+.box{background:#fff;padding:15px;border-radius:12px;margin-bottom:13px}.box h3{border-bottom:3px solid #c00;padding-bottom:8px;margin-bottom:10px}
+input,textarea,select{width:100%;padding:11px;margin:6px 0;border:1px solid #ddd;border-radius:9px;font-size:15px}
+button{background:#c00;color:#fff;border:none;padding:11px 16px;border-radius:9px;font-weight:700;cursor:pointer}
+.page{display:none}.page.active{display:block}
+.page-head{background:#fff;padding:20px;border-radius:12px;margin:14px 0;text-align:center}
+.modal{position:fixed;top:0;left:0;width:100%;height:100%;background:rgba(0,0,0,.8);z-index:999;display:none;overflow:auto;padding:15px}
+.modal-box{background:#fff;max-width:750px;margin:20px auto;border-radius:14px;overflow:hidden}.modal-box img{width:100%;max-height:360px;object-fit:cover}.modal-box .mbody{padding:20px}.modal-box .mbody p{line-height:1.9;color:#333}
+footer{background:#0a1a3a;color:#ccc;padding:28px 5%;margin-top:20px;text-align:center}
+.rashi-grid{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin-top:12px}
+.rashi-item{border-radius:10px;padding:12px;text-align:center;cursor:pointer;border:1px solid #ddd}
+@media(max-width:900px){.hero{grid-template-columns:1fr}.grid{grid-template-columns:1fr 1fr}.rashi-grid{grid-template-columns:1fr 1fr}}
+@media(max-width:500px){.grid{grid-template-columns:1fr}}
+</style></head><body>
 
-<!-- ===== উপরের বার ===== -->
-<div class="topbar">
-  <span>📅 <span id="todayDate">বুধবার, ১০ ডিসেম্বর ২০২৬</span> • ঢাকা</span>
-  <span>📞 <b>01873-832238</b> | kobla71@gmail.com</span>
-  <span>🟢 LIVE</span>
-</div>
+<div class="topbar"><span>📅 <span id="todayDate">বুধবার, ১০ ডিসেম্বর ২০২৬</span> • ঢাকা</span><span>📞 <b>01873-832238</b></span></div>
 
-<!-- ===== হেডার ===== -->
-<header>
-  <div class="logo">
-    <div class="logo-box">
-      <svg width="50" height="50" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="2" fill="#f1f5f9" stroke="#0a1a3a"/><rect x="5.5" y="5.5" width="7" height="4.5" fill="#94a3b8"/><rect x="5.5" y="12" width="13" height="1.2" fill="#94a3b8"/><rect x="5.5" y="14.2" width="13" height="1.2" fill="#94a3b8"/></svg>
-      <div class="logo-badge">৭১</div>
-    </div>
-    <div class="logo-text">
-      <h1><small>দৈনিক</small>কবলা-<b>৭১</b></h1>
-      <p>সত্যের সাথে, সাহসের সাথে • প্রতিষ্ঠা: ১৯৭১ • <span id="headerDate">১০ ডিসেম্বর ২০২৬</span></p>
-    </div>
-  </div>
-  <div class="contact-box"><p>খবর / বিজ্ঞাপন</p><b>01873-832238</b><p>WhatsApp • Call • Imo</p></div>
-</header>
+<header><div class="logo"><h1>দৈনিক কবলা-<b>৭১</b></h1><p>সত্যের সাথে, সাহসের সাথে • <span id="headerDate">১০ ডিসেম্বর ২০২৬</span></p></div><div class="contact-box"><p>খবর / বিজ্ঞাপন</p><b>01873-832238</b></div></header>
 
-<!-- ===== মেনু ===== -->
 <nav>
-  <a onclick="showPage('home')">🏠 হোম</a>
-  <a onclick="showPage('jatiyo')">জাতীয়</a>
-  <a onclick="showPage('rajniti')">রাজনীতি</a>
-  <a onclick="showPage('ortho')">অর্থনীতি</a>
-  <a onclick="showPage('khela')">খেলাধুলা</a>
-  <a onclick="showPage('binodon')">বিনোদন</a>
-  <a onclick="showPage('projukti')">প্রযুক্তি</a>
-  <a onclick="showPage('antorjatik')">আন্তর্জাতিক</a>
-  <a onclick="showPage('panjika')">🕉️ পঞ্জিকা</a>
-  <a onclick="showPage('rashi')">🔮 রাশিফল</a>
-  <a onclick="showPage('editorial')">✍️ সম্পাদকীয়</a>
-  <a onclick="showPage('contact')">📞 যোগাযোগ</a>
-  <a class="admin" href="#adminBox">✍️ খবর লিখুন</a>
+<a onclick="showPage('home')">🏠 হোম</a>
+<a onclick="showPage('jatiyo')">জাতীয়</a>
+<a onclick="showPage('ortho')">অর্থনীতি</a>
+<a onclick="showPage('khela')">খেলাধুলা</a>
+<a onclick="showPage('panjika')">🕉️ পঞ্জিকা</a>
+<a onclick="showPage('rashi')">🔮 রাশিফল</a>
+<a onclick="showPage('contact')">📞 যোগাযোগ</a>
+<a class="admin" href="#adminBox">✍️ খবর লিখুন</a>
 </nav>
 
-<!-- ===== লাইভ স্ক্রল ===== -->
-<div class="live-bar">
-  <span>🔴 LIVE</span>
-  <marquee scrollamount="5"><span id="marqueeDate">১০ ডিসেম্বর ২০২৬</span> • DSE সূচক ৫,৩২৪ • +৫৩ পয়েন্ট ••• ঢাকায় নতুন ফ্লাইওভার উদ্বোধন ••• আজকের পঞ্জিকা ও রাশিফল দেখুন ••• টি-টোয়েন্টিতে বাংলাদেশের জয় •••</marquee>
-  <button onclick="location.reload()" style="background:#fff;color:#c00;padding:6px 12px">🔄 আপডেট</button>
-</div>
+<div class="live-bar"><span>🔴 LIVE</span><marquee>১০ ডিসেম্বর ২০২৬ • DSE সূচক ৫,৩২৪ • পঞ্জিকা ও রাশিফল দেখুন •••</marquee></div>
 
-<!-- ===== পুরা খবর দেখার বক্স ===== -->
-<div id="detailModal" class="modal" onclick="if(event.target===this)closeDetail()">
-  <div class="modal-box">
-    <div id="detailImg"></div>
-    <div class="mbody">
-      <span class="tag" id="detailCat">জাতীয়</span>
-      <span style="color:#888;font-size:13px">📅 <span id="detailTime">১০ ডিসেম্বর ২০২৬</span> • ঢাকা</span>
-      <h2 id="detailTitle"></h2>
-      <p style="color:#888;font-size:13px;border:none">প্রকাশ: <span class="detailDateFull">১০ ডিসেম্বর ২০২৬, সকাল ১০:৩০</span> • দৈনিক কবলা-৭১</p>
-      <p id="detailBody"></p>
-      <div style="margin-top:18px;display:flex;gap:8px;flex-wrap:wrap">
-        <button onclick="closeDetail()" style="background:#333">✖️ বন্ধ করুন</button>
-        <a href="tel:01873832238"><button style="background:#0a7a00">📞 01873-832238</button></a>
-        <button onclick="shareDetail()">📤 শেয়ার</button>
-      </div>
-    </div>
-  </div>
-</div>
+<div id="detailModal" class="modal" onclick="if(event.target===this)closeDetail()"><div class="modal-box"><div id="detailImg"></div><div class="mbody"><span class="tag" id="detailCat">জাতীয়</span><h2 id="detailTitle"></h2><p id="detailBody"></p><button onclick="closeDetail()" style="background:#333">✖️ বন্ধ করুন</button></div></div></div>
 
-<!-- ===== হোম পেজ ===== -->
-<div id="homePage">
-<div class="container">
+<!-- ============ HOME ============ -->
+<div id="homePage"><div class="container">
 
-  <!-- প্রধান খবর -->
-  <div class="hero" onclick="openNews('ঢাকায় নতুন ফ্লাইওভার উদ্বোধন, যানজট কমবে ৪০%','জাতীয়','https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200','রাজধানীর ব্যস্ততম সড়কে নতুন ফ্লাইওভার চালু হয়েছে। আজ সকালে আনুষ্ঠানিকভাবে উদ্বোধন করা হয়। কর্তৃপক্ষ জানিয়েছে, এই ফ্লাইওভার চালুর ফলে অফিস টাইমে যানজট ৪০ শতাংশ কমবে। প্রতিদিন প্রায় ১ লাখ যানবাহন এই ফ্লাইওভার ব্যবহার করতে পারবে।')">
-    <div><img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200"></div>
-    <div>
-      <span class="tag">প্রধান খবর • LIVE</span> <span class="tag2">জাতীয়</span>
-      <h2 style="font-size:26px;line-height:1.4;margin:10px 0">ঢাকায় নতুন ফ্লাইওভার উদ্বোধন, যানজট কমবে ৪০%</h2>
-      <p style="color:#555">রাজধানীর ব্যস্ততম সড়কে নতুন ফ্লাইওভার চালু হয়েছে। এখন থেকে অফিস টাইমে যানজট অনেক কমবে।</p>
-      <p class="date-line">📅 প্রকাশ: <b><span class="todayFull">১০ ডিসেম্বর ২০২৬</span></b> • সকাল ১০:৩০ • ঢাকা</p>
-      <p style="color:#c00;font-weight:700;margin-top:10px">👉 পুরা খবর পড়তে এখানে চাপ দিন</p>
-    </div>
-  </div>
-
-  <!-- ===== 📅 পঞ্জিকা - হোমে ===== -->
-  <div style="background:#fff8e1;border:2px solid #e6a800;border-radius:12px;padding:16px;margin:14px 0">
-    <h3 style="border:none;padding:0;margin:0;text-align:center;font-size:20px;color:#7a4a00">🕉️ আজকের পঞ্জিকা • <span class="todayFull">১০ ডিসেম্বর ২০২৬</span></h3>
-    <p style="border:none;text-align:center;color:#666;font-size:13px">📍 ঢাকা, বাংলাদেশ • সূর্যোদয় ও সূর্যাস্ত ঢাকার সময় অনুযায়ী</p>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:10px;margin:12px 0">
-      <div style="background:#fff;border:1px solid #f0d48a;border-radius:10px;padding:12px;text-align:center"><span style="font-size:22px">📅</span><br><span style="font-size:13px;color:#888">বাংলা তারিখ</span><br><b style="font-size:16px">২৬ অগ্রহায়ণ ১৪৩৩</b><br><span style="font-size:12px;color:#666">বৃহস্পতিবার</span></div>
-      <div style="background:#fff;border:1px solid #f0d48a;border-radius:10px;padding:12px;text-align:center"><span style="font-size:22px">🌙</span><br><span style="font-size:13px;color:#888">আজকের তিথি</span><br><b style="font-size:16px">কৃষ্ণ পক্ষ - ষষ্ঠী</b><br><span style="font-size:12px;color:#666">সন্ধ্যা ৭:২১ পর্যন্ত</span></div>
-      <div style="background:#fff;border:1px solid #f0d48a;border-radius:10px;padding:12px;text-align:center"><span style="font-size:22px">⭐</span><br><span style="font-size:13px;color:#888">নক্ষত্র</span><br><b style="font-size:16px">মঘা নক্ষত্র</b><br><span style="font-size:12px;color:#666">রাত ১০:১৫ পর্যন্ত</span></div>
-      <div style="background:#fff;border:1px solid #f0d48a;border-radius:10px;padding:12px;text-align:center"><span style="font-size:22px">🌞</span><br><span style="font-size:13px;color:#888">সূর্যোদয় - সূর্যাস্ত</span><br><b style="font-size:15px">৬:৩৪ - ৫:১২</b><br><span style="font-size:12px;color:#666">ঢাকা</span></div>
-    </div>
-    <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;text-align:center;font-size:13px">
-      <div style="background:#fff3cd;padding:9px;border-radius:8px">🕐 <b>রাহুকাল:</b> দুপুর ১:৩০ - ৩:০০</div>
-      <div style="background:#d4edda;padding:9px;border-radius:8px">✅ <b>শুভ সময়:</b> সকাল ৯:০০ - ১১:০০</div>
-      <div style="background:#f8d7da;padding:9px;border-radius:8px">🌑 <b>অমাবস্যা:</b> ১৯ ডিসেম্বর ২০২৬</div>
-    </div>
-    <div style="margin-top:12px;background:#fff;padding:10px;border-radius:8px;font-size:13px;line-height:1.7;border:1px dashed #e6a800">
-      <b>📜 আজকের বিশেষ:</b> আজ শ্রী শ্রী কালী পূজার প্রস্তুতি শুরু। ব্যবসা ও নতুন কাজের জন্য শুভ দিন।<br>
-      <span style="color:#666">নামাজের সময় - ফজর: ৫:০৫ • যোহর: ১১:৫৮ • আসর: ৩:৪২ • মাগরিব: ৫:১২ • এশা: ৬:৩২</span>
-    </div>
-    <div style="text-align:center;margin-top:10px"><button onclick="showPage('panjika')">📅 পঞ্জিকার পুরা পেজ দেখুন →</button></div>
-  </div>
-
-  <!-- ===== 🔮 রাশিফল - হোমে ===== -->
-  <div style="background:#fff;border:2px solid #6a1b9a;border-radius:12px;padding:16px;margin:14px 0">
-    <h3 style="border:none;padding:0;margin:0;text-align:center;font-size:22px;color:#6a1b9a">🔮 আজকের রাশিফল</h3>
-    <p style="border:none;text-align:center;color:#666;font-size:14px">📅 <span class="todayFull">১০ ডিসেম্বর ২০২৬</span> • বৃহস্পতিবার • আপনার রাশিতে চাপ দিন</p>
-    <div class="rashi-grid">
-      <div class="rashi-item" onclick="openNews('মেষ রাশির রাশিফল','রাশিফল','https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?w=800','মেষ রাশির জাতকদের জন্য আজকের দিনটি শুভ। কর্মক্ষেত্রে নতুন সুযোগ আসবে। ব্যবসায় লাভের সম্ভাবনা আছে। পরিবারে শান্তি বজায় থাকবে। শুভ রং: লাল, শুভ সংখ্যা: ৯।')" style="background:#fff3e0;border:1px solid #ffcc80"><div style="font-size:28px">♈</div><b>মেষ</b><br><span style="font-size:12px;color:#666">২১ মার্চ - ১৯ এপ্রিল</span><br><span style="color:#ff9800">⭐⭐⭐⭐</span><br><span style="font-size:12px;color:#0a7a00;font-weight:700">শুভ দিন • লাল</span><br><span style="font-size:12px;color:#c00">👉 দেখুন →</span></div>
-      <div class="rashi-item" onclick="openNews('বৃষ রাশির রাশিফল','রাশিফল','https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?w=800','বৃষ রাশির জাতকদের আজ অর্থ প্রাপ্তির যোগ আছে। পুরনো পাওনা টাকা ফেরত পেতে পারেন। চাকরিতে পদোন্নতির খবর আসতে পারে। শুভ রং: সাদা, শুভ সংখ্যা: ৬।')" style="background:#e8f5e9;border:1px solid #a5d6a7"><div style="font-size:28px">♉</div><b>বৃষ</b><br><span style="font-size:12px;color:#666">২০ এপ্রিল - ২০ মে</span><br><span style="color:#ff9800">⭐⭐⭐⭐⭐</span><br><span style="font-size:12px;color:#0a7a00;font-weight:700">অর্থ লাভ • সাদা</span><br><span style="font-size:12px;color:#c00">👉 দেখুন →</span></div>
-      <div class="rashi-item" onclick="openNews('মিথুন রাশির রাশিফল','রাশিফল','https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?w=800','মিথুন রাশির জাতকদের আজ নতুন বন্ধু হতে পারে। পড়াশোনায় ভালো ফল পাবেন। ভ্রমণের যোগ আছে। তবে খরচের দিকে নজর রাখুন। শুভ রং: সবুজ, শুভ সংখ্যা: ৫।')" style="background:#e3f2fd;border:1px solid #90caf9"><div style="font-size:28px">♊</div><b>মিথুন</b><br><span style="font-size:12px;color:#666">২১ মে - ২০ জুন</span><br><span style="color:#ff9800">⭐⭐⭐</span><br><span style="font-size:12px;color:#0a7a00;font-weight:700">নতুন বন্ধু • সবুজ</span><br><span style="font-size:12px;color:#c00">👉 দেখুন →</span></div>
-      <div class="rashi-item" onclick="openNews('কর্কট রাশির রাশিফল','রাশিফল','https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?w=800','কর্কট রাশির জাতকদের জন্য আজ পরিবারের সঙ্গে ভালো সময় কাটবে। মায়ের শরীরের দিকে খেয়াল রাখুন। চাকরিতে বসের সুনজরে আসবেন। শুভ রং: সাদা, শুভ সংখ্যা: ২।')" style="background:#fce4ec;border:1px solid #f48fb1"><div style="font-size:28px">♋</div><b>কর্কট</b><br><span style="font-size:12px;color:#666">২১ জুন - ২২ জুলাই</span><br><span style="color:#ff9800">⭐⭐⭐⭐</span><br><span style="font-size:12px;color:#0a7a00;font-weight:700">পরিবারে শান্তি • সাদা</span><br><span style="font-size:12px;color:#c00">👉 দেখুন →</span></div>
-      <div class="rashi-item" onclick="openNews('সিংহ রাশির রাশিফল','রাশিফল','https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?w=800','সিংহ রাশির জাতকদের আজ নেতৃত্ব দেওয়ার সুযোগ আসবে। সবার প্রশংসা পাবেন। ব্যবসায় বড় চুক্তি হতে পারে। শুভ রং: সোনালি, শুভ সংখ্যা: ১।')" style="background:#fff8e1;border:1px solid #ffe082"><div style="font-size:28px">♌</div><b>সিংহ</b><br><span style="font-size:12px;color:#666">২৩ জুলাই - ২২ আগস্ট</span><br><span style="color:#ff9800">⭐⭐⭐⭐⭐</span><br><span style="font-size:12px;color:#0a7a00;font-weight:700">সাফল্য • সোনালি</span><br><span style="font-size:12px;color:#c00">👉 দেখুন →</span></div>
-      <div class="rashi-item" onclick="openNews('কন্যা রাশির রাশিফল','রাশিফল','https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?w=800','কন্যা রাশির জাতকদের আজ কাজের চাপ একটু বেশি থাকবে। তবে ধৈর্য ধরলে সফল হবেন। স্বাস্থ্যের দিকে নজর দিন। শুভ রং: নীল, শুভ সংখ্যা: ৫।')" style="background:#f3e5f5;border:1px solid #ce93d8"><div style="font-size:28px">♍</div><b>কন্যা</b><br><span style="font-size:12px;color:#666">২৩ আগস্ট - ২২ সেপ্টেম্বর</span><br><span style="color:#ff9800">⭐⭐⭐</span><br><span style="font-size:12px;color:#0a7a00;font-weight:700">ধৈর্য ধরুন • নীল</span><br><span style="font-size:12px;color:#c00">👉 দেখুন →</span></div>
-      <div class="rashi-item" onclick="openNews('তুলা রাশির রাশিফল','রাশিফল','https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?w=800','তুলা রাশির জাতকদের আজ প্রেমে সফলতা আসবে। দাম্পত্য জীবন সুখের হবে। নতুন ব্যবসা শুরু করতে পারেন। শুভ রং: গোলাপি, শুভ সংখ্যা: ৬।')" style="background:#fce4ec;border:1px solid #f48fb1"><div style="font-size:28px">♎</div><b>তুলা</b><br><span style="font-size:12px;color:#666">২৩ সেপ্টে - ২২ অক্টো</span><br><span style="color:#ff9800">⭐⭐⭐⭐</span><br><span style="font-size:12px;color:#0a7a00;font-weight:700">প্রেমে সফলতা • গোলাপি</span><br><span style="font-size:12px;color:#c00">👉 দেখুন →</span></div>
-      <div class="rashi-item" onclick="openNews('বৃশ্চিক রাশির রাশিফল','রাশিফল','https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?w=800','বৃশ্চিক রাশির জাতকদের আজ গোপন শত্রু থেকে সাবধান থাকুন। টাকা ধার দেওয়া থেকে বিরত থাকুন। তবে সন্ধ্যার পর ভালো খবর পাবেন। শুভ রং: লাল, শুভ সংখ্যা: ৯।')" style="background:#ffebee;border:1px solid #ef9a9a"><div style="font-size:28px">♏</div><b>বৃশ্চিক</b><br><span style="font-size:12px;color:#666">২৩ অক্টো - ২১ নভে</span><br><span style="color:#ff9800">⭐⭐⭐</span><br><span style="font-size:12px;color:#c00;font-weight:700">সাবধান • লাল</span><br><span style="font-size:12px;color:#c00">👉 দেখুন →</span></div>
-      <div class="rashi-item" onclick="openNews('ধনু রাশির রাশিফল','রাশিফল','https://images.unsplash.com/photo-1532968961962-8a0cb3a2d4f5?w=800','ধনু রাশির জাতকদের আজ ভ্রমণের যোগ আছে। বিদেশ থেকে ভালো খবর আসতে পারে। চাকরির ইন্টারভিউতে সফল হবেন। শুভ রং: হলুদ, শুভ সংখ্যা: ৩।')" style="background:#fffde7;border:1px solid #fff59d"><div style="font-size:28px">♐</div><b>ধনু</b><br><span style="font-size:12px;color:#666
+<div class="hero" onclick="openNews('ঢাকায় নতুন ফ্লাইওভার উদ্বোধন','জাতীয়','https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200','রাজধানীতে নতুন ফ্লাইওভার চালু হয়েছে। যানজট ৪০% কমবে।')"><div><img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=1200"></div><div><span class="tag">প্রধান খবর</span><h2 style="margin:10px 0">ঢাকায় নতুন ফ্লাইওভার উদ্বোধন,
