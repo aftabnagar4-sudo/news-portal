@@ -5,52 +5,70 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>দৈনিক কবলা-৭১ | লাইভ নিউজ পোর্টাল</title>
   <style>
+    :root {
+      --navy: #0c2340;
+      --crimson: #c8102e;
+      --blue: #1d4ed8;
+      --slate: #475569;
+      --bg: #f1f5f9;
+      --card: #ffffff;
+      --border: #cbd5e1;
+      --text: #0f172a;
+    }
     * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Hind Siliguri", "Noto Sans Bengali", Arial, sans-serif;
-      background: #f1f5f9;
-      color: #0f172a;
-      line-height: 1.5;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.55;
     }
     .topbar {
-      background: #0c2340;
+      background: var(--navy);
       color: #fff;
       padding: 12px 14px;
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       align-items: center;
-      gap: 8px;
-      border-bottom: 3px solid #c8102e;
+      gap: 10px;
+      border-bottom: 4px solid var(--crimson);
     }
-    .topbar h1 { font-size: 20px; }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+    .brand h1 { font-size: 20px; line-height: 1.2; }
+    .brand small { color: #cbd5e1; font-size: 12px; display: block; }
     .btn {
       border: none;
       border-radius: 6px;
       padding: 8px 12px;
       font-size: 13px;
-      font-weight: bold;
+      font-weight: 700;
       cursor: pointer;
       color: #fff;
-      background: #c8102e;
+      background: var(--crimson);
+      font-family: inherit;
     }
-    .btn-blue { background: #1d4ed8; }
-    .btn-gray { background: #475569; }
+    .btn-blue { background: var(--blue); }
+    .btn-gray { background: var(--slate); }
+    .btn-warn { background: #b45309; }
     .wrap { max-width: 960px; margin: 14px auto; padding: 0 12px; }
 
-    /* Horizontal Ticker */
+    /* Breaking Ticker */
     .ticker-box {
       display: flex;
-      background: #fff;
-      border: 1px solid #cbd5e1;
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 6px;
       overflow: hidden;
       margin-bottom: 14px;
     }
     .ticker-tag {
-      background: #c8102e;
+      background: var(--crimson);
       color: #fff;
-      font-weight: bold;
+      font-weight: 700;
       padding: 10px 12px;
       white-space: nowrap;
       font-size: 13px;
@@ -64,9 +82,9 @@
     .ticker-move {
       display: inline-flex;
       white-space: nowrap;
-      gap: 30px;
+      gap: 28px;
       padding-left: 12px;
-      animation: moveLeft 20s linear infinite;
+      animation: moveLeft 22s linear infinite;
     }
     @keyframes moveLeft {
       0% { transform: translateX(0); }
@@ -74,52 +92,117 @@
     }
 
     .card {
-      background: #fff;
-      border: 1px solid #cbd5e1;
+      background: var(--card);
+      border: 1px solid var(--border);
       border-radius: 8px;
       padding: 14px;
       margin-bottom: 14px;
     }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #334155;
+    }
     input, select, textarea {
       width: 100%;
-      padding: 9px;
-      border: 1px solid #cbd5e1;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
       border-radius: 6px;
       margin-bottom: 10px;
       font-size: 14px;
       font-family: inherit;
+      background: #fff;
     }
-    .news-item img, .news-item video {
+    .media-block {
+      margin: 10px 0;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px;
+      background: #f8fafc;
+    }
+    .media-block img, .media-block video {
       width: 100%;
-      max-height: 260px;
+      max-height: 280px;
       object-fit: cover;
       border-radius: 6px;
-      margin: 8px 0;
       display: block;
     }
-    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .media-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .badge {
+      display: inline-block;
+      background: #e2e8f0;
+      color: var(--navy);
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    /* Edit Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 120;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 10px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
     #msgBox {
       position: fixed;
       bottom: 14px;
       left: 50%;
       transform: translateX(-50%);
-      background: #0f172a;
+      background: var(--text);
       color: #fff;
       padding: 8px 16px;
       border-radius: 6px;
       font-size: 13px;
       display: none;
-      z-index: 99;
+      z-index: 150;
     }
   </style>
 </head>
 <body>
   <div class="topbar">
-    <div>
-      <h1>দৈনিক কবলা-৭১</h1>
-      <small>সত্যের সাথে, সাহসের সাথে • যোগাযোগ: 01873832238</small>
+    <div class="brand">
+      <svg width="42" height="42" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="দৈনিক কবলা-৭১ লোগো">
+        <rect width="64" height="64" rx="12" fill="#ffffff"/>
+        <rect x="4" y="4" width="56" height="34" rx="8" fill="#0c2340"/>
+        <text x="32" y="27" fill="#ffffff" font-size="18" font-weight="bold" font-family="Arial, sans-serif" text-anchor="middle">৭১</text>
+        <rect x="4" y="41" width="56" height="19" rx="6" fill="#c8102e"/>
+        <text x="32" y="54" fill="#ffffff" font-size="11" font-weight="bold" font-family="Arial, sans-serif" text-anchor="middle">KOBLA-71</text>
+      </svg>
+      <div>
+        <h1>দৈনিক কবলা-৭১</h1>
+        <small>সত্যের সাথে, সাহসের সাথে • যোগাযোগ: 01873832238</small>
+      </div>
     </div>
-    <div class="actions">
+    <div class="actions" style="margin-top:0;">
       <button class="btn btn-blue" onclick="copySiteUrl()">সাইট লিংক কপি</button>
       <button class="btn btn-gray" onclick="resetAll()">রিসেট</button>
     </div>
@@ -136,7 +219,10 @@
     <div class="card">
       <h3 style="margin-bottom:10px;">নতুন লাইভ খবর যোগ করুন</h3>
       <form id="newsForm">
+        <label for="titleInput">খবরের শিরোনাম</label>
         <input type="text" id="titleInput" placeholder="খবরের শিরোনাম লিখুন" required />
+
+        <label for="catInput">বিভাগ</label>
         <select id="catInput">
           <option value="জাতীয়">জাতীয়</option>
           <option value="রাজনীতি">রাজনীতি</option>
@@ -145,9 +231,22 @@
           <option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
           <option value="প্রযুক্তি">প্রযুক্তি</option>
         </select>
-        <input type="text" id="imgInput" placeholder="ছবির লিংক (ঐচ্ছিক - ফাঁকা রাখলে অটো ছবি আসবে)" />
-        <input type="text" id="vidInput" placeholder="ভিডিও লিংক .mp4 (ঐচ্ছিক)" />
+
+        <label for="imgInput">ছবির লিংক (ঐচ্ছিক)</label>
+        <input type="text" id="imgInput" placeholder="ছবির লিংক দিন অথবা নিচ থেকে ছবি ফাইল বাছুন" />
+
+        <label for="imgFileInput">অথবা ফোন/গ্যালারি থেকে ছবি বাছুন</label>
+        <input type="file" id="imgFileInput" accept="image/*" />
+
+        <label for="vidInput">ভিডিও লিংক .mp4 (ঐচ্ছিক)</label>
+        <input type="text" id="vidInput" placeholder="ভিডিও লিংক (.mp4) দিন অথবা নিচ থেকে ভিডিও বাছুন" />
+
+        <label for="vidFileInput">অথবা ফোন থেকে ছোট ভিডিও ফাইল বাছুন</label>
+        <input type="file" id="vidFileInput" accept="video/*" />
+
+        <label for="bodyInput">বিস্তারিত সংবাদ</label>
         <textarea id="bodyInput" rows="3" placeholder="খবরের বিস্তারিত লিখুন..." required></textarea>
+
         <button type="submit" class="btn">খবর প্রকাশ করুন</button>
       </form>
     </div>
@@ -155,10 +254,52 @@
     <div id="newsList"></div>
   </div>
 
+  <!-- Edit / Correction Modal -->
+  <div id="editModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="margin-bottom:10px;">খবর কারেকশন / সম্পাদনা</h3>
+      <form id="editForm">
+        <input type="hidden" id="editId" />
+        <label for="editTitle">শিরোনাম</label>
+        <input type="text" id="editTitle" required />
+
+        <label for="editCat">বিভাগ</label>
+        <select id="editCat">
+          <option value="জাতীয়">জাতীয়</option>
+          <option value="রাজনীতি">রাজনীতি</option>
+          <option value="অর্থনীতি">অর্থনীতি</option>
+          <option value="খেলাধুলা">খেলাধুলা</option>
+          <option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
+          <option value="প্রযুক্তি">প্রযুক্তি</option>
+        </select>
+
+        <label for="editImg">ছবির লিংক বা ডেটা</label>
+        <input type="text" id="editImg" placeholder="ছবির লিংক" />
+
+        <label for="editImgFile">নতুন ছবি ফাইল বদলান</label>
+        <input type="file" id="editImgFile" accept="image/*" />
+
+        <label for="editVid">ভিডিও লিংক বা ডেটা</label>
+        <input type="text" id="editVid" placeholder="ভিডিও লিংক (.mp4)" />
+
+        <label for="editVidFile">নতুন ভিডিও ফাইল বদলান</label>
+        <input type="file" id="editVidFile" accept="video/*" />
+
+        <label for="editBody">বিস্তারিত সংবাদ</label>
+        <textarea id="editBody" rows="4" required></textarea>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-blue">পরিবর্তন সেভ করুন</button>
+          <button type="button" class="btn btn-gray" onclick="closeEditModal()">বাতিল</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
   <div id="msgBox"></div>
 
   <script>
-    const KEY = "kobla71_quickedit_v1";
+    const KEY = "kobla71_portal_v2";
     const LIVE_SITE_URL = "https://aftabnagar4-sudo.github.io/news-portal/";
 
     const defaults = [
@@ -180,16 +321,21 @@
       }
     ];
 
+    let newUploadedImg = "";
+    let newUploadedVid = "";
+    let editUploadedImg = "";
+    let editUploadedVid = "";
+
     function makeAutoImg(cat, title) {
       const safeCat = (cat || "সংবাদ").replace(/[<>&"]/g, "");
-      const safeTitle = (title || "দৈনিক কবলা-৭১").slice(0, 42).replace(/[<>&"]/g, "");
+      const safeTitle = (title || "দৈনিক কবলা-৭১").slice(0, 44).replace(/[<>&"]/g, "");
       const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400">
         <rect width="800" height="400" fill="#0c2340"/>
-        <rect x="30" y="30" width="740" height="340" rx="12" fill="#1e3a8a"/>
-        <rect x="55" y="55" width="150" height="36" rx="18" fill="#c8102e"/>
-        <text x="130" y="79" fill="#fff" font-size="18" font-family="Arial" text-anchor="middle">${safeCat}</text>
-        <text x="55" y="190" fill="#fff" font-size="28" font-family="Arial" font-weight="bold">${safeTitle}</text>
-        <text x="55" y="330" fill="#cbd5e1" font-size="16" font-family="Arial">দৈনিক কবলা-৭১ • লাইভ নিউজ</text>
+        <rect x="28" y="28" width="744" height="344" rx="14" fill="#1e3a8a"/>
+        <rect x="52" y="52" width="160" height="36" rx="18" fill="#c8102e"/>
+        <text x="132" y="76" fill="#fff" font-size="18" font-family="Arial" text-anchor="middle">${safeCat}</text>
+        <text x="52" y="185" fill="#fff" font-size="28" font-family="Arial" font-weight="bold">${safeTitle}</text>
+        <text x="52" y="332" fill="#cbd5e1" font-size="16" font-family="Arial">দৈনিক কবলা-৭১ • লাইভ নিউজ পোর্টাল</text>
       </svg>`;
       return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
     }
@@ -198,7 +344,8 @@
       const box = document.getElementById("msgBox");
       box.textContent = text;
       box.style.display = "block";
-      setTimeout(() => { box.style.display = "none"; }, 2000);
+      clearTimeout(window._msgTimer);
+      window._msgTimer = setTimeout(() => { box.style.display = "none"; }, 2200);
     }
 
     function copyAny(text, label) {
@@ -247,8 +394,47 @@
     let posts = getData();
 
     function saveData() {
-      localStorage.setItem(KEY, JSON.stringify(posts));
+      try {
+        localStorage.setItem(KEY, JSON.stringify(posts));
+      } catch (e) {
+        showMsg("ফাইল বড় হওয়ায় ব্রাউজার মেমোরিতে সেভ করা যায়নি, লিংক ব্যবহার করুন");
+      }
     }
+
+    function readFileAsDataUrl(file, cb) {
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => cb(String(reader.result || ""));
+      reader.readAsDataURL(file);
+    }
+
+    document.getElementById("imgFileInput").addEventListener("change", function(e) {
+      readFileAsDataUrl(e.target.files[0], dataUrl => {
+        newUploadedImg = dataUrl;
+        document.getElementById("imgInput").value = "ফাইল সংযুক্ত করা হয়েছে";
+      });
+    });
+
+    document.getElementById("vidFileInput").addEventListener("change", function(e) {
+      readFileAsDataUrl(e.target.files[0], dataUrl => {
+        newUploadedVid = dataUrl;
+        document.getElementById("vidInput").value = "ভিডিও ফাইল সংযুক্ত করা হয়েছে";
+      });
+    });
+
+    document.getElementById("editImgFile").addEventListener("change", function(e) {
+      readFileAsDataUrl(e.target.files[0], dataUrl => {
+        editUploadedImg = dataUrl;
+        document.getElementById("editImg").value = dataUrl;
+      });
+    });
+
+    document.getElementById("editVidFile").addEventListener("change", function(e) {
+      readFileAsDataUrl(e.target.files[0], dataUrl => {
+        editUploadedVid = dataUrl;
+        document.getElementById("editVid").value = dataUrl;
+      });
+    });
 
     function renderTicker() {
       const list = posts.length ? posts : defaults;
@@ -262,31 +448,101 @@
       const container = document.getElementById("newsList");
       container.innerHTML = posts.map(p => {
         const autoSrc = makeAutoImg(p.cat, p.title);
-        const imgSrc = (p.img || "").trim() || autoSrc;
-        const vidHtml = (p.vid || "").trim()
-          ? `<video src="${p.vid.trim()}" poster="${imgSrc}" controls playsinline></video>`
-          : "";
-        return `
-          <div id="post-${p.id}" class="card news-item">
-            <small><b>${p.cat}</b> • লাইভ</small>
-            <h3 style="margin-top:4px;">${p.title}</h3>
-            ${vidHtml}
+        const hasCustomImg = Boolean((p.img || "").trim());
+        const imgSrc = hasCustomImg ? p.img.trim() : autoSrc;
+        const hasVid = Boolean((p.vid || "").trim());
+
+        const vidBlock = hasVid ? `
+          <div class="media-block">
+            <video src="${p.vid.trim()}" poster="${imgSrc}" controls playsinline></video>
+            <div class="media-actions">
+              <button class="btn btn-warn" onclick="removeMedia(${p.id}, 'vid')">ভিডিও মুছুন</button>
+            </div>
+          </div>
+        ` : "";
+
+        const imgBlock = `
+          <div class="media-block">
             <img src="${imgSrc}" alt="${p.title}" onerror="this.onerror=null;this.src='${autoSrc}';" />
-            <p>${p.body}</p>
+            <div class="media-actions">
+              ${hasCustomImg ? `<button class="btn btn-warn" onclick="removeMedia(${p.id}, 'img')">ছবি মুছুন</button>` : `<small style="color:#64748b;">স্বয়ংক্রিয় ব্যানার ছবি চলছে</small>`}
+            </div>
+          </div>
+        `;
+
+        return `
+          <div id="post-${p.id}" class="card">
+            <span class="badge">${p.cat}</span> <small>• লাইভ</small>
+            <h3 style="margin-top:6px;">${p.title}</h3>
+            ${vidBlock}
+            ${imgBlock}
+            <p style="margin-top:6px;">${p.body}</p>
             <div class="actions">
+              <button class="btn btn-blue" onclick="openEditModal(${p.id})">সম্পাদনা / কারেকশন</button>
               <button class="btn btn-blue" onclick="copyPostUrl(${p.id})">লিংক কপি</button>
-              <button class="btn btn-gray" onclick="delPost(${p.id})">মুছুন</button>
+              <button class="btn btn-gray" onclick="delPost(${p.id})">খবর মুছুন</button>
             </div>
           </div>
         `;
       }).join("");
     }
 
+    function removeMedia(id, type) {
+      posts = posts.map(p => {
+        if (p.id !== id) return p;
+        if (type === "img") return { ...p, img: "" };
+        if (type === "vid") return { ...p, vid: "" };
+        return p;
+      });
+      saveData();
+      renderPosts();
+      showMsg(type === "img" ? "ছবি মুছে ফেলা হয়েছে" : "ভিডিও মুছে ফেলা হয়েছে");
+    }
+
+    function openEditModal(id) {
+      const post = posts.find(p => p.id === id);
+      if (!post) return;
+      editUploadedImg = "";
+      editUploadedVid = "";
+      document.getElementById("editId").value = post.id;
+      document.getElementById("editTitle").value = post.title;
+      document.getElementById("editCat").value = post.cat;
+      document.getElementById("editImg").value = post.img || "";
+      document.getElementById("editVid").value = post.vid || "";
+      document.getElementById("editImgFile").value = "";
+      document.getElementById("editVidFile").value = "";
+      document.getElementById("editBody").value = post.body;
+      document.getElementById("editModal").style.display = "flex";
+    }
+
+    function closeEditModal() {
+      document.getElementById("editModal").style.display = "none";
+    }
+
+    document.getElementById("editForm").addEventListener("submit", function(e) {
+      e.preventDefault();
+      const id = Number(document.getElementById("editId").value);
+      const title = document.getElementById("editTitle").value.trim();
+      const cat = document.getElementById("editCat").value;
+      const img = (editUploadedImg || document.getElementById("editImg").value).trim();
+      const vid = (editUploadedVid || document.getElementById("editVid").value).trim();
+      const body = document.getElementById("editBody").value.trim();
+      if (!title || !body) return;
+
+      posts = posts.map(p => p.id === id ? { ...p, title, cat, img, vid, body } : p);
+      saveData();
+      renderTicker();
+      renderPosts();
+      closeEditModal();
+      showMsg("খবর কারেকশন সেভ হয়েছে");
+    });
+
     function delPost(id) {
       posts = posts.filter(p => p.id !== id);
       saveData();
       renderTicker();
       renderPosts();
+      showMsg("খবর মুছে ফেলা হয়েছে");
     }
 
     function resetAll() {
@@ -301,8 +557,10 @@
       e.preventDefault();
       const title = document.getElementById("titleInput").value.trim();
       const cat = document.getElementById("catInput").value;
-      const img = document.getElementById("imgInput").value.trim();
-      const vid = document.getElementById("vidInput").value.trim();
+      const rawImgInput = document.getElementById("imgInput").value.trim();
+      const rawVidInput = document.getElementById("vidInput").value.trim();
+      const img = newUploadedImg || (rawImgInput === "ফাইল সংযুক্ত করা হয়েছে" ? "" : rawImgInput);
+      const vid = newUploadedVid || (rawVidInput === "ভিডিও ফাইল সংযুক্ত করা হয়েছে" ? "" : rawVidInput);
       const body = document.getElementById("bodyInput").value.trim();
       if (!title || !body) return;
 
@@ -310,6 +568,8 @@
       saveData();
       renderTicker();
       renderPosts();
+      newUploadedImg = "";
+      newUploadedVid = "";
       this.reset();
       showMsg("খবর প্রকাশ হয়েছে");
     });
