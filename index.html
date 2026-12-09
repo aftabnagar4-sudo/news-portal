@@ -124,14 +124,16 @@
     }
     .media-block img, .media-block video {
       width: 100%;
-      max-height: 280px;
+      height: 220px;
       object-fit: cover;
       border-radius: 6px;
       display: block;
+      background: #0c2340;
     }
     .media-actions {
       display: flex;
       flex-wrap: wrap;
+      align-items: center;
       gap: 6px;
       margin-top: 8px;
     }
@@ -232,8 +234,8 @@
           <option value="প্রযুক্তি">প্রযুক্তি</option>
         </select>
 
-        <label for="imgInput">ছবির লিংক (ঐচ্ছিক)</label>
-        <input type="text" id="imgInput" placeholder="ছবির লিংক দিন অথবা নিচ থেকে ছবি ফাইল বাছুন" />
+        <label for="imgInput">ছবির লিংক (ঐচ্ছিক - ফাঁকা রাখলে অটো ব্যানার ছবি আসবে)</label>
+        <input type="text" id="imgInput" placeholder="ছবির লিংক দিন (ঐচ্ছিক)" />
 
         <label for="imgFileInput">অথবা ফোন/গ্যালারি থেকে ছবি বাছুন</label>
         <input type="file" id="imgFileInput" accept="image/*" />
@@ -299,8 +301,17 @@
   <div id="msgBox"></div>
 
   <script>
-    const KEY = "kobla71_portal_v2";
+    const KEY = "kobla71_portal_v4";
     const LIVE_SITE_URL = "https://aftabnagar4-sudo.github.io/news-portal/";
+
+    const catThemes = {
+      "জাতীয়": { bg1: "#0c2340", bg2: "#14532d", tag: "#c8102e" },
+      "রাজনীতি": { bg1: "#1e1b4b", bg2: "#7f1d1d", tag: "#dc2626" },
+      "অর্থনীতি": { bg1: "#0f172a", bg2: "#1e3a8a", tag: "#0284c7" },
+      "খেলাধুলা": { bg1: "#064e3b", bg2: "#0f766e", tag: "#ea580c" },
+      "আন্তর্জাতিক": { bg1: "#0c2340", bg2: "#1d4ed8", tag: "#c8102e" },
+      "প্রযুক্তি": { bg1: "#111827", bg2: "#312e81", tag: "#2563eb" }
+    };
 
     const defaults = [
       {
@@ -326,18 +337,71 @@
     let editUploadedImg = "";
     let editUploadedVid = "";
 
-    function makeAutoImg(cat, title) {
-      const safeCat = (cat || "সংবাদ").replace(/[<>&"]/g, "");
-      const safeTitle = (title || "দৈনিক কবলা-৭১").slice(0, 44).replace(/[<>&"]/g, "");
-      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400">
-        <rect width="800" height="400" fill="#0c2340"/>
-        <rect x="28" y="28" width="744" height="344" rx="14" fill="#1e3a8a"/>
-        <rect x="52" y="52" width="160" height="36" rx="18" fill="#c8102e"/>
-        <text x="132" y="76" fill="#fff" font-size="18" font-family="Arial" text-anchor="middle">${safeCat}</text>
-        <text x="52" y="185" fill="#fff" font-size="28" font-family="Arial" font-weight="bold">${safeTitle}</text>
-        <text x="52" y="332" fill="#cbd5e1" font-size="16" font-family="Arial">দৈনিক কবলা-৭১ • লাইভ নিউজ পোর্টাল</text>
-      </svg>`;
-      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    function createCanvasBanner(cat, title) {
+      const canvas = document.createElement("canvas");
+      canvas.width = 800;
+      canvas.height = 400;
+      const ctx = canvas.getContext("2d");
+      if (!ctx) return "";
+
+      const theme = catThemes[cat] || { bg1: "#0c2340", bg2: "#1e3a8a", tag: "#c8102e" };
+      const grad = ctx.createLinearGradient(0, 0, 800, 400);
+      grad.addColorStop(0, theme.bg1);
+      grad.addColorStop(1, theme.bg2);
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, 800, 400);
+
+      // Decorative border & accent stripe
+      ctx.strokeStyle = "rgba(255,255,255,0.22)";
+      ctx.lineWidth = 4;
+      ctx.strokeRect(20, 20, 760, 360);
+
+      ctx.fillStyle = "#c8102e";
+      ctx.fillRect(0, 0, 800, 10);
+
+      // Category pill
+      ctx.fillStyle = theme.tag;
+      ctx.beginPath();
+      ctx.roundRect(45, 45, 170, 38, 19);
+      ctx.fill();
+
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 18px Arial, sans-serif";
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(cat || "সংবাদ", 130, 64);
+
+      // Title lines
+      ctx.textAlign = "left";
+      ctx.textBaseline = "top";
+      ctx.fillStyle = "#ffffff";
+      ctx.font = "bold 28px Arial, sans-serif";
+      const words = (title || "দৈনিক কবলা-৭১ লাইভ সংবাদ").split(/\s+/);
+      let line = "";
+      let y = 115;
+      let linesCount = 0;
+      for (const w of words) {
+        const test = line ? line + " " + w : w;
+        if (ctx.measureText(test).width > 700 && line) {
+          ctx.fillText(line, 45, y);
+          line = w;
+          y += 38;
+          linesCount++;
+          if (linesCount >= 4) break;
+        } else {
+          line = test;
+        }
+      }
+      if (line && linesCount < 4) {
+        ctx.fillText(line, 45, y);
+      }
+
+      // Footer
+      ctx.fillStyle = "rgba(255,255,255,0.85)";
+      ctx.font = "bold 16px Arial, sans-serif";
+      ctx.fillText("দৈনিক কবলা-৭১ • অটো নিউজ ব্যানার", 45, 335);
+
+      return canvas.toDataURL("image/png");
     }
 
     function showMsg(text) {
@@ -447,9 +511,9 @@
     function renderPosts() {
       const container = document.getElementById("newsList");
       container.innerHTML = posts.map(p => {
-        const autoSrc = makeAutoImg(p.cat, p.title);
+        const autoBanner = createCanvasBanner(p.cat, p.title);
         const hasCustomImg = Boolean((p.img || "").trim());
-        const imgSrc = hasCustomImg ? p.img.trim() : autoSrc;
+        const imgSrc = hasCustomImg ? p.img.trim() : autoBanner;
         const hasVid = Boolean((p.vid || "").trim());
 
         const vidBlock = hasVid ? `
@@ -463,9 +527,9 @@
 
         const imgBlock = `
           <div class="media-block">
-            <img src="${imgSrc}" alt="${p.title}" onerror="this.onerror=null;this.src='${autoSrc}';" />
+            <img src="${imgSrc}" alt="${p.title}" onerror="this.onerror=null;this.src='${autoBanner}';" />
             <div class="media-actions">
-              ${hasCustomImg ? `<button class="btn btn-warn" onclick="removeMedia(${p.id}, 'img')">ছবি মুছুন</button>` : `<small style="color:#64748b;">স্বয়ংক্রিয় ব্যানার ছবি চলছে</small>`}
+              ${hasCustomImg ? `<button class="btn btn-warn" onclick="removeMedia(${p.id}, 'img')">ছবি মুছুন</button>` : `<small style="color:#475569;">অটো ব্যানার ছবি সক্রিয়</small>`}
             </div>
           </div>
         `;
