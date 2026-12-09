@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>দৈনিক কবলা-৭১ | অনলাইন সংবাদপত্র</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: 'Noto Sans Bengali', Arial, sans-serif; background: #f4f6f8; color: #1a1a1a; line-height: 1.6; }
+    header { background: #990000; color: #fff; padding: 16px 20px; text-align: center; }
+    header h1 { font-size: 28px; letter-spacing: 0.5px; }
+    header p { font-size: 13px; opacity: 0.9; margin-top: 4px; }
+    .ticker { background: #111; color: #ffdd00; padding: 8px 14px; font-size: 14px; overflow: hidden; white-space: nowrap; }
+    .ticker span { display: inline-block; padding-left: 100%; animation: marquee 22s linear infinite; }
+    @keyframes marquee { 0% { transform: translate(0, 0); } 100% { transform: translate(-100%, 0); } }
+    nav { background: #fff; border-bottom: 1px solid #ddd; padding: 10px 16px; display: flex; gap: 8px; flex-wrap: wrap; justify-content: center; }
+    nav button { border: 1px solid #ccc; background: #fff; padding: 6px 14px; border-radius: 20px; cursor: pointer; font-size: 14px; }
+    nav button.active, nav button:hover { background: #990000; color: #fff; border-color: #990000; }
+    .container { max-width: 1100px; margin: 20px auto; padding: 0 14px; display: grid; grid-template-columns: 2fr 1fr; gap: 20px; }
+    @media (max-width: 768px) { .container { grid-template-columns: 1fr; } }
+    .card { background: #fff; border-radius: 8px; padding: 16px; box-shadow: 0 2px 6px rgba(0,0,0,0.06); margin-bottom: 14px; }
+    .news-item { border-bottom: 1px solid #eee; padding: 12px 0; }
+    .news-item:last-child { border-bottom: none; }
+    .news-item a { text-decoration: none; color: #111; font-weight: 600; font-size: 16px; }
+    .news-item a:hover { color: #990000; }
+    .meta { font-size: 12px; color: #666; margin-top: 4px; }
+    .badge { background: #ffe5e5; color: #990000; padding: 2px 8px; border-radius: 4px; font-size: 11px; margin-right: 6px; }
+    .widget-title { font-size: 16px; font-weight: 700; color: #990000; margin-bottom: 10px; border-bottom: 2px solid #990000; padding-bottom: 4px; }
+    .stock-row { display: flex; justify-content: space-between; font-size: 14px; padding: 4px 0; border-bottom: 1px dashed #eee; }
+    input, select, button.submit-btn { width: 100%; padding: 9px 10px; margin-top: 8px; border-radius: 6px; border: 1px solid #ccc; font-size: 14px; }
+    button.submit-btn { background: #990000; color: #fff; border: none; font-weight: 600; cursor: pointer; }
+    button.submit-btn:hover { background: #7a0000; }
+    .check-row { display: flex; align-items: center; gap: 8px; margin-top: 8px; font-size: 14px; }
+    .check-row input { width: auto; margin-top: 0; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>দৈনিক কবলা-৭১</h1>
+    <p>স্বয়ংক্রিয় ও লাইভ অনলাইন সংবাদ পোর্টাল</p>
+  </header>
+
+  <div class="ticker">
+    <span id="breakingText">সর্বশেষ সংবাদ লোড হচ্ছে...</span>
+  </div>
+
+  <nav id="categoryNav">
+    <button class="active" onclick="loadNews('সব', this)">সব</button>
+    <button onclick="loadNews('জাতীয়', this)">জাতীয়</button>
+    <button onclick="loadNews('আন্তর্জাতিক', this)">আন্তর্জাতিক</button>
+    <button onclick="loadNews('বিশ্ব', this)">বিশ্ব</button>
+  </nav>
+
+  <div class="container">
+    <main>
+      <div class="card">
+        <div class="widget-title">সদ্য প্রকাশিত সংবাদ</div>
+        <div id="newsList">সংবাদ লোড হচ্ছে...</div>
+      </div>
+    </main>
+
+    <aside>
+      <div class="card">
+        <div class="widget-title">পাঞ্জিকা ও সময়</div>
+        <p id="panjikaBox" style="font-size:14px;">লোড হচ্ছে...</p>
+      </div>
+
+      <div class="card">
+        <div class="widget-title">শেয়ার বাজার ও মুদ্রা</div>
+        <div id="stockBox">লোড হচ্ছে...</div>
+      </div>
+
+      <div class="card">
+        <div class="widget-title">আজকের রাশিফল</div>
+        <p id="horoscopeBox" style="font-size:14px;">লোড হচ্ছে...</p>
+      </div>
+
+      <div class="card">
+        <div class="widget-title">অ্যাডমিন: নতুন সংবাদ যুক্ত করুন</div>
+        <form id="adminForm">
+          <input type="text" id="titleInput" placeholder="সংবাদের শিরোনাম লিখুন" required />
+          <input type="url" id="linkInput" placeholder="লিংক (ঐচ্ছিক, যেমন https://...)" />
+          <select id="categoryInput">
+            <option value="জাতীয়">জাতীয়</option>
+            <option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
+            <option value="বিশ্ব">বিশ্ব</option>
+          </select>
+          <label class="check-row">
+            <input type="checkbox" id="breakingInput" />
+            ব্রেকিং নিউজে দেখান
+          </label>
+          <button type="submit" class="submit-btn">প্রকাশ করুন</button>
+        </form>
+        <p id="adminMsg" style="font-size:13px; margin-top:8px; color:green;"></p>
+      </div>
+    </aside>
+  </div>
+
+  <script>
+    let currentCategory = 'সব';
+
+    async function loadNews(category = currentCategory, btnEl = null) {
+      currentCategory = category;
+      if (btnEl) {
+        document.querySelectorAll('#categoryNav button').forEach(b => b.classList.remove('active'));
+        btnEl.classList.add('active');
+      }
+      const res = await fetch(`/api/news?category=${encodeURIComponent(category)}`);
+      const items = await res.json();
+      const listEl = document.getElementById('newsList');
+
+      if (!items.length) {
+        listEl.innerHTML = '<p>এই ক্যাটাগরিতে কোনো সংবাদ পাওয়া যায়নি।</p>';
+        return;
+      }
+
+      const breakingItems = items.filter(i => i.isBreaking).map(i => i.title);
+      const tickerSource = breakingItems.length ? breakingItems : items.slice(0, 6).map(i => i.title);
+      document.getElementById('breakingText').textContent = '★ ' + tickerSource.join('   •••   ');
+
+      listEl.innerHTML = items.map(item => `
+        <div class="news-item">
+          <a href="${item.link || '#'}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
+          <div class="meta">
+            <span class="badge">${escapeHtml(item.category || 'সংবাদ')}</span>
+            <span>${escapeHtml(item.source || 'দৈনিক কবলা-৭১')}</span>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    async function loadWidgets() {
+      const res = await fetch('/api/widgets');
+      const data = await res.json();
+      document.getElementById('panjikaBox').textContent = data.panjika;
+      document.getElementById('horoscopeBox').textContent = data.horoscope;
+      document.getElementById('stockBox').innerHTML = (data.stock || []).map(s => `
+        <div class="stock-row">
+          <strong>${escapeHtml(s.name)}</strong>
+          <span>${escapeHtml(s.value)} (${escapeHtml(s.change)})</span>
+        </div>
+      `).join('');
+    }
+
+    function escapeHtml(str) {
+      return String(str).replace(/[&<>"']/g, m => ({ '&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;' }[m]));
+    }
+
+    document.getElementById('adminForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const payload = {
+        title: document.getElementById('titleInput').value,
+        link: document.getElementById('linkInput').value,
+        category: document.getElementById('categoryInput').value,
+        isBreaking: document.getElementById('breakingInput').checked
+      };
+      const res = await fetch('/api/news', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      const out = await res.json();
+      if (out.success) {
+        document.getElementById('adminMsg').textContent = 'সংবাদ সফলভাবে যুক্ত হয়েছে!';
+        document.getElementById('adminForm').reset();
+        loadNews(currentCategory);
+      } else {
+        document.getElementById('adminMsg').textContent = out.error || 'সমস্যা হয়েছে';
+      }
+    });
+
+    loadNews();
+    loadWidgets();
+  </script>
+</body>
+</html>
+
