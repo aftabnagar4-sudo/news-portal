@@ -82,5 +82,15 @@ function render(){var box=document.getElementById('myList');var grid=document.ge
 try{var n=new Date();var s=n.toLocaleDateString('bn-BD',{day:'numeric',month:'long',year:'numeric'});var td=document.getElementById('todayDate');if(td)td.innerText=n.toLocaleDateString('bn-BD',{weekday:'long',day:'numeric',month:'long',year:'numeric'});var e=document.querySelectorAll('.todayFull');for(var i=0;i<e.length;i++)e[i].innerText=s;}catch(err){}
 render();draw();loadOnlineNews();
 </script>
+<script>
+try{
+var jatiyo=document.getElementById('jatiyoBox');
+if(jatiyo) jatiyo.innerHTML='<p onclick="openNews(\'ঢাকায় নতুন ফ্লাইওভার উদ্বোধন\',\'জাতীয়\',\'https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=600\',\'ঢাকায় নতুন ফ্লাইওভার চালু হয়েছে। যানজট ৪০% কমবে।\')" style="cursor:pointer;border-bottom:1px solid #eee;padding:10px 0">🔴 ঢাকায় নতুন ফ্লাইওভার উদ্বোধন</p><p onclick="openNews(\'পদ্মা সেতুতে রেকর্ড যান চলাচল\',\'জাতীয়\',\'\',\'পদ্মা সেতুতে গতকাল রেকর্ড সংখ্যক গাড়ি চলাচল করেছে।\')" style="cursor:pointer;border-bottom:1px solid #eee;padding:10px 0">🔴 পদ্মা সেতুতে রেকর্ড যান চলাচল</p><p onclick="openNews(\'মেট্রোরেলের নতুন স্টেশন\',\'জাতীয়\',\'\',\'মেট্রোরেলের নতুন ২টি স্টেশন চালু হচ্ছে।\')" style="cursor:pointer;padding:10px 0">🔴 মেট্রোরেলের নতুন স্টেশন চালু</p>';
+var khelaBox=document.querySelector('#page-khela .box');
+if(khelaBox) khelaBox.innerHTML='<h2>🏏 খেলাধুলা</h2><p onclick="openNews(\'বাংলাদেশের জয়\',\'খেলাধুলা\',\'https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=600\',\'শেষ ওভারে রুদ্ধশ্বাস জয় পেল বাংলাদেশ।\')" style="cursor:pointer;border-bottom:1px solid #eee;padding:10px 0">🏏 বাংলাদেশের জয় - শেষ ওভারে জয়</p><p onclick="openNews(\'আর্জেন্টিনার জয়\',\'খেলাধুলা\',\'https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=600\',\'মেসির জোড়া গোলে জিতল আর্জেন্টিনা।\')" style="cursor:pointer;border-bottom:1px solid #eee;padding:10px 0">⚽ আর্জেন্টিনার জয় - মেসির জোড়া গোল</p><p onclick="openNews(\'সাকিবের সেঞ্চুরি\',\'খেলাধুলা\',\'\',\'সাকিব আল হাসান সেঞ্চুরি করে দলকে জেতালেন।\')" style="cursor:pointer;padding:10px 0">🏏 সাকিবের সেঞ্চুরি</p><br><button onclick="showPage(\'home\')">🏠 হোম</button>';
+var antBox=document.querySelector('#page-antorjatik .box');
+if(antBox) antBox.innerHTML='<h2>🌍 আন্তর্জাতিক</h2><p onclick="openNews(\'জলবায়ু চুক্তি\',\'আন্তর্জাতিক\',\'https://images.unsplash.com/photo-1569163139394-de4e4f43e4e3?w=600\',\'১৯০ দেশ জলবায়ু চুক্তিতে একমত হয়েছে।\')" style="cursor:pointer;border-bottom:1px solid #eee;padding:10px 0">🌍 জলবায়ু চুক্তি - ১৯০ দেশ একমত</p><p onclick="openNews(\'চাঁদে অভিযান সফল\',\'আন্তর্জাতিক\',\'https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=600\',\'চাঁদে অভিযান সফলভাবে সম্পন্ন হয়েছে।\')" style="cursor:pointer;border-bottom:1px solid #eee;padding:10px 0">🚀 চাঁদে অভিযান সফল</p><p onclick="openNews(\'বিশ্বকাপ ফাইনাল\',\'আন্তর্জাতিক\',\'\',\'বিশ্বকাপ ফাইনালে রুদ্ধশ্বাস ম্যাচ।\')" style="cursor:pointer;padding:10px 0">⚽ বিশ্বকাপ ফাইনাল</p><br><button onclick="showPage(\'home\')">🏠 হোম</button>';
+}catch(e){}
+</script>
 </body>
 </html>
