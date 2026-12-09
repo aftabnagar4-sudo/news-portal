@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>দৈনিক কবলা-৭১</title>
+  <title>দৈনিক কবলা-৭১ | লাইভ নিউজ পোর্টাল</title>
   <style>
     * { box-sizing: border-box; margin: 0; padding: 0; }
-    body { font-family: Arial, sans-serif; background: #f1f5f9; color: #0f172a; line-height: 1.5; }
+    body { font-family: Arial, sans-serif; background: #f1f5f9; color: #0f172a; line-height: 1.55; }
     .topbar { background: #0c2340; color: #fff; padding: 12px; border-bottom: 4px solid #c8102e; }
     .brand { display: flex; align-items: center; gap: 10px; margin-bottom: 8px; }
     .brand h1 { font-size: 20px; }
@@ -26,8 +26,8 @@
     .ticker { display: flex; align-items: center; background: #fff; border: 1px solid #cbd5e1; border-radius: 6px; overflow: hidden; margin-bottom: 12px; }
     .ticker-tag { background: #c8102e; color: #fff; font-weight: bold; font-size: 13px; padding: 9px 12px; white-space: nowrap; }
     .ticker-box { flex: 1; overflow: hidden; padding: 8px 0; }
-    .ticker-txt { display: inline-block; white-space: nowrap; padding-left: 100%; animation: slideText 20s linear infinite; font-weight: bold; }
-    .ticker-txt span { margin-right: 30px; }
+    .ticker-txt { display: inline-block; white-space: nowrap; padding-left: 100%; animation: slideText 22s linear infinite; font-weight: bold; }
+    .ticker-txt span { margin-right: 32px; }
     @keyframes slideText { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
     .card { background: #fff; border: 1px solid #cbd5e1; border-radius: 8px; padding: 12px; margin-bottom: 12px; }
@@ -35,7 +35,7 @@
     .stat { background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 6px; padding: 8px; text-align: center; }
     .stat strong { display: block; font-size: 18px; color: #0c2340; }
 
-    .auto-banner { background: #0c2340; color: #fff; border-left: 5px solid #c8102e; border-radius: 6px; padding: 12px; margin: 8px 0; }
+    .auto-banner { background: linear-gradient(135deg, #0c2340, #1e3a8a); color: #fff; border-left: 5px solid #c8102e; border-radius: 6px; padding: 12px; margin: 8px 0; }
     .auto-banner .tag { display: inline-block; background: #c8102e; font-size: 11px; padding: 2px 7px; border-radius: 4px; margin-bottom: 5px; }
     .media { width: 100%; max-height: 220px; object-fit: cover; border-radius: 6px; margin: 8px 0; display: block; }
 
@@ -137,10 +137,10 @@
   <div id="toast"></div>
 
   <script>
-    const KEY = "kobla71_v21";
+    const KEY = "kobla71_v25";
     const demo = [
-      { id: 1, cat: "জাতীয়", title: "দেশব্যাপী স্বাস্থ্যসেবা ও যন্ত্রপাতি সরবরাহ জোরদার", img: "", vid: "", body: "উপজেলা ও জেলা পর্যায়ের হাসপাতালগুলোতে আধুনিক চিকিৎসা সেবা ও সরবরাহ জোরদার করা হচ্ছে।" },
-      { id: 2, cat: "আন্তর্জাতিক", title: "সীমান্ত ও আঞ্চলিক পরিস্থিতি নিয়ে সর্বশেষ আপডেট", img: "", vid: "", body: "আঞ্চলিক নিরাপত্তা ও সীমান্ত পরিস্থিতি নিয়ে সংশ্লিষ্ট দপ্তরগুলোর তথ্য পর্যালোচনা চলছে।" },
+      { id: 1, cat: "জাতীয়", title: "দেশব্যাপী স্বাস্থ্যসেবা ও আধুনিক যন্ত্রপাতি সরবরাহ জোরদার", img: "", vid: "", body: "উপজেলা ও জেলা পর্যায়ের হাসপাতালগুলোতে চিকিৎসা সরঞ্জাম ও অক্সিজেন ব্যবস্থা জোরদার করা হচ্ছে।" },
+      { id: 2, cat: "আন্তর্জাতিক", title: "সীমান্ত ও আঞ্চলিক পরিস্থিতি নিয়ে সর্বশেষ আপডেট", img: "", vid: "", body: "আঞ্চলিক নিরাপত্তা ও সীমান্ত পরিস্থিতি নিয়ে সংশ্লিষ্ট দপ্তরগুলোর সর্বশেষ তথ্য পর্যালোচনা চলছে।" },
       { id: 3, cat: "খেলাধুলা", title: "আন্তর্জাতিক সিরিজ ও ঘরোয়া আসরে নতুন প্রস্তুতি শুরু", img: "", vid: "", body: "আগামী টুর্নামেন্ট সামনে রেখে খেলোয়াড়দের অনুশীলন ও প্রস্তুতি চলছে।" },
       { id: 4, cat: "সম্পাদকীয়", title: "সম্পাদকীয়: স্বচ্ছতা, দায়বদ্ধতা ও জনসেবার মানোন্নয়ন", img: "", vid: "", body: "সঠিক তথ্য ও জবাবদিহিতা নিশ্চিত করলে জনসেবার মান আরও উন্নত হয়।" }
     ];
@@ -316,4 +316,27 @@
     });
 
     document.getElementById("newsForm").addEventListener("submit", function(e) {
-      e
+      e.preventDefault();
+      const title = document.getElementById("nTitle").value.trim();
+      const cat = document.getElementById("nCat").value;
+      const rawImg = document.getElementById("nImg").value.trim();
+      const rawVid = document.getElementById("nVid").value.trim();
+      const img = upImg || (rawImg === "ফাইল যুক্ত হয়েছে" ? "" : rawImg);
+      const vid = upVid || (rawVid === "ভিডিও যুক্ত হয়েছে" ? "" : rawVid);
+      const body = document.getElementById("nBody").value.trim();
+      if (!title || !body) return;
+      items.unshift({ id: Date.now(), cat, title, img, vid, body });
+      persist();
+      renderTicker();
+      renderAll();
+      upImg = "";
+      upVid = "";
+      this.reset();
+      toast("খবর প্রকাশ হয়েছে");
+    });
+
+    renderTicker();
+    renderAll();
+  </script>
+</body>
+</html>
