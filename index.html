@@ -5,787 +5,317 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>দৈনিক কবলা-৭১ | লাইভ নিউজ পোর্টাল</title>
   <style>
-    :root {
-      --navy: #0c2340;
-      --navy-dark: #071629;
-      --crimson: #c8102e;
-      --crimson-dark: #9e0b23;
-      --bg: #f4f6f9;
-      --card: #ffffff;
-      --text: #1a202c;
-      --muted: #5a6577;
-      --border: #e2e8f0;
-      --live-green: #16a34a;
-    }
-
-    * {
-      box-sizing: border-box;
-      margin: 0;
-      padding: 0;
-    }
-
+    * { box-sizing: border-box; margin: 0; padding: 0; }
     body {
       font-family: "Hind Siliguri", "Noto Sans Bengali", Arial, sans-serif;
-      background-color: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
-
-    /* Top Bar */
-    .top-bar {
-      background: var(--navy-dark);
-      color: #e2e8f0;
-      font-size: 13px;
-      padding: 7px 16px;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .live-status {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      color: #4ade80;
-      font-weight: 600;
-    }
-
-    .live-dot {
-      width: 8px;
-      height: 8px;
-      background: #22c55e;
-      border-radius: 50%;
-      animation: pulse 1.5s infinite;
-    }
-
-    @keyframes pulse {
-      0% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(1.25); }
-      100% { opacity: 1; transform: scale(1); }
-    }
-
-    /* Header */
-    header {
-      background: var(--card);
-      border-bottom: 3px solid var(--crimson);
-      padding: 18px 16px;
-    }
-
-    .header-inner {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      justify-content: space-between;
-      align-items: center;
-      gap: 16px;
-    }
-
-    .brand-box {
-      display: flex;
-      align-items: center;
-      gap: 14px;
-    }
-
-    .brand-badge {
-      width: 56px;
-      height: 64px;
-      border: 2px solid var(--navy);
-      border-radius: 8px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      background: #fff;
-      position: relative;
-      font-weight: 700;
-    }
-
-    .brand-badge span.num {
-      background: var(--crimson);
-      color: #fff;
-      font-size: 12px;
-      padding: 1px 7px;
-      border-radius: 999px;
-      margin-top: 4px;
-    }
-
-    .brand-title h1 {
-      font-size: 28px;
-      color: var(--navy);
-      line-height: 1.15;
-    }
-
-    .brand-title h1 .highlight {
-      color: var(--crimson);
-    }
-
-    .brand-title p {
-      font-size: 13px;
-      color: var(--muted);
-    }
-
-    .update-box {
-      text-align: right;
-    }
-
-    .btn-update {
-      background: var(--crimson);
-      color: #fff;
-      border: none;
-      padding: 10px 18px;
-      border-radius: 6px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-      transition: background 0.2s;
-    }
-
-    .btn-update:hover {
-      background: var(--crimson-dark);
-    }
-
-    .last-updated {
-      font-size: 12px;
-      color: var(--muted);
-      margin-top: 6px;
-    }
-
-    /* Navigation Categories */
-    nav {
-      background: var(--navy);
-      padding: 10px 16px;
-    }
-
-    .nav-list {
-      max-width: 1120px;
-      margin: 0 auto;
-      display: flex;
-      flex-wrap: wrap;
-      gap: 8px;
-      list-style: none;
-    }
-
-    .nav-btn {
-      background: transparent;
-      color: #f8fafc;
-      border: none;
-      padding: 7px 14px;
-      border-radius: 5px;
-      font-size: 14px;
-      font-weight: 600;
-      cursor: pointer;
-    }
-
-    .nav-btn.active,
-    .nav-btn:hover {
-      background: var(--crimson);
-      color: #fff;
-    }
-
-    /* Container */
-    .container {
-      max-width: 1120px;
-      margin: 18px auto;
-      padding: 0 16px;
-    }
-
-    /* Live News Heading Rotator Bar */
-    .live-ticker-wrap {
-      background: #fff;
-      border: 1px solid var(--border);
-      border-left: 5px solid var(--crimson);
-      border-radius: 8px;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      margin-bottom: 18px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.04);
-    }
-
-    .ticker-label {
-      background: var(--crimson);
-      color: #fff;
-      font-weight: 700;
-      font-size: 14px;
-      padding: 12px 16px;
-      white-space: nowrap;
-      display: flex;
-      align-items: center;
-      gap: 8px;
-    }
-
-    .ticker-stage {
-      flex: 1;
-      padding: 10px 16px;
-      min-height: 46px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 10px;
-      cursor: pointer;
-    }
-
-    .ticker-headline {
-      font-size: 15px;
-      font-weight: 700;
-      color: var(--navy);
-      animation: fadeSlide 0.45s ease;
-    }
-
-    .ticker-tag {
-      font-size: 11px;
-      background: #eef2f6;
-      color: var(--navy);
-      padding: 2px 8px;
-      border-radius: 4px;
-      margin-right: 8px;
-      font-weight: 600;
-    }
-
-    @keyframes fadeSlide {
-      from {
-        opacity: 0;
-        transform: translateY(8px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-
-    .ticker-controls {
-      display: flex;
-      align-items: center;
-      gap: 4px;
-      padding-right: 10px;
-    }
-
-    .ticker-btn {
       background: #f1f5f9;
-      border: 1px solid #cbd5e1;
-      color: var(--navy);
-      width: 28px;
-      height: 28px;
-      border-radius: 4px;
+      color: #0f172a;
+      line-height: 1.5;
+    }
+    .topbar {
+      background: #0c2340;
+      color: #fff;
+      padding: 12px 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 3px solid #c8102e;
+    }
+    .topbar h1 { font-size: 20px; }
+    .btn {
+      border: none;
+      border-radius: 6px;
+      padding: 8px 12px;
       font-size: 13px;
-      font-weight: 700;
+      font-weight: bold;
       cursor: pointer;
+      color: #fff;
+      background: #c8102e;
     }
+    .btn-blue { background: #1d4ed8; }
+    .btn-gray { background: #475569; }
+    .wrap { max-width: 960px; margin: 14px auto; padding: 0 12px; }
 
-    .ticker-btn:hover {
-      background: #e2e8f0;
+    /* Horizontal Ticker */
+    .ticker-box {
+      display: flex;
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      overflow: hidden;
+      margin-bottom: 14px;
     }
-
-    .ticker-counter {
-      font-size: 12px;
-      color: var(--muted);
-      min-width: 36px;
-      text-align: center;
-      font-weight: 600;
+    .ticker-tag {
+      background: #c8102e;
+      color: #fff;
+      font-weight: bold;
+      padding: 10px 12px;
+      white-space: nowrap;
+      font-size: 13px;
     }
-
-    /* Main Grid */
-    .main-grid {
-      display: grid;
-      grid-template-columns: 1.7fr 1fr;
-      gap: 20px;
+    .ticker-area {
+      overflow: hidden;
+      flex: 1;
+      display: flex;
+      align-items: center;
     }
-
-    @media (max-width: 820px) {
-      .main-grid {
-        grid-template-columns: 1fr;
-      }
+    .ticker-move {
+      display: inline-flex;
+      white-space: nowrap;
+      gap: 30px;
+      padding-left: 12px;
+      animation: moveLeft 20s linear infinite;
+    }
+    @keyframes moveLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
     }
 
     .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 20px;
-      margin-bottom: 18px;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.03);
+      background: #fff;
+      border: 1px solid #cbd5e1;
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 14px;
     }
-
-    .lead-card h2 {
-      font-size: 24px;
-      color: var(--navy);
-      margin-bottom: 8px;
-    }
-
-    .contact-line {
-      font-size: 14px;
-      color: var(--muted);
-      margin-bottom: 12px;
-      font-weight: 600;
-    }
-
-    .news-item {
-      border-top: 1px solid var(--border);
-      padding: 14px 0;
-    }
-
-    .news-item:first-of-type {
-      border-top: none;
-    }
-
-    .news-meta {
-      display: flex;
-      justify-content: space-between;
-      font-size: 12px;
-      color: var(--muted);
-      margin-bottom: 4px;
-    }
-
-    .news-cat {
-      color: var(--crimson);
-      font-weight: 700;
-    }
-
-    .news-item h3 {
-      font-size: 18px;
-      color: var(--navy);
-      margin-bottom: 6px;
-    }
-
-    .news-item img {
-      max-width: 100%;
-      border-radius: 6px;
-      margin-top: 8px;
-      max-height: 240px;
-      object-fit: cover;
-    }
-
-    .item-actions {
-      margin-top: 10px;
-      display: flex;
-      gap: 8px;
-    }
-
-    .btn-sm {
-      padding: 5px 10px;
-      font-size: 12px;
-      border-radius: 4px;
-      border: 1px solid var(--border);
-      background: #f8fafc;
-      cursor: pointer;
-      font-weight: 600;
-    }
-
-    .btn-sm.delete {
-      color: #b91c1c;
-      border-color: #fecaca;
-      background: #fef2f2;
-    }
-
-    /* Form */
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 700;
-      margin-bottom: 4px;
-      color: var(--navy);
-    }
-
-    .form-group input,
-    .form-group select,
-    .form-group textarea {
+    input, select, textarea {
       width: 100%;
-      padding: 9px 11px;
+      padding: 9px;
       border: 1px solid #cbd5e1;
       border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 14px;
       font-family: inherit;
-      font-size: 14px;
     }
-
-    .btn-submit {
+    .news-item img, .news-item video {
       width: 100%;
-      background: var(--navy);
-      color: #fff;
-      border: none;
-      padding: 10px;
+      max-height: 260px;
+      object-fit: cover;
       border-radius: 6px;
-      font-size: 14px;
-      font-weight: 700;
-      cursor: pointer;
+      margin: 8px 0;
+      display: block;
     }
-
-    .btn-submit:hover {
-      background: var(--navy-dark);
-    }
-
-    footer {
-      text-align: center;
-      padding: 20px;
-      color: var(--muted);
+    .actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    #msgBox {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: #0f172a;
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 6px;
       font-size: 13px;
+      display: none;
+      z-index: 99;
     }
   </style>
 </head>
 <body>
-  <div class="top-bar">
-    <div>আজ • ঢাকা, বুধবার, ৯ ডিসেম্বর, ২০২৬</div>
-    <div class="live-status">
-      <span class="live-dot"></span>
-      <span>LIVE • অটো আপডেট চালু</span>
+  <div class="topbar">
+    <div>
+      <h1>দৈনিক কবলা-৭১</h1>
+      <small>সত্যের সাথে, সাহসের সাথে • যোগাযোগ: 01873832238</small>
+    </div>
+    <div class="actions">
+      <button class="btn btn-blue" onclick="copySiteUrl()">সাইট লিংক কপি</button>
+      <button class="btn btn-gray" onclick="resetAll()">রিসেট</button>
     </div>
   </div>
 
-  <header>
-    <div class="header-inner">
-      <div class="brand-box">
-        <div class="brand-badge">
-          <span style="font-size:10px;color:#5a6577;">দৈনিক</span>
-          <span class="num">৭১</span>
-        </div>
-        <div class="brand-title">
-          <h1>দৈনিক <span class="highlight">কবলা-৭১</span></h1>
-          <p>সত্যের সাথে, সাহসের সাথে • Since 1971</p>
-        </div>
-      </div>
-
-      <div class="update-box">
-        <button class="btn-update" id="manualUpdateBtn">↻ এখনই আপডেট করুন</button>
-        <div class="last-updated" id="lastUpdatedText">শেষ আপডেট: ০২:০৩:০৬ PM</div>
-      </div>
-    </div>
-  </header>
-
-  <nav>
-    <ul class="nav-list" id="categoryNav">
-      <li><button class="nav-btn active" data-cat="সব">সব</button></li>
-      <li><button class="nav-btn" data-cat="জাতীয়">জাতীয়</button></li>
-      <li><button class="nav-btn" data-cat="রাজনীতি">রাজনীতি</button></li>
-      <li><button class="nav-btn" data-cat="অর্থনীতি">অর্থনীতি</button></li>
-      <li><button class="nav-btn" data-cat="খেলাধুলা">খেলাধুলা</button></li>
-      <li><button class="nav-btn" data-cat="বিনোদন">বিনোদন</button></li>
-      <li><button class="nav-btn" data-cat="প্রযুক্তি">প্রযুক্তি</button></li>
-      <li><button class="nav-btn" data-cat="আন্তর্জাতিক">আন্তর্জাতিক</button></li>
-      <li><button class="nav-btn" data-cat="মতামত">মতামত</button></li>
-      <li><button class="nav-btn" data-cat="চাকরি">চাকরি</button></li>
-    </ul>
-  </nav>
-
-  <div class="container">
-    <!-- একটার পর একটা ঘুরে আসা লাইভ নিউজ হেডিং বার -->
-    <div class="live-ticker-wrap" id="liveTickerWrap" title="মাউস বা আঙুল ধরে রাখলে শিরোনাম থামবে">
-      <div class="ticker-label">
-        <span>লাইভ হেডিং</span>
-      </div>
-      <div class="ticker-stage" id="tickerStage">
-        <div class="ticker-headline" id="tickerHeadline"></div>
-      </div>
-      <div class="ticker-controls">
-        <button class="ticker-btn" id="prevHeadlineBtn" aria-label="আগের শিরোনাম">‹</button>
-        <span class="ticker-counter" id="tickerCounter">1/1</span>
-        <button class="ticker-btn" id="nextHeadlineBtn" aria-label="পরের শিরোনাম">›</button>
+  <div class="wrap">
+    <div class="ticker-box">
+      <div class="ticker-tag">ব্রেকিং নিউজ</div>
+      <div class="ticker-area">
+        <div id="tickerMove" class="ticker-move"></div>
       </div>
     </div>
 
-    <div class="main-grid">
-      <div>
-        <div class="card lead-card">
-          <h2>আন্তর্জাতিক ও সীমান্ত পরিস্থিতি নিয়ে সর্বশেষ লাইভ আপডেট</h2>
-          <div class="contact-line">যোগাযোগ / বিজ্ঞাপন: 01873832238</div>
-          <p>
-            দৈনিক কবলা-৭১-এর লাইভ সংবাদ ফিডে স্বাগতম। নিচের ফর্ম থেকে যেকোনো বিভাগের খবর,
-            ব্রেকিং আপডেট ও গ্যালারির ছবি যুক্ত করে প্রকাশ, সম্পাদনা এবং মুছে ফেলতে পারবেন।
-          </p>
-        </div>
-
-        <div class="card">
-          <h3 style="margin-bottom:10px;color:var(--navy);">সর্বশেষ সংবাদ ফিড</h3>
-          <div id="newsFeed"></div>
-        </div>
-      </div>
-
-      <aside>
-        <div class="card">
-          <h3 style="margin-bottom:12px;color:var(--navy);">নতুন লাইভ খবর / হেডিং প্রকাশ করুন</h3>
-          <form id="publishForm">
-            <div class="form-group">
-              <label for="newsTitle">সংবাদের শিরোনাম</label>
-              <input type="text" id="newsTitle" placeholder="যেমন: ঢাকার আবহাওয়া ও যানবাহন আপডেট..." required />
-            </div>
-
-            <div class="form-group">
-              <label for="newsCategory">বিভাগ</label>
-              <select id="newsCategory">
-                <option value="জাতীয়">জাতীয়</option>
-                <option value="রাজনীতি">রাজনীতি</option>
-                <option value="অর্থনীতি">অর্থনীতি</option>
-                <option value="খেলাধুলা">খেলাধুলা</option>
-                <option value="বিনোদন">বিনোদন</option>
-                <option value="প্রযুক্তি">প্রযুক্তি</option>
-                <option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
-                <option value="মতামত">মতামত</option>
-                <option value="চাকরি">চাকরি</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="newsBody">বিস্তারিত বিবরণ</label>
-              <textarea id="newsBody" rows="3" placeholder="সংবাদের বিস্তারিত লিখুন..." required></textarea>
-            </div>
-
-            <div class="form-group">
-              <label for="newsImage">গ্যালারি থেকে ছবি (ঐচ্ছিক)</label>
-              <input type="file" id="newsImage" accept="image/*" />
-            </div>
-
-            <button type="submit" class="btn-submit">প্রকাশ করুন</button>
-          </form>
-        </div>
-      </aside>
+    <div class="card">
+      <h3 style="margin-bottom:10px;">নতুন লাইভ খবর যোগ করুন</h3>
+      <form id="newsForm">
+        <input type="text" id="titleInput" placeholder="খবরের শিরোনাম লিখুন" required />
+        <select id="catInput">
+          <option value="জাতীয়">জাতীয়</option>
+          <option value="রাজনীতি">রাজনীতি</option>
+          <option value="অর্থনীতি">অর্থনীতি</option>
+          <option value="খেলাধুলা">খেলাধুলা</option>
+          <option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
+          <option value="প্রযুক্তি">প্রযুক্তি</option>
+        </select>
+        <input type="text" id="imgInput" placeholder="ছবির লিংক (ঐচ্ছিক - ফাঁকা রাখলে অটো ছবি আসবে)" />
+        <input type="text" id="vidInput" placeholder="ভিডিও লিংক .mp4 (ঐচ্ছিক)" />
+        <textarea id="bodyInput" rows="3" placeholder="খবরের বিস্তারিত লিখুন..." required></textarea>
+        <button type="submit" class="btn">খবর প্রকাশ করুন</button>
+      </form>
     </div>
+
+    <div id="newsList"></div>
   </div>
 
-  <footer>
-    © ২০২৬ দৈনিক কবলা-৭১ • সর্বস্বত্ব সংরক্ষিত • যোগাযোগ: 01873832238
-  </footer>
+  <div id="msgBox"></div>
 
   <script>
-    const STORAGE_KEY = "kobla71_live_news_v1";
+    const KEY = "kobla71_quickedit_v1";
+    const LIVE_SITE_URL = "https://aftabnagar4-sudo.github.io/news-portal/";
 
-    const defaultNews = [
+    const defaults = [
       {
         id: 1,
-        title: "সীমান্ত পরিস্থিতি নিয়ে সর্বশেষ কূটনৈতিক ও নিরাপত্তা আপডেট",
-        category: "আন্তর্জাতিক",
-        body: "সংশ্লিষ্ট কর্তৃপক্ষ সীমান্ত এলাকায় নজরদারি জোরদার করেছে এবং নিয়মিত তথ্য প্রকাশ করা হচ্ছে।",
-        time: "আজ • ২:০৫ PM",
-        image: ""
+        title: "সীমান্ত ও আঞ্চলিক পরিস্থিতি নিয়ে সর্বশেষ লাইভ আপডেট",
+        cat: "আন্তর্জাতিক",
+        img: "",
+        vid: "",
+        body: "আঞ্চলিক নিরাপত্তা ও সীমান্ত পরিস্থিতি নিয়ে সংশ্লিষ্ট দপ্তরগুলোর সর্বশেষ আপডেট পর্যালোচনা করা হচ্ছে।"
       },
       {
         id: 2,
-        title: "রাজধানী ঢাকায় উন্নয়ন প্রকল্প ও যানচলাচল নিয়ে নতুন নির্দেশনা",
-        category: "জাতীয়",
-        body: "যাত্রীদের সুবিধার্থে বিকল্প সড়ক ব্যবহারের পরামর্শ দেওয়া হয়েছে এবং কাজ দ্রুতগতিতে চলছে।",
-        time: "আজ • ১:৫০ PM",
-        image: ""
-      },
-      {
-        id: 3,
-        title: "বাজার দর ও রেমিট্যান্স প্রবাহ নিয়ে অর্থনৈতিক পর্যালোচনা",
-        category: "অর্থনীতি",
-        body: "নিত্যপ্রয়োজনীয় পণ্যের সরবরাহ স্বাভাবিক রাখতে তদারকি অব্যাহত রয়েছে।",
-        time: "আজ • ১:৩০ PM",
-        image: ""
+        title: "দেশব্যাপী স্বাস্থ্যসেবা ও আধুনিক যন্ত্রপাতি সরবরাহ জোরদার",
+        cat: "জাতীয়",
+        img: "",
+        vid: "",
+        body: "জেলা ও উপজেলা পর্যায়ের হাসপাতালগুলোতে আধুনিক চিকিৎসা সরঞ্জাম সরবরাহে নতুন পদক্ষেপ নেওয়া হয়েছে।"
       }
     ];
 
-    let newsList = loadNews();
-    let selectedCategory = "সব";
-    let tickerIndex = 0;
-    let tickerTimer = null;
+    function makeAutoImg(cat, title) {
+      const safeCat = (cat || "সংবাদ").replace(/[<>&"]/g, "");
+      const safeTitle = (title || "দৈনিক কবলা-৭১").slice(0, 42).replace(/[<>&"]/g, "");
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="800" height="400">
+        <rect width="800" height="400" fill="#0c2340"/>
+        <rect x="30" y="30" width="740" height="340" rx="12" fill="#1e3a8a"/>
+        <rect x="55" y="55" width="150" height="36" rx="18" fill="#c8102e"/>
+        <text x="130" y="79" fill="#fff" font-size="18" font-family="Arial" text-anchor="middle">${safeCat}</text>
+        <text x="55" y="190" fill="#fff" font-size="28" font-family="Arial" font-weight="bold">${safeTitle}</text>
+        <text x="55" y="330" fill="#cbd5e1" font-size="16" font-family="Arial">দৈনিক কবলা-৭১ • লাইভ নিউজ</text>
+      </svg>`;
+      return "data:image/svg+xml;charset=UTF-8," + encodeURIComponent(svg);
+    }
 
-    function loadNews() {
-      try {
-        const saved = localStorage.getItem(STORAGE_KEY);
-        return saved ? JSON.parse(saved) : [...defaultNews];
-      } catch (e) {
-        return [...defaultNews];
+    function showMsg(text) {
+      const box = document.getElementById("msgBox");
+      box.textContent = text;
+      box.style.display = "block";
+      setTimeout(() => { box.style.display = "none"; }, 2000);
+    }
+
+    function copyAny(text, label) {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(() => showMsg(label)).catch(() => promptCopy(text, label));
+      } else {
+        promptCopy(text, label);
       }
     }
 
-    function saveNews() {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(newsList));
-      } catch (e) {}
+    function promptCopy(text, label) {
+      const temp = document.createElement("textarea");
+      temp.value = text;
+      document.body.appendChild(temp);
+      temp.select();
+      document.execCommand("copy");
+      document.body.removeChild(temp);
+      showMsg(label || "লিংক কপি হয়েছে");
     }
 
-    function getHeadlines() {
-      const filtered = selectedCategory === "সব"
-        ? newsList
-        : newsList.filter((n) => n.category === selectedCategory);
-      return filtered.length ? filtered : newsList;
+    function getBaseUrl() {
+      if (location.protocol === "file:") return LIVE_SITE_URL;
+      return location.href.split("#")[0].split("?")[0] || LIVE_SITE_URL;
+    }
+
+    function copySiteUrl() {
+      copyAny(getBaseUrl(), "সাইট লিংক কপি হয়েছে");
+    }
+
+    function copyPostUrl(id) {
+      copyAny(getBaseUrl() + "#post-" + id, "খবরের লিংক কপি হয়েছে");
+    }
+
+    function getData() {
+      try {
+        const raw = localStorage.getItem(KEY);
+        if (raw) {
+          const arr = JSON.parse(raw);
+          if (Array.isArray(arr) && arr.length) return arr;
+        }
+      } catch (e) {}
+      localStorage.setItem(KEY, JSON.stringify(defaults));
+      return [...defaults];
+    }
+
+    let posts = getData();
+
+    function saveData() {
+      localStorage.setItem(KEY, JSON.stringify(posts));
     }
 
     function renderTicker() {
-      const headlines = getHeadlines();
-      if (!headlines.length) return;
-
-      if (tickerIndex >= headlines.length) {
-        tickerIndex = 0;
-      }
-
-      const item = headlines[tickerIndex];
-      const headlineEl = document.getElementById("tickerHeadline");
-      const counterEl = document.getElementById("tickerCounter");
-
-      headlineEl.innerHTML = `<span class="ticker-tag">${escapeHtml(item.category)}</span>${escapeHtml(item.title)}`;
-      counterEl.textContent = `${tickerIndex + 1}/${headlines.length}`;
-
-      // অ্যানিমেশন রিসেট
-      headlineEl.style.animation = "none";
-      void headlineEl.offsetWidth;
-      headlineEl.style.animation = "fadeSlide 0.45s ease";
+      const list = posts.length ? posts : defaults;
+      const doubled = [...list, ...list];
+      document.getElementById("tickerMove").innerHTML = doubled
+        .map(p => `<span>● [${p.cat}] ${p.title}</span>`)
+        .join("");
     }
 
-    function nextHeadline() {
-      const headlines = getHeadlines();
-      tickerIndex = (tickerIndex + 1) % headlines.length;
-      renderTicker();
-    }
-
-    function prevHeadline() {
-      const headlines = getHeadlines();
-      tickerIndex = (tickerIndex - 1 + headlines.length) % headlines.length;
-      renderTicker();
-    }
-
-    function startTickerAutoPlay() {
-      stopTickerAutoPlay();
-      tickerTimer = setInterval(nextHeadline, 3500); // প্রতি ৩.৫ সেকেন্ড পরপর পরের হেডিং আসবে
-    }
-
-    function stopTickerAutoPlay() {
-      if (tickerTimer) clearInterval(tickerTimer);
-    }
-
-    function renderFeed() {
-      const feedEl = document.getElementById("newsFeed");
-      const items = selectedCategory === "সব"
-        ? newsList
-        : newsList.filter((n) => n.category === selectedCategory);
-
-      if (!items.length) {
-        feedEl.innerHTML = `<p style="color:var(--muted);">এই বিভাগে এখনো কোনো খবর যুক্ত করা হয়নি।</p>`;
-        return;
-      }
-
-      feedEl.innerHTML = items.map((item) => `
-        <article class="news-item" id="news-${item.id}">
-          <div class="news-meta">
-            <span class="news-cat">${escapeHtml(item.category)}</span>
-            <span>${escapeHtml(item.time)}</span>
+    function renderPosts() {
+      const container = document.getElementById("newsList");
+      container.innerHTML = posts.map(p => {
+        const autoSrc = makeAutoImg(p.cat, p.title);
+        const imgSrc = (p.img || "").trim() || autoSrc;
+        const vidHtml = (p.vid || "").trim()
+          ? `<video src="${p.vid.trim()}" poster="${imgSrc}" controls playsinline></video>`
+          : "";
+        return `
+          <div id="post-${p.id}" class="card news-item">
+            <small><b>${p.cat}</b> • লাইভ</small>
+            <h3 style="margin-top:4px;">${p.title}</h3>
+            ${vidHtml}
+            <img src="${imgSrc}" alt="${p.title}" onerror="this.onerror=null;this.src='${autoSrc}';" />
+            <p>${p.body}</p>
+            <div class="actions">
+              <button class="btn btn-blue" onclick="copyPostUrl(${p.id})">লিংক কপি</button>
+              <button class="btn btn-gray" onclick="delPost(${p.id})">মুছুন</button>
+            </div>
           </div>
-          <h3>${escapeHtml(item.title)}</h3>
-          <p>${escapeHtml(item.body)}</p>
-          ${item.image ? `<img src="${item.image}" alt="${escapeHtml(item.title)}" />` : ""}
-          <div class="item-actions">
-            <button class="btn-sm delete" onclick="deleteNews(${item.id})">মুছে ফেলুন</button>
-          </div>
-        </article>
-      `).join("");
+        `;
+      }).join("");
     }
 
-    function deleteNews(id) {
-      newsList = newsList.filter((item) => item.id !== id);
-      saveNews();
+    function delPost(id) {
+      posts = posts.filter(p => p.id !== id);
+      saveData();
       renderTicker();
-      renderFeed();
+      renderPosts();
     }
 
-    function escapeHtml(str) {
-      return String(str)
-        .replace(/&/g, "&amp;")
-        .replace(/</g, "&lt;")
-        .replace(/>/g, "&gt;")
-        .replace(/"/g, "&quot;");
+    function resetAll() {
+      posts = [...defaults];
+      saveData();
+      renderTicker();
+      renderPosts();
+      showMsg("ডিফল্ট খবর রিসেট হয়েছে");
     }
 
-    function updateTimestamp() {
-      const now = new Date();
-      const timeStr = now.toLocaleTimeString("bn-BD", {
-        hour: "2-digit",
-        minute: "2-digit",
-        second: "2-digit"
-      });
-      document.getElementById("lastUpdatedText").textContent = `শেষ আপডেট: ${timeStr}`;
-    }
-
-    // Event Listeners
-    document.getElementById("nextHeadlineBtn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      nextHeadline();
-      startTickerAutoPlay();
-    });
-
-    document.getElementById("prevHeadlineBtn").addEventListener("click", (e) => {
-      e.stopPropagation();
-      prevHeadline();
-      startTickerAutoPlay();
-    });
-
-    document.getElementById("tickerStage").addEventListener("click", () => {
-      const headlines = getHeadlines();
-      const current = headlines[tickerIndex];
-      if (current) {
-        const target = document.getElementById(`news-${current.id}`);
-        if (target) target.scrollIntoView({ behavior: "smooth", block: "center" });
-      }
-    });
-
-    const tickerWrap = document.getElementById("liveTickerWrap");
-    tickerWrap.addEventListener("mouseenter", stopTickerAutoPlay);
-    tickerWrap.addEventListener("mouseleave", startTickerAutoPlay);
-    tickerWrap.addEventListener("touchstart", stopTickerAutoPlay, { passive: true });
-    tickerWrap.addEventListener("touchend", startTickerAutoPlay);
-
-    document.querySelectorAll(".nav-btn").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        document.querySelectorAll(".nav-btn").forEach((b) => b.classList.remove("active"));
-        btn.classList.add("active");
-        selectedCategory = btn.dataset.cat;
-        tickerIndex = 0;
-        renderTicker();
-        renderFeed();
-      });
-    });
-
-    document.getElementById("publishForm").addEventListener("submit", (e) => {
+    document.getElementById("newsForm").addEventListener("submit", function(e) {
       e.preventDefault();
-      const title = document.getElementById("newsTitle").value.trim();
-      const category = document.getElementById("newsCategory").value;
-      const body = document.getElementById("newsBody").value.trim();
-      const fileInput = document.getElementById("newsImage");
-
+      const title = document.getElementById("titleInput").value.trim();
+      const cat = document.getElementById("catInput").value;
+      const img = document.getElementById("imgInput").value.trim();
+      const vid = document.getElementById("vidInput").value.trim();
+      const body = document.getElementById("bodyInput").value.trim();
       if (!title || !body) return;
 
-      const finishPublish = (imgDataUrl) => {
-        const newItem = {
-          id: Date.now(),
-          title,
-          category,
-          body,
-          time: "এইমাত্র প্রকাশিত",
-          image: imgDataUrl || ""
-        };
-        newsList.unshift(newItem);
-        saveNews();
-        tickerIndex = 0;
-        renderTicker();
-        renderFeed();
-        updateTimestamp();
-        e.target.reset();
-      };
-
-      if (fileInput.files && fileInput.files[0]) {
-        const reader = new FileReader();
-        reader.onload = () => finishPublish(reader.result);
-        reader.readAsDataURL(fileInput.files[0]);
-      } else {
-        finishPublish("");
-      }
+      posts.unshift({ id: Date.now(), title, cat, img, vid, body });
+      saveData();
+      renderTicker();
+      renderPosts();
+      this.reset();
+      showMsg("খবর প্রকাশ হয়েছে");
     });
 
-    document.getElementById("manualUpdateBtn").addEventListener("click", () => {
-      nextHeadline();
-      renderFeed();
-      updateTimestamp();
-    });
-
-    // Initial Render
     renderTicker();
-    renderFeed();
-    startTickerAutoPlay();
+    renderPosts();
   </script>
 </body>
 </html>
