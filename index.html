@@ -41,7 +41,6 @@
     .brand h1 { font-size: 20px; line-height: 1.2; }
     .brand small { color: #cbd5e1; font-size: 12px; display: block; }
 
-    /* Category Nav Bar */
     .cat-nav {
       background: #132f54;
       border-bottom: 2px solid var(--crimson);
@@ -86,7 +85,6 @@
     .btn-warn { background: #b45309; }
     .wrap { max-width: 980px; margin: 14px auto; padding: 0 12px; }
 
-    /* Breaking Ticker */
     .ticker-box {
       display: flex;
       background: var(--card);
@@ -113,4 +111,282 @@
       display: inline-flex;
       white-space: nowrap;
       gap: 28px;
-      padding
+      padding-left: 12px;
+      animation: moveLeft 26s linear infinite;
+    }
+    @keyframes moveLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    .section-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 8px 0 12px;
+      padding-bottom: 6px;
+      border-bottom: 2px solid var(--navy);
+    }
+    .section-head h2 {
+      font-size: 18px;
+      color: var(--navy);
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 14px;
+      margin-bottom: 14px;
+    }
+    .editorial-card {
+      border-left: 5px solid var(--crimson);
+      background: #fffdf7;
+    }
+    label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: #334155;
+    }
+    input, select, textarea {
+      width: 100%;
+      padding: 9px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      margin-bottom: 10px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #fff;
+    }
+    .media-block {
+      margin: 10px 0;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 8px;
+      background: #f8fafc;
+    }
+    .media-block img, .media-block video {
+      width: 100%;
+      height: 220px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      background: #0c2340;
+    }
+    .media-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 10px;
+    }
+    .badge {
+      display: inline-block;
+      background: var(--navy);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 2px 9px;
+      border-radius: 999px;
+    }
+    .badge-ed {
+      background: var(--crimson);
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 12px;
+      z-index: 120;
+    }
+    .modal-box {
+      background: #fff;
+      border-radius: 10px;
+      max-width: 560px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    #msgBox {
+      position: fixed;
+      bottom: 14px;
+      left: 50%;
+      transform: translateX(-50%);
+      background: var(--text);
+      color: #fff;
+      padding: 8px 16px;
+      border-radius: 6px;
+      font-size: 13px;
+      display: none;
+      z-index: 150;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="brand">
+      <svg width="42" height="42" viewBox="0 0 64 64" xmlns="http://www.w3.org/2000/svg" aria-label="দৈনিক কবলা-৭১ লোগো">
+        <rect width="64" height="64" rx="12" fill="#ffffff"/>
+        <rect x="4" y="4" width="56" height="34" rx="8" fill="#0c2340"/>
+        <text x="32" y="27" fill="#ffffff" font-size="18" font-weight="bold" font-family="Arial, sans-serif" text-anchor="middle">৭১</text>
+        <rect x="4" y="41" width="56" height="19" rx="6" fill="#c8102e"/>
+        <text x="32" y="54" fill="#ffffff" font-size="11" font-weight="bold" font-family="Arial, sans-serif" text-anchor="middle">KOBLA-71</text>
+      </svg>
+      <div>
+        <h1>দৈনিক কবলা-৭১</h1>
+        <small>সত্যের সাথে, সাহসের সাথে • যোগাযোগ: 01873832238</small>
+      </div>
+    </div>
+    <div class="actions" style="margin-top:0;">
+      <button class="btn" onclick="toggleFormBox()">+ খবর লিখুন</button>
+      <button class="btn btn-blue" onclick="copySiteUrl()">সাইট লিংক কপি</button>
+      <button class="btn btn-gray" onclick="resetAll()">রিসেট</button>
+    </div>
+  </div>
+
+  <nav id="catNav" class="cat-nav" aria-label="সংবাদ বিভাগ">
+    <button class="cat-btn active" data-cat="সব">সব খবর</button>
+    <button class="cat-btn" data-cat="জাতীয়">জাতীয়</button>
+    <button class="cat-btn" data-cat="আন্তর্জাতিক">আন্তর্জাতিক</button>
+    <button class="cat-btn" data-cat="খেলাধুলা">খেলাধুলা</button>
+    <button class="cat-btn" data-cat="সম্পাদকীয়">সম্পাদকীয়</button>
+    <button class="cat-btn" data-cat="রাজনীতি">রাজনীতি</button>
+    <button class="cat-btn" data-cat="অর্থনীতি">অর্থনীতি</button>
+    <button class="cat-btn" data-cat="প্রযুক্তি">প্রযুক্তি</button>
+  </nav>
+
+  <div class="wrap">
+    <div class="ticker-box">
+      <div class="ticker-tag">ব্রেকিং নিউজ</div>
+      <div class="ticker-area">
+        <div id="tickerMove" class="ticker-move"></div>
+      </div>
+    </div>
+
+    <div class="section-head">
+      <h2 id="activeSectionTitle">সর্বশেষ সংবাদ ও সম্পাদকীয়</h2>
+      <small id="postCountText"></small>
+    </div>
+    <div id="newsList"></div>
+
+    <div id="formCard" class="card">
+      <h3 style="margin-bottom:10px;">নতুন খবর / সম্পাদকীয় প্রকাশ করুন</h3>
+      <form id="newsForm">
+        <label for="titleInput">খবরের শিরোনাম</label>
+        <input type="text" id="titleInput" placeholder="খবরের শিরোনাম লিখুন" required />
+
+        <label for="catInput">বিভাগ</label>
+        <select id="catInput">
+          <option value="জাতীয়">জাতীয়</option>
+          <option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
+          <option value="খেলাধুলা">খেলাধুলা</option>
+          <option value="সম্পাদকীয়">সম্পাদকীয়</option>
+          <option value="রাজনীতি">রাজনীতি</option>
+          <option value="অর্থনীতি">অর্থনীতি</option>
+          <option value="প্রযুক্তি">প্রযুক্তি</option>
+        </select>
+
+        <label for="imgInput">ছবির লিংক (ঐচ্ছিক - ফাঁকা রাখলে অটো ব্যানার ছবি আসবে)</label>
+        <input type="text" id="imgInput" placeholder="ছবির লিংক দিন (ঐচ্ছিক)" />
+
+        <label for="imgFileInput">অথবা ফোন/গ্যালারি থেকে ছবি বাছুন</label>
+        <input type="file" id="imgFileInput" accept="image/*" />
+
+        <label for="vidInput">ভিডিও লিংক .mp4 (ঐচ্ছিক)</label>
+        <input type="text" id="vidInput" placeholder="ভিডিও লিংক (.mp4) দিন অথবা নিচ থেকে ভিডিও বাছুন" />
+
+        <label for="vidFileInput">অথবা ফোন থেকে ছোট ভিডিও ফাইল বাছুন</label>
+        <input type="file" id="vidFileInput" accept="video/*" />
+
+        <label for="bodyInput">বিস্তারিত সংবাদ / সম্পাদকীয় বক্তব্য</label>
+        <textarea id="bodyInput" rows="3" placeholder="বিস্তারিত লিখুন..." required></textarea>
+
+        <button type="submit" class="btn">খবর প্রকাশ করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="editModal" class="modal-backdrop">
+    <div class="modal-box">
+      <h3 style="margin-bottom:10px;">খবর কারেকশন / সম্পাদনা</h3>
+      <form id="editForm">
+        <input type="hidden" id="editId" />
+        <label for="editTitle">শিরোনাম</label>
+        <input type="text" id="editTitle" required />
+
+        <label for="editCat">বিভাগ</label>
+        <select id="editCat">
+          <option value="জাতীয়">জাতীয়</option>
+          <option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
+          <option value="খেলাধুলা">খেলাধুলা</option>
+          <option value="সম্পাদকীয়">সম্পাদকীয়</option>
+          <option value="রাজনীতি">রাজনীতি</option>
+          <option value="অর্থনীতি">অর্থনীতি</option>
+          <option value="প্রযুক্তি">প্রযুক্তি</option>
+        </select>
+
+        <label for="editImg">ছবির লিংক বা ডেটা</label>
+        <input type="text" id="editImg" placeholder="ছবির লিংক" />
+
+        <label for="editImgFile">নতুন ছবি ফাইল বদলান</label>
+        <input type="file" id="editImgFile" accept="image/*" />
+
+        <label for="editVid">ভিডিও লিংক বা ডেটা</label>
+        <input type="text" id="editVid" placeholder="ভিডিও লিংক (.mp4)" />
+
+        <label for="editVidFile">নতুন ভিডিও ফাইল বদলান</label>
+        <input type="file" id="editVidFile" accept="video/*" />
+
+        <label for="editBody">বিস্তারিত সংবাদ</label>
+        <textarea id="editBody" rows="4" required></textarea>
+
+        <div class="actions">
+          <button type="submit" class="btn btn-blue">পরিবর্তন সেভ করুন</button>
+          <button type="button" class="btn btn-gray" onclick="closeEditModal()">বাতিল</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <div id="msgBox"></div>
+
+  <script>
+    const KEY = "kobla71_portal_v7";
+    const LIVE_SITE_URL = "https://aftabnagar4-sudo.github.io/news-portal/";
+
+    const catThemes = {
+      "জাতীয়": { bg1: "#0c2340", bg2: "#14532d", tag: "#c8102e" },
+      "আন্তর্জাতিক": { bg1: "#0c2340", bg2: "#1d4ed8", tag: "#c8102e" },
+      "খেলাধুলা": { bg1: "#064e3b", bg2: "#0f766e", tag: "#ea580c" },
+      "সম্পাদকীয়": { bg1: "#450a0a", bg2: "#991b1b", tag: "#0c2340" },
+      "রাজনীতি": { bg1: "#1e1b4b", bg2: "#7f1d1d", tag: "#dc2626" },
+      "অর্থনীতি": { bg1: "#0f172a", bg2: "#1e3a8a", tag: "#0284c7" },
+      "প্রযুক্তি": { bg1: "#111827", bg2: "#312e81", tag: "#2563eb" }
+    };
+
+    const defaults = [
+      { id: 101, title: "দেশব্যাপী স্বাস্থ্যসেবা ও আধুনিক যন্ত্রপাতি সরবরাহ জোরদার", cat: "জাতীয়", img: "", vid: "", body: "জেলা ও উপজেলা পর্যায়ের হাসপাতালগুলোতে আধুনিক চিকিৎসা সরঞ্জাম ও সেন্ট্রাল অক্সিজেন ব্যবস্থা জোরদারে নতুন পদক্ষেপ নেওয়া হয়েছে।" },
+      { id: 102, title: "উপজেলা স্বাস্থ্য কমপ্লেক্সে জরুরি চিকিৎসা সেবায় নতুন গতি", cat: "জাতীয়", img: "", vid: "", body: "প্রান্তিক জনগোষ্ঠীর দোরগোড়ায় দ্রুত স্বাস্থ্যসেবা পৌঁছে দিতে লজিস্টিকস ও সরবরাহ ব্যবস্থা পর্যালোচনা করা হচ্ছে।" },
+      { id: 201, title: "সীমান্ত ও আঞ্চলিক পরিস্থিতি নিয়ে সর্বশেষ কূটনৈতিক আপডেট", cat: "আন্তর্জাতিক", img: "", vid: "", body: "আঞ্চলিক নিরাপত্তা, দ্বিপক্ষীয় বাণিজ্য ও সীমান্ত পরিস্থিতি নিয়ে সংশ্লিষ্ট দপ্তরগুলোর সর্বশেষ আপডেট পর্যালোচনা করা হচ্ছে।" },
+      { id: 202, title: "বৈশ্বিক সরবরাহ চেইন ও স্বাস্থ্য খাতে আন্তর্জাতিক সহযোগিতা", cat: "আন্তর্জাতিক", img: "", vid: "", body: "আন্তর্জাতিক উন্নয়ন সহযোগীদের সহায়তায় কারিগরি ও চিকিৎসা সরঞ্জাম বিনিময় নিয়ে নতুন আলোচনা চলছে।" },
+      { id: 301, title: "আন্তর্জাতিক সিরিজ ও ঘরোয়া আসরে নতুন প্রস্তুতি শুরু", cat: "খেলাধুলা", img: "", vid: "", body: "আগামী টুর্নামেন্ট সামনে রেখে খেলোয়াড়দের ফিটনেস, কৌশলগত অনুশীলন ও স্কোয়াড গোছানোর কাজ চলছে।" },
+      { id: 302, title: "তরুণদের ক্রীড়া প্রশিক্ষণ ও জেলা পর্যায়ে মাঠ সংস্কার উদ্যোগ", cat: "খেলাধুলা", img: "", vid: "", body: "তৃণমূল থেকে প্রতিভাবান খেলোয়াড় তুলে আনতে নিয়মিত অনুশীলন ক্যাম্প ও ক্রীড়া সামগ্রী বিতরণের পরিকল্পনা নেওয়া হয়েছে।" },
+      { id: 401, title: "সম্পাদকীয়: স্বচ্ছতা, দায়বদ্ধতা ও জনসেবার মানোন্নয়ন", cat: "সম্পাদকীয়", img: "", vid: "", body: "প্রতিষ্ঠানের দক্ষতা ও জনসেবার মান বাড়াতে সময়োপযোগী সিদ্ধান্ত, সঠিক প্রাক্কলন এবং জবাবদিহিতা নিশ্চিত করা জরুরি।" },
+      { id: 402, title: "সম্পাদকীয়: তথ্যপ্রযুক্তি ও নির্ভরযোগ্য সংবাদ পরিবেশন", cat: "সম্পাদকীয়", img: "", vid: "", body: "দ্রুততম সময়ে যাচাইকৃত তথ্য মানুষের কাছে পৌঁছে দেওয়াই আধুনিক সংবাদমাধ্যমের মূল দায়িত্ব।" },
+      { id: 501, title: "জনস্বার্থসংশ্লিষ্ট নীতিমালা ও প্রশাসনিক সংস্কার নিয়ে আলোচনা", cat: "রাজনীতি", img: "", vid: "", body: "প্রশাসনিক স্বচ্ছতা ও নাগরিক সেবার গতি বাড়াতে বিভিন্ন মহলের মতামত ও প্রস্তাবনা খতিয়ে দেখা হচ্ছে।" },
+      { id: 502, title: "স্থানীয় উন্নয়ন পরিকল্পনা ও বাজেট বাস্তবায়ন পর্যালোচনা", cat: "রাজনীতি", img: "", vid: "", body: "উন্নয়ন প্রকল্পগুলোর সময়মতো বাস্তবায়ন ও তদারকি জোরদার করার ওপর গুরুত্ব দেওয়া হয়েছে।" },
+      { id: 60
