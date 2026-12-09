@@ -1,99 +1,42 @@
+
 <!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>দৈনিক কবলা-৭১</title>
-<style>
-*{margin:0;padding:0;box-sizing:border-box}
-body{font-family:Hind Siliguri,sans-serif;background:#f2f2f2;color:#222}
-.top{background:#1a237e;color:#fff;padding:10px 15px;display:flex;justify-content:space-between;font-size:14px}
-.top b{color:#ffeb3b}
-header{background:#fff;padding:12px 15px;text-align:center;border-bottom:4px solid #d32f2f}
-header h1{font-size:32px;color:#1a237e} header h1 span{color:#d32f2f}
-header p{color:#555}
-.ad{background:#1a237e;color:#ffeb3b;padding:8px 15px;margin:10px 15px;border-radius:8px;font-weight:bold}
-nav{background:#1a237e;display:flex;overflow-x:auto;white-space:nowrap;position:sticky;top:0;z-index:99}
-nav button{background:none;border:none;color:#fff;padding:13px 15px;font-size:16px;font-weight:bold;cursor:pointer;white-space:nowrap}
-nav button:hover,nav button.active{background:#d32f2f}
-.live{background:#d32f2f;color:#fff;padding:8px 15px;white-space:nowrap;overflow:hidden}
-.live marquee{font-weight:bold}
-.wrap{padding:12px;max-width:900px;margin:auto}
-.box{background:#fff;border-radius:12px;padding:15px;margin-bottom:12px;box-shadow:0 2px 8px rgba(0,0,0,.08)}
-.box h2{border-left:5px solid #d32f2f;padding-left:8px;margin-bottom:10px}
-.news{padding:12px 0;border-bottom:1px solid #eee;cursor:pointer}
-.news:last-child{border:none}
-.news b{font-size:18px}
-.news p{color:#666;font-size:14px;margin-top:4px}
-.news img{width:100%;border-radius:10px;margin-top:8px}
-.btn{background:#d32f2f;color:#fff;border:none;padding:10px 20px;border-radius:20px;font-weight:bold;cursor:pointer;margin-top:8px}
-.rashi-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.rashi{border:1px solid #eee;border-radius:10px;padding:12px;text-align:center;cursor:pointer;background:#fff8e1}
-.rashi span{font-size:28px}
-#modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;z-index:999;overflow:auto}
-#modalBox{background:#fff;margin:20px auto;max-width:600px;border-radius:12px;padding:18px}
-#modalBox img{width:100%;border-radius:10px;margin:10px 0}
-footer{background:#1a237e;color:#fff;text-align:center;padding:15px;margin-top:10px}
-.page{display:none} .page.active{display:block}
-</style>
-</head>
+<html lang="bn"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>আফতাবনগর নিউজ</title>
+<style>body{font-family:Arial;margin:0;background:#f2f2f2}header{background:#0b5ed7;color:#fff;padding:14px;text-align:center}header h1{margin:0;font-size:22px}nav{background:#fff;display:flex;overflow-x:auto;gap:6px;padding:8px;position:sticky;top:0}nav button{border:0;background:#eee;padding:8px 12px;border-radius:20px;white-space:nowrap}nav button.active{background:#0b5ed7;color:#fff}.box{background:#fff;margin:10px;padding:12px;border-radius:10px}.news{padding:10px;border-bottom:1px solid #eee;cursor:pointer}.news b{font-size:16px}.btn{background:#0b5ed7;color:#fff;border:0;padding:10px 14px;border-radius:8px;width:100%;margin-top:8px}.page{display:block!important}.modal{position:fixed;inset:0;background:rgba(0,0,0,.6);display:none;align-items:center;justify-content:center;padding:15px}.modal>div{background:#fff;padding:16px;border-radius:10px;max-width:500px;width:100%}</style></head>
 <body>
-<div class="top"><span>📅 বৃহস্পতিবার, ১০ ডিসেম্বর, ২০২৬</span><b>📞 01873-832238</b></div>
-<header><h1>দৈনিক কবলা-<span>৭১</span></h1><p>সত্যের সাথে, সাহসের সাথে</p></header>
-<div class="ad">📰 খবর / বিজ্ঞাপন : 01873-832238</div>
+<header><h1>📰 আফতাবনগর নিউজ</h1><div>ঢাকা • আজকের সব খবর</div></header>
 <nav>
 <button onclick="showPage('home',this)" class="active">🏠 হোম</button>
-<button onclick="showPage('panjika',this)">🕉️ পঞ্জিকা</button>
-<button onclick="showPage('rashifal',this)">🔮 রাশিফল</button>
-<button onclick="showPage('jatiyo',this)">📰 জাতীয়</button>
+<button onclick="showPage('jatiyo',this)">🇧🇩 জাতীয়</button>
 <button onclick="showPage('antorjatik',this)">🌍 আন্তর্জাতিক</button>
 <button onclick="showPage('khela',this)">🏏 খেলাধুলা</button>
 <button onclick="showPage('ortho',this)">💰 অর্থনীতি</button>
 <button onclick="showPage('binodon',this)">🎬 বিনোদন</button>
+<button onclick="showPage('panjika',this)">📅 পঞ্জিকা</button>
+<button onclick="showPage('rashi',this)">🔮 রাশিফল</button>
 </nav>
-<div class="live"><marquee>🔴 ঢাকায় নতুন ফ্লাইওভার উদ্বোধন ••• শেয়ারবাজারে উত্থান ••• বাংলাদেশের জয় ••• মেট্রোরেলের নতুন স্টেশন</marquee></div>
+<marquee style="background:#ffcc00;padding:6px">🔴 ব্রেকিং: ঢাকায় নতুন মেট্রো স্টেশন চালু | সাকিবের সেঞ্চুরিতে জয় | স্বর্ণের দাম বেড়েছে</marquee>
 
-<div class="wrap">
-<!-- HOME -->
-<div id="page-home" class="page active">
-<div class="box"><h2>🔥 প্রধান খবর</h2>
-<div class="news" onclick="openNews('ঢাকায় নতুন ফ্লাইওভার উদ্বোধন, যানজট কমবে ৪০%','জাতীয়','https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800','ঢাকায় নতুন ফ্লাইওভার চালু হয়েছে। এর ফলে অফিস সময়ে যানজট ৪০% কমবে বলে আশা করা হচ্ছে। প্রধান অতিথি হিসেবে উদ্বোধন করেন সংশ্লিষ্ট কর্তৃপক্ষ। সাধারণ মানুষের মধ্যে স্বস্তি দেখা গেছে।')"><b>ঢাকায় নতুন ফ্লাইওভার উদ্বোধন, যানজট কমবে ৪০%</b><p>ঢাকায় নতুন ফ্লাইওভার চালু হয়েছে...</p><img src="https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800"><br><span style="color:#d32f2f;font-weight:bold">👉 পুরা খবর পড়ুন</span></div>
-<div class="news" onclick="openNews('বাংলাদেশের জয়, শেষ ওভারে রুদ্ধশ্বাস জয়','খেলাধুলা','https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800','শেষ ওভারে রুদ্ধশ্বাস জয় পেল বাংলাদেশ। সাকিবের অলরাউন্ড পারফরম্যান্সে জয় নিশ্চিত হয়।')"><b>🏏 বাংলাদেশের জয়, শেষ ওভারে রুদ্ধশ্বাস জয়</b><p>শেষ ওভারে জয় পেল বাংলাদেশ...</p></div>
-<div class="news" onclick="openNews('শেয়ারবাজারে বড় উত্থান','অর্থনীতি','','শেয়ারবাজারে আজ বড় উত্থান দেখা গেছে। বিনিয়োগকারীদের মধ্যে স্বস্তি ফিরেছে।')"><b>💰 শেয়ারবাজারে বড় উত্থান</b><p>বিনিয়োগকারীদের মধ্যে স্বস্তি...</p></div>
-</div>
-<div class="box"><h2>📰 জাতীয়</h2><div class="news" onclick="showPage('jatiyo')"><b>জাতীয় সব খবর দেখুন →</b></div></div>
-<div class="box"><h2>🏏 খেলাধুলা</h2><div class="news" onclick="showPage('khela')"><b>খেলার সব খবর দেখুন →</b></div></div>
-<div class="box"><h2>🔮 আজকের রাশিফল</h2><div class="news" onclick="showPage('rashifal')"><b>আপনার রাশি দেখুন →</b></div></div>
-</div>
+<div id="page-home" class="page"><div class="box"><h2>🔥 প্রধান খবর</h2>
+<div class="news" onclick="openNews('ঢাকায় নতুন মেট্রো স্টেশন চালু','জাতীয়','','ঢাকায় নতুন মেট্রো স্টেশন চালু হয়েছে। এখন যাতায়াত আরো সহজ হবে।')"><b>🚇 ঢাকায় নতুন মেট্রো স্টেশন চালু</b></div>
+<div class="news" onclick="openNews('সাকিবের সেঞ্চুরি','খেলাধুলা','','【entity-সাকিব আল হাসান¦canonical_name=সাকিব আল হাসান】 সেঞ্চুরি করে দলকে জেতালেন।')"><b>🏏 সাকিবের সেঞ্চুরি</b></div>
+<div class="news" onclick="openNews('স্বর্ণের দাম বেড়েছে','অর্থনীতি','','স্বর্ণের দাম আবার বেড়েছে।')"><b>💰 স্বর্ণের দাম বেড়েছে</b></div>
+</div></div>
 
-<!-- JATIYO -->
-<div id="page-jatiyo" class="page"><div class="box"><h2>📰 জাতীয়</h2>
-<div class="news" onclick="openNews('ঢাকায় নতুন ফ্লাইওভার উদ্বোধন','জাতীয়','https://images.unsplash.com/photo-1504711434969-e33886168f5c?w=800','ঢাকায় নতুন ফ্লাইওভার চালু হয়েছে। যানজট ৪০% কমবে।')"><b>🔴 ঢাকায় নতুন ফ্লাইওভার উদ্বোধন</b><p>যানজট ৪০% কমবে...</p></div>
-<div class="news" onclick="openNews('পদ্মা সেতুতে রেকর্ড যান চলাচল','জাতীয়','','পদ্মা সেতুতে গতকাল রেকর্ড সংখ্যক গাড়ি চলাচল করেছে।')"><b>🔴 পদ্মা সেতুতে রেকর্ড যান চলাচল</b><p>রেকর্ড গাড়ি চলাচল...</p></div>
-<div class="news" onclick="openNews('মেট্রোরেলের নতুন স্টেশন চালু','জাতীয়','','মেট্রোরেলের নতুন ২টি স্টেশন চালু হচ্ছে।')"><b>🔴 মেট্রোরেলের নতুন স্টেশন চালু</b><p>নতুন ২টি স্টেশন...</p></div>
-</div><button class="btn" onclick="showPage('home')">🏠 হোম</button></div>
+<div id="page-jatiyo" class="page"><div class="box"><h2>🇧🇩 জাতীয়</h2>
+<div class="news" onclick="openNews('ঢাকায় নতুন মেট্রো স্টেশন চালু','জাতীয়','','ঢাকায় নতুন মেট্রো স্টেশন চালু হয়েছে।')"><b>🚇 ঢাকায় নতুন মেট্রো স্টেশন চালু</b></div>
+<div class="news" onclick="openNews('পদ্মা সেতুতে রেকর্ড যান চলাচল','জাতীয়','','পদ্মা সেতুতে রেকর্ড যান চলাচল হয়েছে।')"><b>🌉 পদ্মা সেতুতে রেকর্ড যান চলাচল</b></div>
+<button class="btn" onclick="showPage('home')">🏠 হোম</button></div></div>
 
-<!-- ANTORJATIK -->
 <div id="page-antorjatik" class="page"><div class="box"><h2>🌍 আন্তর্জাতিক</h2>
-<div class="news" onclick="openNews('জলবায়ু চুক্তি, ১৯০ দেশ একমত','আন্তর্জাতিক','https://images.unsplash.com/photo-1569163139394-de4e4f43e4e3?w=800','১৯০ দেশ জলবায়ু চুক্তিতে একমত হয়েছে।')"><b>🌍 জলবায়ু চুক্তি, ১৯০ দেশ একমত</b></div>
-<div class="news" onclick="openNews('চাঁদে অভিযান সফল','আন্তর্জাতিক','https://images.unsplash.com/photo-1446776811953-b23d57bd21aa?w=800','চাঁদে অভিযান সফলভাবে সম্পন্ন হয়েছে।')"><b>🚀 চাঁদে অভিযান সফল</b></div>
-<div class="news" onclick="openNews('বিশ্বকাপ ফাইনাল','আন্তর্জাতিক','','বিশ্বকাপ ফাইনালে রুদ্ধশ্বাস ম্যাচ হয়েছে।')"><b>⚽ বিশ্বকাপ ফাইনাল</b></div>
-</div><button class="btn" onclick="showPage('home')">🏠 হোম</button></div>
+<div class="news" onclick="openNews('বিশ্বে জলবায়ু সম্মেলন শুরু','আন্তর্জাতিক','','বিশ্বে জলবায়ু সম্মেলন শুরু হয়েছে।')"><b>🌍 বিশ্বে জলবায়ু সম্মেলন শুরু</b></div>
+<div class="news" onclick="openNews('চাঁদে নতুন অভিযান','আন্তর্জাতিক','','চাঁদে নতুন অভিযান সফল হয়েছে।')"><b>🚀 চাঁদে নতুন অভিযান</b></div>
+<button class="btn" onclick="showPage('home')">🏠 হোম</button></div></div>
 
-<!-- KHELA -->
 <div id="page-khela" class="page"><div class="box"><h2>🏏 খেলাধুলা</h2>
-<div class="news" onclick="openNews('বাংলাদেশের জয়','খেলাধুলা','https://images.unsplash.com/photo-1531415074968-036ba1b575da?w=800','শেষ ওভারে রুদ্ধশ্বাস জয় পেল বাংলাদেশ।')"><b>🏏 বাংলাদেশের জয়</b></div>
-<div class="news" onclick="openNews('আর্জেন্টিনার জয়, মেসির জোড়া গোল','খেলাধুলা','https://images.unsplash.com/photo-1579952363873-27f3bade9f55?w=800','মেসির জোড়া গোলে জিতল আর্জেন্টিনা।')"><b>⚽ আর্জেন্টিনার জয়, মেসির জোড়া গোল</b></div>
-<div class="news" onclick="openNews('সাকিবের সেঞ্চুরি','খেলাধুলা','','সাকিব আল হাসান সেঞ্চুরি করে দলকে জেতালেন।')"><b>🏏 সাকিবের সেঞ্চুরি</b></div>
-</div><button class="btn" onclick="showPage('home')">🏠 হোম</button></div>
+<div class="news" onclick="openNews('সাকিবের সেঞ্চুরি','খেলাধুলা','','【entity-সাকিব আল হাসান¦canonical_name=সাকিব আল হাসান】 সেঞ্চুরি করে দলকে জেতালেন।')"><b>🏏 সাকিবের সেঞ্চুরি</b></div>
+<div class="news" onclick="openNews('বাংলাদেশের জয়','খেলাধুলা','','বাংলাদেশ ক্রিকেট দল জয় পেয়েছে।')"><b>🇧🇩 বাংলাদেশের জয়</b></div>
+<button class="btn" onclick="showPage('home')">🏠 হোম</button></div></div>
 
-<!-- ORTHO -->
 <div id="page-ortho" class="page"><div class="box"><h2>💰 অর্থনীতি</h2>
 <div class="news" onclick="openNews('শেয়ারবাজারে উত্থান','অর্থনীতি','','শেয়ারবাজারে বড় উত্থান দেখা গেছে।')"><b>💰 শেয়ারবাজারে উত্থান</b></div>
-<div class="news" onclick="openNews('ডলারের দাম কমেছে','অর্থনীতি','','ডলারের দাম কিছুটা কমেছে।')"><b>💵 ডলারের দাম কমেছে</b></div>
-<div class="news" onclick="openNews('স্বর্ণের দাম বেড়েছে','অর্থনীতি','','স্বর্ণের দাম আবার বেড়েছে।')"><b>🪙 স্বর্ণের দাম বেড়েছে</b></div>
-</div><button class="btn" onclick="showPage('home')">🏠 হোম</button></div>
-
-<!-- BINODON -->
-<div id="page-binodon" class="page"><div class="box"><h2>🎬 বিনোদন</h2>
-<div class="news" onclick="openNews('নতুন সিনেমার ট্রেলার ভাইরাল
+<div class="news" onclick="openNews('ডলারের দাম কমেছে
