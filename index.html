@@ -53,4 +53,24 @@ function render(){var box=document.getElementById('myList');var grid=document.ge
 function draw(){var c=document.getElementById('stockChart');if(!c)return;var ctx=c.getContext('2d');ctx.clearRect(0,0,800,140);ctx.strokeStyle='#0a7a00';ctx.lineWidth=3;ctx.beginPath();var d=[20,40,30,60,50,80,70,100,90,120];for(var i=0;i<d.length;i++){var x=40+i*75;var y=130-d[i];if(i==0)ctx.moveTo(x,y);else ctx.lineTo(x,y)}ctx.stroke()}
 render();draw();loadOnlineNews();
 </script>
+<script>
+document.addEventListener('click', function(e){
+  var a = e.target.closest('a');
+  if(!a) return;
+  var txt = a.innerText || '';
+  if(txt.indexOf('পঞ্জিকা')>=0){ showPage2('panjika'); }
+  else if(txt.indexOf('রাশিফল')>=0){ showPage2('rashi'); }
+  else if(txt.indexOf('হোম')>=0){ showPage2('home'); }
+  else if(txt.indexOf('যোগাযোগ')>=0){ showPage2('contact'); }
+});
+function showPage2(p){
+  var h=document.getElementById('homePage');
+  if(h) h.style.display=(p==='home'?'block':'none');
+  var ps=document.querySelectorAll('.page');
+  for(var i=0;i<ps.length;i++) ps[i].style.display='none';
+  if(p==='home'){ window.scrollTo(0,0); return; }
+  var pg=document.getElementById('page-'+p);
+  if(pg){ pg.style.display='block'; window.scrollTo(0,0); }
+}
+</script>
 </body></html>
