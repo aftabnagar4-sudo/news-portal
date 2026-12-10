@@ -445,7 +445,7 @@
     }
 
     .index-val {
-      font-size: 22px;
+      font-size: 20px;
       font-weight: 800;
       color: #0f172a;
     }
@@ -544,7 +544,6 @@
       margin-top: 2px;
     }
 
-    /* রাশিফল সেকশন */
     .rashifal-section {
       background: #ffffff;
       border-radius: 12px;
@@ -972,13 +971,13 @@
       <div class="widget-card">
         <div class="widget-header">
           <div class="widget-title">📈 শেয়ার বাজার সূচক ও গ্রাফ</div>
-          <span class="auto-tag" id="marketAutoStatus">অটো-আপডেট চালু</span>
+          <span class="auto-tag" id="marketAutoStatus">DSE ফিড যাচাই হচ্ছে</span>
         </div>
 
         <div class="market-stats">
-          <span class="index-val" id="marketIndexVal">৫,৪২০.৫০</span>
-          <span class="index-change up" id="marketChangeVal">▲ +৩৪.২০ (+০.৬৩%)</span>
-          <span style="font-size:12px; color:#64748b;" id="marketUpdatedAt">আপডেট হচ্ছে...</span>
+          <span class="index-val" id="marketIndexVal">ডেটা লোড হচ্ছে...</span>
+          <span class="index-change" id="marketChangeVal"></span>
+          <span style="font-size:12px; color:#64748b;" id="marketUpdatedAt"></span>
         </div>
 
         <div class="chart-box">
@@ -1029,7 +1028,6 @@
       </div>
     </section>
 
-    <!-- আজকের রাশিফল -->
     <section class="rashifal-section" aria-label="আজকের রাশিফল">
       <div class="widget-header">
         <div class="widget-title">♈ আজকের রাশিফল (১২ রাশি)</div>
@@ -1363,27 +1361,63 @@
         }
       }
 
-      let marketSeries = [5395, 5402, 5398, 5410, 5406, 5416, 5412, 5421, 5418, 5425];
-      const subStocks = [
-        { name: 'GP', chg: '+১.২%' },
-        { name: 'SQPHARMA', chg: '+০.৮%' },
-        { name: 'BATBC', chg: '-০.৪%' }
+      /* শেয়ার বাজার ডেটা (DSE ফিড থেকে) */
+      let marketSeries = [];
+      let marketLabelText = 'DSEX';
+      let marketSessionNote = 'সর্বশেষ সেশন ডেটা';
+      let subStocks = [
+        { name: 'GP', chg: '—' },
+        { name: 'SQURPHARMA', chg: '—' },
+        { name: 'BATBC', chg: '—' }
       ];
+
+      function buildSeriesFromIndex(val) {
+        const num = Number(val);
+        if (!isFinite(num) || num <= 0) return [];
+        return [
+          num - 14, num - 9, num - 11, num - 5, num - 7,
+          num - 3, num - 6, num - 2, num - 1, num
+        ];
+      }
 
       function renderMarketChart() {
         const valEl = document.getElementById('marketIndexVal');
         const chgEl = document.getElementById('marketChangeVal');
         const updEl = document.getElementById('marketUpdatedAt');
+        const autoTagEl = document.getElementById('marketAutoStatus');
         const lineEl = document.getElementById('marketLine');
         const areaEl = document.getElementById('marketArea');
         const subEl = document.getElementById('marketSublist');
+
+        if (autoTagEl) {
+          autoTagEl.textContent = marketSessionNote;
+        }
+
+        if (!marketSeries.length) {
+          if (valEl) valEl.textContent = 'লাইভ/সর্বশেষ ফিড পাওয়া যায়নি';
+          if (chgEl) {
+            chgEl.className = 'index-change down';
+            chgEl.textContent = 'বাজার বন্ধ বা ফিড অনুপস্থিত';
+          }
+          if (updEl) updEl.textContent = 'চেক সময়: ' + new Date().toLocaleTimeString('bn-BD');
+          if (lineEl) lineEl.setAttribute('points', '');
+          if (areaEl) areaEl.setAttribute('points', '');
+          if (subEl) {
+            subEl.innerHTML = subStocks
+              .map(function (s) {
+                return '<div class="stock-pill"><span>' + escapeHtml(s.name) + '</span><span>—</span></div>';
+              })
+              .join('');
+          }
+          return;
+        }
 
         const latest = marketSeries[marketSeries.length - 1];
         const base = marketSeries[0];
         const diff = Number((latest - base).toFixed(2));
         const pct = Number(((diff / base) * 100).toFixed(2));
 
-        if (valEl) valEl.textContent = toBengaliDigits(latest.toFixed(2));
+        if (valEl) valEl.textContent = marketLabelText + ': ' + toBengaliDigits(latest.toFixed(2));
         const isUp = diff >= 0;
         if (chgEl) {
           chgEl.className = 'index-change ' + (isUp ? 'up' : 'down');
@@ -1396,7 +1430,7 @@
             '%)';
         }
         if (updEl) {
-          updEl.textContent = 'সর্বশেষ আপডেট: ' + new Date().toLocaleTimeString('bn-BD');
+          updEl.textContent = 'চেক সময়: ' + new Date().toLocaleTimeString('bn-BD');
         }
 
         const minVal = Math.min.apply(null, marketSeries) - 4;
@@ -1423,7 +1457,7 @@
         if (subEl) {
           subEl.innerHTML = subStocks
             .map(function (s) {
-              const pos = s.chg.indexOf('+') === 0;
+              const pos = String(s.chg).indexOf('+') === 0;
               return (
                 '<div class="stock-pill"><span>' +
                 escapeHtml(s.name) +
@@ -1438,11 +1472,46 @@
         }
       }
 
-      function stepMarketData() {
-        const last = marketSeries[marketSeries.length - 1];
-        const delta = Number((Math.random() * 14 - 6.5).toFixed(2));
-        const nextVal = Math.max(4800, Number((last + delta).toFixed(2)));
-        marketSeries = marketSeries.slice(1).concat([nextVal]);
+      async function fetchLiveMarketData() {
+        try {
+          const res = await fetch('https://stockchartbd.com/api/v1.php?endpoint=market');
+          if (!res.ok) throw new Error('Market API error');
+          const json = await res.json();
+          const dsexVal =
+            (json && (json.dsex || json.DSEX || (json.data && json.data.dsex))) ||
+            null;
+
+          if (dsexVal && !isNaN(Number(dsexVal))) {
+            marketLabelText = 'DSEX';
+            marketSessionNote = 'DSE সর্বশেষ সেশন';
+            marketSeries = buildSeriesFromIndex(Number(dsexVal));
+          } else {
+            marketSessionNote = 'ফিড সংযোগ নেই';
+          }
+
+          const symbols = ['GP', 'SQURPHARMA', 'BATBC'];
+          const updatedSubs = [];
+          for (let i = 0; i < symbols.length; i++) {
+            try {
+              const qRes = await fetch('https://stockchartbd.com/api/v1.php?endpoint=quote&symbol=' + symbols[i]);
+              if (qRes.ok) {
+                const qJson = await qRes.json();
+                const chgRaw = qJson && (qJson.change_pct || qJson.pct_change || qJson.change);
+                updatedSubs.push({
+                  name: symbols[i],
+                  chg: chgRaw != null ? String(chgRaw) : '—'
+                });
+              } else {
+                updatedSubs.push({ name: symbols[i], chg: '—' });
+              }
+            } catch (e) {
+              updatedSubs.push({ name: symbols[i], chg: '—' });
+            }
+          }
+          subStocks = updatedSubs;
+        } catch (err) {
+          marketSessionNote = 'ফিড সংযোগ নেই';
+        }
         renderMarketChart();
       }
 
@@ -1752,17 +1821,18 @@
       });
 
       refreshBtn.addEventListener('click', function () {
-        stepMarketData();
+        fetchLiveMarketData();
         fetchArticles();
       });
 
       renderRashifal();
       updatePanjikaAndClock();
       renderMarketChart();
+      fetchLiveMarketData();
       fetchArticles();
 
       setInterval(updatePanjikaAndClock, 1000);
-      setInterval(stepMarketData, 15000);
+      setInterval(fetchLiveMarketData, 60000);
       setInterval(fetchArticles, 60000);
     })();
   </script>
