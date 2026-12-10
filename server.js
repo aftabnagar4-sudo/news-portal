@@ -31,7 +31,8 @@ db.serialize(() => {
       category TEXT,
       pubDate TEXT,
       isBreaking INTEGER DEFAULT 0,
-      image TEXT
+      image TEXT,
+      summary TEXT
     )
   `);
 });
@@ -53,11 +54,11 @@ app.get('/api/news', (req, res) => {
 });
 
 app.post('/api/news', (req, res) => {
-  const { title, link, source, category, isBreaking, image } = req.body;
+  const { title, link, source, category, isBreaking, image, summary } = req.body;
   if (!title) return res.status(400).json({ error: 'শিরোনাম আবশ্যক' });
 
   db.run(
-    `INSERT OR IGNORE INTO articles (title, link, source, category, pubDate, isBreaking, image) VALUES (?, ?, ?, ?, ?, ?, ?)`,
+    `INSERT OR IGNORE INTO articles (title, link, source, category, pubDate, isBreaking, image, summary) VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
     [
       title.trim(),
       link || '#',
@@ -65,13 +66,46 @@ app.post('/api/news', (req, res) => {
       category || 'জাতীয়',
       new Date().toISOString(),
       isBreaking ? 1 : 0,
-      image || ''
+      image || '',
+      summary || ''
     ],
     function (err) {
       if (err) return res.status(500).json({ error: err.message });
       res.json({ success: true, id: this.lastID });
     }
   );
+});
+
+app.put('/api/news/:id', (req, res) => {
+  const { id } = req.params;
+  const { title, link, source, category, isBreaking, image, summary } = req.body;
+  if (!title) return res.status(400).json({ error: 'শিরোনাম আবশ্যক' });
+
+  db.run(
+    `UPDATE articles SET title = ?, link = ?, source = ?, category = ?, isBreaking = ?, image = ?, summary = ? WHERE id = ?`,
+    [
+      title.trim(),
+      link || '#',
+      source || 'দৈনিক কবলা-৭১',
+      category || 'জাতীয়',
+      isBreaking ? 1 : 0,
+      image || '',
+      summary || '',
+      id
+    ],
+    function (err) {
+      if (err) return res.status(500).json({ error: err.message });
+      res.json({ success: true, changes: this.changes });
+    }
+  );
+});
+
+app.delete('/api/news/:id', (req, res) => {
+  const { id } = req.params;
+  db.run(`DELETE FROM articles WHERE id = ?`, [id], function (err) {
+    if (err) return res.status(500).json({ error: err.message });
+    res.json({ success: true, changes: this.changes });
+  });
 });
 
 app.get('/api/market', async (req, res) => {
@@ -97,7 +131,7 @@ app.get('/api/market', async (req, res) => {
       });
     }
   } catch (err) {
-    // লাইভ ফিড সংযোগ না পেলে ফলব্যাক রেসপন্স যাবে
+    // লাইভ ফিড না পেলে ফলব্যাক রেসপন্স যাবে
   }
 
   res.json({
