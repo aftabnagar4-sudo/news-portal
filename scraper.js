@@ -143,16 +143,8 @@ function shutdown(signal) {
     }
     process.exit(0);
   });
-}
 
 process.on('SIGINT', () => shutdown('SIGINT'));
 process.on('SIGTERM', () => shutdown('SIGTERM'));
 
 module.exports = { runScraper: scrapeFeeds };
-```[span_7](start_span)[span_7](end_span)[span_8](start_span)[span_8](end_span)[span_9](start_span)[span_9](end_span)[span_10](start_span)[span_10](end_span)[span_11](start_span)[span_11](end_span)[span_12](start_span)[span_12](end_span)
-
-### পরের করণীয়
-* এই আপডেটেড `scraper.js` সেভ করে কমিট ও পুশ করুন[span_13](start_span)[span_13](end_span)[span_14](start_span)[span_14](end_span)[span_15](start_span)[span_15](end_span)[span_16](start_span)[span_16](end_span)[span_17](start_span)[span_17](end_span)[span_18](start_span)[span_18](end_span)।
-* এরপর `server.js` (যেখানে `/api/news` এবং `/api/widgets` আছে) ও ফ্রন্টএন্ড HTML/JS ফাইলে আগের দেওয়া কোডগুলো বসিয়ে Render-এ নতুন ডিপ্লয় দিন।
-
-কোনো ফিডের URL থেকে ছবি না এলে বা ফ্রন্টএন্ড ফাইলের কোড দেখাতে চাইলে শেয়ার করুন, আমি সাথে সাথে ঠিক করে দিচ্ছি।
