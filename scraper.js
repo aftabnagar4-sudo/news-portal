@@ -26,4 +26,39 @@ const FEEDS = [
 ];
 
 async function runScraper() {
-  for
+  for (const feed of FEEDS) {
+    try {
+      const parsedFeed = await parser.parseURL(feed.url);
+      const items = parsedFeed.items || [];
+
+      for (const item of items) {
+        const title = (item.title || '').trim();
+        const link = item.link || '';
+        const pubDate = item.pubDate || item.isoDate || new Date().toISOString();
+
+        if (!title || !link) continue;
+
+        db.run(
+          `INSERT OR IGNORE INTO articles (title, link, source, category, pubDate, isBreaking)
+           VALUES (?, ?, ?, ?, ?, ?)`,
+          [title, link, feed.source, feed.category, pubDate, 0],
+          (err) => {
+            if (err) {
+              console.error(`Insert error (${feed.source}):`, err.message);
+            }
+          }
+        );
+      }
+    } catch (err) {
+      console.error(`Feed fetch error (${feed.source}):`, err.message);
+    }
+  }
+}
+
+runScraper();
+
+cron.schedule('*/15 * * * *', () => {
+  runScraper();
+});
+
+module.exports = { runScraper, db };
