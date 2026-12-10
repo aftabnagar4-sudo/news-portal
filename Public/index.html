@@ -396,7 +396,7 @@
 
     .top-widgets {
       display: grid;
-      grid-template-columns: 1.45fr 1fr;
+      grid-template-columns: 1.3fr 1fr;
       gap: 18px;
       margin-bottom: 22px;
     }
@@ -542,6 +542,85 @@
       font-weight: 700;
       color: #0f172a;
       margin-top: 2px;
+    }
+
+    /* রাশিফল সেকশন */
+    .rashifal-section {
+      background: #ffffff;
+      border-radius: 12px;
+      padding: 18px;
+      margin-bottom: 24px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .rashi-tabs {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 14px;
+    }
+
+    .rashi-chip {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0b1946;
+      padding: 5px 11px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .rashi-chip.active {
+      background: #990000;
+      color: #ffffff;
+      border-color: #990000;
+    }
+
+    .rashi-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+      gap: 12px;
+    }
+
+    .rashi-card {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid #0b1946;
+      border-radius: 8px;
+      padding: 12px;
+    }
+
+    .rashi-card.highlighted {
+      background: #fff5f5;
+      border-color: #fecaca;
+      border-left-color: #990000;
+    }
+
+    .rashi-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 6px;
+    }
+
+    .rashi-name {
+      font-size: 15px;
+      font-weight: 800;
+      color: #0b1946;
+    }
+
+    .rashi-dates {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 600;
+    }
+
+    .rashi-desc {
+      font-size: 13px;
+      color: #334155;
     }
 
     .status-bar {
@@ -950,6 +1029,32 @@
       </div>
     </section>
 
+    <!-- আজকের রাশিফল -->
+    <section class="rashifal-section" aria-label="আজকের রাশিফল">
+      <div class="widget-header">
+        <div class="widget-title">♈ আজকের রাশিফল (১২ রাশি)</div>
+        <span class="auto-tag">দৈনিক আপডেট</span>
+      </div>
+
+      <div class="rashi-tabs" id="rashiTabs">
+        <button class="rashi-chip active" type="button" data-rashi="সব">সব রাশি</button>
+        <button class="rashi-chip" type="button" data-rashi="মেষ">মেষ</button>
+        <button class="rashi-chip" type="button" data-rashi="বৃষ">বৃষ</button>
+        <button class="rashi-chip" type="button" data-rashi="মিথুন">মিথুন</button>
+        <button class="rashi-chip" type="button" data-rashi="কর্কট">কর্কট</button>
+        <button class="rashi-chip" type="button" data-rashi="সিংহ">সিংহ</button>
+        <button class="rashi-chip" type="button" data-rashi="কন্যা">কন্যা</button>
+        <button class="rashi-chip" type="button" data-rashi="তুলা">তুলা</button>
+        <button class="rashi-chip" type="button" data-rashi="বৃশ্চিক">বৃশ্চিক</button>
+        <button class="rashi-chip" type="button" data-rashi="ধনু">ধনু</button>
+        <button class="rashi-chip" type="button" data-rashi="মকর">মকর</button>
+        <button class="rashi-chip" type="button" data-rashi="কুম্ভ">কুম্ভ</button>
+        <button class="rashi-chip" type="button" data-rashi="মীন">মীন</button>
+      </div>
+
+      <div class="rashi-grid" id="rashiGrid"></div>
+    </section>
+
     <div class="status-bar">
       <span id="statusText">সংবাদ লোড হচ্ছে...</span>
       <button class="refresh-btn" id="refreshBtn" type="button">এখনই রিফ্রেশ করুন</button>
@@ -980,6 +1085,23 @@
     (function () {
       const STORAGE_KEY = 'dainik_kobla_71_articles_v2';
       const FALLBACK_IMG = 'https://placehold.co/600x340/0b1946/ffffff?text=Dainik+Kobla-71';
+
+      const RASHIFAL_DATA = [
+        { name: 'মেষ', dates: '২১ মার্চ – ১৯ এপ্রিল', desc: 'কর্মক্ষেত্রে নতুন সুযোগ আসতে পারে। ধৈর্য ধরে সিদ্ধান্ত নিলে সুফল পাবেন।' },
+        { name: 'বৃষ', dates: '২০ এপ্রিল – ২০ মে', desc: 'আর্থিক বিষয়ে সতর্ক থাকুন। পারিবারিক পরিবেশে স্বস্তি ও বোঝাপড়া বাড়বে।' },
+        { name: 'মিথুন', dates: '২১ মে – ২০ জুন', desc: 'যোগাযোগ ও আলোচনায় সাফল্য মিলবে। ভ্রমণ বা নতুন পরিকল্পনার যোগ রয়েছে।' },
+        { name: 'কর্কট', dates: '২১ জুন – ২২ জুলাই', desc: 'ব্যয় নিয়ন্ত্রণে রাখুন। পুরোনো কোনো কাজের অগ্রগতি আপনাকে স্বস্তি দেবে।' },
+        { name: 'সিংহ', dates: '২৩ জুলাই – ২২ আগস্ট', desc: 'নেতৃত্বের জায়গায় প্রশংসা পাবেন। গুরুত্বপূর্ণ কাজে আত্মবিশ্বাস বজায় রাখুন।' },
+        { name: 'কন্যা', dates: '২৩ আগস্ট – ২২ সেপ্টেম্বর', desc: 'পরিশ্রমের ফল মিলবে। স্বাস্থ্যের যত্ন নিন এবং অপ্রয়োজনীয় চাপ এড়িয়ে চলুন।' },
+        { name: 'তুলা', dates: '২৩ সেপ্টেম্বর – ২২ অক্টোবর', desc: 'সহকর্মী বা অংশীদারের সহযোগিতায় কাজ সহজ হবে। ভারসাম্য রেখে চলুন।' },
+        { name: 'বৃশ্চিক', dates: '২৩ অক্টোবর – ২১ নভেম্বর', desc: 'গোপন বা আটকে থাকা বিষয়ে অগ্রগতি হতে পারে। সিদ্ধান্তে বিচক্ষণ হোন।' },
+        { name: 'ধনু', dates: '২২ নভেম্বর – ২১ ডিসেম্বর', desc: 'শিক্ষা, গবেষণা বা দূরবর্তী যোগাযোগে ইতিবাচক খবর আসতে পারে।' },
+        { name: 'মকর', dates: '২২ ডিসেম্বর – ১৯ জানুয়ারি', desc: 'দায়িত্ব বাড়লেও কাজের গতি ভালো থাকবে। দীর্ঘমেয়াদি পরিকল্পনায় নজর দিন।' },
+        { name: 'কুম্ভ', dates: '২০ জানুয়ারি – ১৮ ফেব্রুয়ারি', desc: 'নতুন ধারণা বা সৃজনশীল কাজে সাফল্য পাবেন। বন্ধুদের সাথে মতবিনিময় হতে পারে।' },
+        { name: 'মীন', dates: '১৯ ফেব্রুয়ারি – ২০ মার্চ', desc: 'আবেগ নিয়ন্ত্রণে রেখে বাস্তবসম্মত সিদ্ধান্ত নিন। মানসিক শান্তি বজায় থাকবে।' }
+      ];
+
+      let selectedRashi = 'সব';
 
       const DEFAULT_ARTICLES = [
         {
@@ -1061,6 +1183,9 @@
       const refreshBtn = document.getElementById('refreshBtn');
       const tickerTrack = document.getElementById('tickerTrack');
 
+      const rashiTabs = document.getElementById('rashiTabs');
+      const rashiGrid = document.getElementById('rashiGrid');
+
       const dashToggleBtn = document.getElementById('dashToggleBtn');
       const dashboardPanel = document.getElementById('dashboardPanel');
       const closeDashBtn = document.getElementById('closeDashBtn');
@@ -1123,6 +1248,49 @@
           id = url.split('shorts/')[1].split('?')[0];
         }
         return id.trim();
+      }
+
+      function renderRashifal() {
+        if (!rashiGrid) return;
+        const list =
+          selectedRashi === 'সব'
+            ? RASHIFAL_DATA
+            : RASHIFAL_DATA.filter(function (r) {
+                return r.name === selectedRashi;
+              });
+
+        rashiGrid.innerHTML = list
+          .map(function (r) {
+            const activeClass = selectedRashi !== 'সব' ? 'rashi-card highlighted' : 'rashi-card';
+            return (
+              '<div class="' +
+              activeClass +
+              '">' +
+              '<div class="rashi-card-top"><span class="rashi-name">♈ ' +
+              escapeHtml(r.name) +
+              '</span><span class="rashi-dates">' +
+              escapeHtml(r.dates) +
+              '</span></div>' +
+              '<p class="rashi-desc">' +
+              escapeHtml(r.desc) +
+              '</p>' +
+              '</div>'
+            );
+          })
+          .join('');
+      }
+
+      if (rashiTabs) {
+        rashiTabs.addEventListener('click', function (e) {
+          const chip = e.target.closest('.rashi-chip');
+          if (!chip) return;
+          rashiTabs.querySelectorAll('.rashi-chip').forEach(function (c) {
+            c.classList.remove('active');
+          });
+          chip.classList.add('active');
+          selectedRashi = chip.getAttribute('data-rashi');
+          renderRashifal();
+        });
       }
 
       function renderTicker() {
@@ -1588,6 +1756,7 @@
         fetchArticles();
       });
 
+      renderRashifal();
       updatePanjikaAndClock();
       renderMarketChart();
       fetchArticles();
