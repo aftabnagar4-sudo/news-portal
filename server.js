@@ -26,8 +26,6 @@ db.serialize(() => {
 )
 `);
 
-    )
-  `);
 });
 
 app.get('/api/news', (req, res) => {
