@@ -1,7 +1,6 @@
 const Parser = require('rss-parser');
 const cron = require('node-cron');
 const sqlite3 = require('sqlite3').verbose();
-const http = require('http');
 
 const parser = new Parser({
   timeout: 15000,
@@ -20,8 +19,8 @@ const db = new sqlite3.Database(dbPath, (err) => {
 });
 
 db.serialize(() => {
-  db.run(`
-    CREATE TABLE IF NOT EXISTS articles (
+  db.run(
+    `CREATE TABLE IF NOT EXISTS articles (
       id INTEGER PRIMARY KEY AUTOINCREMENT,
       title TEXT UNIQUE,
       link TEXT,
@@ -29,12 +28,13 @@ db.serialize(() => {
       category TEXT,
       pubDate TEXT,
       isBreaking INTEGER DEFAULT 0
-    )
-  `, (err) => {
-    if (err) {
-      console.error('Error creating articles table:', err.message);
+    )`,
+    (err) => {
+      if (err) {
+        console.error('Error creating articles table:', err.message);
+      }
     }
-  });
+  );
 });
 
 const FEEDS = [
@@ -94,37 +94,21 @@ async function scrapeFeeds() {
   }
 }
 
-scrapeFeeds();
-
 cron.schedule('*/15 * * * *', () => {
   scrapeFeeds();
 });
 
-const port = process.env.PORT || 10000;
-const server = http.createServer((req, res) => {
-  res.writeHead(200, { 'Content-Type': 'application/json; charset=utf-8' });
-  res.end(JSON.stringify({
-    status: 'ok',
-    service: 'dainik-kobla-71-scraper',
-    timestamp: new Date().toISOString()
-  }));
-});
-
-server.listen(port, () => {
-  console.log(`Scraper health server listening on port ${port}`);
-});
-
 function shutdown(signal) {
-  console.log(`Received ${signal}. Closing resources...`);
-  server.close(() => {
-    db.close((err) => {
-      if (err) {
-        console.error('Error closing database:', err.message);
-      }
-      process.exit(0);
-    });
+  console.log(`Received ${signal}. Closing database...`);
+  db.close((err) => {
+    if (err) {
+      console.error('Error closing database:', err.message);
+    }
+    process.exit(0);
   });
 }
 
 process.on('SIGINT', () => shutdown('SIGINT'));
 process.on('SIGTERM', () => shutdown('SIGTERM'));
+
+module.exports = { runScraper: scrapeFeeds };
