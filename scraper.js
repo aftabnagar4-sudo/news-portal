@@ -27,23 +27,28 @@ const db = new sqlite3.Database(dbPath, (err) => {
 
 function extractImage(item) {
   if (!item) return '';
-  if (item.enclosure && item.enclosure.url) return item.enclosure.url;
+  if (item.enclosure && item.enclosure.url) return String(item.enclosure.url);
   if (item.mediaContent && item.mediaContent.$ && item.mediaContent.$.url) {
-    return item.mediaContent.$.url;
+    return String(item.mediaContent.$.url);
   }
   if (item['media:content'] && item['media:content'].$ && item['media:content'].$.url) {
-    return item['media:content'].$.url;
+    return String(item['media:content'].$.url);
   }
   if (item.mediaThumbnail && item.mediaThumbnail.$ && item.mediaThumbnail.$.url) {
-    return item.mediaThumbnail.$.url;
+    return String(item.mediaThumbnail.$.url);
   }
   if (item['media:thumbnail'] && item['media:thumbnail'].$ && item['media:thumbnail'].$.url) {
-    return item['media:thumbnail'].$.url;
+    return String(item['media:thumbnail'].$.url);
   }
   if (item.image && typeof item.image === 'string') return item.image;
 
-  const html = item.contentEncoded || item['content:encoded'] || item.content || item.description || '';
-  const match = String(html).match(/<img[^>]+src=["']([^"']+)["']/i);
+  const html =
+    (typeof item.contentEncoded === 'string' ? item.contentEncoded : '') ||
+    (typeof item['content:encoded'] === 'string' ? item['content:encoded'] : '') ||
+    (typeof item.content === 'string' ? item.content : '') ||
+    (typeof item.description === 'string' ? item.description : '');
+
+  const match = html.match(/<img[^>]+src=["']([^"']+)["']/i);
   return match ? match[1] : '';
 }
 
@@ -70,19 +75,22 @@ db.serialize(() => {
 });
 
 const FEEDS = [
-  { url: 'https://www.prothomalo.com/feed', source: 'প্রথম আলো', category: 'জাতীয়' },
+  { url: 'https://www.prothomalo.com/feed', source: 'প্রথম আলো', category: 'জাতীয়' },
   { url: 'https://www.thedailystar.net/frontpage/rss.xml', source: 'ডেইলি স্টার', category: 'ইংরেজি' },
   { url: 'https://www.prothomalo.com/sports/feed', source: 'প্রথম আলো', category: 'খেলাধুলা' },
   { url: 'https://www.prothomalo.com/entertainment/feed', source: 'প্রথম আলো', category: 'বিনোদন' },
-  { url: 'https://www.prothomalo.com/opinion/feed', source: 'প্রথম আলো', category: 'সম্পাদকীয়' }
+  { url: 'https://www.prothomalo.com/opinion/feed', source: 'প্রথম আলো', category: 'সম্পাদকীয়' }
 ];
 
 function insertArticle(article) {
   return new Promise((resolve) => {
-    const title = (article.title || '').trim();
-    const link = (article.link || '').trim();
+    const rawTitle = typeof article.title === 'string' ? article.title : (article.title && article.title._) || '';
+    const rawLink = typeof article.link === 'string' ? article.link : '';
+    const title = String(rawTitle).trim();
+    const link = String(rawLink).trim();
     const pubDate = article.pubDate || article.isoDate || new Date().toISOString();
-    const image = (article.image || '').trim();
+    const isBreaking = article.isBreaking ? 1 : 0;
+    const image = String(article.image || '').trim();
 
     if (!title || !link) {
       return resolve(false);
@@ -90,8 +98,8 @@ function insertArticle(article) {
 
     db.run(
       `INSERT OR IGNORE INTO articles (title, link, source, category, pubDate, isBreaking, image)
-       VALUES (?, ?, ?, ?, ?, 0, ?)`,
-      [title, link, article.source, article.category, pubDate, image],
+       VALUES (?, ?, ?, ?, ?, ?, ?)`,
+      [title, link, article.source, article.category, pubDate, isBreaking, image],
       function (err) {
         if (err) {
           console.error(`Insert error (${article.source}):`, err.message);
@@ -131,6 +139,10 @@ async function scrapeFeeds() {
   }
 }
 
+setTimeout(() => {
+  scrapeFeeds().catch((err) => console.error('Initial scrape error:', err.message));
+}, 3000);
+
 cron.schedule('*/15 * * * *', () => {
   scrapeFeeds();
 });
@@ -143,6 +155,7 @@ function shutdown(signal) {
     }
     process.exit(0);
   });
+}
 
 process.on('SIGINT', () => shutdown('SIGINT'));
 process.on('SIGTERM', () => shutdown('SIGTERM'));
