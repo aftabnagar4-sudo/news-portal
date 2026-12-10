@@ -21,7 +21,11 @@ db.serialize(() => {
       source TEXT,
       category TEXT,
       pubDate TEXT,
-      isBreaking INTEGER DEFAULT 0
+      isBreaking INTEGER DEFAULT 0,
+  image TEXT
+)
+`);
+
     )
   `);
 });
