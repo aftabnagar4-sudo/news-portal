@@ -18,7 +18,6 @@
       line-height: 1.6;
     }
 
-    /* হেডার ও লোগো */
     header {
       background: #990000;
       color: #ffffff;
@@ -125,7 +124,6 @@
       color: #fff5f5;
     }
 
-    /* ক্যাটাগরি নেভিগেশন */
     nav.categories {
       background: #ffffff;
       border-bottom: 1px solid #e2e8f0;
@@ -134,9 +132,10 @@
       gap: 8px;
       justify-content: center;
       flex-wrap: wrap;
+      align-items: center;
     }
 
-    .cat-btn {
+    .cat-btn, .dash-toggle-btn {
       border: 1px solid #cbd5e1;
       background: #f8fafc;
       color: #0f172a;
@@ -146,6 +145,7 @@
       font-size: 14px;
       font-weight: 600;
       transition: all 0.2s ease;
+      font-family: inherit;
     }
 
     .cat-btn:hover,
@@ -155,7 +155,17 @@
       border-color: #990000;
     }
 
-    /* লাইভ স্ক্রল বার */
+    .dash-toggle-btn {
+      background: #0b1946;
+      color: #ffffff;
+      border-color: #0b1946;
+    }
+
+    .dash-toggle-btn.active {
+      background: #047857;
+      border-color: #047857;
+    }
+
     .live-ticker-wrap {
       background: #0b1946;
       color: #ffffff;
@@ -231,13 +241,167 @@
       100% { transform: translateX(-50%); }
     }
 
-    /* মূল কন্টেইনার ও গ্রিড */
     .container {
       max-width: 1160px;
       margin: 20px auto;
       padding: 0 16px 40px;
     }
 
+    /* নিউজ পোর্টাল ড্যাশবোর্ড */
+    .dashboard-panel {
+      display: none;
+      background: #ffffff;
+      border: 2px solid #0b1946;
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 24px;
+      box-shadow: 0 8px 24px rgba(11, 25, 70, 0.08);
+    }
+
+    .dashboard-panel.open {
+      display: block;
+    }
+
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      padding-bottom: 12px;
+      margin-bottom: 16px;
+      border-bottom: 1px solid #e2e8f0;
+    }
+
+    .dash-title {
+      font-size: 20px;
+      font-weight: 800;
+      color: #0b1946;
+    }
+
+    .dash-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 1fr;
+      gap: 20px;
+    }
+
+    .form-group {
+      margin-bottom: 12px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 13px;
+      font-weight: 700;
+      color: #1e293b;
+      margin-bottom: 4px;
+    }
+
+    .form-control {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid #cbd5e1;
+      border-radius: 7px;
+      font-size: 14px;
+      font-family: inherit;
+      background: #ffffff;
+    }
+
+    textarea.form-control {
+      min-height: 95px;
+      resize: vertical;
+    }
+
+    .form-row-2 {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .btn-primary {
+      background: #990000;
+      color: #ffffff;
+      border: none;
+      padding: 9px 16px;
+      border-radius: 7px;
+      font-size: 14px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .btn-secondary {
+      background: #e2e8f0;
+      color: #0f172a;
+      border: none;
+      padding: 9px 14px;
+      border-radius: 7px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+      font-family: inherit;
+    }
+
+    .manage-list {
+      max-height: 390px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .manage-item {
+      border: 1px solid #e2e8f0;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .manage-item-title {
+      font-size: 14px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .manage-item-meta {
+      font-size: 12px;
+      color: #64748b;
+      margin-top: 2px;
+    }
+
+    .manage-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .btn-edit {
+      background: #0b1946;
+      color: #ffffff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-delete {
+      background: #dc2626;
+      color: #ffffff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    /* শেয়ার বাজার ও পঞ্জিকা */
     .top-widgets {
       display: grid;
       grid-template-columns: 1.45fr 1fr;
@@ -268,9 +432,6 @@
       font-size: 16px;
       font-weight: 800;
       color: #0b1946;
-      display: flex;
-      align-items: center;
-      gap: 6px;
     }
 
     .auto-tag {
@@ -343,7 +504,6 @@
       font-weight: 700;
     }
 
-    /* পঞ্জিকা উইজেট */
     .panjika-date-box {
       background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
       border: 1px solid #fecaca;
@@ -392,7 +552,6 @@
       margin-top: 2px;
     }
 
-    /* স্ট্যাটাস ও নিউজ গ্রিড */
     .status-bar {
       margin-bottom: 16px;
       font-size: 14px;
@@ -413,6 +572,7 @@
       cursor: pointer;
       font-size: 13px;
       font-weight: 600;
+      font-family: inherit;
     }
 
     .news-grid {
@@ -490,7 +650,6 @@
       color: #475569;
     }
 
-    /* রিডার মডাল */
     .reader-backdrop {
       position: fixed;
       inset: 0;
@@ -508,9 +667,9 @@
 
     .reader-modal {
       background: #ffffff;
-      max-width: 680px;
+      max-width: 720px;
       width: 100%;
-      max-height: 88vh;
+      max-height: 90vh;
       overflow-y: auto;
       border-radius: 12px;
       padding: 22px;
@@ -542,14 +701,30 @@
       border-radius: 6px;
       cursor: pointer;
       font-weight: 700;
+      font-family: inherit;
     }
 
     .reader-img {
       width: 100%;
-      max-height: 280px;
+      max-height: 300px;
       object-fit: cover;
       border-radius: 8px;
       margin: 12px 0;
+    }
+
+    .reader-video-wrap {
+      margin: 14px 0;
+      border-radius: 8px;
+      overflow: hidden;
+      background: #000000;
+    }
+
+    .reader-video-wrap iframe,
+    .reader-video-wrap video {
+      width: 100%;
+      height: 320px;
+      border: none;
+      display: block;
     }
 
     .reader-title {
@@ -581,7 +756,9 @@
     }
 
     @media (max-width: 820px) {
-      .top-widgets {
+      .top-widgets,
+      .dash-grid,
+      .form-row-2 {
         grid-template-columns: 1fr;
       }
       .market-sublist {
@@ -630,15 +807,15 @@
   </header>
 
   <nav class="categories" id="categoryBar">
-    <button class="cat-btn active" data-category="সব">সব খবর</button>
-    <button class="cat-btn" data-category="জাতীয়">জাতীয়</button>
-    <button class="cat-btn" data-category="ইংরেজি">ইংরেজি</button>
-    <button class="cat-btn" data-category="খেলাধুলা">খেলাধুলা</button>
-    <button class="cat-btn" data-category="বিনোদন">বিনোদন</button>
-    <button class="cat-btn" data-category="সম্পাদকীয়">সম্পাদকীয়</button>
+    <button class="cat-btn active" type="button" data-category="সব">সব খবর</button>
+    <button class="cat-btn" type="button" data-category="জাতীয়">জাতীয়</button>
+    <button class="cat-btn" type="button" data-category="আন্তর্জাতিক">আন্তর্জাতিক</button>
+    <button class="cat-btn" type="button" data-category="খেলাধুলা">খেলাধুলা</button>
+    <button class="cat-btn" type="button" data-category="বিনোদন">বিনোদন</button>
+    <button class="cat-btn" type="button" data-category="সম্পাদকীয়">সম্পাদকীয়</button>
+    <button class="dash-toggle-btn" id="dashToggleBtn" type="button">⚙️ ড্যাশবোর্ড</button>
   </nav>
 
-  <!-- লাইভ স্ক্রল টিকার -->
   <div class="live-ticker-wrap" aria-label="লাইভ সংবাদ স্ক্রল">
     <div class="live-badge">
       <span class="live-dot"></span>
@@ -650,7 +827,77 @@
   </div>
 
   <main class="container">
-    <!-- শেয়ার বাজার গ্রাফ + পঞ্জিকা -->
+    <!-- নিউজ পোর্টাল ড্যাশবোর্ড: খবর, ছবি, ভিডিও আপলোড ও কারেকশন -->
+    <section class="dashboard-panel" id="dashboardPanel" aria-label="নিউজ পোর্টাল ড্যাশবোর্ড">
+      <div class="dash-header">
+        <div class="dash-title" id="dashFormHeading">📝 নিউজ পোর্টাল ড্যাশবোর্ড — নতুন খবর যোগ করুন</div>
+        <button class="btn-secondary" id="closeDashBtn" type="button">ড্যাশবোর্ড বন্ধ করুন</button>
+      </div>
+
+      <div class="dash-grid">
+        <form id="newsForm">
+          <input type="hidden" id="editId" />
+
+          <div class="form-group">
+            <label for="newsTitleInput">খবরের শিরোনাম *</label>
+            <input class="form-control" id="newsTitleInput" type="text" placeholder="খবরের শিরোনাম লিখুন" required />
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="newsCategoryInput">ক্যাটাগরি *</label>
+              <select class="form-control" id="newsCategoryInput">
+                <option value="জাতীয়">জাতীয়</option>
+                <option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
+                <option value="খেলাধুলা">খেলাধুলা</option>
+                <option value="বিনোদন">বিনোদন</option>
+                <option value="সম্পাদকীয়">সম্পাদকীয়</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="newsSourceUrlInput">মূল সূত্রের লিংক (ঐচ্ছিক)</label>
+              <input class="form-control" id="newsSourceUrlInput" type="url" placeholder="https://..." />
+            </div>
+          </div>
+
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="newsImageFileInput">ফটো আপলোড (ডিভাইস থেকে)</label>
+              <input class="form-control" id="newsImageFileInput" type="file" accept="image/*" />
+            </div>
+
+            <div class="form-group">
+              <label for="newsImageUrlInput">অথবা ফটো লিংক (URL)</label>
+              <input class="form-control" id="newsImageUrlInput" type="url" placeholder="https://.../photo.jpg" />
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label for="newsVideoUrlInput">ভিডিও লিংক (YouTube লিংক বা .mp4 লিংক)</label>
+            <input class="form-control" id="newsVideoUrlInput" type="url" placeholder="https://www.youtube.com/watch?v=... অথবা https://.../video.mp4" />
+          </div>
+
+          <div class="form-group">
+            <label for="newsSummaryInput">বিস্তারিত খবর *</label>
+            <textarea class="form-control" id="newsSummaryInput" placeholder="খবরের বিস্তারিত বিবরণ লিখুন..." required></textarea>
+          </div>
+
+          <div style="display:flex; gap:10px; flex-wrap:wrap;">
+            <button class="btn-primary" id="saveNewsBtn" type="submit">সংবাদ প্রকাশ করুন</button>
+            <button class="btn-secondary" id="resetFormBtn" type="button">ফর্ম রিসেট / কারেকশন বাতিল</button>
+          </div>
+        </form>
+
+        <div>
+          <div style="font-size:14px; font-weight:700; color:#0b1946; margin-bottom:8px;">
+            প্রকাশিত সংবাদসমূহ (কারেকশন বা ডিলিট করুন)
+          </div>
+          <div class="manage-list" id="manageList"></div>
+        </div>
+      </div>
+    </section>
+
     <section class="top-widgets">
       <div class="widget-card">
         <div class="widget-header">
@@ -720,7 +967,6 @@
     <div class="news-grid" id="newsGrid"></div>
   </main>
 
-  <!-- নিজস্ব রিডার মডাল -->
   <div class="reader-backdrop" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
     <div class="reader-modal">
       <div class="reader-top">
@@ -730,7 +976,8 @@
       <h2 class="reader-title" id="readerTitle"></h2>
       <div id="readerMeta" style="font-size:13px; color:#64748b;"></div>
       <img id="readerImg" class="reader-img" alt="" style="display:none;" />
-      <p id="readerSummary" style="margin-top:12px; color:#334155;"></p>
+      <div id="readerVideoWrap" class="reader-video-wrap" style="display:none;"></div>
+      <p id="readerSummary" style="margin-top:12px; color:#334155; white-space:pre-line;"></p>
       <div class="reader-actions">
         <span style="font-size:12px; color:#64748b;">প্রকাশনা: দৈনিক কবলা-৭১ ডেস্ক</span>
         <a id="readerSourceLink" class="source-btn" href="#" target="_blank" rel="noopener noreferrer">মূল সূত্র দেখুন</a>
@@ -739,53 +986,84 @@
   </div>
 
   <script>
+    const STORAGE_KEY = 'dainik_kobla_71_articles_v1';
     const FALLBACK_IMG = 'https://via.placeholder.com/600x340/0b1946/ffffff?text=Dainik+Kobla-71';
 
-    const SAMPLE_ARTICLES = [
+    const DEFAULT_ARTICLES = [
       {
-        title: 'দৈনিক কবলা-৭১ অনলাইন সংস্করণে লাইভ স্ক্রল ও পঞ্জিকা যুক্ত হলো',
+        id: 'n-1',
+        title: 'দৈনিক কবলা-৭১ পোর্টালে নিজস্ব ড্যাশবোর্ড ও আন্তর্জাতিক বিভাগ চালু',
         category: 'জাতীয়',
         pubDate: new Date().toISOString(),
         image: FALLBACK_IMG,
-        summary: 'সত্যের সাথে, সাহসের সাথে—এই স্লোগান নিয়ে দৈনিক কবলা-৭১-এ এখন লাইভ নিউজ স্ক্রল, শেয়ার বাজারের অটো-আপডেট গ্রাফ এবং প্রতিদিনের পঞ্জিকা যুক্ত করা হয়েছে।',
+        video: '',
+        summary: 'সত্যের সাথে, সাহসের সাথে—এই স্লোগান নিয়ে দৈনিক কবলা-৭১ পোর্টালে এখন ড্যাশবোর্ড থেকে সরাসরি খবর, ফটো ও ভিডিও আপলোড এবং কারেকশন করা যাচ্ছে।',
         link: ''
       },
       {
-        title: 'আন্তর্জাতিক বাণিজ্য ও আঞ্চলিক অর্থনীতির সর্বশেষ চিত্র',
-        category: 'ইংরেজি',
+        id: 'n-2',
+        title: 'আন্তর্জাতিক কূটনীতি ও বৈশ্বিক অর্থনীতির সাম্প্রতিক গতিপ্রকৃতি',
+        category: 'আন্তর্জাতিক',
         pubDate: new Date().toISOString(),
         image: FALLBACK_IMG,
-        summary: 'বৈশ্বিক বাজার, বিনিয়োগ ও উন্নয়ন কর্মকাণ্ডের গুরুত্বপূর্ণ প্রতিবেদনগুলো পাঠকদের জন্য সংক্ষেপে তুলে ধরা হলো।',
+        video: '',
+        summary: 'বিশ্বের বিভিন্ন দেশের বাণিজ্যিক সম্পর্ক, জ্বালানি বাজার ও কূটনৈতিক আলোচনার সর্বশেষ তথ্য এখানে তুলে ধরা হয়েছে।',
         link: ''
       },
       {
-        title: 'ঘরোয়া ও আন্তর্জাতিক ক্রীড়াঙ্গনের রোমাঞ্চকর আপডেট',
+        id: 'n-3',
+        title: 'আন্তর্জাতিক ক্রীড়াঙ্গন ও দলীয় প্রস্তুতির বিশেষ প্রতিবেদন',
         category: 'খেলাধুলা',
         pubDate: new Date().toISOString(),
         image: FALLBACK_IMG,
-        summary: 'চলমান সিরিজ, টুর্নামেন্ট ও খেলোয়াড়দের সাম্প্রতিক পারফরম্যান্সের বিস্তারিত তথ্য।',
+        video: '',
+        summary: 'চলমান সিরিজ ও টুর্নামেন্টের ফলাফল, স্কোয়াড আপডেট ও বিশ্লেষণ।',
         link: ''
       },
       {
-        title: 'সংস্কৃতি ও বিনোদন অঙ্গনের নতুন আয়োজন',
+        id: 'n-4',
+        title: 'সংস্কৃতি ও বিনোদন জগতের নতুন আয়োজন',
         category: 'বিনোদন',
         pubDate: new Date().toISOString(),
         image: FALLBACK_IMG,
-        summary: 'নাটক, চলচ্চিত্র ও সাংস্কৃতিক অঙ্গনের সাম্প্রতিক খবর ও বিশেষ আয়োজন।',
+        video: '',
+        summary: 'নাটক, চলচ্চিত্র ও সাংস্কৃতিক অঙ্গনের সাম্প্রতিক আপডেট।',
         link: ''
       },
       {
-        title: 'সম্পাদকীয়: তথ্যনির্ভর সাংবাদিকতা ও জনস্বার্থ',
+        id: 'n-5',
+        title: 'সম্পাদকীয়: নির্ভীক সাংবাদিকতা ও পাঠকের আস্থা',
         category: 'সম্পাদকীয়',
         pubDate: new Date().toISOString(),
         image: FALLBACK_IMG,
-        summary: 'স্বচ্ছতা, দায়বদ্ধতা এবং সঠিক তথ্যের প্রচারে গণমাধ্যমের ভূমিকা নিয়ে সম্পাদকীয় পর্যালোচনা।',
+        video: '',
+        summary: 'তথ্যের সত্যতা যাচাই ও দায়িত্বশীল সংবাদ পরিবেশন নিয়ে সম্পাদকীয় পর্যালোচনা।',
         link: ''
       }
     ];
 
-    let allArticles = [...SAMPLE_ARTICLES];
+    function loadStoredArticles() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed) && parsed.length > 0) {
+            return parsed;
+          }
+        }
+      } catch (e) {}
+      return [...DEFAULT_ARTICLES];
+    }
+
+    function saveStoredArticles(list) {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+      } catch (e) {}
+    }
+
+    let allArticles = loadStoredArticles();
     let selectedCategory = 'সব';
+    let uploadedDataUrl = '';
 
     const newsGrid = document.getElementById('newsGrid');
     const statusText = document.getElementById('statusText');
@@ -793,12 +1071,30 @@
     const refreshBtn = document.getElementById('refreshBtn');
     const tickerTrack = document.getElementById('tickerTrack');
 
+    const dashToggleBtn = document.getElementById('dashToggleBtn');
+    const dashboardPanel = document.getElementById('dashboardPanel');
+    const closeDashBtn = document.getElementById('closeDashBtn');
+    const newsForm = document.getElementById('newsForm');
+    const dashFormHeading = document.getElementById('dashFormHeading');
+    const editIdInput = document.getElementById('editId');
+    const newsTitleInput = document.getElementById('newsTitleInput');
+    const newsCategoryInput = document.getElementById('newsCategoryInput');
+    const newsSourceUrlInput = document.getElementById('newsSourceUrlInput');
+    const newsImageFileInput = document.getElementById('newsImageFileInput');
+    const newsImageUrlInput = document.getElementById('newsImageUrlInput');
+    const newsVideoUrlInput = document.getElementById('newsVideoUrlInput');
+    const newsSummaryInput = document.getElementById('newsSummaryInput');
+    const saveNewsBtn = document.getElementById('saveNewsBtn');
+    const resetFormBtn = document.getElementById('resetFormBtn');
+    const manageList = document.getElementById('manageList');
+
     const readerModal = document.getElementById('readerModal');
     const closeReaderBtn = document.getElementById('closeReaderBtn');
     const readerTitle = document.getElementById('readerTitle');
     const readerCategory = document.getElementById('readerCategory');
     const readerMeta = document.getElementById('readerMeta');
     const readerImg = document.getElementById('readerImg');
+    const readerVideoWrap = document.getElementById('readerVideoWrap');
     const readerSummary = document.getElementById('readerSummary');
     const readerSourceLink = document.getElementById('readerSourceLink');
 
@@ -810,6 +1106,11 @@
         .replace(/"/g, '&quot;');
     }
 
+    function toBengaliDigits(numStr) {
+      const map = { '0': '০', '1': '১', '2': '২', '3': '৩', '4': '৪', '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯' };
+      return String(numStr).replace(/[0-9]/g, (d) => map[d]);
+    }
+
     function formatDate(dateStr) {
       if (!dateStr) return 'আজকের সংবাদ';
       const d = new Date(dateStr);
@@ -817,7 +1118,12 @@
       return d.toLocaleString('bn-BD', { dateStyle: 'medium', timeStyle: 'short' });
     }
 
-    /* লাইভ স্ক্রল আপডেট */
+    function getYoutubeEmbedUrl(url) {
+      if (!url) return '';
+      const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+      return match ? `https://www.youtube.com/embed/${match[1]}` : '';
+    }
+
     function renderTicker() {
       const items = allArticles.slice(0, 8);
       if (!items.length) return;
@@ -833,29 +1139,16 @@
       });
     }
 
-    /* পঞ্জিকা ও ঘড়ি আপডেট */
-    function toBengaliDigits(numStr) {
-      const map = { '0': '০', '1': '১', '2': '২', '3': '৩', '4': '৪', '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯' };
-      return String(numStr).replace(/[0-9]/g, (d) => map[d]);
-    }
-
     function updatePanjikaAndClock() {
       const now = new Date();
-      const clockEl = document.getElementById('liveClock');
-      const banglaDateEl = document.getElementById('banglaFullDate');
-      const englishDateEl = document.getElementById('englishFullDate');
-      const dayEl = document.getElementById('panjikaDay');
-
-      const timeStr = now.toLocaleTimeString('bn-BD', { hour12: true });
-      clockEl.textContent = timeStr;
+      document.getElementById('liveClock').textContent = now.toLocaleTimeString('bn-BD', { hour12: true });
 
       const weekdays = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
       const banglaMonths = ['বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', 'শ্রাবণ', 'ভাদ্র', 'আশ্বিন', 'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ', 'ফাল্গুন', 'চৈত্র'];
 
       const dayName = weekdays[now.getDay()];
-      dayEl.textContent = `${dayName} • দিনমান`;
+      document.getElementById('panjikaDay').textContent = `${dayName} • দিনমান`;
 
-      // আনুমানিক বাংলা তারিখ হিসাব (এপ্রিল ১৪ = ১ বৈশাখ ভিত্তিক)
       const gYear = now.getFullYear();
       const gMonth = now.getMonth();
       const gDate = now.getDate();
@@ -881,16 +1174,17 @@
       }
       const bDay = remDays + 1;
 
-      banglaDateEl.textContent = `${dayName}, ${toBengaliDigits(bDay)} ${banglaMonths[bMonthIdx]}, ${toBengaliDigits(bYear)} বঙ্গাব্দ`;
-      englishDateEl.textContent = now.toLocaleDateString('bn-BD', { dateStyle: 'full' });
+      document.getElementById('banglaFullDate').textContent =
+        `${dayName}, ${toBengaliDigits(bDay)} ${banglaMonths[bMonthIdx]}, ${toBengaliDigits(bYear)} বঙ্গাব্দ`;
+      document.getElementById('englishFullDate').textContent =
+        now.toLocaleDateString('bn-BD', { dateStyle: 'full' });
     }
 
-    /* শেয়ার বাজার গ্রাফ ও অটো-আপডেট */
     let marketSeries = [5395, 5402, 5398, 5410, 5406, 5416, 5412, 5421, 5418, 5425];
     const subStocks = [
-      { name: 'GP', price: '২৮৫.৪০', chg: '+১.২%' },
-      { name: 'SQPHARMA', price: '২১৮.১০', chg: '+০.৮%' },
-      { name: 'BATBC', price: '৪১২.৫০', chg: '-০.৪%' }
+      { name: 'GP', chg: '+১.২%' },
+      { name: 'SQPHARMA', chg: '+০.৮%' },
+      { name: 'BATBC', chg: '-০.৪%' }
     ];
 
     function renderMarketChart() {
@@ -954,20 +1248,30 @@
       renderMarketChart();
     }
 
-    /* রিডার মডাল */
     function openReader(article) {
       readerTitle.textContent = article.title || 'শিরোনামহীন সংবাদ';
       readerCategory.textContent = article.category || 'দৈনিক কবলা-৭১';
       readerMeta.textContent = `প্রকাশ: ${formatDate(article.pubDate)}`;
-      readerSummary.textContent =
-        article.summary ||
-        'দৈনিক কবলা-৭১-এ প্রকাশিত এই সংবাদটির বিস্তারিত তথ্য নিচে দেওয়া হলো।';
+      readerSummary.textContent = article.summary || 'দৈনিক কবলা-৭১-এ প্রকাশিত সংবাদ।';
 
       if (article.image && article.image.trim()) {
         readerImg.src = article.image.trim();
         readerImg.style.display = 'block';
       } else {
         readerImg.style.display = 'none';
+      }
+
+      const vUrl = (article.video || '').trim();
+      const ytEmbed = getYoutubeEmbedUrl(vUrl);
+      if (ytEmbed) {
+        readerVideoWrap.innerHTML = `<iframe src="${escapeHtml(ytEmbed)}" allowfullscreen></iframe>`;
+        readerVideoWrap.style.display = 'block';
+      } else if (vUrl) {
+        readerVideoWrap.innerHTML = `<video src="${escapeHtml(vUrl)}" controls></video>`;
+        readerVideoWrap.style.display = 'block';
+      } else {
+        readerVideoWrap.innerHTML = '';
+        readerVideoWrap.style.display = 'none';
       }
 
       if (article.link && article.link.trim()) {
@@ -981,6 +1285,7 @@
     }
 
     function closeReader() {
+      readerVideoWrap.innerHTML = '';
       readerModal.classList.remove('open');
     }
 
@@ -989,98 +1294,6 @@
       if (e.target === readerModal) closeReader();
     });
 
-    /* সংবাদ রেন্ডার */
-    function renderArticles() {
-      const filtered =
-        selectedCategory === 'সব'
-          ? allArticles
-          : allArticles.filter((a) => (a.category || '').trim() === selectedCategory);
-
-      statusText.textContent = `ক্যাটাগরি: ${selectedCategory} | মোট সংবাদ: ${toBengaliDigits(filtered.length)}টি`;
-
-      if (!filtered.length) {
-        newsGrid.innerHTML = `
-          <div class="empty-box" style="grid-column: 1 / -1;">
-            এই ক্যাটাগরিতে এখনো কোনো সংবাদ পাওয়া যায়নি।
-          </div>
-        `;
-        return;
-      }
-
-      newsGrid.innerHTML = '';
-
-      filtered.forEach((article) => {
-        const card = document.createElement('article');
-        card.className = 'news-card';
-
-        const imgSrc = article.image && article.image.trim() ? article.image.trim() : FALLBACK_IMG;
-
-        card.innerHTML = `
-          <img class="news-img" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(article.title)}" onerror="this.src='${FALLBACK_IMG}'" />
-          <div class="news-body">
-            <div>
-              <div class="news-meta">
-                <span>${escapeHtml(article.category || 'সংবাদ')}</span>
-                <span>${escapeHtml(formatDate(article.pubDate))}</span>
-              </div>
-              <h3 class="news-title" style="margin-top:6px;">${escapeHtml(article.title)}</h3>
-            </div>
-            <div class="news-footer">
-              <span>দৈনিক কবলা-৭১</span>
-              <span class="read-link">বিস্তারিত পড়ুন →</span>
-            </div>
-          </div>
-        `;
-
-        card.addEventListener('click', () => openReader(article));
-        newsGrid.appendChild(card);
-      });
-    }
-
-    async function fetchArticles() {
-      renderTicker();
-      renderArticles();
-
-      const endpoints = ['/api/articles', '/api/news', '/articles', '/news'];
-      for (const url of endpoints) {
-        try {
-          const res = await fetch(url);
-          if (!res.ok) continue;
-          const data = await res.json();
-          const list = Array.isArray(data) ? data : (Array.isArray(data.articles) ? data.articles : []);
-          if (list.length > 0) {
-            allArticles = list;
-            renderTicker();
-            renderArticles();
-            return;
-          }
-        } catch (err) {
-          // সার্ভার থেকে ডেটা না এলে বর্তমান তালিকা বজায় থাকবে
-        }
-      }
-    }
-
-    categoryBar.addEventListener('click', (e) => {
-      const btn = e.target.closest('.cat-btn');
-      if (!btn) return;
-      document.querySelectorAll('.cat-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active');
-      selectedCategory = btn.dataset.category;
-      renderArticles();
-    });
-
-    refreshBtn.addEventListener('click', () => {
-      stepMarketData();
-      fetchArticles();
-    });
-
-    updatePanjikaAndClock();
-    renderMarketChart();
-    fetchArticles();
-
-    setInterval(updatePanjikaAndClock, 1000);
-    setInterval(stepMarketData, 15000); // প্রতি ১৫ সেকেন্ডে শেয়ার বাজার গ্রাফ অটো-আপডেট
-    setInterval(fetchArticles, 60000); // প্রতি ৬০ সেকেন্ডে সংবাদ অটো-আপডেট
-  </script>
-</body>
-</html>
+    function renderManageList() {
+      if (!allArticles.length) {
+        manageList.innerHTML = '<div style="font-size:13px; color:#6
