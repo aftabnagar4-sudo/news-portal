@@ -1,3 +1,13 @@
+let runScraper = async () => {};
+try {
+  const scraper = require('./scraper');
+  if (typeof scraper.runScraper === 'function') {
+    runScraper = scraper.runScraper;
+  }
+} catch (err) {
+  console.error('Scraper load error:', err.message);
+}
+
 const express = require('express');
 const cors = require('cors');
 const sqlite3 = require('sqlite3').verbose();
