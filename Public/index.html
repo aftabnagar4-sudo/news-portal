@@ -3,456 +3,176 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>দৈনিক কবলা-৭১ | অনলাইন সংবাদপত্র</title>
+  <title>দৈনিক কবলা-৭১ | সত্যের সাথে, সাহসের সাথে</title>
   <style>
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
     body {
       font-family: 'Noto Sans Bengali', Arial, sans-serif;
       background: #f4f6f8;
       color: #1a1a1a;
       line-height: 1.6;
     }
+
     header {
       background: #990000;
       color: #fff;
       padding: 16px 20px;
       text-align: center;
     }
-    header h1 { font-size: 28px; letter-spacing: 0.5px; }
-    header p { font-size: 13px; opacity: 0.92; margin-top: 4px; }
 
-    .ticker {
-      background: #111;
-      color: #ffdd00;
-      padding: 8px 14px;
-      font-size: 14px;
-      overflow: hidden;
-      white-space: nowrap;
-    }
-    .ticker span {
-      display: inline-block;
-      padding-left: 100%;
-      animation: marquee 24s linear infinite;
-    }
-    .ticker:hover span { animation-play-state: paused; }
-    @keyframes marquee {
-      0% { transform: translate(0, 0); }
-      100% { transform: translate(-100%, 0); }
+    .kobla-brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      user-select: none;
     }
 
-    /* হরাইজন্টাল স্ক্রলযোগ্য ক্যাটাগরি বার */
-    nav {
-      background: #fff;
-      border-bottom: 1px solid #ddd;
+    .kobla-logo-box {
+      width: 58px;
+      height: 58px;
+      border: 3px solid #0b1946;
+      border-radius: 14px;
+      background: #ffffff;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .kobla-paper-icon {
+      width: 32px;
+      height: 36px;
+      border: 1.5px solid #334155;
+      border-radius: 3px;
+      background: #f8fafc;
+      padding: 3px;
+      display: flex;
+      flex-direction: column;
+      gap: 3px;
+    }
+
+    .kobla-news-tag {
+      font-family: Arial, sans-serif;
+      font-size: 6px;
+      font-weight: 800;
+      letter-spacing: 0.4px;
+      color: #0f172a;
+      border-bottom: 1px solid #94a3b8;
+      padding-bottom: 1px;
+      line-height: 1.1;
+      text-align: center;
+    }
+
+    .kobla-line {
+      display: block;
+      height: 2px;
+      width: 100%;
+      background: #64748b;
+      border-radius: 1px;
+    }
+
+    .kobla-line.short {
+      width: 68%;
+    }
+
+    .kobla-text-group {
+      display: flex;
+      flex-direction: column;
+      text-align: left;
+      line-height: 1.15;
+    }
+
+    .kobla-title {
+      font-size: 30px;
+      font-weight: 800;
+    }
+
+    .kobla-main-name,
+    .kobla-dash {
+      color: #ffffff;
+    }
+
+    .kobla-71 {
+      color: #ffd166;
+    }
+
+    .kobla-tagline-row {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      margin-top: 4px;
+    }
+
+    .kobla-badge-71 {
+      background: #ffffff;
+      color: #990000;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 1px 6px;
+      border-radius: 999px;
+      line-height: 1.3;
+    }
+
+    .kobla-tagline {
+      font-size: 13px;
+      font-weight: 600;
+      color: #fff5f5;
+    }
+
+    nav.categories {
+      background: #ffffff;
+      border-bottom: 1px solid #e2e8f0;
       padding: 10px 16px;
       display: flex;
       gap: 8px;
       overflow-x: auto;
-      white-space: nowrap;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: thin;
+      justify-content: center;
+      flex-wrap: wrap;
     }
-    nav button {
-      flex: 0 0 auto;
-      border: 1px solid #ccc;
-      background: #fff;
-      color: #222;
+
+    .cat-btn {
+      border: 1px solid #cbd5e1;
+      background: #f8fafc;
+      color: #0f172a;
       padding: 6px 14px;
       border-radius: 20px;
       cursor: pointer;
       font-size: 14px;
+      font-weight: 600;
       transition: all 0.2s ease;
     }
-    nav button.active, nav button:hover {
+
+    .cat-btn:hover,
+    .cat-btn.active {
       background: #990000;
-      color: #fff;
+      color: #ffffff;
       border-color: #990000;
     }
 
     .container {
       max-width: 1120px;
       margin: 20px auto;
-      padding: 0 14px;
-      display: grid;
-      grid-template-columns: 2fr 1fr;
-      gap: 20px;
-    }
-    @media (max-width: 820px) {
-      .container { grid-template-columns: 1fr; }
+      padding: 0 16px 40px;
     }
 
-    .card {
-      background: #fff;
-      border-radius: 8px;
-      padding: 16px;
-      box-shadow: 0 2px 6px rgba(0, 0, 0, 0.06);
+    .status-bar {
       margin-bottom: 16px;
-    }
-    .widget-title {
-      font-size: 16px;
-      font-weight: 700;
-      color: #990000;
-      margin-bottom: 12px;
-      border-bottom: 2px solid #990000;
-      padding-bottom: 4px;
-    }
-
-    /* হরাইজন্টাল স্ক্রল ফিচার্ড নিউজ রো */
-    .horizontal-scroll {
-      display: flex;
-      gap: 12px;
-      overflow-x: auto;
-      padding-bottom: 8px;
-      scroll-snap-type: x mandatory;
-      -webkit-overflow-scrolling: touch;
-    }
-    .h-card {
-      flex: 0 0 240px;
-      scroll-snap-align: start;
-      border: 1px solid #ececec;
-      border-radius: 8px;
-      overflow: hidden;
-      background: #fafafa;
-      display: flex;
-      flex-direction: column;
-    }
-    .h-card img {
-      width: 100%;
-      height: 135px;
-      object-fit: cover;
-      background: #e5e7eb;
-    }
-    .h-card-body { padding: 10px; }
-    .h-card-body a {
-      text-decoration: none;
-      color: #111;
-      font-weight: 600;
       font-size: 14px;
-      display: -webkit-box;
-      -webkit-line-clamp: 2;
-      -webkit-box-orient: vertical;
-      overflow: hidden;
-    }
-    .h-card-body a:hover { color: #990000; }
-
-    /* মূল সংবাদ তালিকা (ছবিসহ) */
-    .news-item {
-      display: flex;
-      gap: 14px;
-      align-items: flex-start;
-      border-bottom: 1px solid #eee;
-      padding: 14px 0;
-    }
-    .news-item:last-child { border-bottom: none; }
-    .news-thumb {
-      width: 130px;
-      height: 86px;
-      object-fit: cover;
-      border-radius: 6px;
-      flex-shrink: 0;
-      background: #e5e7eb;
-    }
-    @media (max-width: 540px) {
-      .news-item { flex-direction: column; }
-      .news-thumb { width: 100%; height: 175px; }
-    }
-    .news-content { flex: 1; min-width: 0; }
-    .news-content a {
-      text-decoration: none;
-      color: #111;
-      font-weight: 600;
-      font-size: 16px;
-      display: block;
-    }
-    .news-content a:hover { color: #990000; }
-    .meta {
-      font-size: 12px;
-      color: #666;
-      margin-top: 6px;
-      display: flex;
-      flex-wrap: wrap;
-      align-items: center;
-      gap: 6px;
-    }
-    .badge {
-      background: #ffe5e5;
-      color: #990000;
-      padding: 2px 8px;
-      border-radius: 4px;
-      font-size: 11px;
-      font-weight: 600;
-    }
-
-    /* উইজেট স্টাইল */
-    .stock-row {
+      color: #475569;
       display: flex;
       justify-content: space-between;
-      font-size: 14px;
-      padding: 6px 0;
-      border-bottom: 1px dashed #eee;
-    }
-    .stock-row:last-child { border-bottom: none; }
-    .widget-text {
-      font-size: 14px;
-      white-space: pre-line;
-      color: #222;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
-    input, select, button.submit-btn {
-      width: 100%;
-      padding: 9px 10px;
-      margin-top: 8px;
-      border-radius: 6px;
-      border: 1px solid #ccc;
-      font-size: 14px;
-      font-family: inherit;
-    }
-    button.submit-btn {
-      background: #990000;
+    .refresh-btn {
+      background: #0f172a;
       color: #fff;
       border: none;
-      font-weight: 600;
-      cursor: pointer;
-    }
-    button.submit-btn:hover { background: #7a0000; }
-    .check-row {
-      display: flex;
-      align-items: center;
-      gap: 8px;
-      margin-top: 10px;
-      font-size: 14px;
-    }
-    .check-row input { width: auto; margin-top: 0; }
-  </style>
-</head>
-<body>
-  <header>
-    <h1>দৈনিক কবলা-৭১</h1>
-    <p>স্বয়ংক্রিয় ও লাইভ অনলাইন সংবাদ পোর্টাল</p>
-  </header>
-
-  <div class="ticker">
-    <span id="breakingText">সর্বশেষ সংবাদ লোড হচ্ছে...</span>
-  </div>
-
-  <nav id="categoryNav">
-    <button type="button" class="active" onclick="loadNews('সব', this)">সব</button>
-    <button type="button" onclick="loadNews('জাতীয়', this)">জাতীয়</button>
-    <button type="button" onclick="loadNews('আন্তর্জাতিক', this)">আন্তর্জাতিক</button>
-    <button type="button" onclick="loadNews('বিশ্ব', this)">বিশ্ব</button>
-    <button type="button" onclick="loadNews('খেলা', this)">খেলা</button>
-    <button type="button" onclick="loadNews('বিনোদন', this)">বিনোদন</button>
-    <button type="button" onclick="loadNews('মতামত', this)">মতামত</button>
-  </nav>
-
-  <div class="container">
-    <main>
-      <div class="card">
-        <div class="widget-title">বিশেষ সংবাদ (হরাইজন্টাল স্ক্রল)</div>
-        <div id="horizontalNews" class="horizontal-scroll">সংবাদ লোড হচ্ছে...</div>
-      </div>
-
-      <div class="card">
-        <div class="widget-title">সদ্য প্রকাশিত সংবাদ</div>
-        <div id="newsList">সংবাদ লোড হচ্ছে...</div>
-      </div>
-    </main>
-
-    <aside>
-      <div class="card">
-        <div class="widget-title">পাঁজিকা ও সময়</div>
-        <p id="panjikaBox" class="widget-text">লোড হচ্ছে...</p>
-      </div>
-
-      <div class="card">
-        <div class="widget-title">শেয়ার বাজার ও মুদ্রা</div>
-        <div id="stockBox">লোড হচ্ছে...</div>
-      </div>
-
-      <div class="card">
-        <div class="widget-title">আজকের রাশিফল</div>
-        <p id="horoscopeBox" class="widget-text">লোড হচ্ছে...</p>
-      </div>
-
-      <div class="card">
-        <div class="widget-title">অ্যাডমিন: নতুন সংবাদ যুক্ত করুন</div>
-        <form id="adminForm">
-          <input type="text" id="titleInput" placeholder="সংবাদের শিরোনাম লিখুন" required />
-          <input type="url" id="linkInput" placeholder="লিংক (ঐচ্ছিক, যেমন https://...)" />
-          <input type="url" id="imageInput" placeholder="ছবির লিংক (ঐচ্ছিক, যেমন https://...)" />
-          <select id="categoryInput">
-            <option value="জাতীয়">জাতীয়</option>
-            <option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
-            <option value="বিশ্ব">বিশ্ব</option>
-            <option value="খেলা">খেলা</option>
-            <option value="বিনোদন">বিনোদন</option>
-            <option value="মতামত">মতামত</option>
-          </select>
-          <label class="check-row">
-            <input type="checkbox" id="breakingInput" />
-            <span>ব্রেকিং নিউজে দেখান</span>
-          </label>
-          <button type="submit" class="submit-btn">প্রকাশ করুন</button>
-        </form>
-        <p id="adminMsg" style="font-size:13px; margin-top:8px; color:green;"></p>
-      </div>
-    </aside>
-  </div>
-
-  <script>
-    const FALLBACK_IMAGE = 'data:image/svg+xml;charset=UTF-8,' + encodeURIComponent(
-      `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="180" viewBox="0 0 320 180">
-        <rect width="320" height="180" fill="#e5e7eb"/>
-        <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" fill="#555" font-family="sans-serif" font-size="16">দৈনিক কবলা-৭১</text>
-      </svg>`
-    );
-
-    let currentCategory = 'সব';
-
-    function escapeHtml(str) {
-      return String(str || '').replace(/[&<>"']/g, m => ({
-        '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
-      }[m]));
-    }
-
-    function sanitizeUrl(url, allowFallback = true) {
-      const trimmed = String(url || '').trim();
-      if (/^https?:\/\//i.test(trimmed)) return trimmed;
-      return allowFallback ? '#' : FALLBACK_IMAGE;
-    }
-
-    async function loadNews(category = currentCategory, btnEl = null) {
-      currentCategory = category;
-
-      if (btnEl) {
-        document.querySelectorAll('#categoryNav button').forEach(b => b.classList.remove('active'));
-        btnEl.classList.add('active');
-      }
-
-      const listEl = document.getElementById('newsList');
-      const hScrollEl = document.getElementById('horizontalNews');
-      listEl.innerHTML = '<p>সংবাদ লোড হচ্ছে...</p>';
-
-      try {
-        const res = await fetch(`/api/news?category=${encodeURIComponent(category)}`);
-        const items = await res.json();
-
-        if (!Array.isArray(items) || !items.length) {
-          listEl.innerHTML = '<p>এই ক্যাটাগরিতে কোনো সংবাদ পাওয়া যায়নি।</p>';
-          hScrollEl.innerHTML = '<p>কোনো বিশেষ সংবাদ নেই।</p>';
-          return;
-        }
-
-        const breakingItems = items.filter(i => i.isBreaking).map(i => i.title);
-        const tickerSource = breakingItems.length
-          ? breakingItems
-          : items.slice(0, 6).map(i => i.title);
-
-        document.getElementById('breakingText').textContent =
-          '★ ' + tickerSource.join('   •••   ');
-
-        // হরাইজন্টাল স্ক্রল সেকশন
-        hScrollEl.innerHTML = items.slice(0, 8).map(item => {
-          const imgSrc = sanitizeUrl(item.image, false);
-          const linkHref = sanitizeUrl(item.link, true);
-          return `
-            <div class="h-card">
-              <img src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.title)}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
-              <div class="h-card-body">
-                <a href="${escapeHtml(linkHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
-              </div>
-            </div>
-          `;
-        }).join('');
-
-        // মূল নিউজ লিস্ট (ছবিসহ)
-        listEl.innerHTML = items.map(item => {
-          const imgSrc = sanitizeUrl(item.image, false);
-          const linkHref = sanitizeUrl(item.link, true);
-          return `
-            <div class="news-item">
-              <img class="news-thumb" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(item.title)}" onerror="this.onerror=null;this.src='${FALLBACK_IMAGE}';" />
-              <div class="news-content">
-                <a href="${escapeHtml(linkHref)}" target="_blank" rel="noopener noreferrer">${escapeHtml(item.title)}</a>
-                <div class="meta">
-                  <span class="badge">${escapeHtml(item.category || 'সংবাদ')}</span>
-                  <span>${escapeHtml(item.source || 'দৈনিক কবলা-৭১')}</span>
-                </div>
-              </div>
-            </div>
-          `;
-        }).join('');
-      } catch (err) {
-        listEl.innerHTML = '<p>সংবাদ লোড করতে সমস্যা হয়েছে।</p>';
-      }
-    }
-
-    async function loadWidgets() {
-      try {
-        const res = await fetch('/api/widgets');
-        const data = await res.json();
-
-        document.getElementById('panjikaBox').textContent =
-          data.panjika || 'তথ্য পাওয়া যায়নি';
-
-        document.getElementById('horoscopeBox').textContent =
-          data.horoscope || 'তথ্য পাওয়া যায়নি';
-
-        const stockList = Array.isArray(data.stock) ? data.stock : [];
-        document.getElementById('stockBox').innerHTML = stockList.length
-          ? stockList.map(s => `
-              <div class="stock-row">
-                <strong>${escapeHtml(s.name)}</strong>
-                <span>${escapeHtml(s.value)} (${escapeHtml(s.change)})</span>
-              </div>
-            `).join('')
-          : '<p>শেয়ার বাজারের তথ্য পাওয়া যায়নি।</p>';
-      } catch (err) {
-        document.getElementById('panjikaBox').textContent = 'লোড করা যায়নি';
-        document.getElementById('horoscopeBox').textContent = 'লোড করা যায়নি';
-        document.getElementById('stockBox').innerHTML = '<p>লোড করা যায়নি</p>';
-      }
-    }
-
-    document.getElementById('adminForm').addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const msgEl = document.getElementById('adminMsg');
-      msgEl.style.color = '#333';
-      msgEl.textContent = 'প্রকাশ হচ্ছে...';
-
-      const payload = {
-        title: document.getElementById('titleInput').value,
-        link: document.getElementById('linkInput').value,
-        image: document.getElementById('imageInput').value,
-        category: document.getElementById('categoryInput').value,
-        isBreaking: document.getElementById('breakingInput').checked
-      };
-
-      try {
-        const res = await fetch('/api/news', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(payload)
-        });
-        const out = await res.json();
-
-        if (out.success) {
-          msgEl.style.color = 'green';
-          msgEl.textContent = 'সংবাদ সফলভাবে যুক্ত হয়েছে!';
-          document.getElementById('adminForm').reset();
-          loadNews(currentCategory);
-        } else {
-          msgEl.style.color = '#990000';
-          msgEl.textContent = out.error || 'সমস্যা হয়েছে';
-        }
-      } catch (err) {
-        msgEl.style.color = '#990000';
-        msgEl.textContent = 'সার্ভারে সংযোগ করা যায়নি';
-      }
-    });
-
-    loadNews();
-    loadWidgets();
-  </script>
-</body>
-</html>
+      padding: 6px 1
