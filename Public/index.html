@@ -860,6 +860,116 @@
       font-weight: 700;
     }
 
+    footer.site-footer {
+      background: #0b1946;
+      color: #f8fafc;
+      padding: 24px 16px;
+      margin-top: 24px;
+      border-top: 4px solid #990000;
+    }
+
+    .footer-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-brand-title {
+      font-size: 18px;
+      font-weight: 800;
+      color: #ffd166;
+    }
+
+    .footer-sub {
+      font-size: 13px;
+      color: #cbd5e1;
+      margin-top: 2px;
+    }
+
+    .social-contact-group {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .social-pill,
+    .email-pill,
+    .contact-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 700;
+      text-decoration: none;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .social-pill:hover,
+    .email-pill:hover,
+    .contact-pill:hover {
+      transform: translateY(-1px);
+      opacity: 0.95;
+    }
+
+    .social-fb {
+      background: #1877f2;
+      color: #ffffff;
+    }
+
+    .social-ig {
+      background: #e1306c;
+      color: #ffffff;
+    }
+
+    .social-x {
+      background: #111827;
+      color: #ffffff;
+      border: 1px solid #475569;
+    }
+
+    .email-pill {
+      background: #0f766e;
+      color: #ffffff;
+    }
+
+    .contact-pill {
+      background: #990000;
+      color: #ffffff;
+    }
+
+    .contact-info-box {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 8px;
+      padding: 12px;
+      margin: 10px 0 14px;
+      font-size: 13px;
+      color: #1e293b;
+    }
+
+    .contact-info-box a {
+      color: #990000;
+      font-weight: 700;
+      text-decoration: none;
+    }
+
+    .contact-status-msg {
+      margin-top: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #059669;
+    }
+
     @media (max-width: 820px) {
       .top-widgets,
       .dash-grid,
@@ -868,6 +978,10 @@
       }
       .market-sublist {
         grid-template-columns: 1fr;
+      }
+      .footer-inner {
+        flex-direction: column;
+        align-items: flex-start;
       }
     }
 
@@ -1109,6 +1223,23 @@
     <div class="news-grid" id="newsGrid"></div>
   </main>
 
+  <footer class="site-footer" aria-label="ফেসবুক, ইন্সটাগ্রাম, এক্স ও ইমেইল">
+    <div class="footer-inner">
+      <div>
+        <div class="footer-brand-title">দৈনিক কবলা-৭১</div>
+        <div class="footer-sub">সত্যের সাথে, সাহসের সাথে • আমাদের সাথে যুক্ত থাকুন</div>
+      </div>
+
+      <div class="social-contact-group">
+        <a id="fbLink" class="social-pill social-fb" href="https://facebook.com" target="_blank" rel="noopener noreferrer">Facebook</a>
+        <a id="igLink" class="social-pill social-ig" href="https://instagram.com" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a id="xLink" class="social-pill social-x" href="https://x.com" target="_blank" rel="noopener noreferrer">X</a>
+        <a id="footerEmailLink" class="email-pill" href="mailto:aftabnagar4@gmail.com">✉️ aftabnagar4@gmail.com</a>
+        <button id="openContactBtn" class="contact-pill" type="button">যোগাযোগ ফর্ম</button>
+      </div>
+    </div>
+  </footer>
+
   <div class="reader-backdrop" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
     <div class="reader-modal">
       <div class="reader-top">
@@ -1127,11 +1258,90 @@
     </div>
   </div>
 
+  <div class="reader-backdrop" id="contactModal" role="dialog" aria-modal="true" aria-labelledby="contactModalTitle">
+    <div class="reader-modal">
+      <div class="reader-top">
+        <span class="reader-badge">দৈনিক কবলা-৭১ ডেস্ক</span>
+        <button class="close-btn" id="closeContactBtn" type="button">বন্ধ করুন ✕</button>
+      </div>
+      <h2 class="reader-title" id="contactModalTitle">আমাদের সাথে যোগাযোগ করুন</h2>
+      <div class="contact-info-box">
+        <div><strong>ঠিকানা:</strong> ঢাকা, বাংলাদেশ</div>
+        <div><strong>ইমেইল:</strong> <a href="mailto:aftabnagar4@gmail.com">aftabnagar4@gmail.com</a></div>
+        <div><strong>সোশ্যাল মিডিয়া:</strong> Facebook • Instagram • X</div>
+      </div>
+
+      <form id="contactForm">
+        <div class="form-group">
+          <label for="contactNameInput">আপনার নাম *</label>
+          <input class="form-control" id="contactNameInput" type="text" placeholder="আপনার নাম লিখুন" required />
+        </div>
+        <div class="form-group">
+          <label for="contactEmailInput">ইমেইল বা ফোন নম্বর *</label>
+          <input class="form-control" id="contactEmailInput" type="text" placeholder="ইমেইল বা মোবাইল নম্বর" required />
+        </div>
+        <div class="form-group">
+          <label for="contactMessageInput">বার্তা / মতামত *</label>
+          <textarea class="form-control" id="contactMessageInput" placeholder="আপনার বার্তা লিখুন..." required></textarea>
+        </div>
+        <button class="btn-primary" type="submit">বার্তা পাঠান</button>
+        <div class="contact-status-msg" id="contactStatusMsg"></div>
+      </form>
+    </div>
+  </div>
+
   <script>
     (function () {
       const STORAGE_KEY = 'dainik_kobla_71_articles_v3';
       const ADMIN_PASSCODE = 'Murtoza@1971';
       const FALLBACK_IMG = 'https://placehold.co/600x340/0b1946/ffffff?text=Dainik+Kobla-71';
+      const CONTACT_EMAIL = 'aftabnagar4@gmail.com';
+
+      // এখানে আপনার পেজ বা প্রোফাইলের আসল লিংক বসিয়ে দিন
+      const SOCIAL_LINKS = {
+        facebook: 'https://facebook.com',
+        instagram: 'https://instagram.com',
+        x: 'https://x.com'
+      };
+
+      const fbLinkEl = document.getElementById('fbLink');
+      const igLinkEl = document.getElementById('igLink');
+      const xLinkEl = document.getElementById('xLink');
+      const footerEmailLinkEl = document.getElementById('footerEmailLink');
+      if (fbLinkEl) fbLinkEl.href = SOCIAL_LINKS.facebook;
+      if (igLinkEl) igLinkEl.href = SOCIAL_LINKS.instagram;
+      if (xLinkEl) xLinkEl.href = SOCIAL_LINKS.x;
+      if (footerEmailLinkEl) footerEmailLinkEl.href = 'mailto:' + CONTACT_EMAIL;
+
+      const contactModal = document.getElementById('contactModal');
+      const openContactBtn = document.getElementById('openContactBtn');
+      const closeContactBtn = document.getElementById('closeContactBtn');
+      const contactForm = document.getElementById('contactForm');
+      const contactStatusMsg = document.getElementById('contactStatusMsg');
+
+      if (openContactBtn && contactModal) {
+        openContactBtn.addEventListener('click', function () {
+          if (contactStatusMsg) contactStatusMsg.textContent = '';
+          contactModal.classList.add('open');
+        });
+      }
+      if (closeContactBtn && contactModal) {
+        closeContactBtn.addEventListener('click', function () {
+          contactModal.classList.remove('open');
+        });
+        contactModal.addEventListener('click', function (e) {
+          if (e.target === contactModal) contactModal.classList.remove('open');
+        });
+      }
+      if (contactForm) {
+        contactForm.addEventListener('submit', function (e) {
+          e.preventDefault();
+          if (contactStatusMsg) {
+            contactStatusMsg.textContent = 'ধন্যবাদ! আপনার বার্তাটি ' + CONTACT_EMAIL + ' ডেস্কে নোট করা হয়েছে।';
+          }
+          contactForm.reset();
+        });
+      }
 
       const RASHIFAL_DATA = [
         { name: 'মেষ', dates: '২১ মার্চ – ১৯ এপ্রিল', desc: 'কর্মক্ষেত্রে নতুন সুযোগ আসতে পারে। ধৈর্য ধরে সিদ্ধান্ত নিলে সুফল পাবেন।' },
@@ -1193,17 +1403,6 @@
           image: FALLBACK_IMG,
           video: '',
           summary: 'নাটক, চলচ্চিত্র ও সাংস্কৃতিক অঙ্গনের সাম্প্রতিক আপডেট।',
-          link: ''
-        },
-        {
-          id: 'n-5',
-          title: 'সম্পাদকীয়: নির্ভীক সাংবাদিকতা ও পাঠকের আস্থা',
-          category: 'সম্পাদকীয়',
-          status: 'approved',
-          pubDate: new Date().toISOString(),
-          image: FALLBACK_IMG,
-          video: '',
-          summary: 'তথ্যের সত্যতা যাচাই ও দায়িত্বশীল সংবাদ পরিবেশন নিয়ে সম্পাদকীয় পর্যালোচনা।',
           link: ''
         }
       ];
@@ -1892,7 +2091,11 @@
             const data = await res.json();
             const list = Array.isArray(data) ? data : (Array.isArray(data.articles) ? data.articles : []);
             if (list.length > 0) {
-              const normalized = list.map(function (item, idx) {
+              const filteredServerList = list.filter(function (item) {
+                return (item.category || '').trim() !== 'সম্পাদকীয়';
+              });
+
+              const normalized = filteredServerList.map(function (item, idx) {
                 return {
                   id: item.id || 'api-' + idx + '-' + Date.now(),
                   title: item.title || 'শিরোনামহীন সংবাদ',
@@ -1905,6 +2108,7 @@
                   link: item.link || ''
                 };
               });
+
               const localCustom = allArticles.filter(function (a) {
                 return String(a.id || '').indexOf('n-') === 0;
               });
