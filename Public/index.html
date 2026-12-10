@@ -1573,4 +1573,29 @@
       }
 
       categoryBar.addEventListener('click', function (e) {
-        const btn = e
+        const btn = e.target.closest('.cat-btn');
+        if (!btn) return;
+        document.querySelectorAll('.cat-btn').forEach(function (b) {
+          b.classList.remove('active');
+        });
+        btn.classList.add('active');
+        selectedCategory = btn.getAttribute('data-category');
+        renderArticles();
+      });
+
+      refreshBtn.addEventListener('click', function () {
+        stepMarketData();
+        fetchArticles();
+      });
+
+      updatePanjikaAndClock();
+      renderMarketChart();
+      fetchArticles();
+
+      setInterval(updatePanjikaAndClock, 1000);
+      setInterval(stepMarketData, 15000);
+      setInterval(fetchArticles, 60000);
+    })();
+  </script>
+</body>
+</html>
