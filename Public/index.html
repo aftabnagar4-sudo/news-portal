@@ -20,7 +20,7 @@
 
     header {
       background: #990000;
-      color: #fff;
+      color: #ffffff;
       padding: 16px 20px;
       text-align: center;
     }
@@ -130,7 +130,6 @@
       padding: 10px 16px;
       display: flex;
       gap: 8px;
-      overflow-x: auto;
       justify-content: center;
       flex-wrap: wrap;
     }
@@ -173,6 +172,428 @@
 
     .refresh-btn {
       background: #0f172a;
-      color: #fff;
+      color: #ffffff;
       border: none;
-      padding: 6px 1
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 13px;
+    }
+
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 18px;
+    }
+
+    .news-card {
+      background: #ffffff;
+      border-radius: 10px;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      display: flex;
+      flex-direction: column;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .news-card:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    }
+
+    .news-img {
+      width: 100%;
+      height: 175px;
+      object-fit: cover;
+      background: #e2e8f0;
+    }
+
+    .news-body {
+      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .news-meta {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12px;
+      color: #990000;
+      font-weight: 700;
+    }
+
+    .news-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: #0f172a;
+    }
+
+    .news-footer {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 12px;
+      color: #64748b;
+      padding-top: 8px;
+      border-top: 1px solid #f1f5f9;
+    }
+
+    .read-link {
+      color: #990000;
+      font-weight: 700;
+    }
+
+    .empty-box {
+      background: #ffffff;
+      padding: 32px;
+      border-radius: 10px;
+      text-align: center;
+      color: #475569;
+    }
+
+    .reader-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 999;
+    }
+
+    .reader-backdrop.open {
+      display: flex;
+    }
+
+    .reader-modal {
+      background: #ffffff;
+      max-width: 680px;
+      width: 100%;
+      max-height: 88vh;
+      overflow-y: auto;
+      border-radius: 12px;
+      padding: 22px;
+      box-shadow: 0 20px 40px rgba(0, 0, 0, 0.25);
+    }
+
+    .reader-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .reader-badge {
+      background: #fef2f2;
+      color: #990000;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+    }
+
+    .close-btn {
+      background: #e2e8f0;
+      color: #0f172a;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-weight: 700;
+    }
+
+    .reader-img {
+      width: 100%;
+      max-height: 280px;
+      object-fit: cover;
+      border-radius: 8px;
+      margin: 12px 0;
+    }
+
+    .reader-title {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+      margin-bottom: 8px;
+    }
+
+    .reader-actions {
+      margin-top: 18px;
+      padding-top: 14px;
+      border-top: 1px solid #e2e8f0;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .source-btn {
+      background: #990000;
+      color: #ffffff;
+      text-decoration: none;
+      padding: 8px 14px;
+      border-radius: 6px;
+      font-size: 13px;
+      font-weight: 700;
+    }
+
+    @media (max-width: 480px) {
+      .kobla-logo-box {
+        width: 50px;
+        height: 50px;
+        border-radius: 12px;
+      }
+      .kobla-title {
+        font-size: 24px;
+      }
+      .kobla-tagline {
+        font-size: 11.5px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="kobla-brand" aria-label="দৈনিক কবলা-৭১">
+      <div class="kobla-logo-box" aria-hidden="true">
+        <div class="kobla-paper-icon">
+          <span class="kobla-news-tag">NEWS</span>
+          <span class="kobla-line"></span>
+          <span class="kobla-line short"></span>
+          <span class="kobla-line"></span>
+          <span class="kobla-line short"></span>
+        </div>
+      </div>
+
+      <div class="kobla-text-group">
+        <div class="kobla-title">
+          <span class="kobla-main-name">দৈনিক কবলা</span><span class="kobla-dash">-</span><span class="kobla-71">৭১</span>
+        </div>
+        <div class="kobla-tagline-row">
+          <span class="kobla-badge-71">৭১</span>
+          <span class="kobla-tagline">সত্যের সাথে, সাহসের সাথে</span>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <nav class="categories" id="categoryBar">
+    <button class="cat-btn active" data-category="সব">সব খবর</button>
+    <button class="cat-btn" data-category="জাতীয়">জাতীয়</button>
+    <button class="cat-btn" data-category="ইংরেজি">ইংরেজি</button>
+    <button class="cat-btn" data-category="খেলাধুলা">খেলাধুলা</button>
+    <button class="cat-btn" data-category="বিনোদন">বিনোদন</button>
+    <button class="cat-btn" data-category="সম্পাদকীয়">সম্পাদকীয়</button>
+  </nav>
+
+  <main class="container">
+    <div class="status-bar">
+      <span id="statusText">সংবাদ লোড হচ্ছে...</span>
+      <button class="refresh-btn" id="refreshBtn" type="button">রিফ্রেশ করুন</button>
+    </div>
+
+    <div class="news-grid" id="newsGrid"></div>
+  </main>
+
+  <div class="reader-backdrop" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
+    <div class="reader-modal">
+      <div class="reader-top">
+        <span class="reader-badge" id="readerCategory">দৈনিক কবলা-৭১</span>
+        <button class="close-btn" id="closeReaderBtn" type="button">বন্ধ করুন ✕</button>
+      </div>
+      <h2 class="reader-title" id="readerTitle"></h2>
+      <div id="readerMeta" style="font-size:13px; color:#64748b;"></div>
+      <img id="readerImg" class="reader-img" alt="" style="display:none;" />
+      <p id="readerSummary" style="margin-top:12px; color:#334155;"></p>
+      <div class="reader-actions">
+        <span style="font-size:12px; color:#64748b;">প্রকাশনা: দৈনিক কবলা-৭১ ডেস্ক</span>
+        <a id="readerSourceLink" class="source-btn" href="#" target="_blank" rel="noopener noreferrer">মূল সূত্র দেখুন</a>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const FALLBACK_IMG = 'https://via.placeholder.com/600x340/0b1946/ffffff?text=Dainik+Kobla-71';
+    const SAMPLE_ARTICLES = [
+      {
+        title: 'দৈনিক কবলা-৭১ অনলাইন সংস্করণের নতুন রূপে যাত্রা শুরু',
+        category: 'জাতীয়',
+        pubDate: new Date().toISOString(),
+        image: FALLBACK_IMG,
+        summary: 'সত্যের সাথে, সাহসের সাথে—এই স্লোগানকে সামনে রেখে দৈনিক কবলা-৭১ পাঠকদের জন্য আরও দ্রুত ও সহজ পাঠ্য অভিজ্ঞতা নিয়ে এসেছে।',
+        link: ''
+      },
+      {
+        title: 'আন্তর্জাতিক ও আঞ্চলিক অগ্রগতির বিশেষ প্রতিবেদন',
+        category: 'ইংরেজি',
+        pubDate: new Date().toISOString(),
+        image: FALLBACK_IMG,
+        summary: 'বৈশ্বিক অর্থনীতি, প্রযুক্তি ও উন্নয়ন কর্মকাণ্ডের গুরুত্বপূর্ণ আপডেটগুলো সংক্ষেপে উপস্থাপন করা হলো।',
+        link: ''
+      },
+      {
+        title: 'জাতীয় ও আন্তর্জাতিক ক্রীড়াঙ্গনের সর্বশেষ খবর',
+        category: 'খেলাধুলা',
+        pubDate: new Date().toISOString(),
+        image: FALLBACK_IMG,
+        summary: 'মাঠের লড়াই, দলীয় পারফরম্যান্স ও আসন্ন টুর্নামেন্টের সর্বশেষ তথ্য এক নজরে।',
+        link: ''
+      }
+    ];
+
+    let allArticles = [...SAMPLE_ARTICLES];
+    let selectedCategory = 'সব';
+
+    const newsGrid = document.getElementById('newsGrid');
+    const statusText = document.getElementById('statusText');
+    const categoryBar = document.getElementById('categoryBar');
+    const refreshBtn = document.getElementById('refreshBtn');
+
+    const readerModal = document.getElementById('readerModal');
+    const closeReaderBtn = document.getElementById('closeReaderBtn');
+    const readerTitle = document.getElementById('readerTitle');
+    const readerCategory = document.getElementById('readerCategory');
+    const readerMeta = document.getElementById('readerMeta');
+    const readerImg = document.getElementById('readerImg');
+    const readerSummary = document.getElementById('readerSummary');
+    const readerSourceLink = document.getElementById('readerSourceLink');
+
+    function escapeHtml(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    function formatDate(dateStr) {
+      if (!dateStr) return 'আজকের সংবাদ';
+      const d = new Date(dateStr);
+      if (isNaN(d.getTime())) return String(dateStr);
+      return d.toLocaleString('bn-BD', { dateStyle: 'medium', timeStyle: 'short' });
+    }
+
+    function openReader(article) {
+      readerTitle.textContent = article.title || 'শিরোনামহীন সংবাদ';
+      readerCategory.textContent = article.category || 'দৈনিক কবলা-৭১';
+      readerMeta.textContent = `প্রকাশ: ${formatDate(article.pubDate)}`;
+      readerSummary.textContent =
+        article.summary ||
+        'দৈনিক কবলা-৭১-এ প্রকাশিত এই সংবাদটির বিস্তারিত তথ্য নিচে দেওয়া হলো।';
+
+      if (article.image && article.image.trim()) {
+        readerImg.src = article.image.trim();
+        readerImg.style.display = 'block';
+      } else {
+        readerImg.style.display = 'none';
+      }
+
+      if (article.link && article.link.trim()) {
+        readerSourceLink.href = article.link.trim();
+        readerSourceLink.style.display = 'inline-block';
+      } else {
+        readerSourceLink.style.display = 'none';
+      }
+
+      readerModal.classList.add('open');
+    }
+
+    function closeReader() {
+      readerModal.classList.remove('open');
+    }
+
+    closeReaderBtn.addEventListener('click', closeReader);
+    readerModal.addEventListener('click', (e) => {
+      if (e.target === readerModal) closeReader();
+    });
+
+    function renderArticles() {
+      const filtered =
+        selectedCategory === 'সব'
+          ? allArticles
+          : allArticles.filter((a) => (a.category || '').trim() === selectedCategory);
+
+      statusText.textContent = `ক্যাটাগরি: ${selectedCategory} | মোট সংবাদ: ${filtered.length}টি`;
+
+      if (!filtered.length) {
+        newsGrid.innerHTML = `
+          <div class="empty-box" style="grid-column: 1 / -1;">
+            এই ক্যাটাগরিতে এখনো কোনো সংবাদ পাওয়া যায়নি।
+          </div>
+        `;
+        return;
+      }
+
+      newsGrid.innerHTML = '';
+
+      filtered.forEach((article) => {
+        const card = document.createElement('article');
+        card.className = 'news-card';
+
+        const imgSrc = article.image && article.image.trim() ? article.image.trim() : FALLBACK_IMG;
+
+        card.innerHTML = `
+          <img class="news-img" src="${escapeHtml(imgSrc)}" alt="${escapeHtml(article.title)}" onerror="this.src='${FALLBACK_IMG}'" />
+          <div class="news-body">
+            <div>
+              <div class="news-meta">
+                <span>${escapeHtml(article.category || 'সংবাদ')}</span>
+                <span>${escapeHtml(formatDate(article.pubDate))}</span>
+              </div>
+              <h3 class="news-title" style="margin-top:6px;">${escapeHtml(article.title)}</h3>
+            </div>
+            <div class="news-footer">
+              <span>দৈনিক কবলা-৭১</span>
+              <span class="read-link">বিস্তারিত পড়ুন →</span>
+            </div>
+          </div>
+        `;
+
+        card.addEventListener('click', () => openReader(article));
+        newsGrid.appendChild(card);
+      });
+    }
+
+    async function fetchArticles() {
+      renderArticles();
+      const endpoints = ['/api/articles', '/api/news', '/articles', '/news'];
+
+      for (const url of endpoints) {
+        try {
+          const res = await fetch(url);
+          if (!res.ok) continue;
+          const data = await res.json();
+          const list = Array.isArray(data) ? data : (Array.isArray(data.articles) ? data.articles : []);
+          if (list.length > 0) {
+            allArticles = list;
+            renderArticles();
+            return;
+          }
+        } catch (err) {
+          // ব্যাকএন্ড সাড়া না দিলে ডিফল্ট সংবাদই দেখাবে
+        }
+      }
+    }
+
+    categoryBar.addEventListener('click', (e) => {
+      const btn = e.target.closest('.cat-btn');
+      if (!btn) return;
+      document.querySelectorAll('.cat-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      selectedCategory = btn.dataset.category;
+      renderArticles();
+    });
+
+    refreshBtn.addEventListener('click', fetchArticles);
+
+    fetchArticles();
+  </script>
+</body>
+</html>
