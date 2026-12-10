@@ -1338,7 +1338,7 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'dainik_kobla_71_articles_v4';
+      const STORAGE_KEY = 'dainik_kobla_71_articles_v5';
       const ADMIN_PASSCODE = 'Murtoza@1971';
       const FALLBACK_IMG = 'https://placehold.co/600x340/0b1946/ffffff?text=Dainik+Kobla-71';
       const CONTACT_EMAIL = 'aftabnagar4@gmail.com';
@@ -1415,23 +1415,11 @@
           pubDate: new Date().toISOString(),
           image: FALLBACK_IMG,
           video: '',
-          summary: 'সত্যের সাথে, সাহসের সাথে—এই স্লোগান নিয়ে দৈনিক কবলা-৭১ পোর্টালে গুরুত্বপূর্ণ সংবাদ ও সম্পাদকীয় পিন করে সবার ওপরে রাখার সুবিধা যুক্ত করা হয়েছে।',
+          summary: 'সত্যের সাথে, সাহসের সাথে—এই স্লোগান নিয়ে দৈনিক কবলা-৭১ পোর্টালে গুরুত্বপূর্ণ সংবাদ পিন করে সবার ওপরে রাখার সুবিধা যুক্ত করা হয়েছে।',
           link: ''
         },
         {
           id: 'n-2',
-          title: 'সম্পাদকীয়: জনস্বার্থ, জবাবদিহিতা ও গণমাধ্যমের ভূমিকা',
-          category: 'সম্পাদকীয়',
-          status: 'approved',
-          isPinned: false,
-          pubDate: new Date().toISOString(),
-          image: FALLBACK_IMG,
-          video: '',
-          summary: 'গণতান্ত্রিক সমাজে দায়িত্বশীল ও সাহসী সাংবাদিকতার গুরুত্ব এবং পাঠকের আস্থা ধরে রাখার প্রত্যয়।',
-          link: ''
-        },
-        {
-          id: 'n-3',
           title: 'আন্তর্জাতিক কূটনীতি ও বৈশ্বিক অর্থনীতির সাম্প্রতিক গতিপ্রকৃতি',
           category: 'আন্তর্জাতিক',
           status: 'approved',
@@ -1443,7 +1431,7 @@
           link: ''
         },
         {
-          id: 'n-4',
+          id: 'n-3',
           title: 'আন্তর্জাতিক ক্রীড়াঙ্গন ও দলীয় প্রস্তুতির বিশেষ প্রতিবেদন',
           category: 'খেলাধুলা',
           status: 'approved',
@@ -1456,12 +1444,20 @@
         }
       ];
 
+      function isAutoEditorial(item) {
+        return (item.category || '').trim() === 'সম্পাদকীয়' && String(item.id || '').indexOf('n-') !== 0;
+      }
+
       function loadStoredArticles() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
           if (raw) {
             const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+            if (Array.isArray(parsed) && parsed.length > 0) {
+              return parsed.filter(function (item) {
+                return !isAutoEditorial(item);
+              });
+            }
           }
         } catch (err) {}
         return DEFAULT_ARTICLES.slice();
@@ -2187,8 +2183,11 @@
             if (!res.ok) continue;
             const data = await res.json();
             const list = Array.isArray(data) ? data : (Array.isArray(data.articles) ? data.articles : []);
-            if (list.length > 0) {
-              const normalized = list.map(function (item, idx) {
+            const withoutAutoEditorial = list.filter(function (item) {
+              return (item.category || '').trim() !== 'সম্পাদকীয়';
+            });
+            if (withoutAutoEditorial.length > 0) {
+              const normalized = withoutAutoEditorial.map(function (item, idx) {
                 return {
                   id: item.id || 'api-' + idx + '-' + Date.now(),
                   title: item.title || 'শিরোনামহীন সংবাদ',
@@ -2204,7 +2203,7 @@
               });
 
               const localCustom = allArticles.filter(function (a) {
-                return String(a.id || '').indexOf('n-') === 0;
+                return String(a.id || '').indexOf('n-') === 0 && !isAutoEditorial(a);
               });
               allArticles = localCustom.concat(normalized);
               saveStoredArticles(allArticles);
