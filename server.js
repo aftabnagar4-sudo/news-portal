@@ -16,7 +16,7 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 
 app.use(cors());
-app.use(express.json());
+app.use(express.json({ limit: '10mb' }));
 app.use(express.static('Public'));
 
 const db = new sqlite3.Database('./news.db');
@@ -97,7 +97,7 @@ app.get('/api/market', async (req, res) => {
       });
     }
   } catch (err) {
-    // লাইভ ফিড না পেলে নিচের রেসপন্স যাবে
+    // লাইভ ফিড সংযোগ না পেলে ফলব্যাক রেসপন্স যাবে
   }
 
   res.json({
