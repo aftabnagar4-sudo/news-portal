@@ -135,7 +135,8 @@
       align-items: center;
     }
 
-    .cat-btn, .dash-toggle-btn {
+    .cat-btn,
+    .dash-toggle-btn {
       border: 1px solid #cbd5e1;
       background: #f8fafc;
       color: #0f172a;
@@ -193,18 +194,11 @@
       height: 8px;
       background: #ffffff;
       border-radius: 50%;
-      animation: pulse 1.2s infinite;
-    }
-
-    @keyframes pulse {
-      0%, 100% { opacity: 1; transform: scale(1); }
-      50% { opacity: 0.4; transform: scale(1.25); }
     }
 
     .ticker-viewport {
       flex: 1;
       overflow: hidden;
-      position: relative;
       display: flex;
       align-items: center;
     }
@@ -247,7 +241,6 @@
       padding: 0 16px 40px;
     }
 
-    /* নিউজ পোর্টাল ড্যাশবোর্ড */
     .dashboard-panel {
       display: none;
       background: #ffffff;
@@ -274,7 +267,7 @@
     }
 
     .dash-title {
-      font-size: 20px;
+      font-size: 19px;
       font-weight: 800;
       color: #0b1946;
     }
@@ -401,7 +394,6 @@
       cursor: pointer;
     }
 
-    /* শেয়ার বাজার ও পঞ্জিকা */
     .top-widgets {
       display: grid;
       grid-template-columns: 1.45fr 1fr;
@@ -827,7 +819,6 @@
   </div>
 
   <main class="container">
-    <!-- নিউজ পোর্টাল ড্যাশবোর্ড: খবর, ছবি, ভিডিও আপলোড ও কারেকশন -->
     <section class="dashboard-panel" id="dashboardPanel" aria-label="নিউজ পোর্টাল ড্যাশবোর্ড">
       <div class="dash-header">
         <div class="dash-title" id="dashFormHeading">📝 নিউজ পোর্টাল ড্যাশবোর্ড — নতুন খবর যোগ করুন</div>
@@ -986,314 +977,600 @@
   </div>
 
   <script>
-    const STORAGE_KEY = 'dainik_kobla_71_articles_v1';
-    const FALLBACK_IMG = 'https://via.placeholder.com/600x340/0b1946/ffffff?text=Dainik+Kobla-71';
+    (function () {
+      const STORAGE_KEY = 'dainik_kobla_71_articles_v2';
+      const FALLBACK_IMG = 'https://placehold.co/600x340/0b1946/ffffff?text=Dainik+Kobla-71';
 
-    const DEFAULT_ARTICLES = [
-      {
-        id: 'n-1',
-        title: 'দৈনিক কবলা-৭১ পোর্টালে নিজস্ব ড্যাশবোর্ড ও আন্তর্জাতিক বিভাগ চালু',
-        category: 'জাতীয়',
-        pubDate: new Date().toISOString(),
-        image: FALLBACK_IMG,
-        video: '',
-        summary: 'সত্যের সাথে, সাহসের সাথে—এই স্লোগান নিয়ে দৈনিক কবলা-৭১ পোর্টালে এখন ড্যাশবোর্ড থেকে সরাসরি খবর, ফটো ও ভিডিও আপলোড এবং কারেকশন করা যাচ্ছে।',
-        link: ''
-      },
-      {
-        id: 'n-2',
-        title: 'আন্তর্জাতিক কূটনীতি ও বৈশ্বিক অর্থনীতির সাম্প্রতিক গতিপ্রকৃতি',
-        category: 'আন্তর্জাতিক',
-        pubDate: new Date().toISOString(),
-        image: FALLBACK_IMG,
-        video: '',
-        summary: 'বিশ্বের বিভিন্ন দেশের বাণিজ্যিক সম্পর্ক, জ্বালানি বাজার ও কূটনৈতিক আলোচনার সর্বশেষ তথ্য এখানে তুলে ধরা হয়েছে।',
-        link: ''
-      },
-      {
-        id: 'n-3',
-        title: 'আন্তর্জাতিক ক্রীড়াঙ্গন ও দলীয় প্রস্তুতির বিশেষ প্রতিবেদন',
-        category: 'খেলাধুলা',
-        pubDate: new Date().toISOString(),
-        image: FALLBACK_IMG,
-        video: '',
-        summary: 'চলমান সিরিজ ও টুর্নামেন্টের ফলাফল, স্কোয়াড আপডেট ও বিশ্লেষণ।',
-        link: ''
-      },
-      {
-        id: 'n-4',
-        title: 'সংস্কৃতি ও বিনোদন জগতের নতুন আয়োজন',
-        category: 'বিনোদন',
-        pubDate: new Date().toISOString(),
-        image: FALLBACK_IMG,
-        video: '',
-        summary: 'নাটক, চলচ্চিত্র ও সাংস্কৃতিক অঙ্গনের সাম্প্রতিক আপডেট।',
-        link: ''
-      },
-      {
-        id: 'n-5',
-        title: 'সম্পাদকীয়: নির্ভীক সাংবাদিকতা ও পাঠকের আস্থা',
-        category: 'সম্পাদকীয়',
-        pubDate: new Date().toISOString(),
-        image: FALLBACK_IMG,
-        video: '',
-        summary: 'তথ্যের সত্যতা যাচাই ও দায়িত্বশীল সংবাদ পরিবেশন নিয়ে সম্পাদকীয় পর্যালোচনা।',
-        link: ''
-      }
-    ];
-
-    function loadStoredArticles() {
-      try {
-        const raw = localStorage.getItem(STORAGE_KEY);
-        if (raw) {
-          const parsed = JSON.parse(raw);
-          if (Array.isArray(parsed) && parsed.length > 0) {
-            return parsed;
-          }
+      const DEFAULT_ARTICLES = [
+        {
+          id: 'n-1',
+          title: 'দৈনিক কবলা-৭১ পোর্টালে নিজস্ব ড্যাশবোর্ড ও আন্তর্জাতিক বিভাগ চালু',
+          category: 'জাতীয়',
+          pubDate: new Date().toISOString(),
+          image: FALLBACK_IMG,
+          video: '',
+          summary: 'সত্যের সাথে, সাহসের সাথে—এই স্লোগান নিয়ে দৈনিক কবলা-৭১ পোর্টালে এখন ড্যাশবোর্ড থেকে সরাসরি খবর, ফটো ও ভিডিও আপলোড এবং কারেকশন করা যাচ্ছে।',
+          link: ''
+        },
+        {
+          id: 'n-2',
+          title: 'আন্তর্জাতিক কূটনীতি ও বৈশ্বিক অর্থনীতির সাম্প্রতিক গতিপ্রকৃতি',
+          category: 'আন্তর্জাতিক',
+          pubDate: new Date().toISOString(),
+          image: FALLBACK_IMG,
+          video: '',
+          summary: 'বিশ্বের বিভিন্ন দেশের বাণিজ্যিক সম্পর্ক, জ্বালানি বাজার ও কূটনৈতিক আলোচনার সর্বশেষ তথ্য এখানে তুলে ধরা হয়েছে।',
+          link: ''
+        },
+        {
+          id: 'n-3',
+          title: 'আন্তর্জাতিক ক্রীড়াঙ্গন ও দলীয় প্রস্তুতির বিশেষ প্রতিবেদন',
+          category: 'খেলাধুলা',
+          pubDate: new Date().toISOString(),
+          image: FALLBACK_IMG,
+          video: '',
+          summary: 'চলমান সিরিজ ও টুর্নামেন্টের ফলাফল, স্কোয়াড আপডেট ও বিশ্লেষণ।',
+          link: ''
+        },
+        {
+          id: 'n-4',
+          title: 'সংস্কৃতি ও বিনোদন জগতের নতুন আয়োজন',
+          category: 'বিনোদন',
+          pubDate: new Date().toISOString(),
+          image: FALLBACK_IMG,
+          video: '',
+          summary: 'নাটক, চলচ্চিত্র ও সাংস্কৃতিক অঙ্গনের সাম্প্রতিক আপডেট।',
+          link: ''
+        },
+        {
+          id: 'n-5',
+          title: 'সম্পাদকীয়: নির্ভীক সাংবাদিকতা ও পাঠকের আস্থা',
+          category: 'সম্পাদকীয়',
+          pubDate: new Date().toISOString(),
+          image: FALLBACK_IMG,
+          video: '',
+          summary: 'তথ্যের সত্যতা যাচাই ও দায়িত্বশীল সংবাদ পরিবেশন নিয়ে সম্পাদকীয় পর্যালোচনা।',
+          link: ''
         }
-      } catch (e) {}
-      return [...DEFAULT_ARTICLES];
-    }
+      ];
 
-    function saveStoredArticles(list) {
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
-      } catch (e) {}
-    }
-
-    let allArticles = loadStoredArticles();
-    let selectedCategory = 'সব';
-    let uploadedDataUrl = '';
-
-    const newsGrid = document.getElementById('newsGrid');
-    const statusText = document.getElementById('statusText');
-    const categoryBar = document.getElementById('categoryBar');
-    const refreshBtn = document.getElementById('refreshBtn');
-    const tickerTrack = document.getElementById('tickerTrack');
-
-    const dashToggleBtn = document.getElementById('dashToggleBtn');
-    const dashboardPanel = document.getElementById('dashboardPanel');
-    const closeDashBtn = document.getElementById('closeDashBtn');
-    const newsForm = document.getElementById('newsForm');
-    const dashFormHeading = document.getElementById('dashFormHeading');
-    const editIdInput = document.getElementById('editId');
-    const newsTitleInput = document.getElementById('newsTitleInput');
-    const newsCategoryInput = document.getElementById('newsCategoryInput');
-    const newsSourceUrlInput = document.getElementById('newsSourceUrlInput');
-    const newsImageFileInput = document.getElementById('newsImageFileInput');
-    const newsImageUrlInput = document.getElementById('newsImageUrlInput');
-    const newsVideoUrlInput = document.getElementById('newsVideoUrlInput');
-    const newsSummaryInput = document.getElementById('newsSummaryInput');
-    const saveNewsBtn = document.getElementById('saveNewsBtn');
-    const resetFormBtn = document.getElementById('resetFormBtn');
-    const manageList = document.getElementById('manageList');
-
-    const readerModal = document.getElementById('readerModal');
-    const closeReaderBtn = document.getElementById('closeReaderBtn');
-    const readerTitle = document.getElementById('readerTitle');
-    const readerCategory = document.getElementById('readerCategory');
-    const readerMeta = document.getElementById('readerMeta');
-    const readerImg = document.getElementById('readerImg');
-    const readerVideoWrap = document.getElementById('readerVideoWrap');
-    const readerSummary = document.getElementById('readerSummary');
-    const readerSourceLink = document.getElementById('readerSourceLink');
-
-    function escapeHtml(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;')
-        .replace(/"/g, '&quot;');
-    }
-
-    function toBengaliDigits(numStr) {
-      const map = { '0': '০', '1': '১', '2': '২', '3': '৩', '4': '৪', '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯' };
-      return String(numStr).replace(/[0-9]/g, (d) => map[d]);
-    }
-
-    function formatDate(dateStr) {
-      if (!dateStr) return 'আজকের সংবাদ';
-      const d = new Date(dateStr);
-      if (isNaN(d.getTime())) return String(dateStr);
-      return d.toLocaleString('bn-BD', { dateStyle: 'medium', timeStyle: 'short' });
-    }
-
-    function getYoutubeEmbedUrl(url) {
-      if (!url) return '';
-      const match = url.match(/(?:youtube\.com\/(?:watch\?v=|embed\/|shorts\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-      return match ? `https://www.youtube.com/embed/${match[1]}` : '';
-    }
-
-    function renderTicker() {
-      const items = allArticles.slice(0, 8);
-      if (!items.length) return;
-      const doubled = [...items, ...items];
-      tickerTrack.innerHTML = '';
-
-      doubled.forEach((article) => {
-        const span = document.createElement('span');
-        span.className = 'ticker-item';
-        span.textContent = article.title;
-        span.addEventListener('click', () => openReader(article));
-        tickerTrack.appendChild(span);
-      });
-    }
-
-    function updatePanjikaAndClock() {
-      const now = new Date();
-      document.getElementById('liveClock').textContent = now.toLocaleTimeString('bn-BD', { hour12: true });
-
-      const weekdays = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
-      const banglaMonths = ['বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', 'শ্রাবণ', 'ভাদ্র', 'আশ্বিন', 'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ', 'ফাল্গুন', 'চৈত্র'];
-
-      const dayName = weekdays[now.getDay()];
-      document.getElementById('panjikaDay').textContent = `${dayName} • দিনমান`;
-
-      const gYear = now.getFullYear();
-      const gMonth = now.getMonth();
-      const gDate = now.getDate();
-
-      let bYear = gYear - 593;
-      const apr14 = new Date(gYear, 3, 14);
-      if (now < apr14) {
-        bYear = gYear - 594;
+      function loadStoredArticles() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed) && parsed.length > 0) return parsed;
+          }
+        } catch (err) {}
+        return DEFAULT_ARTICLES.slice();
       }
 
-      const monthDays = [31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 30, 30];
-      let diffDays = Math.floor((new Date(gYear, gMonth, gDate) - apr14) / (1000 * 60 * 60 * 24));
-      if (diffDays < 0) {
-        const prevApr14 = new Date(gYear - 1, 3, 14);
-        diffDays = Math.floor((new Date(gYear, gMonth, gDate) - prevApr14) / (1000 * 60 * 60 * 24));
+      function saveStoredArticles(list) {
+        try {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+        } catch (err) {}
       }
 
-      let bMonthIdx = 0;
-      let remDays = diffDays;
-      while (bMonthIdx < 11 && remDays >= monthDays[bMonthIdx]) {
-        remDays -= monthDays[bMonthIdx];
-        bMonthIdx++;
-      }
-      const bDay = remDays + 1;
+      let allArticles = loadStoredArticles();
+      let selectedCategory = 'সব';
+      let uploadedDataUrl = '';
 
-      document.getElementById('banglaFullDate').textContent =
-        `${dayName}, ${toBengaliDigits(bDay)} ${banglaMonths[bMonthIdx]}, ${toBengaliDigits(bYear)} বঙ্গাব্দ`;
-      document.getElementById('englishFullDate').textContent =
-        now.toLocaleDateString('bn-BD', { dateStyle: 'full' });
-    }
+      const newsGrid = document.getElementById('newsGrid');
+      const statusText = document.getElementById('statusText');
+      const categoryBar = document.getElementById('categoryBar');
+      const refreshBtn = document.getElementById('refreshBtn');
+      const tickerTrack = document.getElementById('tickerTrack');
 
-    let marketSeries = [5395, 5402, 5398, 5410, 5406, 5416, 5412, 5421, 5418, 5425];
-    const subStocks = [
-      { name: 'GP', chg: '+১.২%' },
-      { name: 'SQPHARMA', chg: '+০.৮%' },
-      { name: 'BATBC', chg: '-০.৪%' }
-    ];
+      const dashToggleBtn = document.getElementById('dashToggleBtn');
+      const dashboardPanel = document.getElementById('dashboardPanel');
+      const closeDashBtn = document.getElementById('closeDashBtn');
+      const newsForm = document.getElementById('newsForm');
+      const dashFormHeading = document.getElementById('dashFormHeading');
+      const editIdInput = document.getElementById('editId');
+      const newsTitleInput = document.getElementById('newsTitleInput');
+      const newsCategoryInput = document.getElementById('newsCategoryInput');
+      const newsSourceUrlInput = document.getElementById('newsSourceUrlInput');
+      const newsImageFileInput = document.getElementById('newsImageFileInput');
+      const newsImageUrlInput = document.getElementById('newsImageUrlInput');
+      const newsVideoUrlInput = document.getElementById('newsVideoUrlInput');
+      const newsSummaryInput = document.getElementById('newsSummaryInput');
+      const saveNewsBtn = document.getElementById('saveNewsBtn');
+      const resetFormBtn = document.getElementById('resetFormBtn');
+      const manageList = document.getElementById('manageList');
 
-    function renderMarketChart() {
-      const valEl = document.getElementById('marketIndexVal');
-      const chgEl = document.getElementById('marketChangeVal');
-      const updEl = document.getElementById('marketUpdatedAt');
-      const lineEl = document.getElementById('marketLine');
-      const areaEl = document.getElementById('marketArea');
-      const subEl = document.getElementById('marketSublist');
+      const readerModal = document.getElementById('readerModal');
+      const closeReaderBtn = document.getElementById('closeReaderBtn');
+      const readerTitle = document.getElementById('readerTitle');
+      const readerCategory = document.getElementById('readerCategory');
+      const readerMeta = document.getElementById('readerMeta');
+      const readerImg = document.getElementById('readerImg');
+      const readerVideoWrap = document.getElementById('readerVideoWrap');
+      const readerSummary = document.getElementById('readerSummary');
+      const readerSourceLink = document.getElementById('readerSourceLink');
 
-      const latest = marketSeries[marketSeries.length - 1];
-      const base = marketSeries[0];
-      const diff = +(latest - base).toFixed(2);
-      const pct = +((diff / base) * 100).toFixed(2);
-
-      valEl.textContent = toBengaliDigits(latest.toFixed(2));
-      const isUp = diff >= 0;
-      chgEl.className = `index-change ${isUp ? 'up' : 'down'}`;
-      chgEl.textContent = `${isUp ? '▲ +' : '▼ '}${toBengaliDigits(diff.toFixed(2))} (${isUp ? '+' : ''}${toBengaliDigits(pct.toFixed(2))}%)`;
-      updEl.textContent = `সর্বশেষ আপডেট: ${new Date().toLocaleTimeString('bn-BD')}`;
-
-      const minVal = Math.min(...marketSeries) - 4;
-      const maxVal = Math.max(...marketSeries) + 4;
-      const width = 420;
-      const height = 120;
-      const padX = 10;
-      const padY = 12;
-
-      const pts = marketSeries.map((v, idx) => {
-        const x = padX + (idx / Math.max(1, marketSeries.length - 1)) * (width - padX * 2);
-        const y = height - padY - ((v - minVal) / Math.max(1, maxVal - minVal)) * (height - padY * 2);
-        return `${x.toFixed(1)},${y.toFixed(1)}`;
-      });
-
-      const linePoints = pts.join(' ');
-      const firstX = pts[0].split(',')[0];
-      const lastX = pts[pts.length - 1].split(',')[0];
-      const areaPoints = `${linePoints} ${lastX},${height - 4} ${firstX},${height - 4}`;
-
-      lineEl.setAttribute('points', linePoints);
-      areaEl.setAttribute('points', areaPoints);
-
-      subEl.innerHTML = subStocks
-        .map((s) => {
-          const pos = s.chg.startsWith('+');
-          return `
-            <div class="stock-pill">
-              <span>${s.name}</span>
-              <span style="color:${pos ? '#059669' : '#dc2626'};">${s.chg}</span>
-            </div>
-          `;
-        })
-        .join('');
-    }
-
-    function stepMarketData() {
-      const last = marketSeries[marketSeries.length - 1];
-      const delta = +(Math.random() * 14 - 6.5).toFixed(2);
-      const nextVal = Math.max(4800, +(last + delta).toFixed(2));
-      marketSeries = [...marketSeries.slice(1), nextVal];
-      renderMarketChart();
-    }
-
-    function openReader(article) {
-      readerTitle.textContent = article.title || 'শিরোনামহীন সংবাদ';
-      readerCategory.textContent = article.category || 'দৈনিক কবলা-৭১';
-      readerMeta.textContent = `প্রকাশ: ${formatDate(article.pubDate)}`;
-      readerSummary.textContent = article.summary || 'দৈনিক কবলা-৭১-এ প্রকাশিত সংবাদ।';
-
-      if (article.image && article.image.trim()) {
-        readerImg.src = article.image.trim();
-        readerImg.style.display = 'block';
-      } else {
-        readerImg.style.display = 'none';
+      function escapeHtml(str) {
+        return String(str || '')
+          .replace(/&/g, '&amp;')
+          .replace(/</g, '&lt;')
+          .replace(/>/g, '&gt;')
+          .replace(/"/g, '&quot;');
       }
 
-      const vUrl = (article.video || '').trim();
-      const ytEmbed = getYoutubeEmbedUrl(vUrl);
-      if (ytEmbed) {
-        readerVideoWrap.innerHTML = `<iframe src="${escapeHtml(ytEmbed)}" allowfullscreen></iframe>`;
-        readerVideoWrap.style.display = 'block';
-      } else if (vUrl) {
-        readerVideoWrap.innerHTML = `<video src="${escapeHtml(vUrl)}" controls></video>`;
-        readerVideoWrap.style.display = 'block';
-      } else {
+      function toBengaliDigits(numStr) {
+        const digits = ['০', '১', '২', '৩', '৪', '৫', '৬', '৭', '৮', '৯'];
+        return String(numStr).replace(/[0-9]/g, function (d) {
+          return digits[Number(d)];
+        });
+      }
+
+      function formatDate(dateStr) {
+        if (!dateStr) return 'আজকের সংবাদ';
+        const d = new Date(dateStr);
+        if (isNaN(d.getTime())) return String(dateStr);
+        return d.toLocaleString('bn-BD', { dateStyle: 'medium', timeStyle: 'short' });
+      }
+
+      function extractYoutubeId(url) {
+        if (!url) return '';
+        let id = '';
+        if (url.indexOf('v=') !== -1) {
+          id = url.split('v=')[1].split('&')[0];
+        } else if (url.indexOf('youtu.be/') !== -1) {
+          id = url.split('youtu.be/')[1].split('?')[0];
+        } else if (url.indexOf('embed/') !== -1) {
+          id = url.split('embed/')[1].split('?')[0];
+        } else if (url.indexOf('shorts/') !== -1) {
+          id = url.split('shorts/')[1].split('?')[0];
+        }
+        return id.trim();
+      }
+
+      function renderTicker() {
+        const items = allArticles.slice(0, 8);
+        if (!items.length) return;
+        const doubled = items.concat(items);
+        tickerTrack.innerHTML = '';
+
+        doubled.forEach(function (article) {
+          const span = document.createElement('span');
+          span.className = 'ticker-item';
+          span.textContent = article.title;
+          span.addEventListener('click', function () {
+            openReader(article);
+          });
+          tickerTrack.appendChild(span);
+        });
+      }
+
+      function updatePanjikaAndClock() {
+        const now = new Date();
+        const clockEl = document.getElementById('liveClock');
+        const banglaDateEl = document.getElementById('banglaFullDate');
+        const englishDateEl = document.getElementById('englishFullDate');
+        const dayEl = document.getElementById('panjikaDay');
+
+        if (clockEl) {
+          clockEl.textContent = now.toLocaleTimeString('bn-BD', { hour12: true });
+        }
+
+        const weekdays = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+        const banglaMonths = ['বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', 'শ্রাবণ', 'ভাদ্র', 'আশ্বিন', 'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ', 'ফাল্গুন', 'চৈত্র'];
+
+        const dayName = weekdays[now.getDay()];
+        if (dayEl) {
+          dayEl.textContent = dayName + ' • দিনমান';
+        }
+
+        const gYear = now.getFullYear();
+        const gMonth = now.getMonth();
+        const gDate = now.getDate();
+
+        let bYear = gYear - 593;
+        const apr14 = new Date(gYear, 3, 14);
+        if (now < apr14) {
+          bYear = gYear - 594;
+        }
+
+        const monthDays = [31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 30, 30];
+        let diffDays = Math.floor((new Date(gYear, gMonth, gDate) - apr14) / 86400000);
+        if (diffDays < 0) {
+          const prevApr14 = new Date(gYear - 1, 3, 14);
+          diffDays = Math.floor((new Date(gYear, gMonth, gDate) - prevApr14) / 86400000);
+        }
+
+        let bMonthIdx = 0;
+        let remDays = diffDays;
+        while (bMonthIdx < 11 && remDays >= monthDays[bMonthIdx]) {
+          remDays -= monthDays[bMonthIdx];
+          bMonthIdx++;
+        }
+        const bDay = remDays + 1;
+
+        if (banglaDateEl) {
+          banglaDateEl.textContent =
+            dayName + ', ' + toBengaliDigits(bDay) + ' ' + banglaMonths[bMonthIdx] + ', ' + toBengaliDigits(bYear) + ' বঙ্গাব্দ';
+        }
+        if (englishDateEl) {
+          englishDateEl.textContent = now.toLocaleDateString('bn-BD', { dateStyle: 'full' });
+        }
+      }
+
+      let marketSeries = [5395, 5402, 5398, 5410, 5406, 5416, 5412, 5421, 5418, 5425];
+      const subStocks = [
+        { name: 'GP', chg: '+১.২%' },
+        { name: 'SQPHARMA', chg: '+০.৮%' },
+        { name: 'BATBC', chg: '-০.৪%' }
+      ];
+
+      function renderMarketChart() {
+        const valEl = document.getElementById('marketIndexVal');
+        const chgEl = document.getElementById('marketChangeVal');
+        const updEl = document.getElementById('marketUpdatedAt');
+        const lineEl = document.getElementById('marketLine');
+        const areaEl = document.getElementById('marketArea');
+        const subEl = document.getElementById('marketSublist');
+
+        const latest = marketSeries[marketSeries.length - 1];
+        const base = marketSeries[0];
+        const diff = Number((latest - base).toFixed(2));
+        const pct = Number(((diff / base) * 100).toFixed(2));
+
+        if (valEl) valEl.textContent = toBengaliDigits(latest.toFixed(2));
+        const isUp = diff >= 0;
+        if (chgEl) {
+          chgEl.className = 'index-change ' + (isUp ? 'up' : 'down');
+          chgEl.textContent =
+            (isUp ? '▲ +' : '▼ ') +
+            toBengaliDigits(diff.toFixed(2)) +
+            ' (' +
+            (isUp ? '+' : '') +
+            toBengaliDigits(pct.toFixed(2)) +
+            '%)';
+        }
+        if (updEl) {
+          updEl.textContent = 'সর্বশেষ আপডেট: ' + new Date().toLocaleTimeString('bn-BD');
+        }
+
+        const minVal = Math.min.apply(null, marketSeries) - 4;
+        const maxVal = Math.max.apply(null, marketSeries) + 4;
+        const width = 420;
+        const height = 120;
+        const padX = 10;
+        const padY = 12;
+
+        const pts = marketSeries.map(function (v, idx) {
+          const x = padX + (idx / Math.max(1, marketSeries.length - 1)) * (width - padX * 2);
+          const y = height - padY - ((v - minVal) / Math.max(1, maxVal - minVal)) * (height - padY * 2);
+          return x.toFixed(1) + ',' + y.toFixed(1);
+        });
+
+        const linePoints = pts.join(' ');
+        const firstX = pts[0].split(',')[0];
+        const lastX = pts[pts.length - 1].split(',')[0];
+        const areaPoints = linePoints + ' ' + lastX + ',' + (height - 4) + ' ' + firstX + ',' + (height - 4);
+
+        if (lineEl) lineEl.setAttribute('points', linePoints);
+        if (areaEl) areaEl.setAttribute('points', areaPoints);
+
+        if (subEl) {
+          subEl.innerHTML = subStocks
+            .map(function (s) {
+              const pos = s.chg.indexOf('+') === 0;
+              return (
+                '<div class="stock-pill"><span>' +
+                escapeHtml(s.name) +
+                '</span><span style="color:' +
+                (pos ? '#059669' : '#dc2626') +
+                ';">' +
+                escapeHtml(s.chg) +
+                '</span></div>'
+              );
+            })
+            .join('');
+        }
+      }
+
+      function stepMarketData() {
+        const last = marketSeries[marketSeries.length - 1];
+        const delta = Number((Math.random() * 14 - 6.5).toFixed(2));
+        const nextVal = Math.max(4800, Number((last + delta).toFixed(2)));
+        marketSeries = marketSeries.slice(1).concat([nextVal]);
+        renderMarketChart();
+      }
+
+      function openReader(article) {
+        readerTitle.textContent = article.title || 'শিরোনামহীন সংবাদ';
+        readerCategory.textContent = article.category || 'দৈনিক কবলা-৭১';
+        readerMeta.textContent = 'প্রকাশ: ' + formatDate(article.pubDate);
+        readerSummary.textContent = article.summary || 'দৈনিক কবলা-৭১-এ প্রকাশিত সংবাদ।';
+
+        if (article.image && article.image.trim()) {
+          readerImg.src = article.image.trim();
+          readerImg.style.display = 'block';
+        } else {
+          readerImg.style.display = 'none';
+        }
+
+        const vUrl = (article.video || '').trim();
+        const ytId = extractYoutubeId(vUrl);
+        if (ytId) {
+          readerVideoWrap.innerHTML = '<iframe src="https://www.youtube.com/embed/' + escapeHtml(ytId) + '" allowfullscreen></iframe>';
+          readerVideoWrap.style.display = 'block';
+        } else if (vUrl) {
+          readerVideoWrap.innerHTML = '<video src="' + escapeHtml(vUrl) + '" controls></video>';
+          readerVideoWrap.style.display = 'block';
+        } else {
+          readerVideoWrap.innerHTML = '';
+          readerVideoWrap.style.display = 'none';
+        }
+
+        if (article.link && article.link.trim()) {
+          readerSourceLink.href = article.link.trim();
+          readerSourceLink.style.display = 'inline-block';
+        } else {
+          readerSourceLink.style.display = 'none';
+        }
+
+        readerModal.classList.add('open');
+      }
+
+      function closeReader() {
         readerVideoWrap.innerHTML = '';
-        readerVideoWrap.style.display = 'none';
+        readerModal.classList.remove('open');
       }
 
-      if (article.link && article.link.trim()) {
-        readerSourceLink.href = article.link.trim();
-        readerSourceLink.style.display = 'inline-block';
-      } else {
-        readerSourceLink.style.display = 'none';
+      closeReaderBtn.addEventListener('click', closeReader);
+      readerModal.addEventListener('click', function (e) {
+        if (e.target === readerModal) closeReader();
+      });
+
+      function renderManageList() {
+        if (!allArticles.length) {
+          manageList.innerHTML = '<div style="font-size:13px; color:#64748b;">কোনো সংবাদ নেই।</div>';
+          return;
+        }
+
+        manageList.innerHTML = '';
+        allArticles.forEach(function (art) {
+          const row = document.createElement('div');
+          row.className = 'manage-item';
+          row.innerHTML =
+            '<div>' +
+            '<div class="manage-item-title">' +
+            escapeHtml(art.title) +
+            '</div>' +
+            '<div class="manage-item-meta">' +
+            escapeHtml(art.category || 'জাতীয়') +
+            (art.video ? ' • ভিডিও যুক্ত' : ' • ছবি/সংবাদ') +
+            '</div>' +
+            '</div>' +
+            '<div class="manage-actions">' +
+            '<button class="btn-edit" type="button" data-edit-id="' +
+            escapeHtml(art.id) +
+            '">কারেকশন</button>' +
+            '<button class="btn-delete" type="button" data-del-id="' +
+            escapeHtml(art.id) +
+            '">ডিলিট</button>' +
+            '</div>';
+          manageList.appendChild(row);
+        });
       }
 
-      readerModal.classList.add('open');
-    }
+      function resetDashboardForm() {
+        editIdInput.value = '';
+        uploadedDataUrl = '';
+        newsForm.reset();
+        dashFormHeading.textContent = '📝 নিউজ পোর্টাল ড্যাশবোর্ড — নতুন খবর যোগ করুন';
+        saveNewsBtn.textContent = 'সংবাদ প্রকাশ করুন';
+      }
 
-    function closeReader() {
-      readerVideoWrap.innerHTML = '';
-      readerModal.classList.remove('open');
-    }
+      newsImageFileInput.addEventListener('change', function (e) {
+        const file = e.target.files && e.target.files[0];
+        if (!file) {
+          uploadedDataUrl = '';
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = function () {
+          uploadedDataUrl = typeof reader.result === 'string' ? reader.result : '';
+        };
+        reader.readAsDataURL(file);
+      });
 
-    closeReaderBtn.addEventListener('click', closeReader);
-    readerModal.addEventListener('click', (e) => {
-      if (e.target === readerModal) closeReader();
-    });
+      newsForm.addEventListener('submit', function (e) {
+        e.preventDefault();
+        const title = newsTitleInput.value.trim();
+        const category = newsCategoryInput.value;
+        const link = newsSourceUrlInput.value.trim();
+        const imgUrlInput = newsImageUrlInput.value.trim();
+        const video = newsVideoUrlInput.value.trim();
+        const summary = newsSummaryInput.value.trim();
 
-    function renderManageList() {
-      if (!allArticles.length) {
-        manageList.innerHTML = '<div style="font-size:13px; color:#6
+        if (!title || !summary) return;
+
+        const existingId = editIdInput.value;
+        const finalImage = uploadedDataUrl || imgUrlInput || FALLBACK_IMG;
+
+        if (existingId) {
+          allArticles = allArticles.map(function (item) {
+            if (item.id !== existingId) return item;
+            return {
+              id: item.id,
+              title: title,
+              category: category,
+              pubDate: item.pubDate || new Date().toISOString(),
+              image: uploadedDataUrl ? uploadedDataUrl : (imgUrlInput || item.image || FALLBACK_IMG),
+              video: video,
+              summary: summary,
+              link: link
+            };
+          });
+        } else {
+          const newItem = {
+            id: 'n-' + Date.now(),
+            title: title,
+            category: category,
+            pubDate: new Date().toISOString(),
+            image: finalImage,
+            video: video,
+            summary: summary,
+            link: link
+          };
+          allArticles = [newItem].concat(allArticles);
+        }
+
+        saveStoredArticles(allArticles);
+        resetDashboardForm();
+        renderManageList();
+        renderTicker();
+        renderArticles();
+      });
+
+      manageList.addEventListener('click', function (e) {
+        const editBtn = e.target.closest('[data-edit-id]');
+        const delBtn = e.target.closest('[data-del-id]');
+
+        if (editBtn) {
+          const id = editBtn.getAttribute('data-edit-id');
+          const target = allArticles.find(function (a) {
+            return a.id === id;
+          });
+          if (!target) return;
+          editIdInput.value = target.id;
+          newsTitleInput.value = target.title || '';
+          newsCategoryInput.value = target.category || 'জাতীয়';
+          newsSourceUrlInput.value = target.link || '';
+          newsImageUrlInput.value = target.image && target.image.indexOf('data:') !== 0 ? target.image : '';
+          uploadedDataUrl = target.image && target.image.indexOf('data:') === 0 ? target.image : '';
+          newsVideoUrlInput.value = target.video || '';
+          newsSummaryInput.value = target.summary || '';
+          dashFormHeading.textContent = '✏️ সংবাদ কারেকশন / এডিট করুন';
+          saveNewsBtn.textContent = 'কারেকশন সেভ করুন';
+          newsTitleInput.focus();
+        }
+
+        if (delBtn) {
+          const id = delBtn.getAttribute('data-del-id');
+          allArticles = allArticles.filter(function (a) {
+            return a.id !== id;
+          });
+          saveStoredArticles(allArticles);
+          if (editIdInput.value === id) resetDashboardForm();
+          renderManageList();
+          renderTicker();
+          renderArticles();
+        }
+      });
+
+      resetFormBtn.addEventListener('click', resetDashboardForm);
+
+      function toggleDashboard(forceOpen) {
+        const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !dashboardPanel.classList.contains('open');
+        dashboardPanel.classList.toggle('open', shouldOpen);
+        dashToggleBtn.classList.toggle('active', shouldOpen);
+        if (shouldOpen) renderManageList();
+      }
+
+      dashToggleBtn.addEventListener('click', function () {
+        toggleDashboard();
+      });
+      closeDashBtn.addEventListener('click', function () {
+        toggleDashboard(false);
+      });
+
+      function renderArticles() {
+        const filtered =
+          selectedCategory === 'সব'
+            ? allArticles
+            : allArticles.filter(function (a) {
+                return (a.category || '').trim() === selectedCategory;
+              });
+
+        statusText.textContent = 'ক্যাটাগরি: ' + selectedCategory + ' | মোট সংবাদ: ' + toBengaliDigits(filtered.length) + 'টি';
+
+        if (!filtered.length) {
+          newsGrid.innerHTML =
+            '<div class="empty-box" style="grid-column: 1 / -1;">এই ক্যাটাগরিতে এখনো কোনো সংবাদ পাওয়া যায়নি। ড্যাশবোর্ড থেকে সংবাদ যোগ করতে পারেন।</div>';
+          return;
+        }
+
+        newsGrid.innerHTML = '';
+
+        filtered.forEach(function (article) {
+          const card = document.createElement('article');
+          card.className = 'news-card';
+
+          const imgSrc = article.image && article.image.trim() ? article.image.trim() : FALLBACK_IMG;
+          const hasVideoTag = article.video && article.video.trim() ? ' • 🎬 ভিডিও' : '';
+
+          card.innerHTML =
+            '<img class="news-img" src="' +
+            escapeHtml(imgSrc) +
+            '" alt="' +
+            escapeHtml(article.title) +
+            '" onerror="this.src=\'' +
+            FALLBACK_IMG +
+            '\'" />' +
+            '<div class="news-body">' +
+            '<div>' +
+            '<div class="news-meta"><span>' +
+            escapeHtml(article.category || 'সংবাদ') +
+            hasVideoTag +
+            '</span><span>' +
+            escapeHtml(formatDate(article.pubDate)) +
+            '</span></div>' +
+            '<h3 class="news-title" style="margin-top:6px;">' +
+            escapeHtml(article.title) +
+            '</h3>' +
+            '</div>' +
+            '<div class="news-footer"><span>দৈনিক কবলা-৭১</span><span class="read-link">বিস্তারিত পড়ুন →</span></div>' +
+            '</div>';
+
+          card.addEventListener('click', function () {
+            openReader(article);
+          });
+          newsGrid.appendChild(card);
+        });
+      }
+
+      async function fetchArticles() {
+        renderManageList();
+        renderTicker();
+        renderArticles();
+
+        const endpoints = ['/api/articles', '/api/news', '/articles', '/news'];
+        for (let i = 0; i < endpoints.length; i++) {
+          try {
+            const res = await fetch(endpoints[i]);
+            if (!res.ok) continue;
+            const data = await res.json();
+            const list = Array.isArray(data) ? data : (Array.isArray(data.articles) ? data.articles : []);
+            if (list.length > 0) {
+              const normalized = list.map(function (item, idx) {
+                return {
+                  id: item.id || 'api-' + idx + '-' + Date.now(),
+                  title: item.title || 'শিরোনামহীন সংবাদ',
+                  category: item.category || 'জাতীয়',
+                  pubDate: item.pubDate || new Date().toISOString(),
+                  image: item.image || FALLBACK_IMG,
+                  video: item.video || '',
+                  summary: item.summary || 'দৈনিক কবলা-৭১-এ প্রকাশিত সংবাদ।',
+                  link: item.link || ''
+                };
+              });
+              const localCustom = allArticles.filter(function (a) {
+                return String(a.id || '').indexOf('n-') === 0;
+              });
+              allArticles = localCustom.concat(normalized);
+              saveStoredArticles(allArticles);
+              renderManageList();
+              renderTicker();
+              renderArticles();
+              return;
+            }
+          } catch (err) {}
+        }
+      }
+
+      categoryBar.addEventListener('click', function (e) {
+        const btn = e
