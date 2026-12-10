@@ -18,6 +18,7 @@
       line-height: 1.6;
     }
 
+    /* হেডার ও লোগো */
     header {
       background: #990000;
       color: #ffffff;
@@ -124,6 +125,7 @@
       color: #fff5f5;
     }
 
+    /* ক্যাটাগরি নেভিগেশন */
     nav.categories {
       background: #ffffff;
       border-bottom: 1px solid #e2e8f0;
@@ -153,12 +155,244 @@
       border-color: #990000;
     }
 
+    /* লাইভ স্ক্রল বার */
+    .live-ticker-wrap {
+      background: #0b1946;
+      color: #ffffff;
+      display: flex;
+      align-items: stretch;
+      overflow: hidden;
+      border-bottom: 3px solid #d90429;
+    }
+
+    .live-badge {
+      background: #d90429;
+      color: #ffffff;
+      font-weight: 800;
+      font-size: 13px;
+      padding: 8px 14px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    .live-dot {
+      width: 8px;
+      height: 8px;
+      background: #ffffff;
+      border-radius: 50%;
+      animation: pulse 1.2s infinite;
+    }
+
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.4; transform: scale(1.25); }
+    }
+
+    .ticker-viewport {
+      flex: 1;
+      overflow: hidden;
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .ticker-track {
+      display: inline-flex;
+      align-items: center;
+      gap: 28px;
+      white-space: nowrap;
+      padding-left: 16px;
+      animation: scrollLeft 28s linear infinite;
+    }
+
+    .ticker-track:hover {
+      animation-play-state: paused;
+    }
+
+    .ticker-item {
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      color: #f8fafc;
+    }
+
+    .ticker-item::before {
+      content: "●";
+      color: #ffd166;
+      margin-right: 8px;
+      font-size: 11px;
+    }
+
+    @keyframes scrollLeft {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-50%); }
+    }
+
+    /* মূল কন্টেইনার ও গ্রিড */
     .container {
-      max-width: 1120px;
+      max-width: 1160px;
       margin: 20px auto;
       padding: 0 16px 40px;
     }
 
+    .top-widgets {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .widget-card {
+      background: #ffffff;
+      border-radius: 10px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+      border: 1px solid #e2e8f0;
+    }
+
+    .widget-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid #f1f5f9;
+      flex-wrap: wrap;
+    }
+
+    .widget-title {
+      font-size: 16px;
+      font-weight: 800;
+      color: #0b1946;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .auto-tag {
+      font-size: 11px;
+      font-weight: 700;
+      background: #ecfdf5;
+      color: #047857;
+      border: 1px solid #a7f3d0;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .market-stats {
+      display: flex;
+      gap: 14px;
+      align-items: baseline;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .index-val {
+      font-size: 22px;
+      font-weight: 800;
+      color: #0f172a;
+    }
+
+    .index-change.up {
+      color: #059669;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .index-change.down {
+      color: #dc2626;
+      font-weight: 700;
+      font-size: 14px;
+    }
+
+    .chart-box {
+      width: 100%;
+      height: 135px;
+      background: #f8fafc;
+      border-radius: 8px;
+      padding: 6px;
+      border: 1px solid #e2e8f0;
+    }
+
+    .chart-box svg {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .market-sublist {
+      margin-top: 10px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      font-size: 12px;
+    }
+
+    .stock-pill {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 6px 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-weight: 700;
+    }
+
+    /* পঞ্জিকা উইজেট */
+    .panjika-date-box {
+      background: linear-gradient(135deg, #fff5f5 0%, #ffffff 100%);
+      border: 1px solid #fecaca;
+      border-radius: 8px;
+      padding: 12px;
+      margin-bottom: 10px;
+    }
+
+    .panjika-main-date {
+      font-size: 17px;
+      font-weight: 800;
+      color: #990000;
+    }
+
+    .panjika-sub-date {
+      font-size: 13px;
+      color: #334155;
+      font-weight: 600;
+      margin-top: 2px;
+    }
+
+    .panjika-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+      font-size: 13px;
+    }
+
+    .panjika-item {
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 6px;
+      padding: 8px 10px;
+    }
+
+    .panjika-label {
+      font-size: 11px;
+      color: #64748b;
+      font-weight: 700;
+    }
+
+    .panjika-val {
+      font-size: 13px;
+      font-weight: 700;
+      color: #0f172a;
+      margin-top: 2px;
+    }
+
+    /* স্ট্যাটাস ও নিউজ গ্রিড */
     .status-bar {
       margin-bottom: 16px;
       font-size: 14px;
@@ -178,6 +412,7 @@
       border-radius: 6px;
       cursor: pointer;
       font-size: 13px;
+      font-weight: 600;
     }
 
     .news-grid {
@@ -255,6 +490,7 @@
       color: #475569;
     }
 
+    /* রিডার মডাল */
     .reader-backdrop {
       position: fixed;
       inset: 0;
@@ -344,6 +580,15 @@
       font-weight: 700;
     }
 
+    @media (max-width: 820px) {
+      .top-widgets {
+        grid-template-columns: 1fr;
+      }
+      .market-sublist {
+        grid-template-columns: 1fr;
+      }
+    }
+
     @media (max-width: 480px) {
       .kobla-logo-box {
         width: 50px;
@@ -393,15 +638,89 @@
     <button class="cat-btn" data-category="সম্পাদকীয়">সম্পাদকীয়</button>
   </nav>
 
+  <!-- লাইভ স্ক্রল টিকার -->
+  <div class="live-ticker-wrap" aria-label="লাইভ সংবাদ স্ক্রল">
+    <div class="live-badge">
+      <span class="live-dot"></span>
+      <span>LIVE</span>
+    </div>
+    <div class="ticker-viewport">
+      <div class="ticker-track" id="tickerTrack"></div>
+    </div>
+  </div>
+
   <main class="container">
+    <!-- শেয়ার বাজার গ্রাফ + পঞ্জিকা -->
+    <section class="top-widgets">
+      <div class="widget-card">
+        <div class="widget-header">
+          <div class="widget-title">📈 শেয়ার বাজার সূচক ও গ্রাফ</div>
+          <span class="auto-tag" id="marketAutoStatus">অটো-আপডেট চালু</span>
+        </div>
+
+        <div class="market-stats">
+          <span class="index-val" id="marketIndexVal">৫,৪২০.৫০</span>
+          <span class="index-change up" id="marketChangeVal">▲ +৩৪.২০ (+০.৬৩%)</span>
+          <span style="font-size:12px; color:#64748b;" id="marketUpdatedAt">আপডেট হচ্ছে...</span>
+        </div>
+
+        <div class="chart-box">
+          <svg id="marketSvg" viewBox="0 0 420 120" preserveAspectRatio="none">
+            <defs>
+              <linearGradient id="marketGrad" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#059669" stop-opacity="0.32" />
+                <stop offset="100%" stop-color="#059669" stop-opacity="0.02" />
+              </linearGradient>
+            </defs>
+            <polygon id="marketArea" fill="url(#marketGrad)" points="" />
+            <polyline id="marketLine" fill="none" stroke="#059669" stroke-width="2.5" points="" />
+          </svg>
+        </div>
+
+        <div class="market-sublist" id="marketSublist"></div>
+      </div>
+
+      <div class="widget-card">
+        <div class="widget-header">
+          <div class="widget-title">🗓️ আজকের পঞ্জিকা</div>
+          <span style="font-size:12px; color:#64748b;" id="liveClock">--:--:--</span>
+        </div>
+
+        <div class="panjika-date-box">
+          <div class="panjika-main-date" id="banglaFullDate">তারিখ লোড হচ্ছে...</div>
+          <div class="panjika-sub-date" id="englishFullDate">---</div>
+        </div>
+
+        <div class="panjika-grid">
+          <div class="panjika-item">
+            <div class="panjika-label">বার ও কাল</div>
+            <div class="panjika-val" id="panjikaDay">--</div>
+          </div>
+          <div class="panjika-item">
+            <div class="panjika-label">সূর্যোদয় ও সূর্যাস্ত</div>
+            <div class="panjika-val" id="panjikaSun">ভোর ০৬:৩১ | সন্ধ্যা ০৫:১২</div>
+          </div>
+          <div class="panjika-item">
+            <div class="panjika-label">তিথি / অবস্থান</div>
+            <div class="panjika-val" id="panjikaTithi">শুক্লা প্রতিপদ</div>
+          </div>
+          <div class="panjika-item">
+            <div class="panjika-label">আবহাওয়া (ঢাকা)</div>
+            <div class="panjika-val" id="panjikaWeather">২৬° সে. • পরিষ্কার</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <div class="status-bar">
       <span id="statusText">সংবাদ লোড হচ্ছে...</span>
-      <button class="refresh-btn" id="refreshBtn" type="button">রিফ্রেশ করুন</button>
+      <button class="refresh-btn" id="refreshBtn" type="button">এখনই রিফ্রেশ করুন</button>
     </div>
 
     <div class="news-grid" id="newsGrid"></div>
   </main>
 
+  <!-- নিজস্ব রিডার মডাল -->
   <div class="reader-backdrop" id="readerModal" role="dialog" aria-modal="true" aria-labelledby="readerTitle">
     <div class="reader-modal">
       <div class="reader-top">
@@ -421,29 +740,46 @@
 
   <script>
     const FALLBACK_IMG = 'https://via.placeholder.com/600x340/0b1946/ffffff?text=Dainik+Kobla-71';
+
     const SAMPLE_ARTICLES = [
       {
-        title: 'দৈনিক কবলা-৭১ অনলাইন সংস্করণের নতুন রূপে যাত্রা শুরু',
+        title: 'দৈনিক কবলা-৭১ অনলাইন সংস্করণে লাইভ স্ক্রল ও পঞ্জিকা যুক্ত হলো',
         category: 'জাতীয়',
         pubDate: new Date().toISOString(),
         image: FALLBACK_IMG,
-        summary: 'সত্যের সাথে, সাহসের সাথে—এই স্লোগানকে সামনে রেখে দৈনিক কবলা-৭১ পাঠকদের জন্য আরও দ্রুত ও সহজ পাঠ্য অভিজ্ঞতা নিয়ে এসেছে।',
+        summary: 'সত্যের সাথে, সাহসের সাথে—এই স্লোগান নিয়ে দৈনিক কবলা-৭১-এ এখন লাইভ নিউজ স্ক্রল, শেয়ার বাজারের অটো-আপডেট গ্রাফ এবং প্রতিদিনের পঞ্জিকা যুক্ত করা হয়েছে।',
         link: ''
       },
       {
-        title: 'আন্তর্জাতিক ও আঞ্চলিক অগ্রগতির বিশেষ প্রতিবেদন',
+        title: 'আন্তর্জাতিক বাণিজ্য ও আঞ্চলিক অর্থনীতির সর্বশেষ চিত্র',
         category: 'ইংরেজি',
         pubDate: new Date().toISOString(),
         image: FALLBACK_IMG,
-        summary: 'বৈশ্বিক অর্থনীতি, প্রযুক্তি ও উন্নয়ন কর্মকাণ্ডের গুরুত্বপূর্ণ আপডেটগুলো সংক্ষেপে উপস্থাপন করা হলো।',
+        summary: 'বৈশ্বিক বাজার, বিনিয়োগ ও উন্নয়ন কর্মকাণ্ডের গুরুত্বপূর্ণ প্রতিবেদনগুলো পাঠকদের জন্য সংক্ষেপে তুলে ধরা হলো।',
         link: ''
       },
       {
-        title: 'জাতীয় ও আন্তর্জাতিক ক্রীড়াঙ্গনের সর্বশেষ খবর',
+        title: 'ঘরোয়া ও আন্তর্জাতিক ক্রীড়াঙ্গনের রোমাঞ্চকর আপডেট',
         category: 'খেলাধুলা',
         pubDate: new Date().toISOString(),
         image: FALLBACK_IMG,
-        summary: 'মাঠের লড়াই, দলীয় পারফরম্যান্স ও আসন্ন টুর্নামেন্টের সর্বশেষ তথ্য এক নজরে।',
+        summary: 'চলমান সিরিজ, টুর্নামেন্ট ও খেলোয়াড়দের সাম্প্রতিক পারফরম্যান্সের বিস্তারিত তথ্য।',
+        link: ''
+      },
+      {
+        title: 'সংস্কৃতি ও বিনোদন অঙ্গনের নতুন আয়োজন',
+        category: 'বিনোদন',
+        pubDate: new Date().toISOString(),
+        image: FALLBACK_IMG,
+        summary: 'নাটক, চলচ্চিত্র ও সাংস্কৃতিক অঙ্গনের সাম্প্রতিক খবর ও বিশেষ আয়োজন।',
+        link: ''
+      },
+      {
+        title: 'সম্পাদকীয়: তথ্যনির্ভর সাংবাদিকতা ও জনস্বার্থ',
+        category: 'সম্পাদকীয়',
+        pubDate: new Date().toISOString(),
+        image: FALLBACK_IMG,
+        summary: 'স্বচ্ছতা, দায়বদ্ধতা এবং সঠিক তথ্যের প্রচারে গণমাধ্যমের ভূমিকা নিয়ে সম্পাদকীয় পর্যালোচনা।',
         link: ''
       }
     ];
@@ -455,6 +791,7 @@
     const statusText = document.getElementById('statusText');
     const categoryBar = document.getElementById('categoryBar');
     const refreshBtn = document.getElementById('refreshBtn');
+    const tickerTrack = document.getElementById('tickerTrack');
 
     const readerModal = document.getElementById('readerModal');
     const closeReaderBtn = document.getElementById('closeReaderBtn');
@@ -480,6 +817,144 @@
       return d.toLocaleString('bn-BD', { dateStyle: 'medium', timeStyle: 'short' });
     }
 
+    /* লাইভ স্ক্রল আপডেট */
+    function renderTicker() {
+      const items = allArticles.slice(0, 8);
+      if (!items.length) return;
+      const doubled = [...items, ...items];
+      tickerTrack.innerHTML = '';
+
+      doubled.forEach((article) => {
+        const span = document.createElement('span');
+        span.className = 'ticker-item';
+        span.textContent = article.title;
+        span.addEventListener('click', () => openReader(article));
+        tickerTrack.appendChild(span);
+      });
+    }
+
+    /* পঞ্জিকা ও ঘড়ি আপডেট */
+    function toBengaliDigits(numStr) {
+      const map = { '0': '০', '1': '১', '2': '২', '3': '৩', '4': '৪', '5': '৫', '6': '৬', '7': '৭', '8': '৮', '9': '৯' };
+      return String(numStr).replace(/[0-9]/g, (d) => map[d]);
+    }
+
+    function updatePanjikaAndClock() {
+      const now = new Date();
+      const clockEl = document.getElementById('liveClock');
+      const banglaDateEl = document.getElementById('banglaFullDate');
+      const englishDateEl = document.getElementById('englishFullDate');
+      const dayEl = document.getElementById('panjikaDay');
+
+      const timeStr = now.toLocaleTimeString('bn-BD', { hour12: true });
+      clockEl.textContent = timeStr;
+
+      const weekdays = ['রবিবার', 'সোমবার', 'মঙ্গলবার', 'বুধবার', 'বৃহস্পতিবার', 'শুক্রবার', 'শনিবার'];
+      const banglaMonths = ['বৈশাখ', 'জ্যৈষ্ঠ', 'আষাঢ়', 'শ্রাবণ', 'ভাদ্র', 'আশ্বিন', 'কার্তিক', 'অগ্রহায়ণ', 'পৌষ', 'মাঘ', 'ফাল্গুন', 'চৈত্র'];
+
+      const dayName = weekdays[now.getDay()];
+      dayEl.textContent = `${dayName} • দিনমান`;
+
+      // আনুমানিক বাংলা তারিখ হিসাব (এপ্রিল ১৪ = ১ বৈশাখ ভিত্তিক)
+      const gYear = now.getFullYear();
+      const gMonth = now.getMonth();
+      const gDate = now.getDate();
+
+      let bYear = gYear - 593;
+      const apr14 = new Date(gYear, 3, 14);
+      if (now < apr14) {
+        bYear = gYear - 594;
+      }
+
+      const monthDays = [31, 31, 31, 31, 31, 30, 30, 30, 30, 30, 30, 30];
+      let diffDays = Math.floor((new Date(gYear, gMonth, gDate) - apr14) / (1000 * 60 * 60 * 24));
+      if (diffDays < 0) {
+        const prevApr14 = new Date(gYear - 1, 3, 14);
+        diffDays = Math.floor((new Date(gYear, gMonth, gDate) - prevApr14) / (1000 * 60 * 60 * 24));
+      }
+
+      let bMonthIdx = 0;
+      let remDays = diffDays;
+      while (bMonthIdx < 11 && remDays >= monthDays[bMonthIdx]) {
+        remDays -= monthDays[bMonthIdx];
+        bMonthIdx++;
+      }
+      const bDay = remDays + 1;
+
+      banglaDateEl.textContent = `${dayName}, ${toBengaliDigits(bDay)} ${banglaMonths[bMonthIdx]}, ${toBengaliDigits(bYear)} বঙ্গাব্দ`;
+      englishDateEl.textContent = now.toLocaleDateString('bn-BD', { dateStyle: 'full' });
+    }
+
+    /* শেয়ার বাজার গ্রাফ ও অটো-আপডেট */
+    let marketSeries = [5395, 5402, 5398, 5410, 5406, 5416, 5412, 5421, 5418, 5425];
+    const subStocks = [
+      { name: 'GP', price: '২৮৫.৪০', chg: '+১.২%' },
+      { name: 'SQPHARMA', price: '২১৮.১০', chg: '+০.৮%' },
+      { name: 'BATBC', price: '৪১২.৫০', chg: '-০.৪%' }
+    ];
+
+    function renderMarketChart() {
+      const valEl = document.getElementById('marketIndexVal');
+      const chgEl = document.getElementById('marketChangeVal');
+      const updEl = document.getElementById('marketUpdatedAt');
+      const lineEl = document.getElementById('marketLine');
+      const areaEl = document.getElementById('marketArea');
+      const subEl = document.getElementById('marketSublist');
+
+      const latest = marketSeries[marketSeries.length - 1];
+      const base = marketSeries[0];
+      const diff = +(latest - base).toFixed(2);
+      const pct = +((diff / base) * 100).toFixed(2);
+
+      valEl.textContent = toBengaliDigits(latest.toFixed(2));
+      const isUp = diff >= 0;
+      chgEl.className = `index-change ${isUp ? 'up' : 'down'}`;
+      chgEl.textContent = `${isUp ? '▲ +' : '▼ '}${toBengaliDigits(diff.toFixed(2))} (${isUp ? '+' : ''}${toBengaliDigits(pct.toFixed(2))}%)`;
+      updEl.textContent = `সর্বশেষ আপডেট: ${new Date().toLocaleTimeString('bn-BD')}`;
+
+      const minVal = Math.min(...marketSeries) - 4;
+      const maxVal = Math.max(...marketSeries) + 4;
+      const width = 420;
+      const height = 120;
+      const padX = 10;
+      const padY = 12;
+
+      const pts = marketSeries.map((v, idx) => {
+        const x = padX + (idx / Math.max(1, marketSeries.length - 1)) * (width - padX * 2);
+        const y = height - padY - ((v - minVal) / Math.max(1, maxVal - minVal)) * (height - padY * 2);
+        return `${x.toFixed(1)},${y.toFixed(1)}`;
+      });
+
+      const linePoints = pts.join(' ');
+      const firstX = pts[0].split(',')[0];
+      const lastX = pts[pts.length - 1].split(',')[0];
+      const areaPoints = `${linePoints} ${lastX},${height - 4} ${firstX},${height - 4}`;
+
+      lineEl.setAttribute('points', linePoints);
+      areaEl.setAttribute('points', areaPoints);
+
+      subEl.innerHTML = subStocks
+        .map((s) => {
+          const pos = s.chg.startsWith('+');
+          return `
+            <div class="stock-pill">
+              <span>${s.name}</span>
+              <span style="color:${pos ? '#059669' : '#dc2626'};">${s.chg}</span>
+            </div>
+          `;
+        })
+        .join('');
+    }
+
+    function stepMarketData() {
+      const last = marketSeries[marketSeries.length - 1];
+      const delta = +(Math.random() * 14 - 6.5).toFixed(2);
+      const nextVal = Math.max(4800, +(last + delta).toFixed(2));
+      marketSeries = [...marketSeries.slice(1), nextVal];
+      renderMarketChart();
+    }
+
+    /* রিডার মডাল */
     function openReader(article) {
       readerTitle.textContent = article.title || 'শিরোনামহীন সংবাদ';
       readerCategory.textContent = article.category || 'দৈনিক কবলা-৭১';
@@ -514,13 +989,14 @@
       if (e.target === readerModal) closeReader();
     });
 
+    /* সংবাদ রেন্ডার */
     function renderArticles() {
       const filtered =
         selectedCategory === 'সব'
           ? allArticles
           : allArticles.filter((a) => (a.category || '').trim() === selectedCategory);
 
-      statusText.textContent = `ক্যাটাগরি: ${selectedCategory} | মোট সংবাদ: ${filtered.length}টি`;
+      statusText.textContent = `ক্যাটাগরি: ${selectedCategory} | মোট সংবাদ: ${toBengaliDigits(filtered.length)}টি`;
 
       if (!filtered.length) {
         newsGrid.innerHTML = `
@@ -562,9 +1038,10 @@
     }
 
     async function fetchArticles() {
+      renderTicker();
       renderArticles();
-      const endpoints = ['/api/articles', '/api/news', '/articles', '/news'];
 
+      const endpoints = ['/api/articles', '/api/news', '/articles', '/news'];
       for (const url of endpoints) {
         try {
           const res = await fetch(url);
@@ -573,11 +1050,12 @@
           const list = Array.isArray(data) ? data : (Array.isArray(data.articles) ? data.articles : []);
           if (list.length > 0) {
             allArticles = list;
+            renderTicker();
             renderArticles();
             return;
           }
         } catch (err) {
-          // ব্যাকএন্ড সাড়া না দিলে ডিফল্ট সংবাদই দেখাবে
+          // সার্ভার থেকে ডেটা না এলে বর্তমান তালিকা বজায় থাকবে
         }
       }
     }
@@ -591,9 +1069,18 @@
       renderArticles();
     });
 
-    refreshBtn.addEventListener('click', fetchArticles);
+    refreshBtn.addEventListener('click', () => {
+      stepMarketData();
+      fetchArticles();
+    });
 
+    updatePanjikaAndClock();
+    renderMarketChart();
     fetchArticles();
+
+    setInterval(updatePanjikaAndClock, 1000);
+    setInterval(stepMarketData, 15000); // প্রতি ১৫ সেকেন্ডে শেয়ার বাজার গ্রাফ অটো-আপডেট
+    setInterval(fetchArticles, 60000); // প্রতি ৬০ সেকেন্ডে সংবাদ অটো-আপডেট
   </script>
 </body>
 </html>
