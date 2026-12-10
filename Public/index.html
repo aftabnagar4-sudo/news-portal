@@ -1658,7 +1658,7 @@
         reader.readAsDataURL(file);
       });
 
-      newsForm.addEventListener('submit', function (e) {
+      newsForm.addEventListener('submit', async function (e) {
         e.preventDefault();
         if (!isAdminUnlocked) return;
 
@@ -1674,6 +1674,26 @@
 
         const existingId = editIdInput.value;
         const finalImage = uploadedDataUrl || imgUrlInput || FALLBACK_IMG;
+
+        if (!existingId) {
+          try {
+            await fetch('/api/news', {
+              method: 'POST',
+              headers: { 'Content-Type': 'application/json' },
+              body: JSON.stringify({
+                title: title,
+                link: link,
+                source: 'দৈনিক কবলা-৭১',
+                category: category,
+                summary: summary,
+                image: finalImage,
+                video: video,
+                status: status,
+                isBreaking: status === 'approved' ? 1 : 0
+              })
+            });
+          } catch (err) {}
+        }
 
         if (existingId) {
           allArticles = allArticles.map(function (item) {
