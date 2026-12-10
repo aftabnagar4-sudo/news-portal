@@ -300,6 +300,16 @@
       background: #ffffff;
     }
 
+    .checkbox-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      font-size: 13px;
+      font-weight: 700;
+      color: #0b1946;
+    }
+
     textarea.form-control {
       min-height: 95px;
       resize: vertical;
@@ -389,11 +399,37 @@
       margin-left: 6px;
     }
 
+    .status-pill-pinned {
+      display: inline-block;
+      background: #fee2e2;
+      color: #990000;
+      font-size: 11px;
+      font-weight: 800;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
     .manage-actions {
       display: flex;
       gap: 6px;
       flex-shrink: 0;
       flex-wrap: wrap;
+    }
+
+    .btn-pin {
+      background: #d97706;
+      color: #ffffff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .btn-pin.active-pin {
+      background: #990000;
     }
 
     .btn-approve {
@@ -695,6 +731,11 @@
       flex-direction: column;
       cursor: pointer;
       transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .news-card.pinned-card {
+      border: 2px solid #990000;
+      box-shadow: 0 6px 18px rgba(153, 0, 0, 0.14);
     }
 
     .news-card:hover {
@@ -1048,7 +1089,7 @@
   <main class="container">
     <section class="dashboard-panel" id="dashboardPanel" aria-label="নিউজ পোর্টাল ড্যাশবোর্ড">
       <div class="dash-header">
-        <div class="dash-title" id="dashFormHeading">📝 নিউজ পোর্টাল ড্যাশবোর্ড (অ্যাপ্রুভাল সুরক্ষিত)</div>
+        <div class="dash-title" id="dashFormHeading">📝 নিউজ পোর্টাল ড্যাশবোর্ড (পিন ও অ্যাপ্রুভাল সুরক্ষিত)</div>
         <div style="display:flex; gap:8px;">
           <button class="btn-secondary" id="lockDashBtn" type="button">লক করুন</button>
           <button class="btn-secondary" id="closeDashBtn" type="button">বন্ধ করুন</button>
@@ -1109,9 +1150,14 @@
             </div>
           </div>
 
+          <div class="checkbox-row">
+            <input id="newsPinnedInput" type="checkbox" />
+            <label for="newsPinnedInput" style="margin:0; cursor:pointer;">📌 এই পোস্টটি পিন পোস্ট (Pin Post) হিসেবে সবার ওপরে রাখুন</label>
+          </div>
+
           <div class="form-group">
-            <label for="newsSummaryInput">বিস্তারিত খবর *</label>
-            <textarea class="form-control" id="newsSummaryInput" placeholder="খবরের বিস্তারিত বিবরণ লিখুন..." required></textarea>
+            <label for="newsSummaryInput">বিস্তারিত খবর / সম্পাদকীয় *</label>
+            <textarea class="form-control" id="newsSummaryInput" placeholder="খবরের বা সম্পাদকীয়র বিস্তারিত বিবরণ লিখুন..." required></textarea>
           </div>
 
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
@@ -1122,7 +1168,7 @@
 
         <div>
           <div style="font-size:14px; font-weight:700; color:#0b1946; margin-bottom:8px;">
-            সংবাদ তালিকা — অনুমোদন দিন, কারেকশন বা ডিলিট করুন
+            সংবাদ তালিকা — পিন করুন, অনুমোদন দিন, কারেকশন বা ডিলিট করুন
           </div>
           <div class="manage-list" id="manageList"></div>
         </div>
@@ -1292,12 +1338,11 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'dainik_kobla_71_articles_v3';
+      const STORAGE_KEY = 'dainik_kobla_71_articles_v4';
       const ADMIN_PASSCODE = 'Murtoza@1971';
       const FALLBACK_IMG = 'https://placehold.co/600x340/0b1946/ffffff?text=Dainik+Kobla-71';
       const CONTACT_EMAIL = 'aftabnagar4@gmail.com';
 
-      // এখানে আপনার পেজ বা প্রোফাইলের আসল লিংক বসিয়ে দিন
       const SOCIAL_LINKS = {
         facebook: 'https://facebook.com',
         instagram: 'https://instagram.com',
@@ -1363,20 +1408,34 @@
       const DEFAULT_ARTICLES = [
         {
           id: 'n-1',
-          title: 'দৈনিক কবলা-৭১ পোর্টালে অ্যাপ্রুভাল সিস্টেম ও আন্তর্জাতিক বিভাগ চালু',
+          title: 'দৈনিক কবলা-৭১ পোর্টালে পিন পোস্ট ও অ্যাপ্রুভাল ব্যবস্থা চালু',
           category: 'জাতীয়',
           status: 'approved',
+          isPinned: true,
           pubDate: new Date().toISOString(),
           image: FALLBACK_IMG,
           video: '',
-          summary: 'সত্যের সাথে, সাহসের সাথে—এই স্লোগান নিয়ে দৈনিক কবলা-৭১ পোর্টালে অনুমোদন ছাড়া কোনো লেখা প্রকাশ না হওয়ার সুরক্ষা যুক্ত করা হয়েছে।',
+          summary: 'সত্যের সাথে, সাহসের সাথে—এই স্লোগান নিয়ে দৈনিক কবলা-৭১ পোর্টালে গুরুত্বপূর্ণ সংবাদ ও সম্পাদকীয় পিন করে সবার ওপরে রাখার সুবিধা যুক্ত করা হয়েছে।',
           link: ''
         },
         {
           id: 'n-2',
+          title: 'সম্পাদকীয়: জনস্বার্থ, জবাবদিহিতা ও গণমাধ্যমের ভূমিকা',
+          category: 'সম্পাদকীয়',
+          status: 'approved',
+          isPinned: false,
+          pubDate: new Date().toISOString(),
+          image: FALLBACK_IMG,
+          video: '',
+          summary: 'গণতান্ত্রিক সমাজে দায়িত্বশীল ও সাহসী সাংবাদিকতার গুরুত্ব এবং পাঠকের আস্থা ধরে রাখার প্রত্যয়।',
+          link: ''
+        },
+        {
+          id: 'n-3',
           title: 'আন্তর্জাতিক কূটনীতি ও বৈশ্বিক অর্থনীতির সাম্প্রতিক গতিপ্রকৃতি',
           category: 'আন্তর্জাতিক',
           status: 'approved',
+          isPinned: false,
           pubDate: new Date().toISOString(),
           image: FALLBACK_IMG,
           video: '',
@@ -1384,25 +1443,15 @@
           link: ''
         },
         {
-          id: 'n-3',
+          id: 'n-4',
           title: 'আন্তর্জাতিক ক্রীড়াঙ্গন ও দলীয় প্রস্তুতির বিশেষ প্রতিবেদন',
           category: 'খেলাধুলা',
           status: 'approved',
+          isPinned: false,
           pubDate: new Date().toISOString(),
           image: FALLBACK_IMG,
           video: '',
           summary: 'চলমান সিরিজ ও টুর্নামেন্টের ফলাফল, স্কোয়াড আপডেট ও বিশ্লেষণ।',
-          link: ''
-        },
-        {
-          id: 'n-4',
-          title: 'সংস্কৃতি ও বিনোদন জগতের নতুন আয়োজন',
-          category: 'বিনোদন',
-          status: 'approved',
-          pubDate: new Date().toISOString(),
-          image: FALLBACK_IMG,
-          video: '',
-          summary: 'নাটক, চলচ্চিত্র ও সাংস্কৃতিক অঙ্গনের সাম্প্রতিক আপডেট।',
           link: ''
         }
       ];
@@ -1452,6 +1501,7 @@
       const newsImageFileInput = document.getElementById('newsImageFileInput');
       const newsImageUrlInput = document.getElementById('newsImageUrlInput');
       const newsVideoUrlInput = document.getElementById('newsVideoUrlInput');
+      const newsPinnedInput = document.getElementById('newsPinnedInput');
       const newsSummaryInput = document.getElementById('newsSummaryInput');
       const saveNewsBtn = document.getElementById('saveNewsBtn');
       const resetFormBtn = document.getElementById('resetFormBtn');
@@ -1489,10 +1539,20 @@
         return d.toLocaleString('bn-BD', { dateStyle: 'medium', timeStyle: 'short' });
       }
 
-      function getApprovedArticles() {
-        return allArticles.filter(function (a) {
-          return (a.status || 'approved') === 'approved';
+      function sortPinnedFirst(list) {
+        return list.slice().sort(function (a, b) {
+          const pinA = a.isPinned ? 1 : 0;
+          const pinB = b.isPinned ? 1 : 0;
+          return pinB - pinA;
         });
+      }
+
+      function getApprovedArticles() {
+        return sortPinnedFirst(
+          allArticles.filter(function (a) {
+            return (a.status || 'approved') === 'approved';
+          })
+        );
       }
 
       function extractYoutubeId(url) {
@@ -1565,7 +1625,7 @@
         doubled.forEach(function (article) {
           const span = document.createElement('span');
           span.className = 'ticker-item';
-          span.textContent = article.title;
+          span.textContent = (article.isPinned ? '📌 ' : '') + article.title;
           span.addEventListener('click', function () {
             openReader(article);
           });
@@ -1747,7 +1807,7 @@
       }
 
       function openReader(article) {
-        readerTitle.textContent = article.title || 'শিরোনামহীন সংবাদ';
+        readerTitle.textContent = (article.isPinned ? '📌 ' : '') + (article.title || 'শিরোনামহীন সংবাদ');
         readerCategory.textContent = article.category || 'দৈনিক কবলা-৭১';
         readerMeta.textContent = 'প্রকাশ: ' + formatDate(article.pubDate);
         readerSummary.textContent = article.summary || 'দৈনিক কবলা-৭১-এ প্রকাশিত সংবাদ।';
@@ -1793,14 +1853,20 @@
       });
 
       function renderManageList() {
-        if (!allArticles.length) {
+        const sortedList = sortPinnedFirst(allArticles);
+        if (!sortedList.length) {
           manageList.innerHTML = '<div style="font-size:13px; color:#64748b;">কোনো সংবাদ নেই।</div>';
           return;
         }
 
         manageList.innerHTML = '';
-        allArticles.forEach(function (art) {
+        sortedList.forEach(function (art) {
           const isApproved = (art.status || 'approved') === 'approved';
+          const isPinned = Boolean(art.isPinned);
+
+          const pinBadgeHtml = isPinned
+            ? '<span class="status-pill-pinned">📌 পিন পোস্ট</span>'
+            : '';
           const badgeHtml = isApproved
             ? '<span class="status-pill-approved">অনুমোদিত</span>'
             : '<span class="status-pill-pending">পেন্ডিং</span>';
@@ -1809,12 +1875,22 @@
             ? '<button class="btn-approve" type="button" data-approve-id="' + escapeHtml(art.id) + '">অনুমোদন দিন</button>'
             : '';
 
+          const pinBtnHtml =
+            '<button class="btn-pin' +
+            (isPinned ? ' active-pin' : '') +
+            '" type="button" data-pin-id="' +
+            escapeHtml(art.id) +
+            '">' +
+            (isPinned ? 'আনপিন' : '📌 পিন') +
+            '</button>';
+
           const row = document.createElement('div');
           row.className = 'manage-item';
           row.innerHTML =
             '<div>' +
             '<div class="manage-item-title">' +
             escapeHtml(art.title) +
+            pinBadgeHtml +
             badgeHtml +
             '</div>' +
             '<div class="manage-item-meta">' +
@@ -1823,6 +1899,7 @@
             '</div>' +
             '</div>' +
             '<div class="manage-actions">' +
+            pinBtnHtml +
             approveBtnHtml +
             '<button class="btn-edit" type="button" data-edit-id="' +
             escapeHtml(art.id) +
@@ -1840,7 +1917,8 @@
         uploadedDataUrl = '';
         newsForm.reset();
         newsApprovalInput.value = 'pending';
-        dashFormHeading.textContent = '📝 নিউজ পোর্টাল ড্যাশবোর্ড (অ্যাপ্রুভাল সুরক্ষিত)';
+        newsPinnedInput.checked = false;
+        dashFormHeading.textContent = '📝 নিউজ পোর্টাল ড্যাশবোর্ড (পিন ও অ্যাপ্রুভাল সুরক্ষিত)';
         saveNewsBtn.textContent = 'সংবাদ জমা দিন';
       }
 
@@ -1864,6 +1942,7 @@
         const title = newsTitleInput.value.trim();
         const category = newsCategoryInput.value;
         const status = newsApprovalInput.value || 'pending';
+        const isPinned = Boolean(newsPinnedInput.checked);
         const link = newsSourceUrlInput.value.trim();
         const imgUrlInput = newsImageUrlInput.value.trim();
         const video = newsVideoUrlInput.value.trim();
@@ -1888,6 +1967,7 @@
                 image: finalImage,
                 video: video,
                 status: status,
+                isPinned: isPinned ? 1 : 0,
                 isBreaking: status === 'approved' ? 1 : 0
               })
             });
@@ -1902,6 +1982,7 @@
               title: title,
               category: category,
               status: status,
+              isPinned: isPinned,
               pubDate: item.pubDate || new Date().toISOString(),
               image: uploadedDataUrl ? uploadedDataUrl : (imgUrlInput || item.image || FALLBACK_IMG),
               video: video,
@@ -1915,6 +1996,7 @@
             title: title,
             category: category,
             status: status,
+            isPinned: isPinned,
             pubDate: new Date().toISOString(),
             image: finalImage,
             video: video,
@@ -1934,9 +2016,22 @@
       manageList.addEventListener('click', function (e) {
         if (!isAdminUnlocked) return;
 
+        const pinBtn = e.target.closest('[data-pin-id]');
         const approveBtn = e.target.closest('[data-approve-id]');
         const editBtn = e.target.closest('[data-edit-id]');
         const delBtn = e.target.closest('[data-del-id]');
+
+        if (pinBtn) {
+          const id = pinBtn.getAttribute('data-pin-id');
+          allArticles = allArticles.map(function (a) {
+            if (a.id !== id) return a;
+            return Object.assign({}, a, { isPinned: !a.isPinned });
+          });
+          saveStoredArticles(allArticles);
+          renderManageList();
+          renderTicker();
+          renderArticles();
+        }
 
         if (approveBtn) {
           const id = approveBtn.getAttribute('data-approve-id');
@@ -1960,12 +2055,13 @@
           newsTitleInput.value = target.title || '';
           newsCategoryInput.value = target.category || 'জাতীয়';
           newsApprovalInput.value = target.status || 'approved';
+          newsPinnedInput.checked = Boolean(target.isPinned);
           newsSourceUrlInput.value = target.link || '';
           newsImageUrlInput.value = target.image && target.image.indexOf('data:') !== 0 ? target.image : '';
           uploadedDataUrl = target.image && target.image.indexOf('data:') === 0 ? target.image : '';
           newsVideoUrlInput.value = target.video || '';
           newsSummaryInput.value = target.summary || '';
-          dashFormHeading.textContent = '✏️ সংবাদ কারেকশন / অনুমোদন আপডেট';
+          dashFormHeading.textContent = '✏️ সংবাদ কারেকশন / পিন আপডেট';
           saveNewsBtn.textContent = 'কারেকশন সেভ করুন';
           newsTitleInput.focus();
         }
@@ -2043,9 +2139,10 @@
 
         filtered.forEach(function (article) {
           const card = document.createElement('article');
-          card.className = 'news-card';
+          card.className = article.isPinned ? 'news-card pinned-card' : 'news-card';
 
           const imgSrc = article.image && article.image.trim() ? article.image.trim() : FALLBACK_IMG;
+          const pinPrefix = article.isPinned ? '📌 পিন • ' : '';
           const hasVideoTag = article.video && article.video.trim() ? ' • 🎬 ভিডিও' : '';
 
           card.innerHTML =
@@ -2059,7 +2156,7 @@
             '<div class="news-body">' +
             '<div>' +
             '<div class="news-meta"><span>' +
-            escapeHtml(article.category || 'সংবাদ') +
+            escapeHtml(pinPrefix + (article.category || 'সংবাদ')) +
             hasVideoTag +
             '</span><span>' +
             escapeHtml(formatDate(article.pubDate)) +
@@ -2091,16 +2188,13 @@
             const data = await res.json();
             const list = Array.isArray(data) ? data : (Array.isArray(data.articles) ? data.articles : []);
             if (list.length > 0) {
-              const filteredServerList = list.filter(function (item) {
-                return (item.category || '').trim() !== 'সম্পাদকীয়';
-              });
-
-              const normalized = filteredServerList.map(function (item, idx) {
+              const normalized = list.map(function (item, idx) {
                 return {
                   id: item.id || 'api-' + idx + '-' + Date.now(),
                   title: item.title || 'শিরোনামহীন সংবাদ',
                   category: item.category || 'জাতীয়',
                   status: 'approved',
+                  isPinned: Boolean(item.isPinned),
                   pubDate: item.pubDate || new Date().toISOString(),
                   image: item.image || FALLBACK_IMG,
                   video: item.video || '',
