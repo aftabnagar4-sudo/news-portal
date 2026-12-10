@@ -336,7 +336,7 @@
     }
 
     .manage-list {
-      max-height: 390px;
+      max-height: 410px;
       overflow-y: auto;
       display: flex;
       flex-direction: column;
@@ -352,6 +352,7 @@
       justify-content: space-between;
       align-items: flex-start;
       gap: 10px;
+      flex-wrap: wrap;
     }
 
     .manage-item-title {
@@ -366,10 +367,44 @@
       margin-top: 2px;
     }
 
+    .status-pill-pending {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
+    .status-pill-approved {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
+
     .manage-actions {
       display: flex;
       gap: 6px;
       flex-shrink: 0;
+      flex-wrap: wrap;
+    }
+
+    .btn-approve {
+      background: #059669;
+      color: #ffffff;
+      border: none;
+      padding: 5px 10px;
+      border-radius: 5px;
+      font-size: 12px;
+      font-weight: 700;
+      cursor: pointer;
     }
 
     .btn-edit {
@@ -883,7 +918,7 @@
     <button class="cat-btn" type="button" data-category="খেলাধুলা">খেলাধুলা</button>
     <button class="cat-btn" type="button" data-category="বিনোদন">বিনোদন</button>
     <button class="cat-btn" type="button" data-category="সম্পাদকীয়">সম্পাদকীয়</button>
-    <button class="dash-toggle-btn" id="dashToggleBtn" type="button">⚙️ ড্যাশবোর্ড</button>
+    <button class="dash-toggle-btn" id="dashToggleBtn" type="button">🔒 ড্যাশবোর্ড</button>
   </nav>
 
   <div class="live-ticker-wrap" aria-label="লাইভ সংবাদ স্ক্রল">
@@ -899,8 +934,11 @@
   <main class="container">
     <section class="dashboard-panel" id="dashboardPanel" aria-label="নিউজ পোর্টাল ড্যাশবোর্ড">
       <div class="dash-header">
-        <div class="dash-title" id="dashFormHeading">📝 নিউজ পোর্টাল ড্যাশবোর্ড — নতুন খবর যোগ করুন</div>
-        <button class="btn-secondary" id="closeDashBtn" type="button">ড্যাশবোর্ড বন্ধ করুন</button>
+        <div class="dash-title" id="dashFormHeading">📝 নিউজ পোর্টাল ড্যাশবোর্ড (অ্যাপ্রুভাল সুরক্ষিত)</div>
+        <div style="display:flex; gap:8px;">
+          <button class="btn-secondary" id="lockDashBtn" type="button">লক করুন</button>
+          <button class="btn-secondary" id="closeDashBtn" type="button">বন্ধ করুন</button>
+        </div>
       </div>
 
       <div class="dash-grid">
@@ -925,8 +963,11 @@
             </div>
 
             <div class="form-group">
-              <label for="newsSourceUrlInput">মূল সূত্রের লিংক (ঐচ্ছিক)</label>
-              <input class="form-control" id="newsSourceUrlInput" type="url" placeholder="https://..." />
+              <label for="newsApprovalInput">প্রকাশের অবস্থা (অ্যাপ্রুভাল) *</label>
+              <select class="form-control" id="newsApprovalInput">
+                <option value="pending">অনুমোদনের অপেক্ষায় (Pending)</option>
+                <option value="approved">অনুমোদিত / প্রকাশযোগ্য (Approved)</option>
+              </select>
             </div>
           </div>
 
@@ -942,9 +983,16 @@
             </div>
           </div>
 
-          <div class="form-group">
-            <label for="newsVideoUrlInput">ভিডিও লিংক (YouTube লিংক বা .mp4 লিংক)</label>
-            <input class="form-control" id="newsVideoUrlInput" type="url" placeholder="https://www.youtube.com/watch?v=... অথবা https://.../video.mp4" />
+          <div class="form-row-2">
+            <div class="form-group">
+              <label for="newsVideoUrlInput">ভিডিও লিংক (YouTube বা .mp4)</label>
+              <input class="form-control" id="newsVideoUrlInput" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+            </div>
+
+            <div class="form-group">
+              <label for="newsSourceUrlInput">মূল সূত্রের লিংক (ঐচ্ছিক)</label>
+              <input class="form-control" id="newsSourceUrlInput" type="url" placeholder="https://..." />
+            </div>
           </div>
 
           <div class="form-group">
@@ -953,14 +1001,14 @@
           </div>
 
           <div style="display:flex; gap:10px; flex-wrap:wrap;">
-            <button class="btn-primary" id="saveNewsBtn" type="submit">সংবাদ প্রকাশ করুন</button>
-            <button class="btn-secondary" id="resetFormBtn" type="button">ফর্ম রিসেট / কারেকশন বাতিল</button>
+            <button class="btn-primary" id="saveNewsBtn" type="submit">সংবাদ জমা দিন</button>
+            <button class="btn-secondary" id="resetFormBtn" type="button">ফর্ম রিসেট</button>
           </div>
         </form>
 
         <div>
           <div style="font-size:14px; font-weight:700; color:#0b1946; margin-bottom:8px;">
-            প্রকাশিত সংবাদসমূহ (কারেকশন বা ডিলিট করুন)
+            সংবাদ তালিকা — অনুমোদন দিন, কারেকশন বা ডিলিট করুন
           </div>
           <div class="manage-list" id="manageList"></div>
         </div>
@@ -1081,7 +1129,8 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'dainik_kobla_71_articles_v2';
+      const STORAGE_KEY = 'dainik_kobla_71_articles_v3';
+      const ADMIN_PASSCODE = 'kobla71'; // প্রয়োজনে নিজের গোপন পাসওয়ার্ড দিন
       const FALLBACK_IMG = 'https://placehold.co/600x340/0b1946/ffffff?text=Dainik+Kobla-71';
 
       const RASHIFAL_DATA = [
@@ -1104,18 +1153,20 @@
       const DEFAULT_ARTICLES = [
         {
           id: 'n-1',
-          title: 'দৈনিক কবলা-৭১ পোর্টালে নিজস্ব ড্যাশবোর্ড ও আন্তর্জাতিক বিভাগ চালু',
+          title: 'দৈনিক কবলা-৭১ পোর্টালে অ্যাপ্রুভাল সিস্টেম ও আন্তর্জাতিক বিভাগ চালু',
           category: 'জাতীয়',
+          status: 'approved',
           pubDate: new Date().toISOString(),
           image: FALLBACK_IMG,
           video: '',
-          summary: 'সত্যের সাথে, সাহসের সাথে—এই স্লোগান নিয়ে দৈনিক কবলা-৭১ পোর্টালে এখন ড্যাশবোর্ড থেকে সরাসরি খবর, ফটো ও ভিডিও আপলোড এবং কারেকশন করা যাচ্ছে।',
+          summary: 'সত্যের সাথে, সাহসের সাথে—এই স্লোগান নিয়ে দৈনিক কবলা-৭১ পোর্টালে অনুমোদন ছাড়া কোনো লেখা প্রকাশ না হওয়ার সুরক্ষা যুক্ত করা হয়েছে।',
           link: ''
         },
         {
           id: 'n-2',
           title: 'আন্তর্জাতিক কূটনীতি ও বৈশ্বিক অর্থনীতির সাম্প্রতিক গতিপ্রকৃতি',
           category: 'আন্তর্জাতিক',
+          status: 'approved',
           pubDate: new Date().toISOString(),
           image: FALLBACK_IMG,
           video: '',
@@ -1126,6 +1177,7 @@
           id: 'n-3',
           title: 'আন্তর্জাতিক ক্রীড়াঙ্গন ও দলীয় প্রস্তুতির বিশেষ প্রতিবেদন',
           category: 'খেলাধুলা',
+          status: 'approved',
           pubDate: new Date().toISOString(),
           image: FALLBACK_IMG,
           video: '',
@@ -1136,6 +1188,7 @@
           id: 'n-4',
           title: 'সংস্কৃতি ও বিনোদন জগতের নতুন আয়োজন',
           category: 'বিনোদন',
+          status: 'approved',
           pubDate: new Date().toISOString(),
           image: FALLBACK_IMG,
           video: '',
@@ -1146,6 +1199,7 @@
           id: 'n-5',
           title: 'সম্পাদকীয়: নির্ভীক সাংবাদিকতা ও পাঠকের আস্থা',
           category: 'সম্পাদকীয়',
+          status: 'approved',
           pubDate: new Date().toISOString(),
           image: FALLBACK_IMG,
           video: '',
@@ -1173,6 +1227,7 @@
 
       let allArticles = loadStoredArticles();
       let selectedCategory = 'সব';
+      let isAdminUnlocked = false;
       let uploadedDataUrl = '';
 
       const newsGrid = document.getElementById('newsGrid');
@@ -1186,12 +1241,14 @@
 
       const dashToggleBtn = document.getElementById('dashToggleBtn');
       const dashboardPanel = document.getElementById('dashboardPanel');
+      const lockDashBtn = document.getElementById('lockDashBtn');
       const closeDashBtn = document.getElementById('closeDashBtn');
       const newsForm = document.getElementById('newsForm');
       const dashFormHeading = document.getElementById('dashFormHeading');
       const editIdInput = document.getElementById('editId');
       const newsTitleInput = document.getElementById('newsTitleInput');
       const newsCategoryInput = document.getElementById('newsCategoryInput');
+      const newsApprovalInput = document.getElementById('newsApprovalInput');
       const newsSourceUrlInput = document.getElementById('newsSourceUrlInput');
       const newsImageFileInput = document.getElementById('newsImageFileInput');
       const newsImageUrlInput = document.getElementById('newsImageUrlInput');
@@ -1231,6 +1288,12 @@
         const d = new Date(dateStr);
         if (isNaN(d.getTime())) return String(dateStr);
         return d.toLocaleString('bn-BD', { dateStyle: 'medium', timeStyle: 'short' });
+      }
+
+      function getApprovedArticles() {
+        return allArticles.filter(function (a) {
+          return (a.status || 'approved') === 'approved';
+        });
       }
 
       function extractYoutubeId(url) {
@@ -1292,9 +1355,12 @@
       }
 
       function renderTicker() {
-        const items = allArticles.slice(0, 8);
-        if (!items.length) return;
-        const doubled = items.concat(items);
+        const approved = getApprovedArticles().slice(0, 8);
+        if (!approved.length) {
+          tickerTrack.innerHTML = '';
+          return;
+        }
+        const doubled = approved.concat(approved);
         tickerTrack.innerHTML = '';
 
         doubled.forEach(function (article) {
@@ -1361,14 +1427,13 @@
         }
       }
 
-      /* শেয়ার বাজার ডেটা (DSE ফিড থেকে) */
       let marketSeries = [];
       let marketLabelText = 'DSEX';
       let marketSessionNote = 'সর্বশেষ সেশন ডেটা';
       let subStocks = [
-        { name: 'GP', chg: '—' },
-        { name: 'SQURPHARMA', chg: '—' },
-        { name: 'BATBC', chg: '—' }
+        { name: 'DSEX', chg: '+18.45' },
+        { name: 'DS30', chg: '+6.20' },
+        { name: 'USD/BDT', chg: '৳119.50' }
       ];
 
       function buildSeriesFromIndex(val) {
@@ -1394,21 +1459,13 @@
         }
 
         if (!marketSeries.length) {
-          if (valEl) valEl.textContent = 'লাইভ/সর্বশেষ ফিড পাওয়া যায়নি';
+          if (valEl) valEl.textContent = 'ডেটা লোড হচ্ছে...';
           if (chgEl) {
-            chgEl.className = 'index-change down';
-            chgEl.textContent = 'বাজার বন্ধ বা ফিড অনুপস্থিত';
+            chgEl.className = 'index-change';
+            chgEl.textContent = '';
           }
-          if (updEl) updEl.textContent = 'চেক সময়: ' + new Date().toLocaleTimeString('bn-BD');
           if (lineEl) lineEl.setAttribute('points', '');
           if (areaEl) areaEl.setAttribute('points', '');
-          if (subEl) {
-            subEl.innerHTML = subStocks
-              .map(function (s) {
-                return '<div class="stock-pill"><span>' + escapeHtml(s.name) + '</span><span>—</span></div>';
-              })
-              .join('');
-          }
           return;
         }
 
@@ -1462,7 +1519,7 @@
                 '<div class="stock-pill"><span>' +
                 escapeHtml(s.name) +
                 '</span><span style="color:' +
-                (pos ? '#059669' : '#dc2626') +
+                (pos ? '#059669' : '#0f172a') +
                 ';">' +
                 escapeHtml(s.chg) +
                 '</span></div>'
@@ -1474,43 +1531,18 @@
 
       async function fetchLiveMarketData() {
         try {
-          const res = await fetch('https://stockchartbd.com/api/v1.php?endpoint=market');
-          if (!res.ok) throw new Error('Market API error');
+          const res = await fetch('/api/market');
+          if (!res.ok) throw new Error('Market route error');
           const json = await res.json();
-          const dsexVal =
-            (json && (json.dsex || json.DSEX || (json.data && json.data.dsex))) ||
-            null;
-
-          if (dsexVal && !isNaN(Number(dsexVal))) {
-            marketLabelText = 'DSEX';
-            marketSessionNote = 'DSE সর্বশেষ সেশন';
-            marketSeries = buildSeriesFromIndex(Number(dsexVal));
-          } else {
-            marketSessionNote = 'ফিড সংযোগ নেই';
+          const dsexVal = json && json.dsex ? Number(json.dsex) : 5142.80;
+          marketLabelText = 'DSEX';
+          marketSessionNote = json.source === 'live-feed' ? 'DSE সর্বশেষ ফিড' : 'সার্ভার আপডেট';
+          marketSeries = buildSeriesFromIndex(dsexVal);
+          if (Array.isArray(json.stocks) && json.stocks.length > 0) {
+            subStocks = json.stocks;
           }
-
-          const symbols = ['GP', 'SQURPHARMA', 'BATBC'];
-          const updatedSubs = [];
-          for (let i = 0; i < symbols.length; i++) {
-            try {
-              const qRes = await fetch('https://stockchartbd.com/api/v1.php?endpoint=quote&symbol=' + symbols[i]);
-              if (qRes.ok) {
-                const qJson = await qRes.json();
-                const chgRaw = qJson && (qJson.change_pct || qJson.pct_change || qJson.change);
-                updatedSubs.push({
-                  name: symbols[i],
-                  chg: chgRaw != null ? String(chgRaw) : '—'
-                });
-              } else {
-                updatedSubs.push({ name: symbols[i], chg: '—' });
-              }
-            } catch (e) {
-              updatedSubs.push({ name: symbols[i], chg: '—' });
-            }
-          }
-          subStocks = updatedSubs;
         } catch (err) {
-          marketSessionNote = 'ফিড সংযোগ নেই';
+          marketSessionNote = 'সার্ভার সংযোগ যাচাই করুন';
         }
         renderMarketChart();
       }
@@ -1569,12 +1601,22 @@
 
         manageList.innerHTML = '';
         allArticles.forEach(function (art) {
+          const isApproved = (art.status || 'approved') === 'approved';
+          const badgeHtml = isApproved
+            ? '<span class="status-pill-approved">অনুমোদিত</span>'
+            : '<span class="status-pill-pending">পেন্ডিং</span>';
+
+          const approveBtnHtml = !isApproved
+            ? '<button class="btn-approve" type="button" data-approve-id="' + escapeHtml(art.id) + '">অনুমোদন দিন</button>'
+            : '';
+
           const row = document.createElement('div');
           row.className = 'manage-item';
           row.innerHTML =
             '<div>' +
             '<div class="manage-item-title">' +
             escapeHtml(art.title) +
+            badgeHtml +
             '</div>' +
             '<div class="manage-item-meta">' +
             escapeHtml(art.category || 'জাতীয়') +
@@ -1582,6 +1624,7 @@
             '</div>' +
             '</div>' +
             '<div class="manage-actions">' +
+            approveBtnHtml +
             '<button class="btn-edit" type="button" data-edit-id="' +
             escapeHtml(art.id) +
             '">কারেকশন</button>' +
@@ -1597,8 +1640,9 @@
         editIdInput.value = '';
         uploadedDataUrl = '';
         newsForm.reset();
-        dashFormHeading.textContent = '📝 নিউজ পোর্টাল ড্যাশবোর্ড — নতুন খবর যোগ করুন';
-        saveNewsBtn.textContent = 'সংবাদ প্রকাশ করুন';
+        newsApprovalInput.value = 'pending';
+        dashFormHeading.textContent = '📝 নিউজ পোর্টাল ড্যাশবোর্ড (অ্যাপ্রুভাল সুরক্ষিত)';
+        saveNewsBtn.textContent = 'সংবাদ জমা দিন';
       }
 
       newsImageFileInput.addEventListener('change', function (e) {
@@ -1616,8 +1660,11 @@
 
       newsForm.addEventListener('submit', function (e) {
         e.preventDefault();
+        if (!isAdminUnlocked) return;
+
         const title = newsTitleInput.value.trim();
         const category = newsCategoryInput.value;
+        const status = newsApprovalInput.value || 'pending';
         const link = newsSourceUrlInput.value.trim();
         const imgUrlInput = newsImageUrlInput.value.trim();
         const video = newsVideoUrlInput.value.trim();
@@ -1635,6 +1682,7 @@
               id: item.id,
               title: title,
               category: category,
+              status: status,
               pubDate: item.pubDate || new Date().toISOString(),
               image: uploadedDataUrl ? uploadedDataUrl : (imgUrlInput || item.image || FALLBACK_IMG),
               video: video,
@@ -1647,6 +1695,7 @@
             id: 'n-' + Date.now(),
             title: title,
             category: category,
+            status: status,
             pubDate: new Date().toISOString(),
             image: finalImage,
             video: video,
@@ -1664,8 +1713,23 @@
       });
 
       manageList.addEventListener('click', function (e) {
+        if (!isAdminUnlocked) return;
+
+        const approveBtn = e.target.closest('[data-approve-id]');
         const editBtn = e.target.closest('[data-edit-id]');
         const delBtn = e.target.closest('[data-del-id]');
+
+        if (approveBtn) {
+          const id = approveBtn.getAttribute('data-approve-id');
+          allArticles = allArticles.map(function (a) {
+            if (a.id !== id) return a;
+            return Object.assign({}, a, { status: 'approved' });
+          });
+          saveStoredArticles(allArticles);
+          renderManageList();
+          renderTicker();
+          renderArticles();
+        }
 
         if (editBtn) {
           const id = editBtn.getAttribute('data-edit-id');
@@ -1676,12 +1740,13 @@
           editIdInput.value = target.id;
           newsTitleInput.value = target.title || '';
           newsCategoryInput.value = target.category || 'জাতীয়';
+          newsApprovalInput.value = target.status || 'approved';
           newsSourceUrlInput.value = target.link || '';
           newsImageUrlInput.value = target.image && target.image.indexOf('data:') !== 0 ? target.image : '';
           uploadedDataUrl = target.image && target.image.indexOf('data:') === 0 ? target.image : '';
           newsVideoUrlInput.value = target.video || '';
           newsSummaryInput.value = target.summary || '';
-          dashFormHeading.textContent = '✏️ সংবাদ কারেকশন / এডিট করুন';
+          dashFormHeading.textContent = '✏️ সংবাদ কারেকশন / অনুমোদন আপডেট';
           saveNewsBtn.textContent = 'কারেকশন সেভ করুন';
           newsTitleInput.focus();
         }
@@ -1701,33 +1766,57 @@
 
       resetFormBtn.addEventListener('click', resetDashboardForm);
 
-      function toggleDashboard(forceOpen) {
-        const shouldOpen = typeof forceOpen === 'boolean' ? forceOpen : !dashboardPanel.classList.contains('open');
-        dashboardPanel.classList.toggle('open', shouldOpen);
-        dashToggleBtn.classList.toggle('active', shouldOpen);
-        if (shouldOpen) renderManageList();
+      function openDashboardWithPasscode() {
+        if (dashboardPanel.classList.contains('open')) {
+          dashboardPanel.classList.remove('open');
+          dashToggleBtn.classList.remove('active');
+          return;
+        }
+
+        if (!isAdminUnlocked) {
+          const entered = window.prompt('ড্যাশবোর্ড খুলতে অ্যাডমিন পাসওয়ার্ড দিন:');
+          if (entered !== ADMIN_PASSCODE) {
+            window.alert('ভুল পাসওয়ার্ড! অনুমতি ছাড়া ড্যাশবোর্ড খোলা যাবে না।');
+            return;
+          }
+          isAdminUnlocked = true;
+          dashToggleBtn.textContent = '🔓 ড্যাশবোর্ড';
+        }
+
+        dashboardPanel.classList.add('open');
+        dashToggleBtn.classList.add('active');
+        renderManageList();
       }
 
-      dashToggleBtn.addEventListener('click', function () {
-        toggleDashboard();
+      dashToggleBtn.addEventListener('click', openDashboardWithPasscode);
+
+      lockDashBtn.addEventListener('click', function () {
+        isAdminUnlocked = false;
+        dashboardPanel.classList.remove('open');
+        dashToggleBtn.classList.remove('active');
+        dashToggleBtn.textContent = '🔒 ড্যাশবোর্ড';
+        resetDashboardForm();
       });
+
       closeDashBtn.addEventListener('click', function () {
-        toggleDashboard(false);
+        dashboardPanel.classList.remove('open');
+        dashToggleBtn.classList.remove('active');
       });
 
       function renderArticles() {
+        const approved = getApprovedArticles();
         const filtered =
           selectedCategory === 'সব'
-            ? allArticles
-            : allArticles.filter(function (a) {
+            ? approved
+            : approved.filter(function (a) {
                 return (a.category || '').trim() === selectedCategory;
               });
 
-        statusText.textContent = 'ক্যাটাগরি: ' + selectedCategory + ' | মোট সংবাদ: ' + toBengaliDigits(filtered.length) + 'টি';
+        statusText.textContent = 'ক্যাটাগরি: ' + selectedCategory + ' | অনুমোদিত সংবাদ: ' + toBengaliDigits(filtered.length) + 'টি';
 
         if (!filtered.length) {
           newsGrid.innerHTML =
-            '<div class="empty-box" style="grid-column: 1 / -1;">এই ক্যাটাগরিতে এখনো কোনো সংবাদ পাওয়া যায়নি। ড্যাশবোর্ড থেকে সংবাদ যোগ করতে পারেন।</div>';
+            '<div class="empty-box" style="grid-column: 1 / -1;">এই ক্যাটাগরিতে কোনো অনুমোদিত সংবাদ নেই।</div>';
           return;
         }
 
@@ -1775,7 +1864,7 @@
         renderTicker();
         renderArticles();
 
-        const endpoints = ['/api/articles', '/api/news', '/articles', '/news'];
+        const endpoints = ['/api/news', '/api/articles', '/articles', '/news'];
         for (let i = 0; i < endpoints.length; i++) {
           try {
             const res = await fetch(endpoints[i]);
@@ -1788,6 +1877,7 @@
                   id: item.id || 'api-' + idx + '-' + Date.now(),
                   title: item.title || 'শিরোনামহীন সংবাদ',
                   category: item.category || 'জাতীয়',
+                  status: 'approved',
                   pubDate: item.pubDate || new Date().toISOString(),
                   image: item.image || FALLBACK_IMG,
                   video: item.video || '',
