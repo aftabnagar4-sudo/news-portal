@@ -826,7 +826,7 @@
         </div>
       </div>
 
-      <!-- স্বর্ণের ভরি প্রতি মূল্য আপডেট -->
+      <!-- স্বর্ণের ভরি প্রতি মূল্য আপডেট ও অটো আপডেট টগল -->
       <div class="panel" style="padding:14px;margin-bottom:18px;background:#fffbeb;border-color:#fde68a;">
         <h3 style="font-size:1rem;color:#92400e;margin-bottom:10px;">স্বর্ণের ভরি প্রতি মূল্য আপডেট করুন</h3>
         <div class="form-grid">
@@ -846,6 +846,12 @@
             <label for="goldTradInput">সনাতন (প্রতি ভরি ৳)</label>
             <input id="goldTradInput" type="number" min="0" step="1" />
           </div>
+        </div>
+        <div class="checkbox-row" style="margin-top:10px;">
+          <label>
+            <input id="autoGoldPulseInput" type="checkbox" />
+            রিফ্রেশ বা নির্ধারিত বিরতিতে স্বর্ণের দরে সামান্য অটো-ফ্লাকচুয়েশন সিমুলেশন চালু রাখুন
+          </label>
         </div>
         <div style="margin-top:10px;">
           <button type="button" id="saveGoldRatesBtn" class="btn-primary">স্বর্ণের ভরি দর সংরক্ষণ করুন</button>
@@ -910,7 +916,6 @@
     <section id="newsContainer" class="news-grid"></section>
   </main>
 
-  <!-- ড্যাশবোর্ড পাসওয়ার্ড লগইন মডাল -->
   <div id="pinModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box" style="max-width:420px;">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -928,7 +933,6 @@
     </div>
   </div>
 
-  <!-- সংবাদ বিস্তারিত মডাল -->
   <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -966,6 +970,7 @@
     const STORAGE_KEY = 'dainik_kobla_71_articles_v8';
     const DELETED_IDS_KEY = 'dainik_kobla_71_deleted_ids_v2';
     const GOLD_RATES_KEY = 'dainik_kobla_71_gold_per_bhori_v1';
+    const GOLD_AUTO_PULSE_KEY = 'dainik_kobla_71_gold_auto_pulse_v1';
     const DASHBOARD_PIN_KEY = 'dainik_kobla_71_dashboard_pin_v2';
     const DEFAULT_DASHBOARD_PIN = 'Murtoza@1971';
     const AUTO_EDITORIAL_IMPORT_ENABLED = false;
@@ -1187,6 +1192,14 @@
       return '৳ ' + val.toLocaleString('bn-BD');
     }
 
+    function isGoldAutoPulseEnabled() {
+      return localStorage.getItem(GOLD_AUTO_PULSE_KEY) === 'true';
+    }
+
+    function setGoldAutoPulseEnabled(enabled) {
+      localStorage.setItem(GOLD_AUTO_PULSE_KEY, enabled ? 'true' : 'false');
+    }
+
     function loadGoldPerBhori() {
       try {
         const raw = localStorage.getItem(GOLD_RATES_KEY);
@@ -1205,6 +1218,19 @@
 
     function saveGoldPerBhori(rates) {
       localStorage.setItem(GOLD_RATES_KEY, JSON.stringify(rates));
+    }
+
+    function applyGoldAutoPulseIfEnabled() {
+      if (!isGoldAutoPulseEnabled()) return;
+      const current = loadGoldPerBhori();
+      const delta = Math.round((Math.random() - 0.5) * 400);
+      const next = {
+        k22: Math.max(0, current.k22 + delta),
+        k21: Math.max(0, current.k21 + Math.round(delta * 0.95)),
+        k18: Math.max(0, current.k18 + Math.round(delta * 0.82)),
+        traditional: Math.max(0, current.traditional + Math.round(delta * 0.67))
+      };
+      saveGoldPerBhori(next);
     }
 
     function updateBhoriTotalDisplay() {
@@ -1230,6 +1256,7 @@
       document.getElementById('gold21Input').value = rates.k21;
       document.getElementById('gold18Input').value = rates.k18;
       document.getElementById('goldTradInput').value = rates.traditional;
+      document.getElementById('autoGoldPulseInput').checked = isGoldAutoPulseEnabled();
 
       updateBhoriTotalDisplay();
     }
@@ -1712,7 +1739,12 @@
       document.getElementById('newPinInput').value = '';
     });
 
+    document.getElementById('autoGoldPulseInput').addEventListener('change', (e) => {
+      setGoldAutoPulseEnabled(e.target.checked);
+    });
+
     document.getElementById('saveGoldRatesBtn').addEventListener('click', () => {
+      setGoldAutoPulseEnabled(document.getElementById('autoGoldPulseInput').checked);
       const updated = {
         k22: Number(document.getElementById('gold22Input').value) || DEFAULT_GOLD_PER_BHORI.k22,
         k21: Number(document.getElementById('gold21Input').value) || DEFAULT_GOLD_PER_BHORI.k21,
@@ -1739,6 +1771,7 @@
 
     document.getElementById('refreshBtn').addEventListener('click', () => {
       runAutoNewsUpdate();
+      applyGoldAutoPulseIfEnabled();
       updateMarketLive();
       updateClockOnly();
       updatePanchikaWidget();
@@ -1827,6 +1860,7 @@
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(DELETED_IDS_KEY);
       localStorage.removeItem(GOLD_RATES_KEY);
+      localStorage.removeItem(GOLD_AUTO_PULSE_KEY);
       localStorage.removeItem(DASHBOARD_PIN_KEY);
       autoFeedPointer = 0;
       resetFormMode();
@@ -1852,7 +1886,11 @@
     renderPortal();
 
     setInterval(updateClockOnly, 1000);
-    setInterval(updateMarketLive, 4000);
+    setInterval(() => {
+      updateMarketLive();
+      applyGoldAutoPulseIfEnabled();
+      renderGoldWidget();
+    }, 4000);
     setInterval(runAutoNewsUpdate, 20000);
   </script>
 </body>
