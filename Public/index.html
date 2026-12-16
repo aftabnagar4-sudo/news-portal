@@ -257,6 +257,7 @@
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .gold-badge {
@@ -266,6 +267,7 @@
       font-weight: 800;
       padding: 2px 8px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .market-row {
@@ -322,6 +324,11 @@
       gap: 8px;
       border-bottom: 1px dashed #e5e7eb;
       padding-bottom: 5px;
+    }
+
+    .panchika-items li span {
+      white-space: nowrap;
+      flex-shrink: 0;
     }
 
     .panchika-items li:last-child {
@@ -911,7 +918,7 @@
         <button id="closePinModalBtn" class="btn-outline">✕</button>
       </div>
       <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">
-        ড্যাশবোর্ড খুলতে পাসওয়ার্ড দিন (ডিফল্ট পাসওয়ার্ড: <strong>7171</strong>)।
+        ড্যাশবোর্ড খুলতে নির্ধারিত পাসওয়ার্ড লিখুন।
       </p>
       <form id="pinLoginForm" style="display:flex;flex-direction:column;gap:10px;">
         <input id="pinPasswordInput" type="password" required placeholder="পাসওয়ার্ড লিখুন" autocomplete="current-password" />
@@ -959,8 +966,8 @@
     const STORAGE_KEY = 'dainik_kobla_71_articles_v8';
     const DELETED_IDS_KEY = 'dainik_kobla_71_deleted_ids_v2';
     const GOLD_RATES_KEY = 'dainik_kobla_71_gold_per_bhori_v1';
-    const DASHBOARD_PIN_KEY = 'dainik_kobla_71_dashboard_pin_v1';
-    const DEFAULT_DASHBOARD_PIN = '7171';
+    const DASHBOARD_PIN_KEY = 'dainik_kobla_71_dashboard_pin_v2';
+    const DEFAULT_DASHBOARD_PIN = 'Murtoza@1971';
     const AUTO_EDITORIAL_IMPORT_ENABLED = false;
 
     const DEFAULT_GOLD_PER_BHORI = {
@@ -1820,6 +1827,7 @@
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(DELETED_IDS_KEY);
       localStorage.removeItem(GOLD_RATES_KEY);
+      localStorage.removeItem(DASHBOARD_PIN_KEY);
       autoFeedPointer = 0;
       resetFormMode();
       renderGoldWidget();
