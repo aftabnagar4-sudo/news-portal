@@ -681,7 +681,7 @@
         </div>
       </div>
       <div class="header-actions">
-        <button id="toggleDashboardBtn" class="btn-secondary">ড্যাশবোর্ড খুলুন / বন্ধ করুন</button>
+        <button id="toggleDashboardBtn" class="btn-secondary">🔒 ড্যাশবোর্ড খুলুন / লক করুন</button>
         <button id="refreshBtn" class="btn-primary">এখনই রিফ্রেশ করুন</button>
       </div>
     </div>
@@ -721,7 +721,6 @@
         </div>
       </div>
 
-      <!-- স্বর্ণের দাম (প্রতি ভরি + ভরি অনুযায়ী মোট মূল্য) -->
       <div class="widget-box">
         <div class="widget-head">
           <h2>স্বর্ণের দাম (প্রতি ভরি)</h2>
@@ -757,7 +756,6 @@
         </div>
       </div>
 
-      <!-- পঞ্জিকা: আগাম তারিখ অনুযায়ী বিয়ের শুভ দিন ও শুভ ক্ষণ -->
       <div class="widget-box">
         <div class="widget-head">
           <h2>পঞ্জিকা ও বিয়ের ক্ষণ</h2>
@@ -807,6 +805,21 @@
         দ্রষ্টব্য: <strong>সম্পাদকীয়</strong> পোস্ট কোনো স্বয়ংক্রিয় ইমপোর্ট ছাড়াই কেবল ম্যানুয়ালি প্রকাশিত ও পিন করা যাবে। ছবি বা ভিডিও না দিলে কার্ডের ওপরে নীল ব্যানার দেখাবে না।
       </p>
 
+      <!-- ড্যাশবোর্ড পাসওয়ার্ড পরিবর্তন -->
+      <div class="panel" style="padding:14px;margin-bottom:18px;background:#f8fafc;border-color:#cbd5e1;">
+        <h3 style="font-size:1rem;color:var(--navy-dark);margin-bottom:10px;">ড্যাশবোর্ড পাসওয়ার্ড পরিবর্তন করুন</h3>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="newPinInput">নতুন পাসওয়ার্ড / PIN</label>
+            <input id="newPinInput" type="password" placeholder="নতুন পাসওয়ার্ড লিখুন" />
+          </div>
+          <div class="form-group" style="justify-content:flex-end;">
+            <button type="button" id="savePinBtn" class="btn-secondary">পাসওয়ার্ড আপডেট করুন</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- স্বর্ণের ভরি প্রতি মূল্য আপডেট -->
       <div class="panel" style="padding:14px;margin-bottom:18px;background:#fffbeb;border-color:#fde68a;">
         <h3 style="font-size:1rem;color:#92400e;margin-bottom:10px;">স্বর্ণের ভরি প্রতি মূল্য আপডেট করুন</h3>
         <div class="form-grid">
@@ -890,6 +903,25 @@
     <section id="newsContainer" class="news-grid"></section>
   </main>
 
+  <!-- ড্যাশবোর্ড পাসওয়ার্ড লগইন মডাল -->
+  <div id="pinModal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal-box" style="max-width:420px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
+        <h2 style="font-size:1.15rem;color:var(--navy-dark);">ড্যাশবোর্ড পাসওয়ার্ড দিন</h2>
+        <button id="closePinModalBtn" class="btn-outline">✕</button>
+      </div>
+      <p style="font-size:0.86rem;color:var(--muted);margin-bottom:12px;">
+        ড্যাশবোর্ড খুলতে পাসওয়ার্ড দিন (ডিফল্ট পাসওয়ার্ড: <strong>7171</strong>)।
+      </p>
+      <form id="pinLoginForm" style="display:flex;flex-direction:column;gap:10px;">
+        <input id="pinPasswordInput" type="password" required placeholder="পাসওয়ার্ড লিখুন" autocomplete="current-password" />
+        <div id="pinErrorMsg" style="font-size:0.84rem;color:var(--crimson);font-weight:700;"></div>
+        <button type="submit" class="btn-primary">ড্যাশবোর্ডে প্রবেশ করুন</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- সংবাদ বিস্তারিত মডাল -->
   <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -927,6 +959,8 @@
     const STORAGE_KEY = 'dainik_kobla_71_articles_v8';
     const DELETED_IDS_KEY = 'dainik_kobla_71_deleted_ids_v2';
     const GOLD_RATES_KEY = 'dainik_kobla_71_gold_per_bhori_v1';
+    const DASHBOARD_PIN_KEY = 'dainik_kobla_71_dashboard_pin_v1';
+    const DEFAULT_DASHBOARD_PIN = '7171';
     const AUTO_EDITORIAL_IMPORT_ENABLED = false;
 
     const DEFAULT_GOLD_PER_BHORI = {
@@ -1095,7 +1129,7 @@
     };
 
     let activeCategory = 'সব';
-    let dashboardOpen = false;
+    let dashboardUnlocked = false;
     let adminViewMode = 'approved';
     let autoFeedPointer = 0;
     let editingArticleId = null;
@@ -1110,6 +1144,30 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function getDashboardPin() {
+      const saved = localStorage.getItem(DASHBOARD_PIN_KEY);
+      return saved && String(saved).trim() !== '' ? String(saved) : DEFAULT_DASHBOARD_PIN;
+    }
+
+    function setDashboardPin(newPin) {
+      localStorage.setItem(DASHBOARD_PIN_KEY, String(newPin).trim());
+    }
+
+    function openDashboardPanel() {
+      dashboardUnlocked = true;
+      document.getElementById('dashboardPanel').classList.remove('hidden');
+      document.getElementById('adminFilterBar').classList.remove('hidden');
+      renderPortal();
+    }
+
+    function lockDashboardPanel() {
+      dashboardUnlocked = false;
+      document.getElementById('dashboardPanel').classList.add('hidden');
+      document.getElementById('adminFilterBar').classList.add('hidden');
+      resetFormMode();
+      renderPortal();
     }
 
     function formatBdtPerBhori(num) {
@@ -1468,7 +1526,7 @@
 
       const filtered = allArticles.filter((item) => {
         const categoryMatch = activeCategory === 'সব' || item.category === activeCategory;
-        if (!dashboardOpen) {
+        if (!dashboardUnlocked) {
           return categoryMatch && item.approved;
         }
         return categoryMatch && (adminViewMode === 'pending' ? !item.approved : item.approved);
@@ -1513,7 +1571,7 @@
                   </button>
                 </div>
                 ${
-                  dashboardOpen
+                  dashboardUnlocked
                     ? `
                   <div class="admin-controls">
                     <button type="button" class="btn-outline" onclick="editArticle('${escapeHtml(article.id)}')">
@@ -1540,14 +1598,9 @@
     }
 
     window.editArticle = function (id) {
+      if (!dashboardUnlocked) return;
       const target = loadArticles().find((item) => String(item.id) === String(id));
       if (!target) return;
-
-      if (!dashboardOpen) {
-        dashboardOpen = true;
-        document.getElementById('dashboardPanel').classList.remove('hidden');
-        document.getElementById('adminFilterBar').classList.remove('hidden');
-      }
 
       editingArticleId = String(target.id);
       document.getElementById('titleInput').value = target.title || '';
@@ -1566,6 +1619,7 @@
     };
 
     window.togglePin = function (id) {
+      if (!dashboardUnlocked) return;
       const list = loadArticles().map((item) =>
         String(item.id) === String(id) ? { ...item, pinned: !item.pinned } : item
       );
@@ -1574,6 +1628,7 @@
     };
 
     window.toggleApprove = function (id) {
+      if (!dashboardUnlocked) return;
       const list = loadArticles().map((item) =>
         String(item.id) === String(id) ? { ...item, approved: !item.approved } : item
       );
@@ -1582,6 +1637,7 @@
     };
 
     window.deleteArticle = function (id) {
+      if (!dashboardUnlocked) return;
       const deletedIds = getDeletedIds();
       deletedIds.push(String(id));
       saveDeletedIds(deletedIds);
@@ -1609,6 +1665,46 @@
       document.getElementById('detailModal').classList.add('open');
     };
 
+    document.getElementById('toggleDashboardBtn').addEventListener('click', () => {
+      if (dashboardUnlocked) {
+        lockDashboardPanel();
+        return;
+      }
+      document.getElementById('pinErrorMsg').textContent = '';
+      document.getElementById('pinPasswordInput').value = '';
+      document.getElementById('pinModal').classList.add('open');
+      document.getElementById('pinPasswordInput').focus();
+    });
+
+    document.getElementById('closePinModalBtn').addEventListener('click', () => {
+      document.getElementById('pinModal').classList.remove('open');
+    });
+
+    document.getElementById('pinModal').addEventListener('click', (e) => {
+      if (e.target.id === 'pinModal') {
+        e.currentTarget.classList.remove('open');
+      }
+    });
+
+    document.getElementById('pinLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const entered = document.getElementById('pinPasswordInput').value.trim();
+      if (entered === getDashboardPin()) {
+        document.getElementById('pinModal').classList.remove('open');
+        document.getElementById('pinErrorMsg').textContent = '';
+        openDashboardPanel();
+      } else {
+        document.getElementById('pinErrorMsg').textContent = 'ভুল পাসওয়ার্ড! আবার চেষ্টা করুন।';
+      }
+    });
+
+    document.getElementById('savePinBtn').addEventListener('click', () => {
+      const nextPin = document.getElementById('newPinInput').value.trim();
+      if (!nextPin) return;
+      setDashboardPin(nextPin);
+      document.getElementById('newPinInput').value = '';
+    });
+
     document.getElementById('saveGoldRatesBtn').addEventListener('click', () => {
       const updated = {
         k22: Number(document.getElementById('gold22Input').value) || DEFAULT_GOLD_PER_BHORI.k22,
@@ -1629,16 +1725,6 @@
       document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       activeCategory = btn.dataset.category;
-      renderPortal();
-    });
-
-    document.getElementById('toggleDashboardBtn').addEventListener('click', () => {
-      dashboardOpen = !dashboardOpen;
-      document.getElementById('dashboardPanel').classList.toggle('hidden', !dashboardOpen);
-      document.getElementById('adminFilterBar').classList.toggle('hidden', !dashboardOpen);
-      if (!dashboardOpen) {
-        resetFormMode();
-      }
       renderPortal();
     });
 
@@ -1668,6 +1754,7 @@
 
     document.getElementById('articleForm').addEventListener('submit', (e) => {
       e.preventDefault();
+      if (!dashboardUnlocked) return;
       const title = document.getElementById('titleInput').value.trim();
       const category = document.getElementById('categoryInput').value;
       const image = document.getElementById('imageInput').value.trim();
