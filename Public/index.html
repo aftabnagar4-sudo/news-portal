@@ -83,15 +83,33 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
+      align-items: center;
     }
 
-    button {
+    button,
+    .btn-link {
       cursor: pointer;
       border: none;
       border-radius: 8px;
       font-family: inherit;
       font-weight: 600;
       transition: 0.18s ease;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+    }
+
+    .btn-yt {
+      background: #ff0000;
+      color: #fff;
+      padding: 9px 14px;
+      font-size: 0.88rem;
+    }
+
+    .btn-yt:hover {
+      background: #cc0000;
     }
 
     .btn-primary {
@@ -360,6 +378,7 @@
       border: 2px solid var(--crimson);
     }
 
+    /* শুধু ছবি বা ভিডিও থাকলে মিডিয়া বক্স দেখাবে; না থাকলে নীল ব্যানার আসবে না */
     .card-media {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -429,6 +448,11 @@
       font-size: 0.84rem;
       color: var(--muted);
       font-weight: 600;
+      text-decoration: none;
+    }
+
+    .source-label:hover {
+      color: var(--crimson);
     }
 
     .read-link {
@@ -570,6 +594,10 @@
       font-size: 0.9rem;
     }
 
+    .social-links a:hover {
+      text-decoration: underline;
+    }
+
     .hidden {
       display: none !important;
     }
@@ -607,6 +635,14 @@
         </div>
       </div>
       <div class="header-actions">
+        <a
+          href="https://www.youtube.com/@%E0%A6%A6%E0%A7%88%E0%A6%A8%E0%A6%BF%E0%A6%95%E0%A6%95%E0%A6%AC%E0%A6%B2%E0%A6%BE%E0%A7%AD%E0%A7%A7"
+          target="_blank"
+          rel="noopener"
+          class="btn-link btn-yt"
+        >
+          ▶ YouTube (@দৈনিককবলা৭১)
+        </a>
         <button id="toggleDashboardBtn" class="btn-secondary">ড্যাশবোর্ড খুলুন / বন্ধ করুন</button>
         <button id="refreshBtn" class="btn-primary">এখনই রিফ্রেশ করুন</button>
       </div>
@@ -711,7 +747,7 @@
 
         <div class="form-group">
           <label for="videoInput">ভিডিও বা YouTube URL (ঐচ্ছিক)</label>
-          <input id="videoInput" type="url" placeholder="https://youtube.com/shorts/... অথবা .mp4 লিংক" />
+          <input id="videoInput" type="url" placeholder="https://youtube.com/shorts/... অথবা https://www.youtube.com/@দৈনিককবলা৭১" />
         </div>
 
         <div class="form-group full">
@@ -764,6 +800,13 @@
         <strong>দৈনিক কবলা-৭১</strong> • যোগাযোগ: <a href="mailto:aftabnagar4@gmail.com" style="color:#93c5fd;">aftabnagar4@gmail.com</a>
       </div>
       <div class="social-links">
+        <a
+          href="https://www.youtube.com/@%E0%A6%A6%E0%A7%88%E0%A6%A8%E0%A6%BF%E0%A6%95%E0%A6%95%E0%A6%AC%E0%A6%B2%E0%A6%BE%E0%A7%AD%E0%A7%A7"
+          target="_blank"
+          rel="noopener"
+        >
+          YouTube (@দৈনিককবলা৭১)
+        </a>
         <a href="https://facebook.com" target="_blank" rel="noopener">Facebook</a>
         <a href="https://instagram.com" target="_blank" rel="noopener">Instagram</a>
         <a href="https://x.com" target="_blank" rel="noopener">X</a>
@@ -775,13 +818,14 @@
     const STORAGE_KEY = 'dainik_kobla_71_articles_v8';
     const DELETED_IDS_KEY = 'dainik_kobla_71_deleted_ids_v2';
     const AUTO_EDITORIAL_IMPORT_ENABLED = false;
+    const YOUTUBE_CHANNEL_URL = 'https://www.youtube.com/@%E0%A6%A6%E0%A7%88%E0%A6%A8%E0%A6%BF%E0%A6%95%E0%A6%95%E0%A6%AC%E0%A6%B2%E0%A6%BE%E0%A7%AD%E0%A7%A7';
 
     const SEED_ARTICLES = [
       {
         id: 'seed-1',
         title: 'বেনাপোল সীমান্তে সতর্কতা ও স্বদেশ প্রত্যাবর্তন নিয়ে বক্তব্য',
         category: 'জাতীয়',
-        summary: 'বেনাপোল স্থলবন্দর ও সীমান্ত এলাকায় সতর্ক অবস্থান এবং সাম্প্রতিক রাজনৈতিক বক্তব্য নিয়ে বিস্তারিত প্রতিবেদন।',
+        summary: 'বেনাপোল স্থলবন্দর ও সীমান্ত এলাকায় সতর্ক অবস্থান এবং সাম্প্রতিক রাজনৈতিক বক্তব্য নিয়ে বিস্তারিত প্রতিবেদন। আমাদের অফিসিয়াল ইউটিউব চ্যানেল @দৈনিককবলা৭১-এ নিয়মিত ভিডিও প্রতিবেদন দেখুন।',
         image: '',
         videoUrl: 'https://youtube.com/shorts/U_eIcscq3t4',
         pinned: true,
@@ -1181,7 +1225,9 @@
                 <h3 class="card-title">${escapeHtml(article.title)}</h3>
                 <p class="card-summary">${escapeHtml(article.summary)}</p>
                 <div class="card-footer">
-                  <span class="source-label">দৈনিক কবলা-৭১</span>
+                  <a href="${YOUTUBE_CHANNEL_URL}" target="_blank" rel="noopener" class="source-label">
+                    দৈনিক কবলা-৭১ (@দৈনিককবলা৭১)
+                  </a>
                   <button type="button" class="read-link" onclick="openArticleModal('${escapeHtml(article.id)}')">
                     বিস্তারিত পড়ুন →
                   </button>
