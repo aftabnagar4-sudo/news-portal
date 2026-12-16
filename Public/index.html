@@ -25,9 +25,8 @@
       padding: 0;
     }
 
-    html, body {
-      max-width: 100%;
-      overflow-x: clip;
+    html {
+      overflow-y: scroll;
     }
 
     body {
@@ -35,6 +34,7 @@
       background: var(--bg);
       color: var(--text);
       line-height: 1.6;
+      min-height: 100vh;
     }
 
     header {
@@ -169,19 +169,28 @@
     .ticker-viewport {
       flex: 1;
       min-width: 0;
-      overflow-x: auto;
-      overflow-y: hidden;
+      overflow: hidden;
       white-space: nowrap;
-      padding: 7px 12px;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: thin;
+      padding: 7px 0;
     }
 
     .ticker-text {
       display: inline-block;
+      padding-left: 100%;
+      animation: tickerSlowMove 90s linear infinite;
       font-size: 0.9rem;
       font-weight: 600;
       color: #ffffff;
+    }
+
+    .ticker-bar:hover .ticker-text,
+    .ticker-text.paused {
+      animation-play-state: paused;
+    }
+
+    @keyframes tickerSlowMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
     }
 
     nav {
@@ -1006,11 +1015,11 @@
   </footer>
 
   <script>
-    const STORAGE_KEY = 'dainik_kobla_71_articles_v9';
-    const DELETED_IDS_KEY = 'dainik_kobla_71_deleted_ids_v3';
-    const GOLD_RATES_KEY = 'dainik_kobla_71_gold_per_bhori_v2';
-    const GOLD_AUTO_PULSE_KEY = 'dainik_kobla_71_gold_auto_pulse_v2';
-    const DASHBOARD_PIN_KEY = 'dainik_kobla_71_dashboard_pin_v3';
+    const STORAGE_KEY = 'dainik_kobla_71_articles_v10';
+    const DELETED_IDS_KEY = 'dainik_kobla_71_deleted_ids_v4';
+    const GOLD_RATES_KEY = 'dainik_kobla_71_gold_per_bhori_v3';
+    const GOLD_AUTO_PULSE_KEY = 'dainik_kobla_71_gold_auto_pulse_v3';
+    const DASHBOARD_PIN_KEY = 'dainik_kobla_71_dashboard_pin_v4';
     const DEFAULT_DASHBOARD_PIN = 'Murtoza@1971';
     const AUTO_EDITORIAL_IMPORT_ENABLED = false;
 
@@ -1527,7 +1536,7 @@
       const approved = articles.filter((a) => a.approved);
       const line =
         approved.length > 0
-          ? approved.map((a) => `● ${a.title}`).join('   |   ')
+          ? approved.map((a) => `● ${a.title}`).join('     |     ')
           : '● দৈনিক কবলা-৭১ — সত্যের সাথে, সময়ের সাথে';
       tickerEl.textContent = line;
     }
@@ -1852,6 +1861,10 @@
 
       document.getElementById('detailModal').classList.add('open');
     };
+
+    document.getElementById('tickerText').addEventListener('click', (e) => {
+      e.currentTarget.classList.toggle('paused');
+    });
 
     document.getElementById('imageFileInput').addEventListener('change', async (e) => {
       const file = e.target.files && e.target.files[0];
