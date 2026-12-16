@@ -572,6 +572,30 @@
       background: #fff;
     }
 
+    input[type="file"] {
+      padding: 7px 10px;
+      background: #f8fafc;
+    }
+
+    .upload-preview-box {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      flex-wrap: wrap;
+      padding: 10px;
+      border: 1px dashed #cbd5e1;
+      border-radius: 10px;
+      background: #f8fafc;
+    }
+
+    .upload-preview-box img {
+      width: 112px;
+      height: 63px;
+      object-fit: cover;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+    }
+
     textarea {
       min-height: 95px;
       resize: vertical;
@@ -876,11 +900,24 @@
         </div>
 
         <div class="form-group">
-          <label for="imageInput">ছবির URL (ঐচ্ছিক)</label>
-          <input id="imageInput" type="url" placeholder="https://example.com/image.jpg (খালি রাখলে নীল বক্স আসবে না)" />
+          <label for="imageFileInput">ফোন/কম্পিউটার থেকে ছবি আপলোড (ঐচ্ছিক)</label>
+          <input id="imageFileInput" type="file" accept="image/*" />
         </div>
 
         <div class="form-group">
+          <label for="imageInput">অথবা ছবির URL (ঐচ্ছিক)</label>
+          <input id="imageInput" type="url" placeholder="https://example.com/image.jpg (খালি রাখলে নীল বক্স আসবে না)" />
+        </div>
+
+        <div id="imagePreviewWrap" class="form-group full hidden">
+          <div class="upload-preview-box">
+            <img id="imagePreviewThumb" src="" alt="নির্বাচিত ছবির প্রিভিউ" />
+            <span id="imagePreviewStatus" style="font-size:0.84rem;color:#374151;font-weight:600;"></span>
+            <button type="button" id="clearUploadedImageBtn" class="btn-danger">ছবি সরান</button>
+          </div>
+        </div>
+
+        <div class="form-group full">
           <label for="videoInput">ভিডিও বা YouTube URL (ঐচ্ছিক)</label>
           <input id="videoInput" type="url" placeholder="https://youtube.com/shorts/... অথবা .mp4 লিংক" />
         </div>
@@ -1145,6 +1182,7 @@
     let adminViewMode = 'approved';
     let autoFeedPointer = 0;
     let editingArticleId = null;
+    let uploadedImageDataUrl = '';
 
     let dsexPoints = [5125, 5131, 5129, 5138, 5136, 5143, 5145, 5148.6];
     const dsexBaseline = 5126.45;
@@ -1156,6 +1194,45 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
+    }
+
+    function updateImagePreviewUi(src, labelText = '') {
+      const wrap = document.getElementById('imagePreviewWrap');
+      const thumb = document.getElementById('imagePreviewThumb');
+      const status = document.getElementById('imagePreviewStatus');
+      if (src && String(src).trim() !== '') {
+        thumb.src = src;
+        status.textContent = labelText || 'ছবি যুক্ত করা হয়েছে';
+        wrap.classList.remove('hidden');
+      } else {
+        thumb.src = '';
+        status.textContent = '';
+        wrap.classList.add('hidden');
+      }
+    }
+
+    function compressImageFileToDataUrl(file, maxWidth = 960, quality = 0.78) {
+      return new Promise((resolve, reject) => {
+        const reader = new FileReader();
+        reader.onload = () => {
+          const img = new Image();
+          img.onload = () => {
+            const scale = img.width > maxWidth ? maxWidth / img.width : 1;
+            const targetW = Math.max(1, Math.round(img.width * scale));
+            const targetH = Math.max(1, Math.round(img.height * scale));
+            const canvas = document.createElement('canvas');
+            canvas.width = targetW;
+            canvas.height = targetH;
+            const ctx = canvas.getContext('2d');
+            ctx.drawImage(img, 0, 0, targetW, targetH);
+            resolve(canvas.toDataURL('image/jpeg', quality));
+          };
+          img.onerror = reject;
+          img.src = reader.result;
+        };
+        reader.onerror = reject;
+        reader.readAsDataURL(file);
+      });
     }
 
     function getDashboardPin() {
@@ -1337,7 +1414,10 @@
 
     function resetFormMode() {
       editingArticleId = null;
+      uploadedImageDataUrl = '';
       document.getElementById('articleForm').reset();
+      document.getElementById('imageFileInput').value = '';
+      updateImagePreviewUi('');
       document.getElementById('approvedInput').checked = true;
       document.getElementById('formHeading').textContent = 'সম্পাদকীয় ও সংবাদ ব্যবস্থাপনা ড্যাশবোর্ড';
       document.getElementById('submitArticleBtn').textContent = 'পোস্ট সংরক্ষণ করুন';
@@ -1639,7 +1719,18 @@
       editingArticleId = String(target.id);
       document.getElementById('titleInput').value = target.title || '';
       document.getElementById('categoryInput').value = target.category || 'জাতীয়';
-      document.getElementById('imageInput').value = target.image || '';
+
+      const imgVal = target.image || '';
+      if (imgVal.startsWith('data:image/')) {
+        uploadedImageDataUrl = imgVal;
+        document.getElementById('imageInput').value = '';
+        updateImagePreviewUi(uploadedImageDataUrl, 'আপলোড করা ছবি সংযুক্ত আছে');
+      } else {
+        uploadedImageDataUrl = '';
+        document.getElementById('imageInput').value = imgVal;
+        updateImagePreviewUi(imgVal, imgVal ? 'ছবির URL সংযুক্ত আছে' : '');
+      }
+
       document.getElementById('videoInput').value = target.videoUrl || '';
       document.getElementById('summaryInput').value = target.summary || '';
       document.getElementById('pinnedInput').checked = Boolean(target.pinned);
@@ -1698,6 +1789,37 @@
 
       document.getElementById('detailModal').classList.add('open');
     };
+
+    document.getElementById('imageFileInput').addEventListener('change', async (e) => {
+      const file = e.target.files && e.target.files[0];
+      if (!file) return;
+      try {
+        uploadedImageDataUrl = await compressImageFileToDataUrl(file);
+        document.getElementById('imageInput').value = '';
+        updateImagePreviewUi(uploadedImageDataUrl, `আপলোড করা ছবি: ${file.name}`);
+      } catch {
+        uploadedImageDataUrl = '';
+        updateImagePreviewUi('');
+      }
+    });
+
+    document.getElementById('imageInput').addEventListener('input', (e) => {
+      const urlVal = e.target.value.trim();
+      if (urlVal) {
+        uploadedImageDataUrl = '';
+        document.getElementById('imageFileInput').value = '';
+        updateImagePreviewUi(urlVal, 'ছবির URL যুক্ত করা হয়েছে');
+      } else if (!uploadedImageDataUrl) {
+        updateImagePreviewUi('');
+      }
+    });
+
+    document.getElementById('clearUploadedImageBtn').addEventListener('click', () => {
+      uploadedImageDataUrl = '';
+      document.getElementById('imageFileInput').value = '';
+      document.getElementById('imageInput').value = '';
+      updateImagePreviewUi('');
+    });
 
     document.getElementById('toggleDashboardBtn').addEventListener('click', () => {
       if (dashboardUnlocked) {
@@ -1797,7 +1919,8 @@
       if (!dashboardUnlocked) return;
       const title = document.getElementById('titleInput').value.trim();
       const category = document.getElementById('categoryInput').value;
-      const image = document.getElementById('imageInput').value.trim();
+      const imageUrl = document.getElementById('imageInput').value.trim();
+      const image = uploadedImageDataUrl || imageUrl;
       const videoUrl = document.getElementById('videoInput').value.trim();
       const summary = document.getElementById('summaryInput').value.trim();
       const pinned = document.getElementById('pinnedInput').checked;
