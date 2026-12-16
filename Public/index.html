@@ -15,6 +15,7 @@
       --text: #111827;
       --muted: #6b7280;
       --border: #e5e7eb;
+      --green: #0f766e;
     }
 
     * {
@@ -49,6 +50,23 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .brand-logo {
+      width: 58px;
+      height: 58px;
+      flex-shrink: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35);
+      border: 2px solid #e2e8f0;
+      background: #0b2249;
     }
 
     .brand h1 {
@@ -122,6 +140,49 @@
       background: #fecaca;
     }
 
+    /* নিউজ স্ক্রলিং টিকার */
+    .ticker-bar {
+      background: var(--crimson);
+      color: #fff;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      border-top: 1px solid rgba(255, 255, 255, 0.14);
+    }
+
+    .ticker-label {
+      background: #7f1d1d;
+      padding: 7px 14px;
+      font-size: 0.84rem;
+      font-weight: 800;
+      white-space: nowrap;
+      z-index: 2;
+    }
+
+    .ticker-viewport {
+      flex: 1;
+      overflow: hidden;
+      white-space: nowrap;
+      padding: 7px 0;
+    }
+
+    .ticker-text {
+      display: inline-block;
+      padding-left: 100%;
+      animation: tickerMove 28s linear infinite;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+
+    .ticker-text:hover {
+      animation-play-state: paused;
+    }
+
+    @keyframes tickerMove {
+      0% { transform: translateX(0); }
+      100% { transform: translateX(-100%); }
+    }
+
     nav {
       background: var(--navy);
       border-top: 1px solid rgba(255, 255, 255, 0.1);
@@ -157,6 +218,115 @@
       max-width: 1160px;
       margin: 22px auto;
       padding: 0 16px;
+    }
+
+    /* শেয়ার বাজার + পঞ্জিকা + রাশিফল */
+    .info-widgets {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 18px;
+      margin-bottom: 22px;
+    }
+
+    .widget-box {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 16px;
+      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+    }
+
+    .widget-head {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+      gap: 8px;
+    }
+
+    .widget-head h2 {
+      font-size: 1rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    .live-badge {
+      background: #dcfce7;
+      color: #166534;
+      font-size: 0.74rem;
+      font-weight: 800;
+      padding: 2px 8px;
+      border-radius: 999px;
+    }
+
+    .market-row {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-bottom: 8px;
+    }
+
+    .market-val {
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+    }
+
+    .market-pos {
+      color: var(--green);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .market-neg {
+      color: var(--crimson);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .chart-holder {
+      width: 100%;
+      height: 112px;
+      background: #f8fafc;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      padding: 6px;
+    }
+
+    .chart-holder canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    .panchika-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 0.88rem;
+    }
+
+    .panchika-items li {
+      display: flex;
+      justify-content: space-between;
+      border-bottom: 1px dashed #e5e7eb;
+      padding-bottom: 4px;
+    }
+
+    .panchika-items li:last-child {
+      border-bottom: none;
+      padding-bottom: 0;
+    }
+
+    .rashi-result {
+      margin-top: 8px;
+      font-size: 0.88rem;
+      color: #374151;
+      background: #f9fafb;
+      padding: 10px;
+      border-radius: 8px;
+      border-left: 3px solid var(--crimson);
     }
 
     .status-bar {
@@ -418,14 +588,51 @@
   <header>
     <div class="topbar">
       <div class="brand">
-        <h1>দৈনিক কবলা-৭১</h1>
-        <p>সত্যের সাথে, সময়ের সাথে • সম্পাদকীয় ও সংবাদ পোর্টাল</p>
+        <!-- পূর্বের নেভি-ব্লু ও লাল বৃত্তাকার লোগো (সংবাদপত্র ও ৭১ প্রতীকসহ) -->
+        <div class="brand-logo" aria-label="দৈনিক কবলা-৭১ লোগো">
+          <svg viewBox="0 0 120 120" width="100%" height="100%">
+            <defs>
+              <radialGradient id="dkBg" cx="50%" cy="45%" r="55%">
+                <stop offset="0%" stop-color="#1e3a8a" />
+                <stop offset="100%" stop-color="#071733" />
+              </radialGradient>
+            </defs>
+            <circle cx="60" cy="60" r="58" fill="url(#dkBg)" />
+            <circle cx="60" cy="60" r="51" fill="none" stroke="#991b1b" stroke-width="5" />
+            <circle cx="60" cy="60" r="46" fill="none" stroke="#cbd5e1" stroke-width="1.2" />
+            <!-- সংবাদপত্র আইকন -->
+            <rect x="43" y="25" width="26" height="32" rx="3" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5" />
+            <line x1="47" y1="32" x2="64" y2="32" stroke="#0b2249" stroke-width="2" />
+            <line x1="47" y1="38" x2="64" y2="38" stroke="#64748b" stroke-width="1.5" />
+            <line x1="47" y1="43" x2="60" y2="43" stroke="#64748b" stroke-width="1.5" />
+            <line x1="47" y1="48" x2="64" y2="48" stroke="#64748b" stroke-width="1.5" />
+            <!-- লাল ৭১ ব্যাজ -->
+            <circle cx="71" cy="48" r="11" fill="#c81e1e" stroke="#ffffff" stroke-width="1.5" />
+            <text x="71" y="52" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">৭১</text>
+            <!-- নিচের লেখা -->
+            <text x="60" y="75" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="800">দৈনিক কবলা-৭১</text>
+            <text x="60" y="88" text-anchor="middle" fill="#cbd5e1" font-size="6.8" font-weight="600">সত্যের সাথে, সময়ের সাথে</text>
+          </svg>
+        </div>
+        <div>
+          <h1>দৈনিক কবলা-৭১</h1>
+          <p>সত্যের সাথে, সময়ের সাথে • সম্পাদকীয় ও সংবাদ পোর্টাল</p>
+        </div>
       </div>
       <div class="header-actions">
         <button id="toggleDashboardBtn" class="btn-secondary">ড্যাশবোর্ড খুলুন / বন্ধ করুন</button>
         <button id="refreshBtn" class="btn-primary">এখনই রিফ্রেশ করুন</button>
       </div>
     </div>
+
+    <!-- নিউজ স্ক্রলিং টিকার -->
+    <div class="ticker-bar">
+      <div class="ticker-label">সর্বশেষ সংবাদ</div>
+      <div class="ticker-viewport">
+        <div id="tickerText" class="ticker-text"></div>
+      </div>
+    </div>
+
     <nav>
       <div class="nav-list" id="categoryNav">
         <button class="nav-btn active" data-category="সব">সব সংবাদ</button>
@@ -439,6 +646,60 @@
   </header>
 
   <main class="container">
+    <!-- শেয়ার বাজার গ্রাফ + পঞ্জিকা + রাশিফল -->
+    <section class="info-widgets">
+      <!-- শেয়ার বাজার গ্রাফ সহ অটো লাইভ -->
+      <div class="widget-box">
+        <div class="widget-head">
+          <h2>শেয়ার বাজার (DSEX লাইভ)</h2>
+          <span class="live-badge">AUTO LIVE</span>
+        </div>
+        <div class="market-row">
+          <span id="dsexValue" class="market-val">5,148.60</span>
+          <span id="dsexDelta" class="market-pos">+22.15 (+0.43%)</span>
+        </div>
+        <div class="chart-holder">
+          <canvas id="marketGraph" width="420" height="105"></canvas>
+        </div>
+      </div>
+
+      <!-- পঞ্জিকা -->
+      <div class="widget-box">
+        <div class="widget-head">
+          <h2>পঞ্জিকা</h2>
+          <span id="liveTimeBadge" style="font-size:0.8rem;color:var(--muted);font-weight:700;"></span>
+        </div>
+        <ul class="panchika-items">
+          <li><span>ইংরেজি তারিখ</span><strong id="panchikaEngDate">১৬ ডিসেম্বর ২০২৬, বুধবার</strong></li>
+          <li><span>বাংলা তারিখ</span><strong>১ পৌষ ১৪৩৩ বঙ্গাব্দ</strong></li>
+          <li><span>তিথি ও পক্ষ</span><strong>শুক্লা সপ্তমী</strong></li>
+          <li><span>সূর্যোদয় / সূর্যাস্ত</span><strong>০৬:৩৪ AM / ০৫:১৪ PM</strong></li>
+        </ul>
+      </div>
+
+      <!-- রাশিফল -->
+      <div class="widget-box">
+        <div class="widget-head">
+          <h2>আজকের রাশিফল</h2>
+        </div>
+        <select id="rashiSelector" aria-label="রাশি নির্বাচন করুন">
+          <option value="মেষ">মেষ</option>
+          <option value="বৃষ">বৃষ</option>
+          <option value="মিথুন">মিথুন</option>
+          <option value="কর্কট">কর্কট</option>
+          <option value="সিংহ">সিংহ</option>
+          <option value="কন্যা">কন্যা</option>
+          <option value="তুলা">তুলা</option>
+          <option value="বৃশ্চিক">বৃশ্চিক</option>
+          <option value="ধনু">ধনু</option>
+          <option value="মকর">মকর</option>
+          <option value="কুম্ভ">কুম্ভ</option>
+          <option value="মীন">মীন</option>
+        </select>
+        <div id="rashiResultBox" class="rashi-result"></div>
+      </div>
+    </section>
+
     <!-- ড্যাশবোর্ড: নতুন পোস্ট, অ্যাপ্রুভাল ও পিন নিয়ন্ত্রণ -->
     <section id="dashboardPanel" class="panel hidden">
       <h2>সম্পাদকীয় ও সংবাদ ব্যবস্থাপনা ড্যাশবোর্ড</h2>
@@ -572,9 +833,76 @@
       }
     ];
 
+    // অটো আপডেট নিউজ পুল (সম্পাদকীয় ব্যতীত অন্যান্য ক্যাটাগরির জন্য)
+    const AUTO_FEED_POOL = [
+      {
+        id: 'auto-101',
+        title: 'স্থলবন্দরগুলোতে আমদানি-রপ্তানি কার্যক্রম স্বাভাবিক রাখতে বাড়তি তদারকি',
+        category: 'জাতীয়',
+        summary: 'দেশের প্রধান স্থলবন্দরগুলোতে পণ্য খালাস দ্রুততর করতে সংশ্লিষ্ট কর্তৃপক্ষ বিশেষ নজরদারি জোরদার করেছে।',
+        image: '',
+        videoUrl: '',
+        pinned: false,
+        approved: true,
+        autoImported: true
+      },
+      {
+        id: 'auto-102',
+        title: 'দক্ষিণ এশিয়ায় আঞ্চলিক সংযোগ ও বাণিজ্য সম্প্রসারণে নতুন আলোচনা',
+        category: 'আন্তর্জাতিক',
+        summary: 'আঞ্চলিক অর্থনৈতিক সহযোগিতা বাড়াতে প্রতিবেশী দেশগুলোর মধ্যে নীতিনির্ধারণী পর্যায়ে আলোচনা চলছে।',
+        image: '',
+        videoUrl: '',
+        pinned: false,
+        approved: true,
+        autoImported: true
+      },
+      {
+        id: 'auto-103',
+        title: 'বিজয় দিবস উপলক্ষে রাজধানীসহ সারাদেশে বিশেষ সাংস্কৃতিক আয়োজন',
+        category: 'বিনোদন',
+        summary: 'মুক্তিযুদ্ধের চেতনা তুলে ধরে নাটক, সংগীত ও প্রামাণ্যচিত্র প্রদর্শনীর আয়োজন করা হয়েছে।',
+        image: '',
+        videoUrl: '',
+        pinned: false,
+        approved: true,
+        autoImported: true
+      },
+      {
+        id: 'auto-104',
+        title: 'সীমান্ত বাণিজ্য ও অবৈধ পারাপার রোধে বিশেষ অনুসন্ধানী প্রতিবেদন',
+        category: 'অনুসন্ধান',
+        summary: 'সীমান্ত এলাকার নিরাপত্তা ব্যবস্থা ও বাণিজ্যিক চ্যালেঞ্জ নিয়ে সরেজমিন অনুসন্ধান।',
+        image: '',
+        videoUrl: '',
+        pinned: false,
+        approved: true,
+        autoImported: true
+      }
+    ];
+
+    const RASHI_DETAILS = {
+      'মেষ': 'কর্মক্ষেত্রে নতুন দায়িত্ব আসতে পারে। তাড়াহুড়ো এড়িয়ে সিদ্ধান্ত নিলে সুফল মিলবে।',
+      'বৃষ': 'আর্থিক লেনদেনে সতর্ক থাকুন। পারিবারিক আলোচনায় ধৈর্য ধরে কথা বলুন।',
+      'মিথুন': 'যোগাযোগ ও লেখালেখির কাজে অগ্রগতি হবে। পুরোনো পরিচিতজনের সাথে যোগাযোগ হতে পারে।',
+      'কর্কট': 'ঘরোয়া পরিবেশে শান্তি বজায় থাকবে। স্বাস্থ্যের যত্ন নিন ও পর্যাপ্ত বিশ্রাম করুন।',
+      'সিংহ': 'নেতৃত্বের সুযোগ তৈরি হতে পারে। আত্মবিশ্বাসের সাথে পরিকল্পনা এগিয়ে নিন।',
+      'কন্যা': 'কাজের খুঁটিনাটি বিষয়ে মনোযোগ বাড়বে। হিসাব-নিকাশ গুছিয়ে রাখলে সুবিধা পাবেন।',
+      'তুলা': 'সহকর্মী ও অংশীদারদের সাথে বোঝাপড়া ভালো থাকবে। গুরুত্বপূর্ণ চুক্তিতে যাচাই করে এগোন।',
+      'বৃশ্চিক': 'গোপন বা আটকে থাকা বিষয়ে অগ্রগতি হতে পারে। সিদ্ধান্তে বিচক্ষণ হোন।',
+      'ধনু': 'ভ্রমণ বা নতুন শেখার সুযোগ আসতে পারে। ইতিবাচক দৃষ্টিভঙ্গি কাজে দেবে।',
+      'মকর': 'দীর্ঘমেয়াদী লক্ষ্য নিয়ে কাজ করার উপযুক্ত সময়। ধৈর্য ধরলে সাফল্য আসবে।',
+      'কুম্ভ': 'নতুন ধারণা বা প্রযুক্তির ব্যবহারে লাভবান হতে পারেন। বন্ধুদের সহযোগিতা পাবেন।',
+      'মীন': 'সৃজনশীল কাজে সাফল্য আসতে পারে। আবেগের চেয়ে বাস্তবতাকে গুরুত্ব দিন।'
+    };
+
     let activeCategory = 'সব';
     let dashboardOpen = false;
     let adminViewMode = 'approved'; // 'approved' | 'pending'
+    let autoFeedPointer = 0;
+
+    let dsexPoints = [5125, 5131, 5129, 5138, 5136, 5143, 5145, 5148.6];
+    const dsexBaseline = 5126.45;
 
     function escapeHtml(str = '') {
       return String(str)
@@ -613,10 +941,7 @@
         stored = [];
       }
 
-      // প্রথমবার বা স্টোরেজ খালি থাকলে SEED_ARTICLES থেকে ডিলিট না হওয়াগুলো নেওয়া হবে
       const baseList = stored.length > 0 ? stored : SEED_ARTICLES;
-
-      // ডিলিট হওয়া আইডি বাদ দেওয়া ও সম্পাদকীয় অটো-ইমপোর্ট ব্লক রাখা
       const merged = [];
       const seen = new Set();
 
@@ -653,6 +978,33 @@
         }));
       localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned));
       return cleaned;
+    }
+
+    // অটো আপডেট নিউজ: সম্পাদকীয় ছাড়া অন্য ক্যাটাগরির নতুন খবর যোগ করে (ডিলিট করা আইডি পুনরায় আনে না)
+    function runAutoNewsUpdate() {
+      const deletedIds = new Set(getDeletedIds());
+      const current = loadArticles();
+      const existingIds = new Set(current.map((a) => String(a.id)));
+
+      if (autoFeedPointer >= AUTO_FEED_POOL.length) return;
+      const candidate = AUTO_FEED_POOL[autoFeedPointer++];
+      if (!candidate) return;
+      if (candidate.category === 'সম্পাদকীয়' && !AUTO_EDITORIAL_IMPORT_ENABLED) return;
+      if (deletedIds.has(String(candidate.id)) || existingIds.has(String(candidate.id))) return;
+
+      const stamped = {
+        ...candidate,
+        createdAt: new Date().toLocaleString('bn-BD', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit'
+        })
+      };
+
+      saveArticles([stamped, ...current]);
+      renderPortal();
     }
 
     function extractYouTubeId(url = '') {
@@ -699,8 +1051,109 @@
       `;
     }
 
+    function updateNewsTicker(articles) {
+      const approved = articles.filter((a) => a.approved);
+      const line =
+        approved.length > 0
+          ? approved.map((a) => `● ${a.title}`).join('     |     ')
+          : '● দৈনিক কবলা-৭১ — সত্যের সাথে, সময়ের সাথে';
+      document.getElementById('tickerText').textContent = line;
+    }
+
+    function renderMarketGraph() {
+      const canvas = document.getElementById('marketGraph');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width;
+      const h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+
+      const minV = Math.min(...dsexPoints) - 4;
+      const maxV = Math.max(...dsexPoints) + 4;
+      const span = Math.max(maxV - minV, 1);
+      const padX = 12;
+      const padY = 12;
+      const plotW = w - padX * 2;
+      const plotH = h - padY * 2;
+
+      const coords = dsexPoints.map((v, i) => ({
+        x: padX + (i / Math.max(dsexPoints.length - 1, 1)) * plotW,
+        y: padY + plotH - ((v - minV) / span) * plotH
+      }));
+
+      const latest = dsexPoints[dsexPoints.length - 1];
+      const diff = latest - dsexBaseline;
+      const pct = (diff / dsexBaseline) * 100;
+      const rising = diff >= 0;
+
+      const strokeCol = rising ? '#0f766e' : '#c81e1e';
+      const fillCol = rising ? 'rgba(15, 118, 110, 0.14)' : 'rgba(200, 30, 30, 0.14)';
+
+      ctx.beginPath();
+      coords.forEach((p, idx) => {
+        if (idx === 0) ctx.moveTo(p.x, p.y);
+        else ctx.lineTo(p.x, p.y);
+      });
+      ctx.strokeStyle = strokeCol;
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+
+      ctx.lineTo(coords[coords.length - 1].x, h - padY);
+      ctx.lineTo(coords[0].x, h - padY);
+      ctx.closePath();
+      ctx.fillStyle = fillCol;
+      ctx.fill();
+
+      const lastPt = coords[coords.length - 1];
+      ctx.beginPath();
+      ctx.arc(lastPt.x, lastPt.y, 4, 0, Math.PI * 2);
+      ctx.fillStyle = strokeCol;
+      ctx.fill();
+
+      const sign = rising ? '+' : '';
+      document.getElementById('dsexValue').textContent = latest.toLocaleString('en-US', {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+      const deltaEl = document.getElementById('dsexDelta');
+      deltaEl.textContent = `${sign}${diff.toFixed(2)} (${sign}${pct.toFixed(2)}%)`;
+      deltaEl.className = rising ? 'market-pos' : 'market-neg';
+    }
+
+    function updateMarketLive() {
+      const prev = dsexPoints[dsexPoints.length - 1];
+      const step = (Math.random() - 0.46) * 5.8;
+      dsexPoints.push(Number((prev + step).toFixed(2)));
+      if (dsexPoints.length > 14) dsexPoints.shift();
+      renderMarketGraph();
+    }
+
+    function updatePanchikaWidget() {
+      const now = new Date();
+      document.getElementById('liveTimeBadge').textContent = now.toLocaleTimeString('bn-BD', {
+        hour: '2-digit',
+        minute: '2-digit',
+        second: '2-digit'
+      });
+      document.getElementById('panchikaEngDate').textContent = now.toLocaleDateString('bn-BD', {
+        weekday: 'long',
+        day: 'numeric',
+        month: 'long',
+        year: 'numeric'
+      });
+    }
+
+    function updateRashiWidget() {
+      const sign = document.getElementById('rashiSelector').value;
+      const text = RASHI_DETAILS[sign] || '';
+      document.getElementById('rashiResultBox').innerHTML =
+        `<strong>${escapeHtml(sign)}:</strong> ${escapeHtml(text)}`;
+    }
+
     function renderPortal() {
       const allArticles = loadArticles();
+      updateNewsTicker(allArticles);
+
       const filtered = allArticles.filter((item) => {
         const categoryMatch = activeCategory === 'সব' || item.category === activeCategory;
         if (!dashboardOpen) {
@@ -830,7 +1283,12 @@
       renderPortal();
     });
 
-    document.getElementById('refreshBtn').addEventListener('click', renderPortal);
+    document.getElementById('refreshBtn').addEventListener('click', () => {
+      runAutoNewsUpdate();
+      updateMarketLive();
+      updatePanchikaWidget();
+      renderPortal();
+    });
 
     document.getElementById('showApprovedBtn').addEventListener('click', () => {
       adminViewMode = 'approved';
@@ -841,6 +1299,8 @@
       adminViewMode = 'pending';
       renderPortal();
     });
+
+    document.getElementById('rashiSelector').addEventListener('change', updateRashiWidget);
 
     document.getElementById('articleForm').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -883,6 +1343,7 @@
     document.getElementById('resetDemoBtn').addEventListener('click', () => {
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(DELETED_IDS_KEY);
+      autoFeedPointer = 0;
       renderPortal();
     });
 
@@ -896,8 +1357,15 @@
       }
     });
 
-    // Initial Render
+    // Initial Render & Live Timers
+    updatePanchikaWidget();
+    updateRashiWidget();
+    renderMarketGraph();
     renderPortal();
+
+    setInterval(updatePanchikaWidget, 1000);
+    setInterval(updateMarketLive, 4000);
+    setInterval(runAutoNewsUpdate, 20000);
   </script>
 </body>
 </html>
