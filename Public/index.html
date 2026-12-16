@@ -15,7 +15,6 @@
       --text: #111827;
       --muted: #6b7280;
       --border: #e5e7eb;
-      --green: #0f766e;
     }
 
     * {
@@ -31,6 +30,7 @@
       line-height: 1.6;
     }
 
+    /* Header & Nav */
     header {
       background: var(--navy-dark);
       color: #fff;
@@ -41,9 +41,9 @@
     }
 
     .topbar {
-      max-width: 1200px;
+      max-width: 1160px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 14px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -51,47 +51,14 @@
       gap: 12px;
     }
 
-    .brand {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-    }
-
-    .site-logo {
-      width: 52px;
-      height: 52px;
-      border-radius: 50%;
-      background: linear-gradient(135deg, #c81e1e, #7f1d1d);
-      border: 2px solid #fbbf24;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
-      color: #fff;
-      font-weight: 800;
-      flex-shrink: 0;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
-    }
-
-    .site-logo .logo-main {
-      font-size: 0.78rem;
-      line-height: 1.1;
-    }
-
-    .site-logo .logo-sub {
-      font-size: 0.68rem;
-      color: #fde68a;
-      line-height: 1.1;
-    }
-
     .brand h1 {
-      font-size: 1.45rem;
+      font-size: 1.5rem;
       font-weight: 800;
       letter-spacing: 0.3px;
     }
 
     .brand p {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: #cbd5e1;
     }
 
@@ -114,7 +81,7 @@
       background: var(--crimson);
       color: #fff;
       padding: 9px 14px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
 
     .btn-primary:hover {
@@ -125,7 +92,7 @@
       background: #1e293b;
       color: #fff;
       padding: 9px 14px;
-      font-size: 0.88rem;
+      font-size: 0.9rem;
     }
 
     .btn-secondary:hover {
@@ -155,60 +122,13 @@
       background: #fecaca;
     }
 
-    /* News Scrolling Ticker */
-    .ticker-wrap {
-      background: var(--crimson);
-      color: #fff;
-      display: flex;
-      align-items: center;
-      overflow: hidden;
-      border-top: 1px solid rgba(255, 255, 255, 0.15);
-    }
-
-    .ticker-badge {
-      background: #7f1d1d;
-      padding: 8px 14px;
-      font-size: 0.85rem;
-      font-weight: 800;
-      white-space: nowrap;
-      z-index: 2;
-    }
-
-    .ticker-track {
-      flex: 1;
-      overflow: hidden;
-      white-space: nowrap;
-      padding: 8px 0;
-    }
-
-    .ticker-content {
-      display: inline-block;
-      padding-left: 100%;
-      animation: scrollNews 26s linear infinite;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-
-    .ticker-content:hover {
-      animation-play-state: paused;
-    }
-
-    @keyframes scrollNews {
-      0% {
-        transform: translateX(0);
-      }
-      100% {
-        transform: translateX(-100%);
-      }
-    }
-
     nav {
       background: var(--navy);
       border-top: 1px solid rgba(255, 255, 255, 0.1);
     }
 
     .nav-list {
-      max-width: 1200px;
+      max-width: 1160px;
       margin: 0 auto;
       padding: 0 16px;
       display: flex;
@@ -232,126 +152,11 @@
       background: rgba(255, 255, 255, 0.06);
     }
 
+    /* Container */
     .container {
-      max-width: 1200px;
-      margin: 20px auto;
+      max-width: 1160px;
+      margin: 22px auto;
       padding: 0 16px;
-    }
-
-    /* Widgets Grid: Share Market + Panchika + Horoscope */
-    .widgets-grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
-      gap: 18px;
-      margin-bottom: 22px;
-    }
-
-    .widget-card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      padding: 16px;
-      box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
-    }
-
-    .widget-header {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 8px;
-      margin-bottom: 10px;
-    }
-
-    .widget-title {
-      font-size: 1rem;
-      font-weight: 800;
-      color: var(--navy-dark);
-    }
-
-    .live-pill {
-      background: #dcfce7;
-      color: #166534;
-      font-size: 0.75rem;
-      font-weight: 700;
-      padding: 2px 8px;
-      border-radius: 999px;
-    }
-
-    .market-stats {
-      display: flex;
-      justify-content: space-between;
-      align-items: baseline;
-      margin-bottom: 8px;
-      font-size: 0.9rem;
-    }
-
-    .market-index {
-      font-size: 1.15rem;
-      font-weight: 800;
-      color: var(--navy-dark);
-    }
-
-    .market-up {
-      color: var(--green);
-      font-weight: 700;
-      font-size: 0.85rem;
-    }
-
-    .market-down {
-      color: var(--crimson);
-      font-weight: 700;
-      font-size: 0.85rem;
-    }
-
-    .market-chart-box {
-      width: 100%;
-      height: 115px;
-      background: #f8fafc;
-      border: 1px solid #e2e8f0;
-      border-radius: 10px;
-      padding: 6px;
-    }
-
-    .market-chart-box canvas {
-      width: 100%;
-      height: 100%;
-      display: block;
-    }
-
-    .panchika-list {
-      list-style: none;
-      display: flex;
-      flex-direction: column;
-      gap: 6px;
-      font-size: 0.88rem;
-      color: #1f2937;
-    }
-
-    .panchika-list li {
-      display: flex;
-      justify-content: space-between;
-      border-bottom: 1px dashed #e5e7eb;
-      padding-bottom: 4px;
-    }
-
-    .panchika-list li:last-child {
-      border-bottom: none;
-      padding-bottom: 0;
-    }
-
-    .horoscope-controls {
-      display: flex;
-      gap: 8px;
-      margin-bottom: 8px;
-    }
-
-    .horoscope-text {
-      font-size: 0.88rem;
-      color: #374151;
-      background: #f9fafb;
-      padding: 10px;
-      border-radius: 8px;
-      border-left: 3px solid var(--crimson);
     }
 
     .status-bar {
@@ -369,6 +174,7 @@
       font-weight: 600;
     }
 
+    /* News Grid */
     .news-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
@@ -389,6 +195,7 @@
       border: 2px solid var(--crimson);
     }
 
+    /* মিডিয়া বক্স শুধু ছবি বা ভিডিও থাকলে দেখাবে */
     .card-media {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -475,6 +282,7 @@
       margin-top: 8px;
     }
 
+    /* Dashboard / Form */
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -549,6 +357,7 @@
       width: auto;
     }
 
+    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -574,6 +383,7 @@
       padding: 22px;
     }
 
+    /* Footer */
     footer {
       background: var(--navy-dark);
       color: #e2e8f0;
@@ -582,7 +392,7 @@
     }
 
     .footer-inner {
-      max-width: 1200px;
+      max-width: 1160px;
       margin: 0 auto;
       display: flex;
       flex-wrap: wrap;
@@ -608,29 +418,14 @@
   <header>
     <div class="topbar">
       <div class="brand">
-        <div class="site-logo" aria-label="দৈনিক কবলা-৭১ লোগো">
-          <span class="logo-main">কবলা</span>
-          <span class="logo-sub">৭১</span>
-        </div>
-        <div>
-          <h1>দৈনিক কবলা-৭১</h1>
-          <p>সত্যের সাথে, সময়ের সাথে • সম্পাদকীয় ও সংবাদ পোর্টাল</p>
-        </div>
+        <h1>দৈনিক কবলা-৭১</h1>
+        <p>সত্যের সাথে, সময়ের সাথে • সম্পাদকীয় ও সংবাদ পোর্টাল</p>
       </div>
       <div class="header-actions">
         <button id="toggleDashboardBtn" class="btn-secondary">ড্যাশবোর্ড খুলুন / বন্ধ করুন</button>
         <button id="refreshBtn" class="btn-primary">এখনই রিফ্রেশ করুন</button>
       </div>
     </div>
-
-    <!-- নিউজ স্ক্রলিং টিকার -->
-    <div class="ticker-wrap">
-      <div class="ticker-badge">সর্বশেষ সংবাদ</div>
-      <div class="ticker-track">
-        <div id="newsTickerContent" class="ticker-content"></div>
-      </div>
-    </div>
-
     <nav>
       <div class="nav-list" id="categoryNav">
         <button class="nav-btn active" data-category="সব">সব সংবাদ</button>
@@ -644,67 +439,11 @@
   </header>
 
   <main class="container">
-    <!-- শেয়ার বাজার গ্রাফ + পঞ্জিকা + রাশিফল -->
-    <section class="widgets-grid" aria-label="বাজার, পঞ্জিকা ও রাশিফল">
-      <!-- শেয়ার বাজার গ্রাফ সহ লাইভ আপডেট -->
-      <div class="widget-card">
-        <div class="widget-header">
-          <h2 class="widget-title">শেয়ার বাজার (DSEX লাইভ)</h2>
-          <span class="live-pill">LIVE</span>
-        </div>
-        <div class="market-stats">
-          <span id="marketIndexValue" class="market-index">5,142.80</span>
-          <span id="marketChangeText" class="market-up">+18.45 (+0.36%)</span>
-        </div>
-        <div class="market-chart-box">
-          <canvas id="shareMarketCanvas" width="420" height="110"></canvas>
-        </div>
-      </div>
-
-      <!-- পঞ্জিকা -->
-      <div class="widget-card">
-        <div class="widget-header">
-          <h2 class="widget-title">পঞ্জিকা</h2>
-          <span id="panchikaClock" style="font-size:0.8rem;color:var(--muted);font-weight:700;"></span>
-        </div>
-        <ul class="panchika-list">
-          <li><span>ইংরেজি তারিখ</span><strong id="engDateText">১৬ ডিসেম্বর ২০২৬, বুধবার</strong></li>
-          <li><span>বাংলা তারিখ</span><strong id="bnDateText">১ পৌষ ১৪৩৩ বঙ্গাব্দ</strong></li>
-          <li><span>তিথি ও পক্ষ</span><strong>শুক্লা সপ্তমী</strong></li>
-          <li><span>সূর্যোদয় / সূর্যাস্ত</span><strong>০৬:৩৪ AM / ০৫:১৪ PM</strong></li>
-        </ul>
-      </div>
-
-      <!-- রাশিফল -->
-      <div class="widget-card">
-        <div class="widget-header">
-          <h2 class="widget-title">আজকের রাশিফল</h2>
-        </div>
-        <div class="horoscope-controls">
-          <select id="rashiSelect" aria-label="রাশি নির্বাচন করুন">
-            <option value="মেষ">মেষ</option>
-            <option value="বৃষ">বৃষ</option>
-            <option value="মিথুন">মিথুন</option>
-            <option value="কর্কট">কর্কট</option>
-            <option value="সিংহ">সিংহ</option>
-            <option value="কন্যা">কন্যা</option>
-            <option value="তুলা">তুলা</option>
-            <option value="বৃশ্চিক">বৃশ্চিক</option>
-            <option value="ধনু">ধনু</option>
-            <option value="মকর">মকর</option>
-            <option value="কুম্ভ">কুম্ভ</option>
-            <option value="মীন">মীন</option>
-          </select>
-        </div>
-        <div id="horoscopeOutput" class="horoscope-text"></div>
-      </div>
-    </section>
-
-    <!-- সম্পাদকীয় ও সংবাদ ব্যবস্থাপনা ড্যাশবোর্ড -->
+    <!-- ড্যাশবোর্ড: নতুন পোস্ট, অ্যাপ্রুভাল ও পিন নিয়ন্ত্রণ -->
     <section id="dashboardPanel" class="panel hidden">
       <h2>সম্পাদকীয় ও সংবাদ ব্যবস্থাপনা ড্যাশবোর্ড</h2>
       <p style="font-size:0.86rem;color:#4b5563;margin-bottom:14px;">
-        <strong>সম্পাদকীয়</strong> পোস্ট কেবল ম্যানুয়ালি প্রকাশিত ও পিন করা যাবে। ছবি বা ভিডিও না দিলে কার্ডের ওপরে নীল ব্যানার দেখাবে না।
+        দ্রষ্টব্য: <strong>সম্পাদকীয়</strong> পোস্ট কোনো স্বয়ংক্রিয় ইমপোর্ট ছাড়াই কেবল ম্যানুয়ালি প্রকাশিত ও পিন করা যাবে। ছবি বা ভিডিও না দিলে কার্ডের ওপরে নীল ব্যানার দেখাবে না।
       </p>
       <form id="articleForm" class="form-grid">
         <div class="form-group">
@@ -763,6 +502,7 @@
     <section id="newsContainer" class="news-grid"></section>
   </main>
 
+  <!-- বিস্তারিত পড়ার মডাল -->
   <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -792,6 +532,8 @@
   <script>
     const STORAGE_KEY = 'dainik_kobla_71_articles_v8';
     const DELETED_IDS_KEY = 'dainik_kobla_71_deleted_ids_v2';
+
+    // স্বয়ংক্রিয় সম্পাদকীয় ইমপোর্ট সম্পূর্ণ নিষ্ক্রিয় রাখা হয়েছে
     const AUTO_EDITORIAL_IMPORT_ENABLED = false;
 
     const SEED_ARTICLES = [
@@ -830,26 +572,9 @@
       }
     ];
 
-    const HOROSCOPE_DATA = {
-      'মেষ': 'কর্মক্ষেত্রে নতুন দায়িত্ব আসতে পারে। তাড়াহুড়ো এড়িয়ে সিদ্ধান্ত নিলে সুফল মিলবে।',
-      'বৃষ': 'আর্থিক লেনদেনে সতর্ক থাকুন। পারিবারিক আলোচনায় ধৈর্য ধরে কথা বলুন।',
-      'মিথুন': 'যোগাযোগ ও লেখালেখির কাজে অগ্রগতি হবে। পুরোনো পরিচিতজনের সাথে যোগাযোগ হতে পারে।',
-      'কর্কট': 'ঘরোয়া পরিবেশে শান্তি বজায় থাকবে। স্বাস্থ্যের যত্ন নিন ও পর্যাপ্ত বিশ্রাম করুন।',
-      'সিংহ': 'নেতৃত্বের সুযোগ তৈরি হতে পারে। আত্মবিশ্বাসের সাথে পরিকল্পনা এগিয়ে নিন।',
-      'কন্যা': 'কাজের খুঁটিনাটি বিষয়ে মনোযোগ বাড়বে। হিসাব-নিকাশ গুছিয়ে রাখলে সুবিধা পাবেন।',
-      'তুলা': 'সহকর্মী ও অংশীদারদের সাথে বোঝাপড়া ভালো থাকবে। গুরুত্বপূর্ণ চুক্তিতে যাচাই করে এগোন।',
-      'বৃশ্চিক': 'গোপন বা আটকে থাকা বিষয়ে অগ্রগতি হতে পারে। সিদ্ধান্তে বিচক্ষণ হোন।',
-      'ধনু': 'ভ্রমণ বা নতুন শেখার সুযোগ আসতে পারে। ইতিবাচক দৃষ্টিভঙ্গি কাজে দেবে।',
-      'মকর': 'দীর্ঘমেয়াদী লক্ষ্য নিয়ে কাজ করার উপযুক্ত সময়। ধৈর্য ধরলে সাফল্য আসবে।',
-      'কুম্ভ': 'নতুন ধারণা বা প্রযুক্তির ব্যবহারে লাভবান হতে পারেন। বন্ধুদের সহযোগিতা পাবেন।',
-      'মীন': 'সৃজনশীল কাজে সাফল্য আসতে পারে। আবেগের চেয়ে বাস্তবতাকে গুরুত্ব দিন।'
-    };
-
     let activeCategory = 'সব';
     let dashboardOpen = false;
-    let adminViewMode = 'approved';
-    let marketSeries = [5122, 5128, 5124, 5135, 5131, 5140, 5138, 5142.8];
-    let baseMarketIndex = 5124.35;
+    let adminViewMode = 'approved'; // 'approved' | 'pending'
 
     function escapeHtml(str = '') {
       return String(str)
@@ -888,7 +613,10 @@
         stored = [];
       }
 
+      // প্রথমবার বা স্টোরেজ খালি থাকলে SEED_ARTICLES থেকে ডিলিট না হওয়াগুলো নেওয়া হবে
       const baseList = stored.length > 0 ? stored : SEED_ARTICLES;
+
+      // ডিলিট হওয়া আইডি বাদ দেওয়া ও সম্পাদকীয় অটো-ইমপোর্ট ব্লক রাখা
       const merged = [];
       const seen = new Set();
 
@@ -934,6 +662,7 @@
       return match ? match[1] : null;
     }
 
+    // শুধু প্রকৃত ছবি বা ভিডিও থাকলে মিডিয়া বক্স রেন্ডার করবে; না থাকলে নীল ব্যানার দেখাবে না
     function renderMediaBlock(article) {
       const hasImage = Boolean(article.image && String(article.image).trim() !== '');
       const hasVideo = Boolean(article.videoUrl && String(article.videoUrl).trim() !== '');
@@ -970,21 +699,205 @@
       `;
     }
 
-    function updateTicker(articles) {
-      const approved = articles.filter((a) => a.approved);
-      const headlines =
-        approved.length > 0
-          ? approved.map((a) => `★ ${a.title}`).join('   •   ')
-          : '★ দৈনিক কবলা-৭১ — সত্যের সাথে, সময়ের সাথে';
-      document.getElementById('newsTickerContent').textContent = headlines;
+    function renderPortal() {
+      const allArticles = loadArticles();
+      const filtered = allArticles.filter((item) => {
+        const categoryMatch = activeCategory === 'সব' || item.category === activeCategory;
+        if (!dashboardOpen) {
+          return categoryMatch && item.approved;
+        }
+        return categoryMatch && (adminViewMode === 'pending' ? !item.approved : item.approved);
+      });
+
+      // পিন করা পোস্ট সবার আগে দেখানো হবে
+      filtered.sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+
+      const approvedCount = allArticles.filter((a) => a.approved).length;
+      document.getElementById('statusText').textContent =
+        `ক্যাটাগরি: ${activeCategory} | অনুমোদিত সংবাদ: ${approvedCount}টি`;
+
+      const container = document.getElementById('newsContainer');
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="panel" style="grid-column: 1 / -1; text-align: center;">
+            এই ক্যাটাগরিতে বর্তমানে কোনো সংবাদ নেই।
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered
+        .map((article) => {
+          const mediaHtml = renderMediaBlock(article);
+          const pinBadge = article.pinned ? '📌 পিন • ' : '';
+          const mediaBadge = article.videoUrl ? ' • 🎬 ভিডিও' : article.image ? ' • 🖼️ ছবি' : '';
+
+          return `
+            <article class="news-card ${article.pinned ? 'pinned' : ''}" data-id="${escapeHtml(article.id)}">
+              ${mediaHtml}
+              <div class="card-body">
+                <div class="card-tags">
+                  <span>${pinBadge}${escapeHtml(article.category)}${mediaBadge}</span>
+                  <span class="card-date">${escapeHtml(article.createdAt || '')}</span>
+                </div>
+                <h3 class="card-title">${escapeHtml(article.title)}</h3>
+                <p class="card-summary">${escapeHtml(article.summary)}</p>
+                <div class="card-footer">
+                  <span class="source-label">দৈনিক কবলা-৭১</span>
+                  <button type="button" class="read-link" onclick="openArticleModal('${escapeHtml(article.id)}')">
+                    বিস্তারিত পড়ুন →
+                  </button>
+                </div>
+                ${
+                  dashboardOpen
+                    ? `
+                  <div class="admin-controls">
+                    <button type="button" class="btn-outline" onclick="togglePin('${escapeHtml(article.id)}')">
+                      ${article.pinned ? 'আনপিন করুন' : 'পিন করুন'}
+                    </button>
+                    <button type="button" class="btn-outline" onclick="toggleApprove('${escapeHtml(article.id)}')">
+                      ${article.approved ? 'আন-অ্যাপ্রুভ' : 'অনুমোদন দিন'}
+                    </button>
+                    <button type="button" class="btn-danger" onclick="deleteArticle('${escapeHtml(article.id)}')">
+                      ডিলিট
+                    </button>
+                  </div>
+                `
+                    : ''
+                }
+              </div>
+            </article>
+          `;
+        })
+        .join('');
     }
 
-    function drawMarketChart() {
-      const canvas = document.getElementById('shareMarketCanvas');
-      if (!canvas) return;
-      const ctx = canvas.getContext('2d');
-      const w = canvas.width;
-      const h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
+    window.togglePin = function (id) {
+      const list = loadArticles().map((item) =>
+        String(item.id) === String(id) ? { ...item, pinned: !item.pinned } : item
+      );
+      saveArticles(list);
+      renderPortal();
+    };
 
-      const min
+    window.toggleApprove = function (id) {
+      const list = loadArticles().map((item) =>
+        String(item.id) === String(id) ? { ...item, approved: !item.approved } : item
+      );
+      saveArticles(list);
+      renderPortal();
+    };
+
+    window.deleteArticle = function (id) {
+      const deletedIds = getDeletedIds();
+      deletedIds.push(String(id));
+      saveDeletedIds(deletedIds);
+
+      const remaining = loadArticles().filter((item) => String(item.id) !== String(id));
+      saveArticles(remaining);
+      renderPortal();
+    };
+
+    window.openArticleModal = function (id) {
+      const article = loadArticles().find((item) => String(item.id) === String(id));
+      if (!article) return;
+
+      document.getElementById('modalCategory').textContent = article.category;
+      document.getElementById('modalTitle').textContent = article.title;
+      document.getElementById('modalDate').textContent = article.createdAt || '';
+      document.getElementById('modalBody').textContent = article.summary;
+
+      const mediaContainer = document.getElementById('modalMedia');
+      mediaContainer.innerHTML = renderMediaBlock(article);
+
+      document.getElementById('detailModal').classList.add('open');
+    };
+
+    // Event Listeners
+    document.getElementById('categoryNav').addEventListener('click', (e) => {
+      const btn = e.target.closest('.nav-btn');
+      if (!btn) return;
+      document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeCategory = btn.dataset.category;
+      renderPortal();
+    });
+
+    document.getElementById('toggleDashboardBtn').addEventListener('click', () => {
+      dashboardOpen = !dashboardOpen;
+      document.getElementById('dashboardPanel').classList.toggle('hidden', !dashboardOpen);
+      document.getElementById('adminFilterBar').classList.toggle('hidden', !dashboardOpen);
+      renderPortal();
+    });
+
+    document.getElementById('refreshBtn').addEventListener('click', renderPortal);
+
+    document.getElementById('showApprovedBtn').addEventListener('click', () => {
+      adminViewMode = 'approved';
+      renderPortal();
+    });
+
+    document.getElementById('showPendingBtn').addEventListener('click', () => {
+      adminViewMode = 'pending';
+      renderPortal();
+    });
+
+    document.getElementById('articleForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('titleInput').value.trim();
+      const category = document.getElementById('categoryInput').value;
+      const image = document.getElementById('imageInput').value.trim();
+      const videoUrl = document.getElementById('videoInput').value.trim();
+      const summary = document.getElementById('summaryInput').value.trim();
+      const pinned = document.getElementById('pinnedInput').checked;
+      const approved = document.getElementById('approvedInput').checked;
+
+      if (!title || !summary) return;
+
+      const newArticle = {
+        id: 'art-' + Date.now(),
+        title,
+        category,
+        image,
+        videoUrl,
+        summary,
+        pinned,
+        approved,
+        autoImported: false,
+        createdAt: new Date().toLocaleString('bn-BD', {
+          day: 'numeric',
+          month: 'short',
+          year: 'numeric',
+          hour: 'numeric',
+          minute: '2-digit'
+        })
+      };
+
+      const current = loadArticles();
+      saveArticles([newArticle, ...current]);
+      e.target.reset();
+      document.getElementById('approvedInput').checked = true;
+      renderPortal();
+    });
+
+    document.getElementById('resetDemoBtn').addEventListener('click', () => {
+      localStorage.removeItem(STORAGE_KEY);
+      localStorage.removeItem(DELETED_IDS_KEY);
+      renderPortal();
+    });
+
+    document.getElementById('closeModalBtn').addEventListener('click', () => {
+      document.getElementById('detailModal').classList.remove('open');
+    });
+
+    document.getElementById('detailModal').addEventListener('click', (e) => {
+      if (e.target.id === 'detailModal') {
+        e.currentTarget.classList.remove('open');
+      }
+    });
+
+    // Initial Render
+    renderPortal();
+  </script>
+</body>
+</html>
