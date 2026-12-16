@@ -1340,7 +1340,8 @@
 
   <script>
     (function () {
-      const STORAGE_KEY = 'dainik_kobla_71_articles_v6';
+      const STORAGE_KEY = 'dainik_kobla_71_articles_v7';
+      const DELETED_IDS_KEY = 'dainik_kobla_71_deleted_ids_v1';
       const ADMIN_PASSCODE = 'Murtoza@1971';
       const FALLBACK_IMG = 'https://placehold.co/600x340/0b1946/ffffff?text=Dainik+Kobla-71';
       const CONTACT_EMAIL = 'aftabnagar4@gmail.com';
@@ -1415,6 +1416,7 @@
           status: 'approved',
           isPinned: true,
           pubDate: new Date().toISOString(),
+          updatedAt: 1,
           image: FALLBACK_IMG,
           video: '',
           summary: 'তথ্য-প্রমাণ যাচাই ও জনস্বার্থের বিষয় তুলে ধরতে দৈনিক কবলা-৭১ পোর্টালে আলাদা অনুসন্ধান বিভাগ যুক্ত করা হয়েছে।',
@@ -1427,6 +1429,7 @@
           status: 'approved',
           isPinned: false,
           pubDate: new Date().toISOString(),
+          updatedAt: 1,
           image: FALLBACK_IMG,
           video: '',
           summary: 'দেশের সাম্প্রতিক নীতিগত সিদ্ধান্ত, অবকাঠামো ও জনজীবনের গুরুত্বপূর্ণ সংবাদ এখানে তুলে ধরা হয়েছে।',
@@ -1439,6 +1442,7 @@
           status: 'approved',
           isPinned: false,
           pubDate: new Date().toISOString(),
+          updatedAt: 1,
           image: FALLBACK_IMG,
           video: '',
           summary: 'বিশ্বের বিভিন্ন দেশের বাণিজ্যিক সম্পর্ক, জ্বালানি বাজার ও কূটনৈতিক আলোচনার সর্বশেষ তথ্য এখানে তুলে ধরা হয়েছে।',
@@ -1447,22 +1451,81 @@
       ];
 
       function isAutoEditorial(item) {
-        return (item.category || '').trim() === 'সম্পাদকীয়' && String(item.id || '').indexOf('n-') !== 0;
+        return (item.category || '').trim() === 'সম্পাদকীয়' && item.isUserCreated !== true;
+      }
+
+      function loadDeletedIds() {
+        try {
+          const raw = localStorage.getItem(DELETED_IDS_KEY);
+          if (raw) {
+            const parsed = JSON.parse(raw);
+            if (Array.isArray(parsed)) return parsed;
+          }
+        } catch (err) {}
+        return [];
+      }
+
+      function saveDeletedIds(ids) {
+        try {
+          localStorage.setItem(DELETED_IDS_KEY, JSON.stringify(ids));
+        } catch (err) {}
+      }
+
+      let deletedArticleIds = loadDeletedIds();
+
+      function markDeleted(id) {
+        if (!id) return;
+        if (deletedArticleIds.indexOf(id) === -1) {
+          deletedArticleIds.push(id);
+          saveDeletedIds(deletedArticleIds);
+        }
+      }
+
+      function unmarkDeleted(id) {
+        deletedArticleIds = deletedArticleIds.filter(function (x) {
+          return x !== id;
+        });
+        saveDeletedIds(deletedArticleIds);
+      }
+
+      function normalizeArticle(item, fallbackIdx) {
+        return {
+          id: String(item.id || ('n-' + (fallbackIdx || 0) + '-' + Date.now())),
+          title: item.title || 'শিরোনামহীন সংবাদ',
+          category: item.category || 'জাতীয়',
+          status: item.status === 'pending' ? 'pending' : 'approved',
+          isPinned: Boolean(item.isPinned),
+          isUserCreated: Boolean(item.isUserCreated),
+          pubDate: item.pubDate || new Date().toISOString(),
+          updatedAt: Number(item.updatedAt) || Date.now(),
+          image: item.image || FALLBACK_IMG,
+          video: item.video || '',
+          summary: item.summary || 'দৈনিক কবলা-৭১-এ প্রকাশিত সংবাদ।',
+          link: item.link || ''
+        };
       }
 
       function loadStoredArticles() {
         try {
           const raw = localStorage.getItem(STORAGE_KEY);
-          if (raw) {
+          if (raw !== null) {
             const parsed = JSON.parse(raw);
-            if (Array.isArray(parsed) && parsed.length > 0) {
-              return parsed.filter(function (item) {
-                return !isAutoEditorial(item);
-              });
+            if (Array.isArray(parsed)) {
+              return parsed
+                .filter(function (item) {
+                  return item && deletedArticleIds.indexOf(String(item.id)) === -1 && !isAutoEditorial(item);
+                })
+                .map(function (item, idx) {
+                  return normalizeArticle(item, idx);
+                });
             }
           }
         } catch (err) {}
-        return DEFAULT_ARTICLES.slice();
+        return DEFAULT_ARTICLES.filter(function (item) {
+          return deletedArticleIds.indexOf(String(item.id)) === -1;
+        }).map(function (item, idx) {
+          return normalizeArticle(item, idx);
+        });
       }
 
       function saveStoredArticles(list) {
@@ -1472,6 +1535,8 @@
       }
 
       let allArticles = loadStoredArticles();
+      saveStoredArticles(allArticles);
+
       let selectedCategory = 'সব';
       let isAdminUnlocked = false;
       let uploadedDataUrl = '';
@@ -1541,7 +1606,8 @@
         return list.slice().sort(function (a, b) {
           const pinA = a.isPinned ? 1 : 0;
           const pinB = b.isPinned ? 1 : 0;
-          return pinB - pinA;
+          if (pinB !== pinA) return pinB - pinA;
+          return (Number(b.updatedAt) || 0) - (Number(a.updatedAt) || 0);
         });
       }
 
@@ -1950,13 +2016,63 @@
 
         const existingId = editIdInput.value;
         const finalImage = uploadedDataUrl || imgUrlInput || FALLBACK_IMG;
+        const nowStamp = Date.now();
 
-        if (!existingId) {
+        if (existingId) {
+          let updatedRecord = null;
+          allArticles = allArticles.map(function (item) {
+            if (item.id !== existingId) return item;
+            updatedRecord = {
+              id: item.id,
+              title: title,
+              category: category,
+              status: status,
+              isPinned: isPinned,
+              isUserCreated: true,
+              pubDate: item.pubDate || new Date().toISOString(),
+              updatedAt: nowStamp,
+              image: uploadedDataUrl ? uploadedDataUrl : (imgUrlInput || item.image || FALLBACK_IMG),
+              video: video,
+              summary: summary,
+              link: link
+            };
+            return updatedRecord;
+          });
+
+          if (updatedRecord) {
+            try {
+              await fetch('/api/news/' + encodeURIComponent(updatedRecord.id), {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(updatedRecord)
+              });
+            } catch (err) {}
+          }
+        } else {
+          const newId = 'n-' + nowStamp + '-' + Math.floor(Math.random() * 1000);
+          unmarkDeleted(newId);
+          const newItem = {
+            id: newId,
+            title: title,
+            category: category,
+            status: status,
+            isPinned: isPinned,
+            isUserCreated: true,
+            pubDate: new Date().toISOString(),
+            updatedAt: nowStamp,
+            image: finalImage,
+            video: video,
+            summary: summary,
+            link: link
+          };
+          allArticles = [newItem].concat(allArticles);
+
           try {
             await fetch('/api/news', {
               method: 'POST',
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({
+                id: newItem.id,
                 title: title,
                 link: link,
                 source: 'দৈনিক কবলা-৭১',
@@ -1966,42 +2082,11 @@
                 video: video,
                 status: status,
                 isPinned: isPinned ? 1 : 0,
-                isBreaking: status === 'approved' ? 1 : 0
+                isBreaking: status === 'approved' ? 1 : 0,
+                updatedAt: nowStamp
               })
             });
           } catch (err) {}
-        }
-
-        if (existingId) {
-          allArticles = allArticles.map(function (item) {
-            if (item.id !== existingId) return item;
-            return {
-              id: item.id,
-              title: title,
-              category: category,
-              status: status,
-              isPinned: isPinned,
-              pubDate: item.pubDate || new Date().toISOString(),
-              image: uploadedDataUrl ? uploadedDataUrl : (imgUrlInput || item.image || FALLBACK_IMG),
-              video: video,
-              summary: summary,
-              link: link
-            };
-          });
-        } else {
-          const newItem = {
-            id: 'n-' + Date.now(),
-            title: title,
-            category: category,
-            status: status,
-            isPinned: isPinned,
-            pubDate: new Date().toISOString(),
-            image: finalImage,
-            video: video,
-            summary: summary,
-            link: link
-          };
-          allArticles = [newItem].concat(allArticles);
         }
 
         saveStoredArticles(allArticles);
@@ -2011,7 +2096,7 @@
         renderArticles();
       });
 
-      manageList.addEventListener('click', function (e) {
+      manageList.addEventListener('click', async function (e) {
         if (!isAdminUnlocked) return;
 
         const pinBtn = e.target.closest('[data-pin-id]');
@@ -2021,11 +2106,26 @@
 
         if (pinBtn) {
           const id = pinBtn.getAttribute('data-pin-id');
+          let changedItem = null;
           allArticles = allArticles.map(function (a) {
             if (a.id !== id) return a;
-            return Object.assign({}, a, { isPinned: !a.isPinned });
+            changedItem = Object.assign({}, a, {
+              isPinned: !a.isPinned,
+              isUserCreated: true,
+              updatedAt: Date.now()
+            });
+            return changedItem;
           });
           saveStoredArticles(allArticles);
+          if (changedItem) {
+            try {
+              await fetch('/api/news/' + encodeURIComponent(id), {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ isPinned: changedItem.isPinned, updatedAt: changedItem.updatedAt })
+              });
+            } catch (err) {}
+          }
           renderManageList();
           renderTicker();
           renderArticles();
@@ -2033,11 +2133,26 @@
 
         if (approveBtn) {
           const id = approveBtn.getAttribute('data-approve-id');
+          let changedItem = null;
           allArticles = allArticles.map(function (a) {
             if (a.id !== id) return a;
-            return Object.assign({}, a, { status: 'approved' });
+            changedItem = Object.assign({}, a, {
+              status: 'approved',
+              isUserCreated: true,
+              updatedAt: Date.now()
+            });
+            return changedItem;
           });
           saveStoredArticles(allArticles);
+          if (changedItem) {
+            try {
+              await fetch('/api/news/' + encodeURIComponent(id), {
+                method: 'PATCH',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: 'approved', updatedAt: changedItem.updatedAt })
+              });
+            } catch (err) {}
+          }
           renderManageList();
           renderTicker();
           renderArticles();
@@ -2066,10 +2181,14 @@
 
         if (delBtn) {
           const id = delBtn.getAttribute('data-del-id');
+          markDeleted(id);
           allArticles = allArticles.filter(function (a) {
             return a.id !== id;
           });
           saveStoredArticles(allArticles);
+          try {
+            await fetch('/api/news/' + encodeURIComponent(id), { method: 'DELETE' });
+          } catch (err) {}
           if (editIdInput.value === id) resetDashboardForm();
           renderManageList();
           renderTicker();
@@ -2173,6 +2292,44 @@
         });
       }
 
+      function mergeArticlesWithRemote(remoteList) {
+        const byId = {};
+
+        allArticles.forEach(function (localItem) {
+          const idStr = String(localItem.id);
+          if (deletedArticleIds.indexOf(idStr) !== -1) return;
+          if (isAutoEditorial(localItem)) return;
+          byId[idStr] = normalizeArticle(localItem);
+        });
+
+        remoteList.forEach(function (rawRemote, idx) {
+          if (!rawRemote) return;
+          const remoteNorm = normalizeArticle(rawRemote, idx);
+          const idStr = String(remoteNorm.id);
+          if (deletedArticleIds.indexOf(idStr) !== -1) return;
+          if ((remoteNorm.category || '').trim() === 'সম্পাদকীয়' && !byId[idStr]) return;
+
+          const existing = byId[idStr];
+          if (!existing) {
+            byId[idStr] = remoteNorm;
+          } else {
+            const localTime = Number(existing.updatedAt) || 0;
+            const remoteTime = Number(rawRemote.updatedAt) || 0;
+            if (localTime >= remoteTime) {
+              byId[idStr] = Object.assign({}, remoteNorm, existing);
+            } else {
+              byId[idStr] = Object.assign({}, existing, remoteNorm, {
+                isUserCreated: existing.isUserCreated || remoteNorm.isUserCreated
+              });
+            }
+          }
+        });
+
+        return Object.keys(byId).map(function (k) {
+          return byId[k];
+        });
+      }
+
       async function fetchArticles() {
         renderManageList();
         renderTicker();
@@ -2185,29 +2342,8 @@
             if (!res.ok) continue;
             const data = await res.json();
             const list = Array.isArray(data) ? data : (Array.isArray(data.articles) ? data.articles : []);
-            const withoutAutoEditorial = list.filter(function (item) {
-              return (item.category || '').trim() !== 'সম্পাদকীয়';
-            });
-            if (withoutAutoEditorial.length > 0) {
-              const normalized = withoutAutoEditorial.map(function (item, idx) {
-                return {
-                  id: item.id || 'api-' + idx + '-' + Date.now(),
-                  title: item.title || 'শিরোনামহীন সংবাদ',
-                  category: item.category || 'জাতীয়',
-                  status: 'approved',
-                  isPinned: Boolean(item.isPinned),
-                  pubDate: item.pubDate || new Date().toISOString(),
-                  image: item.image || FALLBACK_IMG,
-                  video: item.video || '',
-                  summary: item.summary || 'দৈনিক কবলা-৭১-এ প্রকাশিত সংবাদ।',
-                  link: item.link || ''
-                };
-              });
-
-              const localCustom = allArticles.filter(function (a) {
-                return String(a.id || '').indexOf('n-') === 0 && !isAutoEditorial(a);
-              });
-              allArticles = localCustom.concat(normalized);
+            if (list.length > 0) {
+              allArticles = mergeArticlesWithRemote(list);
               saveStoredArticles(allArticles);
               renderManageList();
               renderTicker();
