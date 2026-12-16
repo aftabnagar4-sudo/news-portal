@@ -339,6 +339,30 @@
       font-weight: 800;
     }
 
+    .bhori-calc-box {
+      background: #fffbeb;
+      border: 1px solid #fde68a;
+      border-radius: 8px;
+      padding: 8px 10px;
+      font-size: 0.82rem;
+      color: #78350f;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .bhori-calc-controls {
+      display: flex;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .bhori-calc-controls input,
+    .bhori-calc-controls select {
+      padding: 6px 8px;
+      font-size: 0.82rem;
+    }
+
     .advance-picker {
       display: flex;
       flex-direction: column;
@@ -697,20 +721,39 @@
         </div>
       </div>
 
-      <!-- স্বর্ণের দাম (প্রতি ভরি) -->
+      <!-- স্বর্ণের দাম (প্রতি ভরি + ভরি অনুযায়ী মোট মূল্য) -->
       <div class="widget-box">
         <div class="widget-head">
           <h2>স্বর্ণের দাম (প্রতি ভরি)</h2>
           <span class="gold-badge">বাজুস দর</span>
         </div>
         <ul class="panchika-items">
-          <li><span>২২ ক্যারেট (প্রতি ভরি)</span><strong id="gold22Rate" class="gold-price-val">৳ ২,০৬,৮০৩</strong></li>
-          <li><span>২১ ক্যারেট (প্রতি ভরি)</span><strong id="gold21Rate" class="gold-price-val">৳ ১,৯৭,৪৭২</strong></li>
-          <li><span>১৮ ক্যারেট (প্রতি ভরি)</span><strong id="gold18Rate" class="gold-price-val">৳ ১,৬৯,৬৫৩</strong></li>
-          <li><span>সনাতন (প্রতি ভরি)</span><strong id="goldTradRate" class="gold-price-val">৳ ১,৩৮,২১৮</strong></li>
+          <li><span>২২ ক্যারেট / ভরি</span><strong id="gold22Rate" class="gold-price-val">৳ ২,০৬,৮০৩ / ভরি</strong></li>
+          <li><span>২১ ক্যারেট / ভরি</span><strong id="gold21Rate" class="gold-price-val">৳ ১,৯৭,৪৭২ / ভরি</strong></li>
+          <li><span>১৮ ক্যারেট / ভরি</span><strong id="gold18Rate" class="gold-price-val">৳ ১,৬৯,৬৫৩ / ভরি</strong></li>
+          <li><span>সনাতন / ভরি</span><strong id="goldTradRate" class="gold-price-val">৳ ১,৩৮,২১৮ / ভরি</strong></li>
         </ul>
-        <div class="planet-note">
-          <strong>হিসাব নোট:</strong> ১ ভরি = ১১.৬৬৪ গ্রাম। গহনা কেনার ক্ষেত্রে মেকিং চার্জ ও প্রযোজ্য ভ্যাট যুক্ত হতে পারে।
+
+        <div class="bhori-calc-box">
+          <strong>ভরি হিসাব (কত ভরি নিচ্ছেন?):</strong>
+          <div class="bhori-calc-controls">
+            <select id="goldKaratSelect" aria-label="ক্যারেট নির্বাচন করুন">
+              <option value="k22">২২ ক্যারেট</option>
+              <option value="k21">২১ ক্যারেট</option>
+              <option value="k18">১৮ ক্যারেট</option>
+              <option value="traditional">সনাতন</option>
+            </select>
+            <input
+              id="goldBhoriQty"
+              type="number"
+              min="0.01"
+              step="0.01"
+              value="1"
+              aria-label="ভরির পরিমাণ"
+              placeholder="ভরি"
+            />
+          </div>
+          <div id="goldCalculatedTotal"><strong>মোট মূল্য:</strong> ৳ ২,০৬,৮০৩ (১.০০ ভরি)</div>
         </div>
       </div>
 
@@ -1071,6 +1114,11 @@
 
     function formatBdtPerBhori(num) {
       const val = Number(num) || 0;
+      return '৳ ' + val.toLocaleString('bn-BD') + ' / ভরি';
+    }
+
+    function formatBdtAmount(num) {
+      const val = Math.round(Number(num) || 0);
       return '৳ ' + val.toLocaleString('bn-BD');
     }
 
@@ -1094,6 +1142,18 @@
       localStorage.setItem(GOLD_RATES_KEY, JSON.stringify(rates));
     }
 
+    function updateBhoriTotalDisplay() {
+      const rates = loadGoldPerBhori();
+      const karat = document.getElementById('goldKaratSelect').value;
+      const qtyRaw = parseFloat(document.getElementById('goldBhoriQty').value);
+      const bhoriQty = Number.isFinite(qtyRaw) && qtyRaw > 0 ? qtyRaw : 1;
+      const perBhori = rates[karat] || rates.k22;
+      const total = perBhori * bhoriQty;
+
+      document.getElementById('goldCalculatedTotal').innerHTML =
+        `<strong>মোট মূল্য:</strong> ${escapeHtml(formatBdtAmount(total))} (${escapeHtml(bhoriQty.toLocaleString('bn-BD'))} ভরি)`;
+    }
+
     function renderGoldWidget() {
       const rates = loadGoldPerBhori();
       document.getElementById('gold22Rate').textContent = formatBdtPerBhori(rates.k22);
@@ -1105,6 +1165,8 @@
       document.getElementById('gold21Input').value = rates.k21;
       document.getElementById('gold18Input').value = rates.k18;
       document.getElementById('goldTradInput').value = rates.traditional;
+
+      updateBhoriTotalDisplay();
     }
 
     function toIsoDateString(dateObj) {
@@ -1557,6 +1619,9 @@
       saveGoldPerBhori(updated);
       renderGoldWidget();
     });
+
+    document.getElementById('goldKaratSelect').addEventListener('change', updateBhoriTotalDisplay);
+    document.getElementById('goldBhoriQty').addEventListener('input', updateBhoriTotalDisplay);
 
     document.getElementById('categoryNav').addEventListener('click', (e) => {
       const btn = e.target.closest('.nav-btn');
