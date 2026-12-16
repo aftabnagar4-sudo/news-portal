@@ -31,7 +31,6 @@
       line-height: 1.6;
     }
 
-    /* Header & Nav */
     header {
       background: var(--navy-dark);
       color: #fff;
@@ -140,7 +139,6 @@
       background: #fecaca;
     }
 
-    /* নিউজ স্ক্রলিং টিকার */
     .ticker-bar {
       background: var(--crimson);
       color: #fff;
@@ -213,14 +211,12 @@
       background: rgba(255, 255, 255, 0.06);
     }
 
-    /* Container */
     .container {
       max-width: 1160px;
       margin: 22px auto;
       padding: 0 16px;
     }
 
-    /* শেয়ার বাজার + পঞ্জিকা + রাশিফল */
     .info-widgets {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
@@ -344,7 +340,6 @@
       font-weight: 600;
     }
 
-    /* News Grid */
     .news-grid {
       display: grid;
       grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
@@ -365,7 +360,6 @@
       border: 2px solid var(--crimson);
     }
 
-    /* মিডিয়া বক্স শুধু ছবি বা ভিডিও থাকলে দেখাবে */
     .card-media {
       width: 100%;
       aspect-ratio: 16 / 9;
@@ -452,7 +446,6 @@
       margin-top: 8px;
     }
 
-    /* Dashboard / Form */
     .panel {
       background: var(--card);
       border: 1px solid var(--border);
@@ -527,7 +520,6 @@
       width: auto;
     }
 
-    /* Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -553,7 +545,6 @@
       padding: 22px;
     }
 
-    /* Footer */
     footer {
       background: var(--navy-dark);
       color: #e2e8f0;
@@ -588,7 +579,6 @@
   <header>
     <div class="topbar">
       <div class="brand">
-        <!-- পূর্বের নেভি-ব্লু ও লাল বৃত্তাকার লোগো (সংবাদপত্র ও ৭১ প্রতীকসহ) -->
         <div class="brand-logo" aria-label="দৈনিক কবলা-৭১ লোগো">
           <svg viewBox="0 0 120 120" width="100%" height="100%">
             <defs>
@@ -600,16 +590,13 @@
             <circle cx="60" cy="60" r="58" fill="url(#dkBg)" />
             <circle cx="60" cy="60" r="51" fill="none" stroke="#991b1b" stroke-width="5" />
             <circle cx="60" cy="60" r="46" fill="none" stroke="#cbd5e1" stroke-width="1.2" />
-            <!-- সংবাদপত্র আইকন -->
             <rect x="43" y="25" width="26" height="32" rx="3" fill="#f8fafc" stroke="#1e293b" stroke-width="1.5" />
             <line x1="47" y1="32" x2="64" y2="32" stroke="#0b2249" stroke-width="2" />
             <line x1="47" y1="38" x2="64" y2="38" stroke="#64748b" stroke-width="1.5" />
             <line x1="47" y1="43" x2="60" y2="43" stroke="#64748b" stroke-width="1.5" />
             <line x1="47" y1="48" x2="64" y2="48" stroke="#64748b" stroke-width="1.5" />
-            <!-- লাল ৭১ ব্যাজ -->
             <circle cx="71" cy="48" r="11" fill="#c81e1e" stroke="#ffffff" stroke-width="1.5" />
             <text x="71" y="52" text-anchor="middle" fill="#ffffff" font-size="11" font-weight="800">৭১</text>
-            <!-- নিচের লেখা -->
             <text x="60" y="75" text-anchor="middle" fill="#ffffff" font-size="12.5" font-weight="800">দৈনিক কবলা-৭১</text>
             <text x="60" y="88" text-anchor="middle" fill="#cbd5e1" font-size="6.8" font-weight="600">সত্যের সাথে, সময়ের সাথে</text>
           </svg>
@@ -625,7 +612,6 @@
       </div>
     </div>
 
-    <!-- নিউজ স্ক্রলিং টিকার -->
     <div class="ticker-bar">
       <div class="ticker-label">সর্বশেষ সংবাদ</div>
       <div class="ticker-viewport">
@@ -646,9 +632,7 @@
   </header>
 
   <main class="container">
-    <!-- শেয়ার বাজার গ্রাফ + পঞ্জিকা + রাশিফল -->
     <section class="info-widgets">
-      <!-- শেয়ার বাজার গ্রাফ সহ অটো লাইভ -->
       <div class="widget-box">
         <div class="widget-head">
           <h2>শেয়ার বাজার (DSEX লাইভ)</h2>
@@ -663,7 +647,6 @@
         </div>
       </div>
 
-      <!-- পঞ্জিকা -->
       <div class="widget-box">
         <div class="widget-head">
           <h2>পঞ্জিকা</h2>
@@ -677,7 +660,6 @@
         </ul>
       </div>
 
-      <!-- রাশিফল -->
       <div class="widget-box">
         <div class="widget-head">
           <h2>আজকের রাশিফল</h2>
@@ -700,9 +682,8 @@
       </div>
     </section>
 
-    <!-- ড্যাশবোর্ড: নতুন পোস্ট, অ্যাপ্রুভাল ও পিন নিয়ন্ত্রণ -->
     <section id="dashboardPanel" class="panel hidden">
-      <h2>সম্পাদকীয় ও সংবাদ ব্যবস্থাপনা ড্যাশবোর্ড</h2>
+      <h2 id="formHeading">সম্পাদকীয় ও সংবাদ ব্যবস্থাপনা ড্যাশবোর্ড</h2>
       <p style="font-size:0.86rem;color:#4b5563;margin-bottom:14px;">
         দ্রষ্টব্য: <strong>সম্পাদকীয়</strong> পোস্ট কোনো স্বয়ংক্রিয় ইমপোর্ট ছাড়াই কেবল ম্যানুয়ালি প্রকাশিত ও পিন করা যাবে। ছবি বা ভিডিও না দিলে কার্ডের ওপরে নীল ব্যানার দেখাবে না।
       </p>
@@ -746,7 +727,8 @@
         </div>
 
         <div class="form-group full" style="display:flex;gap:10px;flex-wrap:wrap;">
-          <button type="submit" class="btn-primary">পোস্ট সংরক্ষণ করুন</button>
+          <button id="submitArticleBtn" type="submit" class="btn-primary">পোস্ট সংরক্ষণ করুন</button>
+          <button id="cancelEditBtn" type="button" class="btn-outline hidden">এডিট বাতিল</button>
           <button type="button" id="resetDemoBtn" class="btn-outline">ডিফল্ট ডেটা রিসেট</button>
         </div>
       </form>
@@ -763,7 +745,6 @@
     <section id="newsContainer" class="news-grid"></section>
   </main>
 
-  <!-- বিস্তারিত পড়ার মডাল -->
   <div id="detailModal" class="modal-backdrop" role="dialog" aria-modal="true">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;">
@@ -793,8 +774,6 @@
   <script>
     const STORAGE_KEY = 'dainik_kobla_71_articles_v8';
     const DELETED_IDS_KEY = 'dainik_kobla_71_deleted_ids_v2';
-
-    // স্বয়ংক্রিয় সম্পাদকীয় ইমপোর্ট সম্পূর্ণ নিষ্ক্রিয় রাখা হয়েছে
     const AUTO_EDITORIAL_IMPORT_ENABLED = false;
 
     const SEED_ARTICLES = [
@@ -833,7 +812,6 @@
       }
     ];
 
-    // অটো আপডেট নিউজ পুল (সম্পাদকীয় ব্যতীত অন্যান্য ক্যাটাগরির জন্য)
     const AUTO_FEED_POOL = [
       {
         id: 'auto-101',
@@ -898,8 +876,9 @@
 
     let activeCategory = 'সব';
     let dashboardOpen = false;
-    let adminViewMode = 'approved'; // 'approved' | 'pending'
+    let adminViewMode = 'approved';
     let autoFeedPointer = 0;
+    let editingArticleId = null;
 
     let dsexPoints = [5125, 5131, 5129, 5138, 5136, 5143, 5145, 5148.6];
     const dsexBaseline = 5126.45;
@@ -980,7 +959,15 @@
       return cleaned;
     }
 
-    // অটো আপডেট নিউজ: সম্পাদকীয় ছাড়া অন্য ক্যাটাগরির নতুন খবর যোগ করে (ডিলিট করা আইডি পুনরায় আনে না)
+    function resetFormMode() {
+      editingArticleId = null;
+      document.getElementById('articleForm').reset();
+      document.getElementById('approvedInput').checked = true;
+      document.getElementById('formHeading').textContent = 'সম্পাদকীয় ও সংবাদ ব্যবস্থাপনা ড্যাশবোর্ড';
+      document.getElementById('submitArticleBtn').textContent = 'পোস্ট সংরক্ষণ করুন';
+      document.getElementById('cancelEditBtn').classList.add('hidden');
+    }
+
     function runAutoNewsUpdate() {
       const deletedIds = new Set(getDeletedIds());
       const current = loadArticles();
@@ -1014,7 +1001,6 @@
       return match ? match[1] : null;
     }
 
-    // শুধু প্রকৃত ছবি বা ভিডিও থাকলে মিডিয়া বক্স রেন্ডার করবে; না থাকলে নীল ব্যানার দেখাবে না
     function renderMediaBlock(article) {
       const hasImage = Boolean(article.image && String(article.image).trim() !== '');
       const hasVideo = Boolean(article.videoUrl && String(article.videoUrl).trim() !== '');
@@ -1162,7 +1148,6 @@
         return categoryMatch && (adminViewMode === 'pending' ? !item.approved : item.approved);
       });
 
-      // পিন করা পোস্ট সবার আগে দেখানো হবে
       filtered.sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
 
       const approvedCount = allArticles.filter((a) => a.approved).length;
@@ -1205,6 +1190,9 @@
                   dashboardOpen
                     ? `
                   <div class="admin-controls">
+                    <button type="button" class="btn-outline" onclick="editArticle('${escapeHtml(article.id)}')">
+                      এডিট করুন
+                    </button>
                     <button type="button" class="btn-outline" onclick="togglePin('${escapeHtml(article.id)}')">
                       ${article.pinned ? 'আনপিন করুন' : 'পিন করুন'}
                     </button>
@@ -1224,6 +1212,32 @@
         })
         .join('');
     }
+
+    window.editArticle = function (id) {
+      const target = loadArticles().find((item) => String(item.id) === String(id));
+      if (!target) return;
+
+      if (!dashboardOpen) {
+        dashboardOpen = true;
+        document.getElementById('dashboardPanel').classList.remove('hidden');
+        document.getElementById('adminFilterBar').classList.remove('hidden');
+      }
+
+      editingArticleId = String(target.id);
+      document.getElementById('titleInput').value = target.title || '';
+      document.getElementById('categoryInput').value = target.category || 'জাতীয়';
+      document.getElementById('imageInput').value = target.image || '';
+      document.getElementById('videoInput').value = target.videoUrl || '';
+      document.getElementById('summaryInput').value = target.summary || '';
+      document.getElementById('pinnedInput').checked = Boolean(target.pinned);
+      document.getElementById('approvedInput').checked = Boolean(target.approved);
+
+      document.getElementById('formHeading').textContent = 'পোস্ট এডিট করুন';
+      document.getElementById('submitArticleBtn').textContent = 'পরিবর্তন সংরক্ষণ করুন';
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+
+      document.getElementById('dashboardPanel').scrollIntoView({ behavior: 'smooth' });
+    };
 
     window.togglePin = function (id) {
       const list = loadArticles().map((item) =>
@@ -1248,6 +1262,9 @@
 
       const remaining = loadArticles().filter((item) => String(item.id) !== String(id));
       saveArticles(remaining);
+      if (editingArticleId === String(id)) {
+        resetFormMode();
+      }
       renderPortal();
     };
 
@@ -1266,7 +1283,6 @@
       document.getElementById('detailModal').classList.add('open');
     };
 
-    // Event Listeners
     document.getElementById('categoryNav').addEventListener('click', (e) => {
       const btn = e.target.closest('.nav-btn');
       if (!btn) return;
@@ -1280,8 +1296,13 @@
       dashboardOpen = !dashboardOpen;
       document.getElementById('dashboardPanel').classList.toggle('hidden', !dashboardOpen);
       document.getElementById('adminFilterBar').classList.toggle('hidden', !dashboardOpen);
+      if (!dashboardOpen) {
+        resetFormMode();
+      }
       renderPortal();
     });
+
+    document.getElementById('cancelEditBtn').addEventListener('click', resetFormMode);
 
     document.getElementById('refreshBtn').addEventListener('click', () => {
       runAutoNewsUpdate();
@@ -1314,29 +1335,54 @@
 
       if (!title || !summary) return;
 
-      const newArticle = {
-        id: 'art-' + Date.now(),
-        title,
-        category,
-        image,
-        videoUrl,
-        summary,
-        pinned,
-        approved,
-        autoImported: false,
-        createdAt: new Date().toLocaleString('bn-BD', {
-          day: 'numeric',
-          month: 'short',
-          year: 'numeric',
-          hour: 'numeric',
-          minute: '2-digit'
-        })
-      };
-
       const current = loadArticles();
-      saveArticles([newArticle, ...current]);
-      e.target.reset();
-      document.getElementById('approvedInput').checked = true;
+
+      if (editingArticleId) {
+        const updatedList = current.map((item) =>
+          String(item.id) === String(editingArticleId)
+            ? {
+                ...item,
+                title,
+                category,
+                image,
+                videoUrl,
+                summary,
+                pinned,
+                approved,
+                updatedAt: new Date().toLocaleString('bn-BD', {
+                  day: 'numeric',
+                  month: 'short',
+                  year: 'numeric',
+                  hour: 'numeric',
+                  minute: '2-digit'
+                })
+              }
+            : item
+        );
+        saveArticles(updatedList);
+      } else {
+        const newArticle = {
+          id: 'art-' + Date.now(),
+          title,
+          category,
+          image,
+          videoUrl,
+          summary,
+          pinned,
+          approved,
+          autoImported: false,
+          createdAt: new Date().toLocaleString('bn-BD', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+            hour: 'numeric',
+            minute: '2-digit'
+          })
+        };
+        saveArticles([newArticle, ...current]);
+      }
+
+      resetFormMode();
       renderPortal();
     });
 
@@ -1344,6 +1390,7 @@
       localStorage.removeItem(STORAGE_KEY);
       localStorage.removeItem(DELETED_IDS_KEY);
       autoFeedPointer = 0;
+      resetFormMode();
       renderPortal();
     });
 
@@ -1357,7 +1404,6 @@
       }
     });
 
-    // Initial Render & Live Timers
     updatePanchikaWidget();
     updateRashiWidget();
     renderMarketGraph();
