@@ -143,6 +143,10 @@
       background: #115e59;
     }
 
+    .btn-subscribe.subscribed {
+      background: #b45309;
+    }
+
     .btn-outline {
       background: #fff;
       color: var(--text);
@@ -249,7 +253,22 @@
       padding: 0 16px;
     }
 
-    /* লাইভ টকশো ও সাবস্ক্রাইব ব্যানার সেকশন */
+    .sync-banner {
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: #1e3a8a;
+      border-radius: 12px;
+      padding: 10px 14px;
+      margin-bottom: 18px;
+      font-size: 0.86rem;
+      font-weight: 600;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
     .live-community-grid {
       display: grid;
       grid-template-columns: 1.55fr 1fr;
@@ -378,33 +397,39 @@
       background: #f0fdfa;
       border: 1px solid #ccfbf1;
       border-radius: 12px;
-      padding: 14px;
+      padding: 16px;
       display: flex;
       flex-direction: column;
       gap: 10px;
+      text-align: center;
     }
 
     .subscribe-form-box h3 {
-      font-size: 1rem;
+      font-size: 1.05rem;
       color: #115e59;
       font-weight: 800;
     }
 
     .subscribe-form-box p {
-      font-size: 0.84rem;
+      font-size: 0.85rem;
       color: #374151;
     }
 
-    .subscribe-inputs {
-      display: flex;
-      flex-direction: column;
+    .bell-btn {
+      width: 100%;
+      padding: 12px 16px;
+      font-size: 1rem;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       gap: 8px;
     }
 
     .subscribe-feedback {
-      font-size: 0.83rem;
+      font-size: 0.84rem;
       font-weight: 700;
       color: #0f766e;
+      min-height: 20px;
     }
 
     .info-widgets {
@@ -925,7 +950,7 @@
         </div>
       </div>
       <div class="header-actions">
-        <button id="scrollSubscribeBtn" class="btn-subscribe">🔔 সাবস্ক্রাইব করুন</button>
+        <button id="scrollSubscribeBtn" class="btn-subscribe">🔔 বেল সাবস্ক্রাইব</button>
         <button id="toggleDashboardBtn" class="btn-secondary">🔒 ড্যাশবোর্ড খুলুন / লক করুন</button>
         <button id="refreshBtn" class="btn-primary">এখনই রিফ্রেশ করুন</button>
       </div>
@@ -951,6 +976,11 @@
   </header>
 
   <main class="container">
+    <div id="cloudSyncBanner" class="sync-banner">
+      <span id="cloudSyncStatusText">ক্লাউড সিঙ্ক: Apps Script URL যুক্ত করলে সব ডিভাইস থেকে একই নিউজ দেখা যাবে।</span>
+      <span id="cloudSyncBadge" style="font-size:0.78rem;font-weight:800;">লোকাল মোড</span>
+    </div>
+
     <!-- লাইভ টকশো এবং সাবস্ক্রিপশন ও ভিজিটর কাউন্টার সেকশন -->
     <section class="live-community-grid">
       <div id="liveTalkshowSection" class="live-stream-card">
@@ -997,19 +1027,18 @@
             </div>
             <div class="stat-pill">
               <strong id="subscriberCountDisplay">০</strong>
-              <span>সাবস্ক্রাইবার</span>
+              <span>বেল সাবস্ক্রাইবার</span>
             </div>
           </div>
         </div>
 
         <div class="subscribe-form-box">
-          <h3>পত্রিকা সাবস্ক্রাইব করুন</h3>
-          <p>সর্বশেষ সংবাদ, সম্পাদকীয় ও লাইভ টকশোর আপডেট পেতে আপনার নাম ও ইমেইল যুক্ত করুন।</p>
-          <form id="readerSubscribeForm" class="subscribe-inputs">
-            <input id="subNameInput" type="text" required placeholder="আপনার নাম লিখুন" />
-            <input id="subEmailInput" type="email" required placeholder="আপনার ইমেইল (example@gmail.com)" />
-            <button type="submit" class="btn-subscribe" style="width:100%;">সাবস্ক্রাইব নিশ্চিত করুন</button>
-          </form>
+          <h3>এক ক্লিকে নিউজ অ্যালার্ট</h3>
+          <p>নাম বা ইমেইল লেখার ঝামেলা ছাড়াই বেল বাটনে ক্লিক করে যুক্ত থাকুন।</p>
+          <button type="button" id="oneClickBellBtn" class="btn-subscribe bell-btn">
+            <span id="bellIconSpan">🔔</span>
+            <span id="bellBtnLabel">বেল সাবস্ক্রাইব করুন</span>
+          </button>
           <div id="subscribeFeedback" class="subscribe-feedback"></div>
         </div>
       </div>
@@ -1139,11 +1168,11 @@
       <!-- সাবস্ক্রাইবার ও ভিজিটর রিপোর্ট প্যানেল -->
       <div class="panel" style="padding:14px;margin-bottom:18px;background:#f0fdfa;border-color:#99f6e4;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
-          <h3 style="font-size:1rem;color:#115e59;">সাবস্ক্রাইবার তালিকা ও ভিজিটর পরিসংখ্যান</h3>
+          <h3 style="font-size:1rem;color:#115e59;">বেল সাবস্ক্রাইবার তালিকা ও ভিজিটর পরিসংখ্যান</h3>
           <span id="adminVisitorSummary" style="font-size:0.84rem;font-weight:700;color:#0f766e;"></span>
         </div>
         <p style="font-size:0.82rem;color:#374151;margin-bottom:8px;">
-          নোট: লাইভ সার্ভারে পুরো বিশ্বের ভিজিটর রিপোর্ট দেখতে <code>&lt;head&gt;</code> অংশে আপনার Google Analytics 4 (GA4) আইডি যুক্ত করুন।
+          নোট: লাইভ সার্ভারে পুরো বিশ্বের ভিজিটর রিপোর্ট দেখতে <code>&lt;head&gt;</code> অংশে আপনার Google Analytics 4 (GA4) আইডি যুক্ত করুন এবং সব ডিভাইস থেকে নিউজ দেখতে <code>APPS_SCRIPT_WEB_APP_URL</code> বসান।
         </p>
         <ul id="adminSubscriberList" class="subscriber-list"></ul>
       </div>
@@ -1314,6 +1343,13 @@
   </footer>
 
   <script>
+    /* =====================================================================
+       কেন্দ্রীয় সিঙ্ক কনফিগারেশন:
+       Google Apps Script ডিপ্লয় করে পাওয়া Web app URL নিচের খালি উদ্ধৃতি চিহ্নের ভেতর বসালে
+       এক ডিভাইস থেকে পোস্ট করা নিউজ অন্য সব মোবাইল ও ভিজিটর দেখতে পাবেন।
+       ===================================================================== */
+    const APPS_SCRIPT_WEB_APP_URL = '';
+
     const STORAGE_KEY = 'dainik_kobla_71_articles_v10';
     const DELETED_IDS_KEY = 'dainik_kobla_71_deleted_ids_v4';
     const GOLD_RATES_KEY = 'dainik_kobla_71_gold_per_bhori_v3';
@@ -1321,6 +1357,7 @@
     const DASHBOARD_PIN_KEY = 'dainik_kobla_71_dashboard_pin_v4';
     const LIVE_STREAM_KEY = 'dainik_kobla_71_live_stream_v1';
     const SUBSCRIBERS_KEY = 'dainik_kobla_71_subscribers_v1';
+    const BELL_DEVICE_ID_KEY = 'dainik_kobla_71_bell_device_id_v1';
     const VISITOR_STATS_KEY = 'dainik_kobla_71_visitor_stats_v1';
     const DEFAULT_DASHBOARD_PIN = 'Murtoza@1971';
     const AUTO_EDITORIAL_IMPORT_ENABLED = false;
@@ -1506,6 +1543,69 @@
     let dsexPoints = [5125, 5131, 5129, 5138, 5136, 5143, 5145, 5148.6];
     const dsexBaseline = 5126.45;
 
+    function hasCloudBackend() {
+      return Boolean(APPS_SCRIPT_WEB_APP_URL && /^https:\/\/script\.google\.com\/macros\/s\//.test(APPS_SCRIPT_WEB_APP_URL.trim()));
+    }
+
+    function updateSyncBanner(stateText, badgeText, isConnected) {
+      const textEl = document.getElementById('cloudSyncStatusText');
+      const badgeEl = document.getElementById('cloudSyncBadge');
+      if (textEl) textEl.textContent = stateText;
+      if (badgeEl) {
+        badgeEl.textContent = badgeText;
+        badgeEl.style.color = isConnected ? '#0f766e' : '#1e3a8a';
+      }
+    }
+
+    async function postToAppsScript(payload) {
+      if (!hasCloudBackend()) return null;
+      const res = await fetch(APPS_SCRIPT_WEB_APP_URL.trim(), {
+        method: 'POST',
+        mode: 'cors',
+        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+        body: JSON.stringify(payload)
+      });
+      if (!res.ok) throw new Error('Network error');
+      return await res.json();
+    }
+
+    async function syncFromCloud() {
+      if (!hasCloudBackend()) {
+        updateSyncBanner(
+          'ক্লাউড সিঙ্ক: Apps Script URL যুক্ত করলে সব ডিভাইস থেকে একই নিউজ দেখা যাবে।',
+          'লোকাল মোড',
+          false
+        );
+        return;
+      }
+
+      try {
+        const res = await fetch(APPS_SCRIPT_WEB_APP_URL.trim(), { cache: 'no-store' });
+        if (!res.ok) throw new Error('Fetch failed');
+        const data = await res.json();
+
+        if (Array.isArray(data.articles) && data.articles.length > 0) {
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(data.articles));
+          renderPortal();
+        }
+        if (Array.isArray(data.subscribers)) {
+          saveSubscribers(data.subscribers);
+          renderVisitorAndSubscriberStats();
+        }
+        updateSyncBanner(
+          'ক্লাউড সিঙ্ক সক্রিয়: Google Sheet থেকে সব ডিভাইসে নিউজ আপডেট হচ্ছে।',
+          'LIVE CLOUD',
+          true
+        );
+      } catch {
+        updateSyncBanner(
+          'ক্লাউড সংযোগ যাচাই করা যাচ্ছে না; লোকাল ডেটা দেখানো হচ্ছে।',
+          'অফলাইন ক্যাশ',
+          false
+        );
+      }
+    }
+
     function escapeHtml(str = '') {
       return String(str)
         .replace(/&/g, '&amp;')
@@ -1531,7 +1631,6 @@
       return match ? match[1] : null;
     }
 
-    /* লাইভ টকশো ব্যবস্থাপনা */
     function loadLiveStreamConfig() {
       try {
         const raw = localStorage.getItem(LIVE_STREAM_KEY);
@@ -1565,7 +1664,19 @@
       document.getElementById('liveDescInput').value = cfg.desc;
     }
 
-    /* সাবস্ক্রাইবার ও ভিজিটর কাউন্টার ব্যবস্থাপনা */
+    function getBellDeviceId() {
+      try {
+        let id = localStorage.getItem(BELL_DEVICE_ID_KEY);
+        if (!id) {
+          id = 'BELL-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+          localStorage.setItem(BELL_DEVICE_ID_KEY, id);
+        }
+        return id;
+      } catch {
+        return 'BELL-READER';
+      }
+    }
+
     function loadSubscribers() {
       try {
         const raw = localStorage.getItem(SUBSCRIBERS_KEY);
@@ -1580,6 +1691,26 @@
       try {
         localStorage.setItem(SUBSCRIBERS_KEY, JSON.stringify(list));
       } catch {}
+    }
+
+    function updateBellButtonState() {
+      const deviceId = getBellDeviceId();
+      const list = loadSubscribers();
+      const isSubscribed = list.some((s) => String(s.id || s.email || '') === deviceId);
+      const btn = document.getElementById('oneClickBellBtn');
+      const icon = document.getElementById('bellIconSpan');
+      const label = document.getElementById('bellBtnLabel');
+      if (!btn || !icon || !label) return;
+
+      if (isSubscribed) {
+        btn.classList.add('subscribed');
+        icon.textContent = '🔕';
+        label.textContent = 'বেল সাবস্ক্রাইব চালু আছে (বন্ধ করতে ক্লিক করুন)';
+      } else {
+        btn.classList.remove('subscribed');
+        icon.textContent = '🔔';
+        label.textContent = 'বেল সাবস্ক্রাইব করুন';
+      }
     }
 
     function trackAndRenderVisitorStats() {
@@ -1630,20 +1761,20 @@
 
       const adminSummary = document.getElementById('adminVisitorSummary');
       if (adminSummary) {
-        adminSummary.textContent = `মোট ভিজিট: ${stats.totalVisits.toLocaleString('bn-BD')} | আজ: ${stats.dailyVisits.toLocaleString('bn-BD')} | সাবস্ক্রাইবার: ${subscribers.length.toLocaleString('bn-BD')} জন`;
+        adminSummary.textContent = `মোট ভিজিট: ${stats.totalVisits.toLocaleString('bn-BD')} | আজ: ${stats.dailyVisits.toLocaleString('bn-BD')} | বেল সাবস্ক্রাইবার: ${subscribers.length.toLocaleString('bn-BD')} জন`;
       }
 
       const listEl = document.getElementById('adminSubscriberList');
       if (listEl) {
         if (subscribers.length === 0) {
-          listEl.innerHTML = `<li class="subscriber-item">এখনো কোনো পাঠক সাবস্ক্রাইব করেননি।</li>`;
+          listEl.innerHTML = `<li class="subscriber-item">এখনো কোনো পাঠক বেল সাবস্ক্রাইব করেননি।</li>`;
         } else {
           listEl.innerHTML = subscribers
             .map(
               (sub, idx) => `
               <li class="subscriber-item">
                 <div>
-                  <strong>${escapeHtml(sub.name)}</strong> • <span>${escapeHtml(sub.email)}</span>
+                  <strong>${escapeHtml(sub.name || 'বেল পাঠক')}</strong> • <span>${escapeHtml(sub.id || sub.email || '')}</span>
                   <div style="font-size:0.76rem;color:#6b7280;">${escapeHtml(sub.subscribedAt || '')}</div>
                 </div>
                 <button type="button" class="btn-danger" onclick="removeSubscriber(${idx})">মুছুন</button>
@@ -1653,14 +1784,22 @@
             .join('');
         }
       }
+
+      updateBellButtonState();
     }
 
-    window.removeSubscriber = function (index) {
+    window.removeSubscriber = async function (index) {
       if (!dashboardUnlocked) return;
       const list = loadSubscribers();
+      const target = list[index];
       list.splice(index, 1);
       saveSubscribers(list);
       renderVisitorAndSubscriberStats();
+      if (target && hasCloudBackend()) {
+        try {
+          await postToAppsScript({ action: 'deleteSubscriber', id: target.id || target.email });
+        } catch {}
+      }
     };
 
     function updateImagePreviewUi(src, labelText = '') {
@@ -2260,36 +2399,51 @@
       document.getElementById('dashboardPanel').scrollIntoView({ behavior: 'smooth' });
     };
 
-    window.togglePin = function (id) {
+    window.togglePin = async function (id) {
       if (!dashboardUnlocked) return;
       const list = loadArticles().map((item) =>
         String(item.id) === String(id) ? { ...item, pinned: !item.pinned } : item
       );
-      saveArticles(list);
+      const saved = saveArticles(list);
       renderPortal();
+      if (hasCloudBackend()) {
+        try {
+          await postToAppsScript({ action: 'syncArticles', articles: saved });
+        } catch {}
+      }
     };
 
-    window.toggleApprove = function (id) {
+    window.toggleApprove = async function (id) {
       if (!dashboardUnlocked) return;
       const list = loadArticles().map((item) =>
         String(item.id) === String(id) ? { ...item, approved: !item.approved } : item
       );
-      saveArticles(list);
+      const saved = saveArticles(list);
       renderPortal();
+      if (hasCloudBackend()) {
+        try {
+          await postToAppsScript({ action: 'syncArticles', articles: saved });
+        } catch {}
+      }
     };
 
-    window.deleteArticle = function (id) {
+    window.deleteArticle = async function (id) {
       if (!dashboardUnlocked) return;
       const deletedIds = getDeletedIds();
       deletedIds.push(String(id));
       saveDeletedIds(deletedIds);
 
       const remaining = loadArticles().filter((item) => String(item.id) !== String(id));
-      saveArticles(remaining);
+      const saved = saveArticles(remaining);
       if (editingArticleId === String(id)) {
         resetFormMode();
       }
       renderPortal();
+      if (hasCloudBackend()) {
+        try {
+          await postToAppsScript({ action: 'deleteArticle', id: String(id), articles: saved });
+        } catch {}
+      }
     };
 
     window.openArticleModal = function (id) {
@@ -2309,27 +2463,33 @@
 
     /* ইভেন্ট লিসেনারসমূহ */
     document.getElementById('scrollSubscribeBtn').addEventListener('click', () => {
-      document.getElementById('subscribeBoxSection').scrollIntoView({ behavior: 'smooth' });
-      document.getElementById('subNameInput').focus();
+      document.getElementById('oneClickBellBtn').click();
+      document.getElementById('subscribeBoxSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     });
 
-    document.getElementById('readerSubscribeForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const name = document.getElementById('subNameInput').value.trim();
-      const email = document.getElementById('subEmailInput').value.trim().toLowerCase();
+    document.getElementById('oneClickBellBtn').addEventListener('click', async () => {
+      const deviceId = getBellDeviceId();
       const feedback = document.getElementById('subscribeFeedback');
-      if (!name || !email) return;
-
       const list = loadSubscribers();
-      const alreadyExists = list.some((s) => String(s.email).toLowerCase() === email);
-      if (alreadyExists) {
-        feedback.textContent = 'এই ইমেইল দিয়ে আগেই সাবস্ক্রাইব করা হয়েছে। ধন্যবাদ!';
+      const idx = list.findIndex((s) => String(s.id || s.email || '') === deviceId);
+
+      if (idx >= 0) {
+        list.splice(idx, 1);
+        saveSubscribers(list);
+        renderVisitorAndSubscriberStats();
+        feedback.textContent = '🔕 বেল সাবস্ক্রিপশন বন্ধ করা হয়েছে।';
+        if (hasCloudBackend()) {
+          try {
+            await postToAppsScript({ action: 'deleteSubscriber', id: deviceId });
+          } catch {}
+        }
         return;
       }
 
-      list.unshift({
-        name,
-        email,
+      const entry = {
+        id: deviceId,
+        name: 'বেল সাবস্ক্রাইবার (' + deviceId + ')',
+        email: deviceId + '@bell.local',
         subscribedAt: new Date().toLocaleString('bn-BD', {
           day: 'numeric',
           month: 'short',
@@ -2337,11 +2497,17 @@
           hour: 'numeric',
           minute: '2-digit'
         })
-      });
+      };
+      list.unshift(entry);
       saveSubscribers(list);
-      e.target.reset();
-      feedback.textContent = `ধন্যবাদ, ${name}! দৈনিক কবলা-৭১ সাবস্ক্রিপশন সম্পন্ন হয়েছে।`;
       renderVisitorAndSubscriberStats();
+      feedback.textContent = '🔔 ধন্যবাদ! এক ক্লিকে বেল সাবস্ক্রাইব সম্পন্ন হয়েছে।';
+
+      if (hasCloudBackend()) {
+        try {
+          await postToAppsScript({ action: 'subscribeBell', subscriber: entry });
+        } catch {}
+      }
     });
 
     document.getElementById('saveLiveSettingsBtn').addEventListener('click', () => {
@@ -2458,7 +2624,8 @@
 
     document.getElementById('cancelEditBtn').addEventListener('click', resetFormMode);
 
-    document.getElementById('refreshBtn').addEventListener('click', () => {
+    document.getElementById('refreshBtn').addEventListener('click', async () => {
+      await syncFromCloud();
       runAutoNewsUpdate();
       applyGoldAutoPulseIfEnabled();
       updateMarketLive();
@@ -2483,7 +2650,7 @@
     document.getElementById('advancePanchikaDate').addEventListener('change', updatePanchikaWidget);
     document.getElementById('rashiSelector').addEventListener('change', updateRashiWidget);
 
-    document.getElementById('articleForm').addEventListener('submit', (e) => {
+    document.getElementById('articleForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       if (!dashboardUnlocked) return;
       const title = document.getElementById('titleInput').value.trim();
@@ -2498,32 +2665,36 @@
       if (!title || !summary) return;
 
       const current = loadArticles();
+      let savedList = current;
+      let targetArticle = null;
 
       if (editingArticleId) {
-        const updatedList = current.map((item) =>
-          String(item.id) === String(editingArticleId)
-            ? {
-                ...item,
-                title,
-                category,
-                image,
-                videoUrl,
-                summary,
-                pinned,
-                approved,
-                updatedAt: new Date().toLocaleString('bn-BD', {
-                  day: 'numeric',
-                  month: 'short',
-                  year: 'numeric',
-                  hour: 'numeric',
-                  minute: '2-digit'
-                })
-              }
-            : item
-        );
-        saveArticles(updatedList);
+        const updatedList = current.map((item) => {
+          if (String(item.id) === String(editingArticleId)) {
+            targetArticle = {
+              ...item,
+              title,
+              category,
+              image,
+              videoUrl,
+              summary,
+              pinned,
+              approved,
+              updatedAt: new Date().toLocaleString('bn-BD', {
+                day: 'numeric',
+                month: 'short',
+                year: 'numeric',
+                hour: 'numeric',
+                minute: '2-digit'
+              })
+            };
+            return targetArticle;
+          }
+          return item;
+        });
+        savedList = saveArticles(updatedList);
       } else {
-        const newArticle = {
+        targetArticle = {
           id: 'art-' + Date.now(),
           title,
           category,
@@ -2541,11 +2712,32 @@
             minute: '2-digit'
           })
         };
-        saveArticles([newArticle, ...current]);
+        savedList = saveArticles([targetArticle, ...current]);
       }
 
       resetFormMode();
       renderPortal();
+
+      if (hasCloudBackend() && targetArticle) {
+        try {
+          await postToAppsScript({
+            action: 'upsertArticle',
+            article: targetArticle,
+            articles: savedList
+          });
+          updateSyncBanner(
+            'ক্লাউড সিঙ্ক সক্রিয়: নতুন নিউজ সংরক্ষিত হয়েছে ও অন্য ডিভাইসে দেখা যাবে।',
+            'LIVE CLOUD',
+            true
+          );
+        } catch {
+          updateSyncBanner(
+            'লোকালি সেভ হয়েছে; ক্লাউড সিঙ্কে পুনরায় চেষ্টা করুন।',
+            'অফলাইন ক্যাশ',
+            false
+          );
+        }
+      }
     });
 
     document.getElementById('resetDemoBtn').addEventListener('click', () => {
@@ -2584,6 +2776,7 @@
     updateRashiWidget();
     renderMarketGraph();
     renderPortal();
+    syncFromCloud();
 
     setInterval(updateClockOnly, 1000);
     setInterval(() => {
