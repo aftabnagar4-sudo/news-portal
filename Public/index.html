@@ -1345,10 +1345,10 @@
   <script>
     /* =====================================================================
        কেন্দ্রীয় সিঙ্ক কনফিগারেশন:
-       Google Apps Script ডিপ্লয় করে পাওয়া Web app URL নিচের খালি উদ্ধৃতি চিহ্নের ভেতর বসালে
-       এক ডিভাইস থেকে পোস্ট করা নিউজ অন্য সব মোবাইল ও ভিজিটর দেখতে পাবেন।
+       আপনার Google Apps Script-এর Web app URL (https://script.google.com/macros/s/.../exec)
+       নিচের উদ্ধৃতি চিহ্নের ভেতর বসিয়ে দিন।
        ===================================================================== */
-    const APPS_SCRIPT_WEB_APP_URL = '';
+    const APPS_SCRIPT_WEB_APP_URL = 'YOUR_WEB_APP_URL_HERE';
 
     const STORAGE_KEY = 'dainik_kobla_71_articles_v10';
     const DELETED_IDS_KEY = 'dainik_kobla_71_deleted_ids_v4';
@@ -1544,7 +1544,35 @@
     const dsexBaseline = 5126.45;
 
     function hasCloudBackend() {
-      return Boolean(APPS_SCRIPT_WEB_APP_URL && /^https:\/\/script\.google\.com\/macros\/s\//.test(APPS_SCRIPT_WEB_APP_URL.trim()));
+      const url = (APPS_SCRIPT_WEB_APP_URL || '').trim();
+      return /^https:\/\/script\.google\.com\/macros\/s\/[^/]+\/exec/.test(url);
+    }
+
+    function cleanImageUrl(raw = '') {
+      const str = String(raw || '').trim();
+      if (!str) return '';
+      const markdownMatch = str.match(/\]\((https?:\/\/[^)]+)\)/);
+      if (markdownMatch) return markdownMatch[1].trim();
+      return str.replace(/\[[^\]]*\]/g, '').trim();
+    }
+
+    function normalizeSheetRow(row, index) {
+      const title = String(row.title || '').trim();
+      const content = String(row.content || row.summary || '').trim();
+      if (!title && !content) return null;
+
+      return {
+        id: String(row.id ?? `sheet-${index + 1}`),
+        title: title || 'শিরোনামহীন সংবাদ',
+        category: String(row.category || 'জাতীয়').trim() || 'জাতীয়',
+        summary: content,
+        image: cleanImageUrl(row.image || ''),
+        videoUrl: String(row.videoUrl || row.video || '').trim(),
+        pinned: Boolean(row.pinned),
+        approved: row.approved !== false,
+        createdAt: String(row.date || row.createdAt || '').trim() || 'সদ্য প্রকাশিত',
+        fromSheet: true
+      };
     }
 
     function updateSyncBanner(stateText, badgeText, isConnected) {
@@ -1572,7 +1600,7 @@
     async function syncFromCloud() {
       if (!hasCloudBackend()) {
         updateSyncBanner(
-          'ক্লাউড সিঙ্ক: Apps Script URL যুক্ত করলে সব ডিভাইস থেকে একই নিউজ দেখা যাবে।',
+          'ক্লাউড সিঙ্ক: APPS_SCRIPT_WEB_APP_URL-এ আপনার .../exec লিংক বসালে Google Sheet থেকে লাইভ নিউজ আসবে।',
           'লোকাল মোড',
           false
         );
@@ -1582,18 +1610,37 @@
       try {
         const res = await fetch(APPS_SCRIPT_WEB_APP_URL.trim(), { cache: 'no-store' });
         if (!res.ok) throw new Error('Fetch failed');
-        const data = await res.json();
+        const payload = await res.json();
 
-        if (Array.isArray(data.articles) && data.articles.length > 0) {
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(data.articles));
+        let sheetArticles = [];
+        if (Array.isArray(payload.data)) {
+          sheetArticles = payload.data
+            .map((row, idx) => normalizeSheetRow(row, idx))
+            .filter(Boolean);
+        } else if (Array.isArray(payload.articles)) {
+          sheetArticles = payload.articles
+            .map((row, idx) => normalizeSheetRow(row, idx))
+            .filter(Boolean);
+        }
+
+        if (sheetArticles.length > 0) {
+          const localOnly = loadArticles().filter((a) => !a.fromSheet && !String(a.id).startsWith('seed-'));
+          const sheetIds = new Set(sheetArticles.map((a) => String(a.id)));
+          const merged = [
+            ...sheetArticles,
+            ...localOnly.filter((a) => !sheetIds.has(String(a.id)))
+          ];
+          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
           renderPortal();
         }
-        if (Array.isArray(data.subscribers)) {
-          saveSubscribers(data.subscribers);
+
+        if (Array.isArray(payload.subscribers)) {
+          saveSubscribers(payload.subscribers);
           renderVisitorAndSubscriberStats();
         }
+
         updateSyncBanner(
-          'ক্লাউড সিঙ্ক সক্রিয়: Google Sheet থেকে সব ডিভাইসে নিউজ আপডেট হচ্ছে।',
+          `ক্লাউড সিঙ্ক সক্রিয়: Google Sheet (${payload.sheet || 'Data'}) থেকে লাইভ নিউজ লোড হয়েছে।`,
           'LIVE CLOUD',
           true
         );
@@ -2002,7 +2049,7 @@
       for (const item of baseList) {
         if (!item || !item.id) continue;
         const idStr = String(item.id);
-        if (deletedIds.has(idStr)) continue;
+        if (!item.fromSheet && deletedIds.has(idStr)) continue;
         if (seen.has(idStr)) continue;
         if (item.category === 'সম্পাদকীয়' && item.autoImported && !AUTO_EDITORIAL_IMPORT_ENABLED) {
           continue;
@@ -2011,6 +2058,7 @@
         merged.push({
           ...item,
           id: idStr,
+          image: cleanImageUrl(item.image || ''),
           pinned: Boolean(item.pinned),
           approved: item.approved !== false
         });
@@ -2025,10 +2073,11 @@
     function saveArticles(articles) {
       const deletedIds = new Set(getDeletedIds());
       const cleaned = articles
-        .filter((a) => a && a.id && !deletedIds.has(String(a.id)))
+        .filter((a) => a && a.id && (a.fromSheet || !deletedIds.has(String(a.id))))
         .map((a) => ({
           ...a,
           id: String(a.id),
+          image: cleanImageUrl(a.image || ''),
           pinned: Boolean(a.pinned),
           approved: Boolean(a.approved)
         }));
@@ -2079,7 +2128,8 @@
     }
 
     function renderMediaBlock(article) {
-      const hasImage = Boolean(article.image && String(article.image).trim() !== '');
+      const cleanedImg = cleanImageUrl(article.image || '');
+      const hasImage = Boolean(cleanedImg);
       const hasVideo = Boolean(article.videoUrl && String(article.videoUrl).trim() !== '');
 
       if (!hasImage && !hasVideo) {
@@ -2109,7 +2159,7 @@
 
       return `
         <div class="card-media">
-          <img src="${escapeHtml(article.image)}" alt="${escapeHtml(article.title)}" loading="lazy" />
+          <img src="${escapeHtml(cleanedImg)}" alt="${escapeHtml(article.title)}" loading="lazy" />
         </div>
       `;
     }
@@ -2322,7 +2372,7 @@
         .map((article) => {
           const mediaHtml = renderMediaBlock(article);
           const pinBadge = article.pinned ? '📌 পিন • ' : '';
-          const mediaBadge = article.videoUrl ? ' • 🎬 ভিডিও' : article.image ? ' • 🖼️ ছবি' : '';
+          const mediaBadge = article.videoUrl ? ' • 🎬 ভিডিও' : cleanImageUrl(article.image) ? ' • 🖼️ ছবি' : '';
 
           return `
             <article class="news-card ${article.pinned ? 'pinned' : ''}" data-id="${escapeHtml(article.id)}">
@@ -2376,7 +2426,7 @@
       document.getElementById('titleInput').value = target.title || '';
       document.getElementById('categoryInput').value = target.category || 'জাতীয়';
 
-      const imgVal = target.image || '';
+      const imgVal = cleanImageUrl(target.image || '');
       if (imgVal.startsWith('data:image/')) {
         uploadedImageDataUrl = imgVal;
         document.getElementById('imageInput').value = '';
@@ -2537,7 +2587,7 @@
     });
 
     document.getElementById('imageInput').addEventListener('input', (e) => {
-      const urlVal = e.target.value.trim();
+      const urlVal = cleanImageUrl(e.target.value);
       if (urlVal) {
         uploadedImageDataUrl = '';
         document.getElementById('imageFileInput').value = '';
@@ -2655,7 +2705,7 @@
       if (!dashboardUnlocked) return;
       const title = document.getElementById('titleInput').value.trim();
       const category = document.getElementById('categoryInput').value;
-      const imageUrl = document.getElementById('imageInput').value.trim();
+      const imageUrl = cleanImageUrl(document.getElementById('imageInput').value);
       const image = uploadedImageDataUrl || imageUrl;
       const videoUrl = document.getElementById('videoInput').value.trim();
       const summary = document.getElementById('summaryInput').value.trim();
