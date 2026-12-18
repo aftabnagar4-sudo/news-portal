@@ -969,6 +969,7 @@
         <button class="nav-btn" data-category="আন্তর্জাতিক">আন্তর্জাতিক</button>
         <button class="nav-btn" data-category="জাতীয়">জাতীয়</button>
         <button class="nav-btn" data-category="বিনোদন">বিনোদন</button>
+        <button class="nav-btn" data-category="খেলা">খেলা</button>
         <button class="nav-btn" data-category="সম্পাদকীয়">সম্পাদকীয়</button>
         <button class="nav-btn" data-category="অনুসন্ধান">অনুসন্ধান</button>
       </div>
@@ -1233,6 +1234,7 @@
             <option value="জাতীয়">জাতীয়</option>
             <option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
             <option value="বিনোদন">বিনোদন</option>
+            <option value="খেলা">খেলা</option>
             <option value="সম্পাদকীয়">সম্পাদকীয়</option>
             <option value="অনুসন্ধান">অনুসন্ধান</option>
           </select>
@@ -1358,8 +1360,11 @@
     const SUBSCRIBERS_KEY = 'dainik_kobla_71_subscribers_v1';
     const BELL_DEVICE_ID_KEY = 'dainik_kobla_71_bell_device_id_v1';
     const VISITOR_STATS_KEY = 'dainik_kobla_71_visitor_stats_v1';
+    const AUTO_LAST_RUN_KEY = 'dainik_kobla_71_auto_last_run_v1';
+    const AUTO_BATCH_INDEX_KEY = 'dainik_kobla_71_auto_batch_idx_v1';
     const DEFAULT_DASHBOARD_PIN = 'Murtoza@1971';
     const AUTO_EDITORIAL_IMPORT_ENABLED = false;
+    const AUTO_NEWS_TTL_MS = 24 * 60 * 60 * 1000; // ২৪ ঘণ্টা
 
     const DEFAULT_LIVE_STREAM = {
       title: 'দৈনিক কবলা-৭১ সরাসরি সম্প্রচার ও টকশো',
@@ -1384,7 +1389,8 @@
         videoUrl: 'https://youtube.com/shorts/U_eIcscq3t4',
         pinned: true,
         approved: true,
-        createdAt: '১৬ ডিসে, ২০২৬, ৪:০৩ PM'
+        createdAt: '১৬ ডিসে, ২০২৬, ৪:০৩ PM',
+        createdAtMs: 1765879380000
       },
       {
         id: 'seed-2',
@@ -1395,7 +1401,8 @@
         videoUrl: '',
         pinned: false,
         approved: true,
-        createdAt: '১৬ ডিসে, ২০২৬, ২:৫৩ PM'
+        createdAt: '১৬ ডিসে, ২০২৬, ২:৫৩ PM',
+        createdAtMs: 1765875180000
       },
       {
         id: 'seed-3',
@@ -1406,7 +1413,8 @@
         videoUrl: '',
         pinned: false,
         approved: true,
-        createdAt: '১৬ ডিসে, ২০২৬, ১:১০ PM'
+        createdAt: '১৬ ডিসে, ২০২৬, ১:১০ PM',
+        createdAtMs: 1765869000000
       }
     ];
 
@@ -1449,6 +1457,28 @@
         title: 'সীমান্ত বাণিজ্য ও অবৈধ পারাপার রোধে বিশেষ অনুসন্ধানী প্রতিবেদন',
         category: 'অনুসন্ধান',
         summary: 'সীমান্ত এলাকার নিরাপত্তা ব্যবস্থা ও বাণিজ্যিক চ্যালেঞ্জ নিয়ে সরেজমিন অনুসন্ধান।',
+        image: '',
+        videoUrl: '',
+        pinned: false,
+        approved: true,
+        autoImported: true
+      },
+      {
+        id: 'auto-105',
+        title: 'আন্তর্জাতিক ক্রিকেট ও ঘরোয়া লিগের সর্বশেষ সূচি ও স্কোর আপডেট',
+        category: 'খেলা',
+        summary: 'জাতীয় দল ও ঘরোয়া টুর্নামেন্টের সাম্প্রতিক ম্যাচ ফলাফল, স্কোয়াড এবং পরবর্তী সূচি নিয়ে সংক্ষিপ্ত প্রতিবেদন।',
+        image: '',
+        videoUrl: '',
+        pinned: false,
+        approved: true,
+        autoImported: true
+      },
+      {
+        id: 'auto-106',
+        title: 'ফুটবল ও অন্যান্য ডিসিপ্লিনে প্রস্তুতি ক্যাম্প ও দলবদলের খবর',
+        category: 'খেলা',
+        summary: 'আসন্ন সিরিজ ও লিগ সামনে রেখে খেলোয়াড়দের ফিটনেস, কৌশল ও সম্ভাব্য দলবদলের আলোচনা।',
         image: '',
         videoUrl: '',
         pinned: false,
@@ -1535,7 +1565,6 @@
     let activeCategory = 'সব';
     let dashboardUnlocked = false;
     let adminViewMode = 'approved';
-    let autoFeedPointer = 0;
     let editingArticleId = null;
     let uploadedImageDataUrl = '';
 
@@ -1555,11 +1584,20 @@
       return str.replace(/\[[^\]]*\]/g, '').trim();
     }
 
+    function parseArticleTimestamp(article) {
+      if (article && typeof article.createdAtMs === 'number' && Number.isFinite(article.createdAtMs)) {
+        return article.createdAtMs;
+      }
+      const idMatch = String(article?.id || '').match(/(\d{12,14})/);
+      return idMatch ? Number(idMatch[1]) : 0;
+    }
+
     function normalizeSheetRow(row, index) {
       const title = String(row.title || '').trim();
       const content = String(row.content || row.summary || '').trim();
       if (!title && !content) return null;
 
+      const parsedDateMs = Date.parse(row.date || row.createdAt || '');
       return {
         id: String(row.id ?? `sheet-${index + 1}`),
         title: title || 'শিরোনামহীন সংবাদ',
@@ -1570,8 +1608,19 @@
         pinned: Boolean(row.pinned),
         approved: row.approved !== false,
         createdAt: String(row.date || row.createdAt || '').trim() || 'সদ্য প্রকাশিত',
-        fromSheet: true
+        createdAtMs: Number.isFinite(parsedDateMs) ? parsedDateMs : Date.now() - index * 1000,
+        fromSheet: true,
+        autoImported: false
       };
+    }
+
+    function purgeExpiredAutoNews(articles) {
+      const now = Date.now();
+      return articles.filter((item) => {
+        if (!item || !item.autoImported) return true;
+        const expiresAt = Number(item.expiresAt) || (parseArticleTimestamp(item) + AUTO_NEWS_TTL_MS);
+        return expiresAt > now;
+      });
     }
 
     function updateSyncBanner(stateText, badgeText, isConnected) {
@@ -1623,13 +1672,16 @@
         }
 
         if (sheetArticles.length > 0) {
-          const localOnly = loadArticles().filter((a) => !a.fromSheet && !String(a.id).startsWith('seed-'));
+          const currentCleaned = purgeExpiredAutoNews(loadArticles());
+          const keepLocal = currentCleaned.filter(
+            (a) => !a.fromSheet && !String(a.id).startsWith('seed-')
+          );
           const sheetIds = new Set(sheetArticles.map((a) => String(a.id)));
           const merged = [
             ...sheetArticles,
-            ...localOnly.filter((a) => !sheetIds.has(String(a.id)))
+            ...keepLocal.filter((a) => !sheetIds.has(String(a.id)))
           ];
-          localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+          saveArticles(merged);
           renderPortal();
         }
 
@@ -2059,26 +2111,31 @@
           id: idStr,
           image: cleanImageUrl(item.image || ''),
           pinned: Boolean(item.pinned),
-          approved: item.approved !== false
+          approved: item.approved !== false,
+          autoImported: Boolean(item.autoImported),
+          createdAtMs: parseArticleTimestamp(item)
         });
       }
 
+      const cleaned = purgeExpiredAutoNews(merged);
       try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(merged));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned));
       } catch {}
-      return merged;
+      return cleaned;
     }
 
     function saveArticles(articles) {
       const deletedIds = new Set(getDeletedIds());
-      const cleaned = articles
+      const cleaned = purgeExpiredAutoNews(articles)
         .filter((a) => a && a.id && (a.fromSheet || !deletedIds.has(String(a.id))))
         .map((a) => ({
           ...a,
           id: String(a.id),
           image: cleanImageUrl(a.image || ''),
           pinned: Boolean(a.pinned),
-          approved: Boolean(a.approved)
+          approved: Boolean(a.approved),
+          autoImported: Boolean(a.autoImported),
+          createdAtMs: parseArticleTimestamp(a)
         }));
       try {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned));
@@ -2100,29 +2157,66 @@
       renderLiveStreamWidget();
     }
 
-    function runAutoNewsUpdate() {
+    function runAutoNewsUpdate(forceRotate = false) {
+      const now = Date.now();
+      let current = purgeExpiredAutoNews(loadArticles());
+      const existingAuto = current.filter((a) => a.autoImported);
+
+      let lastRun = 0;
+      let batchIndex = 0;
+      try {
+        lastRun = Number(localStorage.getItem(AUTO_LAST_RUN_KEY) || 0);
+        batchIndex = Number(localStorage.getItem(AUTO_BATCH_INDEX_KEY) || 0);
+      } catch {}
+
+      const expiredOrEmpty = existingAuto.length === 0 || (now - lastRun >= AUTO_NEWS_TTL_MS);
+      if (!expiredOrEmpty && !forceRotate) {
+        saveArticles(current);
+        return;
+      }
+
+      if (expiredOrEmpty) {
+        current = current.filter((a) => !a.autoImported);
+        batchIndex = (batchIndex + 1) % Math.max(AUTO_FEED_POOL.length, 1);
+      }
+
       const deletedIds = new Set(getDeletedIds());
-      const current = loadArticles();
-      const existingIds = new Set(current.map((a) => String(a.id)));
+      const eligiblePool = AUTO_FEED_POOL.filter(
+        (item) => !(item.category === 'সম্পাদকীয়' && !AUTO_EDITORIAL_IMPORT_ENABLED)
+      );
 
-      if (autoFeedPointer >= AUTO_FEED_POOL.length) return;
-      const candidate = AUTO_FEED_POOL[autoFeedPointer++];
-      if (!candidate) return;
-      if (candidate.category === 'সম্পাদকীয়' && !AUTO_EDITORIAL_IMPORT_ENABLED) return;
-      if (deletedIds.has(String(candidate.id)) || existingIds.has(String(candidate.id))) return;
+      if (eligiblePool.length === 0) return;
 
-      const stamped = {
-        ...candidate,
-        createdAt: new Date().toLocaleString('bn-BD', {
-          day: 'numeric',
-          month: 'short',
-          year: 'numeric',
-          hour: 'numeric',
-          minute: '2-digit'
-        })
-      };
+      const rotatedPool = [
+        ...eligiblePool.slice(batchIndex),
+        ...eligiblePool.slice(0, batchIndex)
+      ];
 
-      saveArticles([stamped, ...current]);
+      const freshBatch = rotatedPool.slice(0, 4).map((candidate, idx) => {
+        const itemTime = now - idx * 60000;
+        const id = `auto-24h-${now}-${idx}`;
+        return {
+          ...candidate,
+          id,
+          autoImported: true,
+          createdAtMs: itemTime,
+          expiresAt: now + AUTO_NEWS_TTL_MS,
+          createdAt: new Date(itemTime).toLocaleString('bn-BD', {
+            day: 'numeric',
+            month: 'short',
+            year: 'numeric',
+            hour: 'numeric',
+            minute: '2-digit'
+          })
+        };
+      }).filter((item) => !deletedIds.has(String(item.id)));
+
+      saveArticles([...freshBatch, ...current]);
+      try {
+        localStorage.setItem(AUTO_LAST_RUN_KEY, String(now));
+        localStorage.setItem(AUTO_BATCH_INDEX_KEY, String(batchIndex));
+      } catch {}
+
       renderPortal();
     }
 
@@ -2351,7 +2445,11 @@
         return categoryMatch && (adminViewMode === 'pending' ? !item.approved : item.approved);
       });
 
-      filtered.sort((a, b) => Number(Boolean(b.pinned)) - Number(Boolean(a.pinned)));
+      filtered.sort((a, b) => {
+        const pinDiff = Number(Boolean(b.pinned)) - Number(Boolean(a.pinned));
+        if (pinDiff !== 0) return pinDiff;
+        return parseArticleTimestamp(b) - parseArticleTimestamp(a);
+      });
 
       const approvedCount = allArticles.filter((a) => a.approved).length;
       document.getElementById('statusText').textContent =
@@ -2371,6 +2469,7 @@
         .map((article) => {
           const mediaHtml = renderMediaBlock(article);
           const pinBadge = article.pinned ? '📌 পিন • ' : '';
+          const autoBadge = article.autoImported ? ' • ⏱️ ২৪ঘণ্টা অটো' : '';
           const mediaBadge = article.videoUrl ? ' • 🎬 ভিডিও' : cleanImageUrl(article.image) ? ' • 🖼️ ছবি' : '';
 
           return `
@@ -2378,7 +2477,7 @@
               ${mediaHtml}
               <div class="card-body">
                 <div class="card-tags">
-                  <span>${pinBadge}${escapeHtml(article.category)}${mediaBadge}</span>
+                  <span>${pinBadge}${escapeHtml(article.category)}${autoBadge}${mediaBadge}</span>
                   <span class="card-date">${escapeHtml(article.createdAt || '')}</span>
                 </div>
                 <h3 class="card-title">${escapeHtml(article.title)}</h3>
@@ -2675,7 +2774,7 @@
 
     document.getElementById('refreshBtn').addEventListener('click', async () => {
       await syncFromCloud();
-      runAutoNewsUpdate();
+      runAutoNewsUpdate(false);
       applyGoldAutoPulseIfEnabled();
       updateMarketLive();
       updateClockOnly();
@@ -2716,6 +2815,7 @@
       const current = loadArticles();
       let savedList = current;
       let targetArticle = null;
+      const nowMs = Date.now();
 
       if (editingArticleId) {
         const updatedList = current.map((item) => {
@@ -2729,7 +2829,7 @@
               summary,
               pinned,
               approved,
-              updatedAt: new Date().toLocaleString('bn-BD', {
+              updatedAt: new Date(nowMs).toLocaleString('bn-BD', {
                 day: 'numeric',
                 month: 'short',
                 year: 'numeric',
@@ -2744,7 +2844,7 @@
         savedList = saveArticles(updatedList);
       } else {
         targetArticle = {
-          id: 'art-' + Date.now(),
+          id: 'art-' + nowMs,
           title,
           category,
           image,
@@ -2753,7 +2853,8 @@
           pinned,
           approved,
           autoImported: false,
-          createdAt: new Date().toLocaleString('bn-BD', {
+          createdAtMs: nowMs,
+          createdAt: new Date(nowMs).toLocaleString('bn-BD', {
             day: 'numeric',
             month: 'short',
             year: 'numeric',
@@ -2797,9 +2898,11 @@
         localStorage.removeItem(GOLD_AUTO_PULSE_KEY);
         localStorage.removeItem(DASHBOARD_PIN_KEY);
         localStorage.removeItem(LIVE_STREAM_KEY);
+        localStorage.removeItem(AUTO_LAST_RUN_KEY);
+        localStorage.removeItem(AUTO_BATCH_INDEX_KEY);
       } catch {}
-      autoFeedPointer = 0;
       resetFormMode();
+      runAutoNewsUpdate(true);
       renderGoldWidget();
       renderLiveStreamWidget();
       renderPortal();
@@ -2824,6 +2927,7 @@
     updatePanchikaWidget();
     updateRashiWidget();
     renderMarketGraph();
+    runAutoNewsUpdate(false);
     renderPortal();
     syncFromCloud();
 
@@ -2833,7 +2937,12 @@
       applyGoldAutoPulseIfEnabled();
       renderGoldWidget();
     }, 4000);
-    setInterval(runAutoNewsUpdate, 20000);
+    setInterval(() => {
+      const cleaned = purgeExpiredAutoNews(loadArticles());
+      saveArticles(cleaned);
+      runAutoNewsUpdate(false);
+      renderPortal();
+    }, 60000);
   </script>
 </body>
 </html>
