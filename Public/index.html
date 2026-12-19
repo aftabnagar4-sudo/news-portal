@@ -715,7 +715,7 @@
       display: flex;
       gap: 8px;
       flex-wrap: wrap;
-      margin-bottom: 16px;
+      margin-bottom: 14px;
     }
 
     .subcat-btn {
@@ -731,6 +731,22 @@
       background: var(--navy);
       color: #fff;
       border-color: var(--navy);
+    }
+
+    .date-filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 16px;
+    }
+
+    .date-filter-bar input[type="date"] {
+      width: auto;
+      min-width: 155px;
+      padding: 6px 10px;
+      font-size: 0.85rem;
+      border-radius: 999px;
     }
 
     .news-grid {
@@ -1432,6 +1448,13 @@
       <button type="button" class="subcat-btn" data-subcat="পৃথিবীর অজানা বিস্ময়">পৃথিবীর অজানা বিস্ময়</button>
     </div>
 
+    <div id="dateFilterBar" class="date-filter-bar" aria-label="তারিখ অনুযায়ী সংবাদ ফিল্টার">
+      <button type="button" class="subcat-btn active" data-date-mode="all">সব তারিখ</button>
+      <button type="button" class="subcat-btn" data-date-mode="today">আজকের সংবাদ</button>
+      <input id="newsDatePicker" type="date" aria-label="নির্দিষ্ট দিনের সংবাদ দেখুন" />
+      <button type="button" id="clearNewsDateBtn" class="btn-outline">তারিখ ক্লিয়ার</button>
+    </div>
+
     <section id="newsContainer" class="news-grid"></section>
   </main>
 
@@ -1697,6 +1720,8 @@
 
     let activeCategory = 'সব';
     let activeSubCategory = 'সব';
+    let activeDateMode = 'all';
+    let activeNewsDate = '';
     let dashboardUnlocked = false;
     let adminViewMode = 'approved';
     let editingArticleId = null;
@@ -1850,6 +1875,19 @@
       return idMatch ? Number(idMatch[1]) : 0;
     }
 
+    function toIsoDateString(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    function getArticleIsoDate(article) {
+      const ts = parseArticleTimestamp(article);
+      if (!ts) return '';
+      return toIsoDateString(new Date(ts));
+    }
+
     function normalizeSheetRow(row, index) {
       const title = String(row.title || '').trim();
       const content = String(row.content || row.summary || '').trim();
@@ -1953,13 +1991,6 @@
         .replace(/>/g, '&gt;')
         .replace(/"/g, '&quot;')
         .replace(/'/g, '&#39;');
-    }
-
-    function toIsoDateString(dateObj) {
-      const y = dateObj.getFullYear();
-      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
-      const d = String(dateObj.getDate()).padStart(2, '0');
-      return `${y}-${m}-${d}`;
     }
 
     function parseYouTubeUrl(url = '') {
@@ -2584,15 +2615,23 @@
         }
       }
 
+      const todayIso = toIsoDateString(new Date());
+      const targetIso = activeDateMode === 'today' ? todayIso : activeNewsDate;
+
       const filtered = allArticles.filter((item) => {
         const categoryMatch = activeCategory === 'সব' || item.category === activeCategory;
         const subCategoryMatch =
           activeCategory !== 'বিনোদন' ||
           activeSubCategory === 'সব' ||
           (item.subCategory || '') === activeSubCategory;
+        const dateMatch =
+          activeDateMode === 'all' ||
+          !targetIso ||
+          getArticleIsoDate(item) === targetIso;
+
         return dashboardUnlocked
-          ? categoryMatch && subCategoryMatch && (adminViewMode === 'pending' ? !item.approved : item.approved)
-          : categoryMatch && subCategoryMatch && item.approved;
+          ? categoryMatch && subCategoryMatch && dateMatch && (adminViewMode === 'pending' ? !item.approved : item.approved)
+          : categoryMatch && subCategoryMatch && dateMatch && item.approved;
       });
 
       filtered.sort((a, b) => {
@@ -2605,11 +2644,16 @@
 
       const approvedCount = allArticles.filter((a) => a.approved).length;
       const subLabel = activeCategory === 'বিনোদন' && activeSubCategory !== 'সব' ? ` / ${activeSubCategory}` : '';
-      document.getElementById('statusText').textContent = `ক্যাটাগরি: ${activeCategory}${subLabel} | অনুমোদিত সংবাদ: ${approvedCount}টি`;
+      const dateLabel = activeDateMode === 'today'
+        ? ` | তারিখ: আজ (${todayIso})`
+        : activeDateMode === 'custom' && activeNewsDate
+          ? ` | তারিখ: ${activeNewsDate}`
+          : '';
+      document.getElementById('statusText').textContent = `ক্যাটাগরি: ${activeCategory}${subLabel}${dateLabel} | দেখাচ্ছে: ${filtered.length}টি / মোট অনুমোদিত: ${approvedCount}টি`;
 
       const container = document.getElementById('newsContainer');
       if (filtered.length === 0) {
-        container.innerHTML = `<div class="panel" style="grid-column: 1 / -1; text-align: center;">এই ক্যাটাগরিতে বর্তমানে কোনো সংবাদ নেই।</div>`;
+        container.innerHTML = `<div class="panel" style="grid-column: 1 / -1; text-align: center;">এই ক্যাটাগরি বা তারিখে বর্তমানে কোনো সংবাদ নেই।</div>`;
         return;
       }
 
@@ -2646,6 +2690,12 @@
           </article>
         `;
       }).join('');
+    }
+
+    function syncDateFilterButtons() {
+      document.querySelectorAll('#dateFilterBar .subcat-btn').forEach((b) => {
+        b.classList.toggle('active', b.dataset.dateMode === activeDateMode);
+      });
     }
 
     window.editArticle = function (id) {
@@ -2776,6 +2826,36 @@
       document.querySelectorAll('#entertainmentSubNav .subcat-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       activeSubCategory = btn.dataset.subcat;
+      renderPortal();
+    });
+
+    document.getElementById('dateFilterBar').addEventListener('click', (e) => {
+      const btn = e.target.closest('.subcat-btn');
+      if (!btn) return;
+      activeDateMode = btn.dataset.dateMode;
+      if (activeDateMode === 'all') {
+        activeNewsDate = '';
+        document.getElementById('newsDatePicker').value = '';
+      } else if (activeDateMode === 'today') {
+        activeNewsDate = toIsoDateString(new Date());
+        document.getElementById('newsDatePicker').value = activeNewsDate;
+      }
+      syncDateFilterButtons();
+      renderPortal();
+    });
+
+    document.getElementById('newsDatePicker').addEventListener('change', (e) => {
+      activeNewsDate = e.target.value;
+      activeDateMode = activeNewsDate ? 'custom' : 'all';
+      syncDateFilterButtons();
+      renderPortal();
+    });
+
+    document.getElementById('clearNewsDateBtn').addEventListener('click', () => {
+      activeDateMode = 'all';
+      activeNewsDate = '';
+      document.getElementById('newsDatePicker').value = '';
+      syncDateFilterButtons();
       renderPortal();
     });
 
