@@ -4,15 +4,6 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>দৈনিক কবলা-৭১ | অনলাইন নিউজ পোর্টাল</title>
-  <!-- লাইভ সার্ভারে হোস্ট করার পর আপনার Google Analytics 4 (GA4) কোড নিচে বসাতে পারেন:
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-XXXXXXXXXX"></script>
-  <script>
-    window.dataLayer = window.dataLayer || [];
-    function gtag(){dataLayer.push(arguments);}
-    gtag('js', new Date());
-    gtag('config', 'G-XXXXXXXXXX');
-  </script>
-  -->
   <style>
     :root {
       --navy: #0b2249;
@@ -624,13 +615,35 @@
       align-items: center;
       justify-content: space-between;
       gap: 10px;
-      margin-bottom: 18px;
+      margin-bottom: 12px;
     }
 
     .status-meta {
       font-size: 0.95rem;
       color: #374151;
       font-weight: 600;
+    }
+
+    .subcat-bar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+
+    .subcat-btn {
+      background: #fff;
+      color: var(--navy-dark);
+      border: 1px solid var(--border);
+      padding: 6px 13px;
+      font-size: 0.85rem;
+      border-radius: 999px;
+    }
+
+    .subcat-btn.active {
+      background: var(--navy);
+      color: #fff;
+      border-color: var(--navy);
     }
 
     .news-grid {
@@ -982,7 +995,6 @@
       <span id="cloudSyncBadge" style="font-size:0.78rem;font-weight:800;">লোকাল মোড</span>
     </div>
 
-    <!-- লাইভ টকশো এবং সাবস্ক্রিপশন ও ভিজিটর কাউন্টার সেকশন -->
     <section class="live-community-grid">
       <div id="liveTalkshowSection" class="live-stream-card">
         <div class="live-stream-head">
@@ -1144,7 +1156,6 @@
         দ্রষ্টব্য: <strong>সম্পাদকীয়</strong> পোস্ট কোনো স্বয়ংক্রিয় ইমপোর্ট ছাড়াই কেবল ম্যানুয়ালি প্রকাশিত ও পিন করা যাবে। ছবি বা ভিডিও না দিলে কার্ডের ওপরে নীল ব্যানার দেখাবে না।
       </p>
 
-      <!-- লাইভ টকশো কন্ট্রোল প্যানেল -->
       <div class="panel" style="padding:14px;margin-bottom:18px;background:#fef2f2;border-color:#fecaca;">
         <h3 style="font-size:1rem;color:#991b1b;margin-bottom:10px;">লাইভ টকশো ও স্ট্রিম লিংক সেটিংস</h3>
         <div class="form-grid">
@@ -1166,14 +1177,13 @@
         </div>
       </div>
 
-      <!-- সাবস্ক্রাইবার ও ভিজিটর রিপোর্ট প্যানেল -->
       <div class="panel" style="padding:14px;margin-bottom:18px;background:#f0fdfa;border-color:#99f6e4;">
         <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:8px;">
           <h3 style="font-size:1rem;color:#115e59;">বেল সাবস্ক্রাইবার তালিকা ও ভিজিটর পরিসংখ্যান</h3>
           <span id="adminVisitorSummary" style="font-size:0.84rem;font-weight:700;color:#0f766e;"></span>
         </div>
         <p style="font-size:0.82rem;color:#374151;margin-bottom:8px;">
-          নোট: লাইভ সার্ভারে পুরো বিশ্বের ভিজিটর রিপোর্ট দেখতে <code>&lt;head&gt;</code> অংশে আপনার Google Analytics 4 (GA4) আইডি যুক্ত করুন এবং সব ডিভাইস থেকে নিউজ দেখতে <code>APPS_SCRIPT_WEB_APP_URL</code> বসান।
+          নোট: সব ডিভাইস থেকে নিউজ দেখতে <code>APPS_SCRIPT_WEB_APP_URL</code>-এ আপনার <code>/exec</code> লিংক বসান।
         </p>
         <ul id="adminSubscriberList" class="subscriber-list"></ul>
       </div>
@@ -1240,6 +1250,14 @@
           </select>
         </div>
 
+        <div id="subCategoryGroup" class="form-group hidden">
+          <label for="subCategoryInput">বিনোদনের সাব-সেকশন (ঐচ্ছিক)</label>
+          <select id="subCategoryInput">
+            <option value="">সাধারণ বিনোদন</option>
+            <option value="পৃথিবীর অজানা বিস্ময়">পৃথিবীর অজানা বিস্ময়</option>
+          </select>
+        </div>
+
         <div class="form-group">
           <label for="imageFileInput">ফোন/কম্পিউটার থেকে ছবি আপলোড (ঐচ্ছিক)</label>
           <input id="imageFileInput" type="file" accept="image/*" />
@@ -1289,6 +1307,11 @@
         <button id="showApprovedBtn" class="btn-outline">অনুমোদিত পোস্ট</button>
         <button id="showPendingBtn" class="btn-outline">অপেক্ষমাণ (Pending)</button>
       </div>
+    </div>
+
+    <div id="entertainmentSubNav" class="subcat-bar hidden" aria-label="বিনোদনের সাব-সেকশন">
+      <button type="button" class="subcat-btn active" data-subcat="সব">সব বিনোদন</button>
+      <button type="button" class="subcat-btn" data-subcat="পৃথিবীর অজানা বিস্ময়">পৃথিবীর অজানা বিস্ময়</button>
     </div>
 
     <section id="newsContainer" class="news-grid"></section>
@@ -1345,10 +1368,6 @@
   </footer>
 
   <script>
-    /* =====================================================================
-       কেন্দ্রীয় সিঙ্ক কনফিগারেশন:
-       Google Apps Script Web app URL যুক্ত করা আছে।
-       ===================================================================== */
     const APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz-DncGDJ9ApGaeatmEUx0secictOYJ6Z1VKz51NzTDNpWmBG2bfzEjhzYL0bU4kzzQ/exec';
 
     const STORAGE_KEY = 'dainik_kobla_71_articles_v10';
@@ -1364,7 +1383,7 @@
     const AUTO_BATCH_INDEX_KEY = 'dainik_kobla_71_auto_batch_idx_v1';
     const DEFAULT_DASHBOARD_PIN = 'Murtoza@1971';
     const AUTO_EDITORIAL_IMPORT_ENABLED = false;
-    const AUTO_NEWS_TTL_MS = 24 * 60 * 60 * 1000; // ২৪ ঘণ্টা
+    const AUTO_NEWS_TTL_MS = 24 * 60 * 60 * 1000;
 
     const DEFAULT_LIVE_STREAM = {
       title: 'দৈনিক কবলা-৭১ সরাসরি সম্প্রচার ও টকশো',
@@ -1384,6 +1403,7 @@
         id: 'seed-1',
         title: 'বেনাপোল সীমান্তে সতর্কতা ও স্বদেশ প্রত্যাবর্তন নিয়ে বক্তব্য',
         category: 'জাতীয়',
+        subCategory: '',
         summary: 'বেনাপোল স্থলবন্দর ও সীমান্ত এলাকায় সতর্ক অবস্থান এবং সাম্প্রতিক রাজনৈতিক বক্তব্য নিয়ে বিস্তারিত প্রতিবেদন।',
         image: '',
         videoUrl: 'https://youtube.com/shorts/U_eIcscq3t4',
@@ -1396,6 +1416,7 @@
         id: 'seed-2',
         title: 'বিজয়ের মাসে স্বাধীনতা ও সার্বভৌমত্বের অঙ্গীকার',
         category: 'সম্পাদকীয়',
+        subCategory: '',
         summary: 'বিজয়ের মাসে ত্যাগ ও অঙ্গীকারের তাৎপর্য নিয়ে সম্পাদকীয় পর্যালোচনা।',
         image: '',
         videoUrl: '',
@@ -1408,6 +1429,7 @@
         id: 'seed-3',
         title: 'আন্তর্জাতিক কূটনীতি ও আঞ্চলিক বাণিজ্য পরিস্থিতি',
         category: 'আন্তর্জাতিক',
+        subCategory: '',
         summary: 'আঞ্চলিক সীমান্ত বাণিজ্য ও কূটনৈতিক তৎপরতার সর্বশেষ চিত্র।',
         image: '',
         videoUrl: '',
@@ -1423,6 +1445,7 @@
         id: 'auto-101',
         title: 'স্থলবন্দরগুলোতে আমদানি-রপ্তানি কার্যক্রম স্বাভাবিক রাখতে বাড়তি তদারকি',
         category: 'জাতীয়',
+        subCategory: '',
         summary: 'দেশের প্রধান স্থলবন্দরগুলোতে পণ্য খালাস দ্রুততর করতে সংশ্লিষ্ট কর্তৃপক্ষ বিশেষ নজরদারি জোরদার করেছে।',
         image: '',
         videoUrl: '',
@@ -1434,6 +1457,7 @@
         id: 'auto-102',
         title: 'দক্ষিণ এশিয়ায় আঞ্চলিক সংযোগ ও বাণিজ্য সম্প্রসারণে নতুন আলোচনা',
         category: 'আন্তর্জাতিক',
+        subCategory: '',
         summary: 'আঞ্চলিক অর্থনৈতিক সহযোগিতা বাড়াতে প্রতিবেশী দেশগুলোর মধ্যে নীতিনির্ধারণী পর্যায়ে আলোচনা চলছে।',
         image: '',
         videoUrl: '',
@@ -1445,6 +1469,7 @@
         id: 'auto-103',
         title: 'বিজয় দিবস উপলক্ষে রাজধানীসহ সারাদেশে বিশেষ সাংস্কৃতিক আয়োজন',
         category: 'বিনোদন',
+        subCategory: '',
         summary: 'মুক্তিযুদ্ধের চেতনা তুলে ধরে নাটক, সংগীত ও প্রামাণ্যচিত্র প্রদর্শনীর আয়োজন করা হয়েছে।',
         image: '',
         videoUrl: '',
@@ -1456,6 +1481,7 @@
         id: 'auto-104',
         title: 'সীমান্ত বাণিজ্য ও অবৈধ পারাপার রোধে বিশেষ অনুসন্ধানী প্রতিবেদন',
         category: 'অনুসন্ধান',
+        subCategory: '',
         summary: 'সীমান্ত এলাকার নিরাপত্তা ব্যবস্থা ও বাণিজ্যিক চ্যালেঞ্জ নিয়ে সরেজমিন অনুসন্ধান।',
         image: '',
         videoUrl: '',
@@ -1467,6 +1493,7 @@
         id: 'auto-105',
         title: 'আন্তর্জাতিক ক্রিকেট ও ঘরোয়া লিগের সর্বশেষ সূচি ও স্কোর আপডেট',
         category: 'খেলা',
+        subCategory: '',
         summary: 'জাতীয় দল ও ঘরোয়া টুর্নামেন্টের সাম্প্রতিক ম্যাচ ফলাফল, স্কোয়াড এবং পরবর্তী সূচি নিয়ে সংক্ষিপ্ত প্রতিবেদন।',
         image: '',
         videoUrl: '',
@@ -1478,7 +1505,20 @@
         id: 'auto-106',
         title: 'ফুটবল ও অন্যান্য ডিসিপ্লিনে প্রস্তুতি ক্যাম্প ও দলবদলের খবর',
         category: 'খেলা',
+        subCategory: '',
         summary: 'আসন্ন সিরিজ ও লিগ সামনে রেখে খেলোয়াড়দের ফিটনেস, কৌশল ও সম্ভাব্য দলবদলের আলোচনা।',
+        image: '',
+        videoUrl: '',
+        pinned: false,
+        approved: true,
+        autoImported: true
+      },
+      {
+        id: 'auto-107',
+        title: 'গভীর সমুদ্রের নীল গহ্বরে রহস্যময় আলো ও অজানা সামুদ্রিক গঠন',
+        category: 'বিনোদন',
+        subCategory: 'পৃথিবীর অজানা বিস্ময়',
+        summary: 'মহাসাগরের তলদেশে গবেষকদের চোখে ধরা পড়া বিরল ভূতাত্ত্বিক ও প্রাকৃতিক বিস্ময়ের সংক্ষিপ্ত বিবরণ।',
         image: '',
         videoUrl: '',
         pinned: false,
@@ -1503,48 +1543,13 @@
     };
 
     const DAY_MARRIAGE_RULES = {
-      0: {
-        marriageKhon: 'সকাল ০৮:২০–১০:১০ ও সন্ধ্যা ০৬:১৫–০৮:০০',
-        rahukal: 'বিকাল ০৪:৩০–০৬:০০',
-        shaniRahu: 'রাহুকাল বিকেলে; শুভ ক্ষণ দেখে বিবাহের আনুষ্ঠানিকতা অনুকূল',
-        auspiciousForMarriage: true
-      },
-      1: {
-        marriageKhon: 'সকাল ০৭:৪০–০৯:২০ ও সন্ধ্যা ০৬:০০–০৭:৪৫',
-        rahukal: 'সকাল ০৭:৩০–০৯:০০',
-        shaniRahu: 'সকালের রাহুকাল এড়িয়ে সন্ধ্যা বা শুভ লগ্নে বিবাহ শুভ',
-        auspiciousForMarriage: true
-      },
-      2: {
-        marriageKhon: 'শুধুমাত্র বিশেষ লগ্ন যাচাই সাপেক্ষ (সকাল ১০:০০–১১:৩০)',
-        rahukal: 'বিকাল ০৩:০০–০৪:৩০',
-        shaniRahu: 'সাধারণ পঞ্জিকায় মঙ্গলবার বিয়ের ক্ষেত্রে পঞ্জিকা লগ্ন যাচাই জরুরি',
-        auspiciousForMarriage: false
-      },
-      3: {
-        marriageKhon: 'সকাল ০৮:১০–০৯:৫০ ও সন্ধ্যা ০৬:৩০–০৮:১৫',
-        rahukal: 'দুপুর ১২:০০–০১:৩০',
-        shaniRahu: 'দুপুরে রাহুকাল; শনি-রাহুর প্রভাবে সকাল বা সন্ধ্যার লগ্ন উত্তম',
-        auspiciousForMarriage: true
-      },
-      4: {
-        marriageKhon: 'সকাল ০৭:৫০–০৯:৩০ ও সন্ধ্যা ০৫:৪৫–০৭:৩০',
-        rahukal: 'দুপুর ০১:৩০–০৩:০০',
-        shaniRahu: 'বৃহস্পতিবার বিবাহের জন্য সাধারণত শুভ; দুপুরের রাহুকাল এড়িয়ে চলুন',
-        auspiciousForMarriage: true
-      },
-      5: {
-        marriageKhon: 'সকাল ০৮:৩০–১০:০০ ও সন্ধ্যা ০৬:১৫–০৮:১০',
-        rahukal: 'সকাল ১০:৩০–১২:০০',
-        shaniRahu: 'শুক্রবার বিয়ের আয়োজনে অনুকূল; সকালের রাহুকাল এড়িয়ে শুভ ক্ষণ ধরুন',
-        auspiciousForMarriage: true
-      },
-      6: {
-        marriageKhon: 'বিশেষ পঞ্জিকা লগ্ন সাপেক্ষ (সকাল ১০:৪০–১২:১০)',
-        rahukal: 'সকাল ০৯:০০–১০:৩০',
-        shaniRahu: 'শনিবার শনির প্রবল প্রভাব ও রাহুকাল থাকে; পঞ্জিকা মিলিয়ে সিদ্ধান্ত নিন',
-        auspiciousForMarriage: false
-      }
+      0: { marriageKhon: 'সকাল ০৮:২০–১০:১০ ও সন্ধ্যা ০৬:১৫–০৮:০০', rahukal: 'বিকাল ০৪:৩০–০৬:০০', shaniRahu: 'রাহুকাল বিকেলে; শুভ ক্ষণ দেখে বিবাহের আনুষ্ঠানিকতা অনুকূল', auspiciousForMarriage: true },
+      1: { marriageKhon: 'সকাল ০৭:৪০–০৯:২০ ও সন্ধ্যা ০৬:০০–০৭:৪৫', rahukal: 'সকাল ০৭:৩০–০৯:০০', shaniRahu: 'সকালের রাহুকাল এড়িয়ে সন্ধ্যা বা শুভ লগ্নে বিবাহ শুভ', auspiciousForMarriage: true },
+      2: { marriageKhon: 'শুধুমাত্র বিশেষ লগ্ন যাচাই সাপেক্ষ (সকাল ১০:০০–১১:৩০)', rahukal: 'বিকাল ০৩:০০–০৪:৩০', shaniRahu: 'সাধারণ পঞ্জিকায় মঙ্গলবার বিয়ের ক্ষেত্রে পঞ্জিকা লগ্ন যাচাই জরুরি', auspiciousForMarriage: false },
+      3: { marriageKhon: 'সকাল ০৮:১০–০৯:৫০ ও সন্ধ্যা ০৬:৩০–০৮:১৫', rahukal: 'দুপুর ১২:০০–০১:৩০', shaniRahu: 'দুপুরে রাহুকাল; শনি-রাহুর প্রভাবে সকাল বা সন্ধ্যার লগ্ন উত্তম', auspiciousForMarriage: true },
+      4: { marriageKhon: 'সকাল ০৭:৫০–০৯:৩০ ও সন্ধ্যা ০৫:৪৫–০৭:৩০', rahukal: 'দুপুর ০১:৩০–০৩:০০', shaniRahu: 'বৃহস্পতিবার বিবাহের জন্য সাধারণত শুভ; দুপুরের রাহুকাল এড়িয়ে চলুন', auspiciousForMarriage: true },
+      5: { marriageKhon: 'সকাল ০৮:৩০–১০:০০ ও সন্ধ্যা ০৬:১৫–০৮:১০', rahukal: 'সকাল ১০:৩০–১২:০০', shaniRahu: 'শুক্রবার বিয়ের আয়োজনে অনুকূল; সকালের রাহুকাল এড়িয়ে শুভ ক্ষণ ধরুন', auspiciousForMarriage: true },
+      6: { marriageKhon: 'বিশেষ পঞ্জিকা লগ্ন সাপেক্ষ (সকাল ১০:৪০–১২:১০)', rahukal: 'সকাল ০৯:০০–১০:৩০', shaniRahu: 'শনিবার শনির প্রবল প্রভাব ও রাহুকাল থাকে; পঞ্জিকা মিলিয়ে সিদ্ধান্ত নিন', auspiciousForMarriage: false }
     };
 
     const RASHI_DETAILS = {
@@ -1563,11 +1568,11 @@
     };
 
     let activeCategory = 'সব';
+    let activeSubCategory = 'সব';
     let dashboardUnlocked = false;
     let adminViewMode = 'approved';
     let editingArticleId = null;
     let uploadedImageDataUrl = '';
-
     let dsexPoints = [5125, 5131, 5129, 5138, 5136, 5143, 5145, 5148.6];
     const dsexBaseline = 5126.45;
 
@@ -1596,12 +1601,12 @@
       const title = String(row.title || '').trim();
       const content = String(row.content || row.summary || '').trim();
       if (!title && !content) return null;
-
       const parsedDateMs = Date.parse(row.date || row.createdAt || '');
       return {
         id: String(row.id ?? `sheet-${index + 1}`),
         title: title || 'শিরোনামহীন সংবাদ',
         category: String(row.category || 'জাতীয়').trim() || 'জাতীয়',
+        subCategory: String(row.subCategory || row.subcategory || '').trim(),
         summary: content,
         image: cleanImageUrl(row.image || ''),
         videoUrl: String(row.videoUrl || row.video || '').trim(),
@@ -1646,41 +1651,19 @@
     }
 
     async function syncFromCloud() {
-      if (!hasCloudBackend()) {
-        updateSyncBanner(
-          'ক্লাউড সিঙ্ক: APPS_SCRIPT_WEB_APP_URL-এ আপনার .../exec লিংক বসালে Google Sheet থেকে লাইভ নিউজ আসবে।',
-          'লোকাল মোড',
-          false
-        );
-        return;
-      }
-
+      if (!hasCloudBackend()) return;
       try {
         const res = await fetch(APPS_SCRIPT_WEB_APP_URL.trim(), { cache: 'no-store' });
         if (!res.ok) throw new Error('Fetch failed');
         const payload = await res.json();
-
-        let sheetArticles = [];
-        if (Array.isArray(payload.data)) {
-          sheetArticles = payload.data
-            .map((row, idx) => normalizeSheetRow(row, idx))
-            .filter(Boolean);
-        } else if (Array.isArray(payload.articles)) {
-          sheetArticles = payload.articles
-            .map((row, idx) => normalizeSheetRow(row, idx))
-            .filter(Boolean);
-        }
+        const rows = Array.isArray(payload.data) ? payload.data : Array.isArray(payload.articles) ? payload.articles : [];
+        const sheetArticles = rows.map((row, idx) => normalizeSheetRow(row, idx)).filter(Boolean);
 
         if (sheetArticles.length > 0) {
           const currentCleaned = purgeExpiredAutoNews(loadArticles());
-          const keepLocal = currentCleaned.filter(
-            (a) => !a.fromSheet && !String(a.id).startsWith('seed-')
-          );
+          const keepLocal = currentCleaned.filter((a) => !a.fromSheet && !String(a.id).startsWith('seed-'));
           const sheetIds = new Set(sheetArticles.map((a) => String(a.id)));
-          const merged = [
-            ...sheetArticles,
-            ...keepLocal.filter((a) => !sheetIds.has(String(a.id)))
-          ];
+          const merged = [...sheetArticles, ...keepLocal.filter((a) => !sheetIds.has(String(a.id)))];
           saveArticles(merged);
           renderPortal();
         }
@@ -1690,17 +1673,9 @@
           renderVisitorAndSubscriberStats();
         }
 
-        updateSyncBanner(
-          `ক্লাউড সিঙ্ক সক্রিয়: Google Sheet (${payload.sheet || 'Data'}) থেকে লাইভ নিউজ লোড হয়েছে।`,
-          'LIVE CLOUD',
-          true
-        );
+        updateSyncBanner(`ক্লাউড সিঙ্ক সক্রিয়: Google Sheet (${payload.sheet || 'Data'}) থেকে লাইভ নিউজ লোড হয়েছে।`, 'LIVE CLOUD', true);
       } catch {
-        updateSyncBanner(
-          'ক্লাউড সংযোগ যাচাই করা যাচ্ছে না; লোকাল ডেটা দেখানো হচ্ছে।',
-          'অফলাইন ক্যাশ',
-          false
-        );
+        updateSyncBanner('ক্লাউড সংযোগ যাচাই করা যাচ্ছে না; লোকাল ডেটা দেখানো হচ্ছে।', 'অফলাইন ক্যাশ', false);
       }
     }
 
@@ -1723,9 +1698,7 @@
     function extractYouTubeId(url = '') {
       const trimmed = String(url).trim();
       if (/^[A-Za-z0-9_-]{11}$/.test(trimmed)) return trimmed;
-      const match = trimmed.match(
-        /(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/
-      );
+      const match = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
       return match ? match[1] : null;
     }
 
@@ -1745,9 +1718,7 @@
     }
 
     function saveLiveStreamConfig(cfg) {
-      try {
-        localStorage.setItem(LIVE_STREAM_KEY, JSON.stringify(cfg));
-      } catch {}
+      try { localStorage.setItem(LIVE_STREAM_KEY, JSON.stringify(cfg)); } catch {}
     }
 
     function renderLiveStreamWidget() {
@@ -1756,7 +1727,6 @@
       document.getElementById('liveStreamHeading').textContent = cfg.title;
       document.getElementById('liveStreamSubtext').textContent = cfg.desc;
       document.getElementById('liveYoutubeFrame').src = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}`;
-
       document.getElementById('liveTitleInput').value = cfg.title;
       document.getElementById('liveUrlInput').value = cfg.url;
       document.getElementById('liveDescInput').value = cfg.desc;
@@ -1786,9 +1756,7 @@
     }
 
     function saveSubscribers(list) {
-      try {
-        localStorage.setItem(SUBSCRIBERS_KEY, JSON.stringify(list));
-      } catch {}
+      try { localStorage.setItem(SUBSCRIBERS_KEY, JSON.stringify(list)); } catch {}
     }
 
     function updateBellButtonState() {
@@ -1799,7 +1767,6 @@
       const icon = document.getElementById('bellIconSpan');
       const label = document.getElementById('bellBtnLabel');
       if (!btn || !icon || !label) return;
-
       if (isSubscribed) {
         btn.classList.add('subscribed');
         icon.textContent = '🔕';
@@ -1814,7 +1781,6 @@
     function trackAndRenderVisitorStats() {
       const todayKey = toIsoDateString(new Date());
       let stats = { totalVisits: 0, dailyDate: todayKey, dailyVisits: 0 };
-
       try {
         const raw = localStorage.getItem(VISITOR_STATS_KEY);
         if (raw) {
@@ -1824,15 +1790,10 @@
           stats.dailyVisits = parsed.dailyDate === todayKey ? Number(parsed.dailyVisits) || 0 : 0;
         }
       } catch {}
-
       stats.totalVisits += 1;
       stats.dailyDate = todayKey;
       stats.dailyVisits += 1;
-
-      try {
-        localStorage.setItem(VISITOR_STATS_KEY, JSON.stringify(stats));
-      } catch {}
-
+      try { localStorage.setItem(VISITOR_STATS_KEY, JSON.stringify(stats)); } catch {}
       renderVisitorAndSubscriberStats(stats);
     }
 
@@ -1851,7 +1812,6 @@
           stats = { totalVisits: 1, dailyVisits: 1 };
         }
       }
-
       const subscribers = loadSubscribers();
       document.getElementById('totalVisitorCount').textContent = stats.totalVisits.toLocaleString('bn-BD');
       document.getElementById('todayVisitorCount').textContent = stats.dailyVisits.toLocaleString('bn-BD');
@@ -1864,12 +1824,9 @@
 
       const listEl = document.getElementById('adminSubscriberList');
       if (listEl) {
-        if (subscribers.length === 0) {
-          listEl.innerHTML = `<li class="subscriber-item">এখনো কোনো পাঠক বেল সাবস্ক্রাইব করেননি।</li>`;
-        } else {
-          listEl.innerHTML = subscribers
-            .map(
-              (sub, idx) => `
+        listEl.innerHTML = subscribers.length === 0
+          ? `<li class="subscriber-item">এখনো কোনো পাঠক বেল সাবস্ক্রাইব করেননি।</li>`
+          : subscribers.map((sub, idx) => `
               <li class="subscriber-item">
                 <div>
                   <strong>${escapeHtml(sub.name || 'বেল পাঠক')}</strong> • <span>${escapeHtml(sub.id || sub.email || '')}</span>
@@ -1877,12 +1834,8 @@
                 </div>
                 <button type="button" class="btn-danger" onclick="removeSubscriber(${idx})">মুছুন</button>
               </li>
-            `
-            )
-            .join('');
-        }
+            `).join('');
       }
-
       updateBellButtonState();
     }
 
@@ -1894,9 +1847,7 @@
       saveSubscribers(list);
       renderVisitorAndSubscriberStats();
       if (target && hasCloudBackend()) {
-        try {
-          await postToAppsScript({ action: 'deleteSubscriber', id: target.id || target.email });
-        } catch {}
+        try { await postToAppsScript({ action: 'deleteSubscriber', id: target.id || target.email }); } catch {}
       }
     };
 
@@ -1923,13 +1874,10 @@
           const img = new Image();
           img.onload = () => {
             const scale = img.width > maxWidth ? maxWidth / img.width : 1;
-            const targetW = Math.max(1, Math.round(img.width * scale));
-            const targetH = Math.max(1, Math.round(img.height * scale));
             const canvas = document.createElement('canvas');
-            canvas.width = targetW;
-            canvas.height = targetH;
-            const ctx = canvas.getContext('2d');
-            ctx.drawImage(img, 0, 0, targetW, targetH);
+            canvas.width = Math.max(1, Math.round(img.width * scale));
+            canvas.height = Math.max(1, Math.round(img.height * scale));
+            canvas.getContext('2d').drawImage(img, 0, 0, canvas.width, canvas.height);
             resolve(canvas.toDataURL('image/jpeg', quality));
           };
           img.onerror = reject;
@@ -1944,21 +1892,30 @@
       try {
         const saved = localStorage.getItem(DASHBOARD_PIN_KEY);
         return saved && String(saved).trim() !== '' ? String(saved) : DEFAULT_DASHBOARD_PIN;
-      } catch {
-        return DEFAULT_DASHBOARD_PIN;
-      }
+      } catch { return DEFAULT_DASHBOARD_PIN; }
     }
 
     function setDashboardPin(newPin) {
-      try {
-        localStorage.setItem(DASHBOARD_PIN_KEY, String(newPin).trim());
-      } catch {}
+      try { localStorage.setItem(DASHBOARD_PIN_KEY, String(newPin).trim()); } catch {}
+    }
+
+    function toggleSubCategoryFormField() {
+      const cat = document.getElementById('categoryInput').value;
+      const group = document.getElementById('subCategoryGroup');
+      const select = document.getElementById('subCategoryInput');
+      if (cat === 'বিনোদন') {
+        group.classList.remove('hidden');
+      } else {
+        group.classList.add('hidden');
+        select.value = '';
+      }
     }
 
     function openDashboardPanel() {
       dashboardUnlocked = true;
       document.getElementById('dashboardPanel').classList.remove('hidden');
       document.getElementById('adminFilterBar').classList.remove('hidden');
+      toggleSubCategoryFormField();
       renderLiveStreamWidget();
       renderVisitorAndSubscriberStats();
       renderPortal();
@@ -1972,29 +1929,10 @@
       renderPortal();
     }
 
-    function formatBdtPerBhori(num) {
-      const val = Number(num) || 0;
-      return '৳ ' + val.toLocaleString('bn-BD') + ' / ভরি';
-    }
-
-    function formatBdtAmount(num) {
-      const val = Math.round(Number(num) || 0);
-      return '৳ ' + val.toLocaleString('bn-BD');
-    }
-
-    function isGoldAutoPulseEnabled() {
-      try {
-        return localStorage.getItem(GOLD_AUTO_PULSE_KEY) === 'true';
-      } catch {
-        return false;
-      }
-    }
-
-    function setGoldAutoPulseEnabled(enabled) {
-      try {
-        localStorage.setItem(GOLD_AUTO_PULSE_KEY, enabled ? 'true' : 'false');
-      } catch {}
-    }
+    function formatBdtPerBhori(num) { return '৳ ' + (Number(num) || 0).toLocaleString('bn-BD') + ' / ভরি'; }
+    function formatBdtAmount(num) { return '৳ ' + Math.round(Number(num) || 0).toLocaleString('bn-BD'); }
+    function isGoldAutoPulseEnabled() { try { return localStorage.getItem(GOLD_AUTO_PULSE_KEY) === 'true'; } catch { return false; } }
+    function setGoldAutoPulseEnabled(enabled) { try { localStorage.setItem(GOLD_AUTO_PULSE_KEY, enabled ? 'true' : 'false'); } catch {} }
 
     function loadGoldPerBhori() {
       try {
@@ -2007,28 +1945,21 @@
           k18: Number(parsed.k18) || DEFAULT_GOLD_PER_BHORI.k18,
           traditional: Number(parsed.traditional) || DEFAULT_GOLD_PER_BHORI.traditional
         };
-      } catch {
-        return { ...DEFAULT_GOLD_PER_BHORI };
-      }
+      } catch { return { ...DEFAULT_GOLD_PER_BHORI }; }
     }
 
-    function saveGoldPerBhori(rates) {
-      try {
-        localStorage.setItem(GOLD_RATES_KEY, JSON.stringify(rates));
-      } catch {}
-    }
+    function saveGoldPerBhori(rates) { try { localStorage.setItem(GOLD_RATES_KEY, JSON.stringify(rates)); } catch {} }
 
     function applyGoldAutoPulseIfEnabled() {
       if (!isGoldAutoPulseEnabled()) return;
       const current = loadGoldPerBhori();
       const delta = Math.round((Math.random() - 0.5) * 400);
-      const next = {
+      saveGoldPerBhori({
         k22: Math.max(0, current.k22 + delta),
         k21: Math.max(0, current.k21 + Math.round(delta * 0.95)),
         k18: Math.max(0, current.k18 + Math.round(delta * 0.82)),
         traditional: Math.max(0, current.traditional + Math.round(delta * 0.67))
-      };
-      saveGoldPerBhori(next);
+      });
     }
 
     function updateBhoriTotalDisplay() {
@@ -2037,9 +1968,7 @@
         const karat = document.getElementById('goldKaratSelect').value;
         const qtyRaw = parseFloat(document.getElementById('goldBhoriQty').value);
         const bhoriQty = Number.isFinite(qtyRaw) && qtyRaw > 0 ? qtyRaw : 1;
-        const perBhori = rates[karat] || rates.k22;
-        const total = perBhori * bhoriQty;
-
+        const total = (rates[karat] || rates.k22) * bhoriQty;
         document.getElementById('goldCalculatedTotal').innerHTML =
           `<strong>মোট মূল্য:</strong> ${escapeHtml(formatBdtAmount(total))} (${escapeHtml(bhoriQty.toLocaleString('bn-BD'))} ভরি)`;
       } catch {}
@@ -2052,13 +1981,11 @@
         document.getElementById('gold21Rate').textContent = formatBdtPerBhori(rates.k21);
         document.getElementById('gold18Rate').textContent = formatBdtPerBhori(rates.k18);
         document.getElementById('goldTradRate').textContent = formatBdtPerBhori(rates.traditional);
-
         document.getElementById('gold22Input').value = rates.k22;
         document.getElementById('gold21Input').value = rates.k21;
         document.getElementById('gold18Input').value = rates.k18;
         document.getElementById('goldTradInput').value = rates.traditional;
         document.getElementById('autoGoldPulseInput').checked = isGoldAutoPulseEnabled();
-
         updateBhoriTotalDisplay();
       } catch {}
     }
@@ -2068,30 +1995,21 @@
         const raw = localStorage.getItem(DELETED_IDS_KEY);
         const parsed = raw ? JSON.parse(raw) : [];
         return Array.isArray(parsed) ? parsed.map(String) : [];
-      } catch {
-        return [];
-      }
+      } catch { return []; }
     }
 
-    function saveDeletedIds(ids) {
-      try {
-        localStorage.setItem(DELETED_IDS_KEY, JSON.stringify([...new Set(ids.map(String))]));
-      } catch {}
-    }
+    function saveDeletedIds(ids) { try { localStorage.setItem(DELETED_IDS_KEY, JSON.stringify([...new Set(ids.map(String))])); } catch {} }
 
     function loadArticles() {
       const deletedIds = new Set(getDeletedIds());
       let stored = [];
-
       try {
         const raw = localStorage.getItem(STORAGE_KEY);
         if (raw) {
           const parsed = JSON.parse(raw);
           if (Array.isArray(parsed)) stored = parsed;
         }
-      } catch {
-        stored = [];
-      }
+      } catch { stored = []; }
 
       const baseList = stored.length > 0 ? stored : SEED_ARTICLES;
       const merged = [];
@@ -2102,13 +2020,12 @@
         const idStr = String(item.id);
         if (!item.fromSheet && deletedIds.has(idStr)) continue;
         if (seen.has(idStr)) continue;
-        if (item.category === 'সম্পাদকীয়' && item.autoImported && !AUTO_EDITORIAL_IMPORT_ENABLED) {
-          continue;
-        }
+        if (item.category === 'সম্পাদকীয়' && item.autoImported && !AUTO_EDITORIAL_IMPORT_ENABLED) continue;
         seen.add(idStr);
         merged.push({
           ...item,
           id: idStr,
+          subCategory: String(item.subCategory || '').trim(),
           image: cleanImageUrl(item.image || ''),
           pinned: Boolean(item.pinned),
           approved: item.approved !== false,
@@ -2118,9 +2035,7 @@
       }
 
       const cleaned = purgeExpiredAutoNews(merged);
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned));
-      } catch {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned)); } catch {}
       return cleaned;
     }
 
@@ -2131,15 +2046,14 @@
         .map((a) => ({
           ...a,
           id: String(a.id),
+          subCategory: String(a.subCategory || '').trim(),
           image: cleanImageUrl(a.image || ''),
           pinned: Boolean(a.pinned),
           approved: Boolean(a.approved),
           autoImported: Boolean(a.autoImported),
           createdAtMs: parseArticleTimestamp(a)
         }));
-      try {
-        localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned));
-      } catch {}
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(cleaned)); } catch {}
       return cleaned;
     }
 
@@ -2148,6 +2062,8 @@
       uploadedImageDataUrl = '';
       document.getElementById('articleForm').reset();
       document.getElementById('imageFileInput').value = '';
+      document.getElementById('subCategoryInput').value = '';
+      toggleSubCategoryFormField();
       updateImagePreviewUi('');
       document.getElementById('approvedInput').checked = true;
       document.getElementById('formHeading').textContent = 'সম্পাদকীয় ও সংবাদ ব্যবস্থাপনা ড্যাশবোর্ড';
@@ -2161,7 +2077,6 @@
       const now = Date.now();
       let current = purgeExpiredAutoNews(loadArticles());
       const existingAuto = current.filter((a) => a.autoImported);
-
       let lastRun = 0;
       let batchIndex = 0;
       try {
@@ -2181,33 +2096,19 @@
       }
 
       const deletedIds = new Set(getDeletedIds());
-      const eligiblePool = AUTO_FEED_POOL.filter(
-        (item) => !(item.category === 'সম্পাদকীয়' && !AUTO_EDITORIAL_IMPORT_ENABLED)
-      );
-
+      const eligiblePool = AUTO_FEED_POOL.filter((item) => !(item.category === 'সম্পাদকীয়' && !AUTO_EDITORIAL_IMPORT_ENABLED));
       if (eligiblePool.length === 0) return;
 
-      const rotatedPool = [
-        ...eligiblePool.slice(batchIndex),
-        ...eligiblePool.slice(0, batchIndex)
-      ];
-
+      const rotatedPool = [...eligiblePool.slice(batchIndex), ...eligiblePool.slice(0, batchIndex)];
       const freshBatch = rotatedPool.slice(0, 4).map((candidate, idx) => {
         const itemTime = now - idx * 60000;
-        const id = `auto-24h-${now}-${idx}`;
         return {
           ...candidate,
-          id,
+          id: `auto-24h-${now}-${idx}`,
           autoImported: true,
           createdAtMs: itemTime,
           expiresAt: now + AUTO_NEWS_TTL_MS,
-          createdAt: new Date(itemTime).toLocaleString('bn-BD', {
-            day: 'numeric',
-            month: 'short',
-            year: 'numeric',
-            hour: 'numeric',
-            minute: '2-digit'
-          })
+          createdAt: new Date(itemTime).toLocaleString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' })
         };
       }).filter((item) => !deletedIds.has(String(item.id)));
 
@@ -2216,7 +2117,6 @@
         localStorage.setItem(AUTO_LAST_RUN_KEY, String(now));
         localStorage.setItem(AUTO_BATCH_INDEX_KEY, String(batchIndex));
       } catch {}
-
       renderPortal();
     }
 
@@ -2224,48 +2124,22 @@
       const cleanedImg = cleanImageUrl(article.image || '');
       const hasImage = Boolean(cleanedImg);
       const hasVideo = Boolean(article.videoUrl && String(article.videoUrl).trim() !== '');
-
-      if (!hasImage && !hasVideo) {
-        return '';
-      }
-
+      if (!hasImage && !hasVideo) return '';
       if (hasVideo) {
         const ytId = extractYouTubeId(article.videoUrl);
         if (ytId) {
-          return `
-            <div class="card-media">
-              <iframe
-                src="https://www.youtube.com/embed/${escapeHtml(ytId)}"
-                title="${escapeHtml(article.title)}"
-                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-                allowfullscreen
-              ></iframe>
-            </div>
-          `;
+          return `<div class="card-media"><iframe src="https://www.youtube.com/embed/${escapeHtml(ytId)}" title="${escapeHtml(article.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
         }
-        return `
-          <div class="card-media">
-            <video src="${escapeHtml(article.videoUrl)}" controls playsinline preload="metadata"></video>
-          </div>
-        `;
+        return `<div class="card-media"><video src="${escapeHtml(article.videoUrl)}" controls playsinline preload="metadata"></video></div>`;
       }
-
-      return `
-        <div class="card-media">
-          <img src="${escapeHtml(cleanedImg)}" alt="${escapeHtml(article.title)}" loading="lazy" />
-        </div>
-      `;
+      return `<div class="card-media"><img src="${escapeHtml(cleanedImg)}" alt="${escapeHtml(article.title)}" loading="lazy" /></div>`;
     }
 
     function updateNewsTicker(articles) {
       const tickerEl = document.getElementById('tickerText');
       if (!tickerEl) return;
       const approved = articles.filter((a) => a.approved);
-      const line =
-        approved.length > 0
-          ? approved.map((a) => `● ${a.title}`).join('     |     ')
-          : '● দৈনিক কবলা-৭১ — সত্যের সাথে, সময়ের সাথে';
-      tickerEl.textContent = line;
+      tickerEl.textContent = approved.length > 0 ? approved.map((a) => `● ${a.title}`).join('     |     ') : '● দৈনিক কবলা-৭১ — সত্যের সাথে, সময়ের সাথে';
     }
 
     function renderMarketGraph() {
@@ -2275,11 +2149,7 @@
         const rect = canvas.getBoundingClientRect();
         const w = Math.max(240, Math.round(rect.width || canvas.width || 360));
         const h = Math.max(80, Math.round(rect.height || canvas.height || 100));
-        if (canvas.width !== w || canvas.height !== h) {
-          canvas.width = w;
-          canvas.height = h;
-        }
-
+        if (canvas.width !== w || canvas.height !== h) { canvas.width = w; canvas.height = h; }
         const ctx = canvas.getContext('2d');
         if (!ctx) return;
         ctx.clearRect(0, 0, w, h);
@@ -2287,11 +2157,9 @@
         const minV = Math.min(...dsexPoints) - 4;
         const maxV = Math.max(...dsexPoints) + 4;
         const span = Math.max(maxV - minV, 1);
-        const padX = 12;
-        const padY = 12;
+        const padX = 12, padY = 12;
         const plotW = Math.max(20, w - padX * 2);
         const plotH = Math.max(20, h - padY * 2);
-
         const coords = dsexPoints.map((v, i) => ({
           x: padX + (i / Math.max(dsexPoints.length - 1, 1)) * plotW,
           y: padY + plotH - ((v - minV) / span) * plotH
@@ -2301,15 +2169,11 @@
         const diff = latest - dsexBaseline;
         const pct = (diff / dsexBaseline) * 100;
         const rising = diff >= 0;
-
         const strokeCol = rising ? '#0f766e' : '#c81e1e';
         const fillCol = rising ? 'rgba(15, 118, 110, 0.14)' : 'rgba(200, 30, 30, 0.14)';
 
         ctx.beginPath();
-        coords.forEach((p, idx) => {
-          if (idx === 0) ctx.moveTo(p.x, p.y);
-          else ctx.lineTo(p.x, p.y);
-        });
+        coords.forEach((p, idx) => idx === 0 ? ctx.moveTo(p.x, p.y) : ctx.lineTo(p.x, p.y));
         ctx.strokeStyle = strokeCol;
         ctx.lineWidth = 2.5;
         ctx.stroke();
@@ -2327,10 +2191,7 @@
         ctx.fill();
 
         const sign = rising ? '+' : '';
-        document.getElementById('dsexValue').textContent = latest.toLocaleString('en-US', {
-          minimumFractionDigits: 2,
-          maximumFractionDigits: 2
-        });
+        document.getElementById('dsexValue').textContent = latest.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
         const deltaEl = document.getElementById('dsexDelta');
         deltaEl.textContent = `${sign}${diff.toFixed(2)} (${sign}${pct.toFixed(2)}%)`;
         deltaEl.className = rising ? 'market-pos' : 'market-neg';
@@ -2339,8 +2200,7 @@
 
     function updateMarketLive() {
       const prev = dsexPoints[dsexPoints.length - 1];
-      const step = (Math.random() - 0.46) * 5.8;
-      dsexPoints.push(Number((prev + step).toFixed(2)));
+      dsexPoints.push(Number((prev + (Math.random() - 0.46) * 5.8).toFixed(2)));
       if (dsexPoints.length > 14) dsexPoints.shift();
       renderMarketGraph();
     }
@@ -2350,17 +2210,7 @@
         const badge = document.getElementById('liveTimeBadge');
         if (!badge) return;
         const now = new Date();
-        let formatted = '';
-        try {
-          formatted = now.toLocaleTimeString('bn-BD', {
-            hour: '2-digit',
-            minute: '2-digit',
-            second: '2-digit'
-          });
-        } catch {
-          formatted = now.toTimeString().slice(0, 8);
-        }
-        badge.textContent = formatted || now.toTimeString().slice(0, 8);
+        badge.textContent = now.toLocaleTimeString('bn-BD', { hour: '2-digit', minute: '2-digit', second: '2-digit' }) || now.toTimeString().slice(0, 8);
       } catch {}
     }
 
@@ -2368,7 +2218,6 @@
       try {
         const inputEl = document.getElementById('advancePanchikaDate');
         let targetDate = new Date();
-
         if (inputEl && inputEl.value) {
           const parts = inputEl.value.split('-').map(Number);
           if (parts.length === 3 && !parts.some(Number.isNaN)) {
@@ -2377,47 +2226,25 @@
         } else if (inputEl) {
           inputEl.value = toIsoDateString(targetDate);
         }
-
-        if (Number.isNaN(targetDate.getTime())) {
-          targetDate = new Date();
-        }
-
         const dayOfWeek = targetDate.getDay();
         const monthIdx = targetDate.getMonth();
         const dayNum = targetDate.getDate();
 
-        let dateLabel = '';
-        try {
-          dateLabel = targetDate.toLocaleDateString('bn-BD', {
-            day: 'numeric',
-            month: 'long',
-            year: 'numeric',
-            weekday: 'long'
-          });
-        } catch {
-          dateLabel = toIsoDateString(targetDate);
-        }
-
-        document.getElementById('panchikaEngDate').textContent = dateLabel;
-
+        document.getElementById('panchikaEngDate').textContent =
+          targetDate.toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long' }) || toIsoDateString(targetDate);
         const shubhoDates = MARRIAGE_SHUBHO_DATES_BY_MONTH[monthIdx] || [5, 12, 18, 25];
-        document.getElementById('monthMarriageDays').textContent =
-          shubhoDates.map((d) => d.toLocaleString('bn-BD')).join(', ') + ' তারিখ';
-
+        document.getElementById('monthMarriageDays').textContent = shubhoDates.map((d) => d.toLocaleString('bn-BD')).join(', ') + ' তারিখ';
         const dayRule = DAY_MARRIAGE_RULES[dayOfWeek] || DAY_MARRIAGE_RULES[3];
         document.getElementById('marriageShubhoKhon').textContent = dayRule.marriageKhon;
         document.getElementById('todayRahukal').textContent = dayRule.rahukal;
         document.getElementById('shaniRahuStatus').textContent = dayRule.shaniRahu;
 
         const isShubhoDate = shubhoDates.includes(dayNum);
-        let verdict = '';
-        if (isShubhoDate && dayRule.auspiciousForMarriage) {
-          verdict = 'এই দিনটি মাসের বিয়ের শুভ দিনের তালিকায় রয়েছে এবং বারের ক্ষণও অনুকূল।';
-        } else if (isShubhoDate && !dayRule.auspiciousForMarriage) {
-          verdict = 'তারিখটি শুভ দিনের তালিকায় থাকলেও বার অনুযায়ী পঞ্জিকা লগ্ন যাচাই করা প্রয়োজন।';
-        } else {
-          verdict = 'এটি মাসের সাধারণ পঞ্জিকা দিন; বিয়ের জন্য নির্ধারিত শুভ দিন ও ক্ষণ মিলিয়ে নেওয়া উত্তম।';
-        }
+        const verdict = isShubhoDate && dayRule.auspiciousForMarriage
+          ? 'এই দিনটি মাসের বিয়ের শুভ দিনের তালিকায় রয়েছে এবং বারের ক্ষণও অনুকূল।'
+          : isShubhoDate
+            ? 'তারিখটি শুভ দিনের তালিকায় থাকলেও বার অনুযায়ী পঞ্জিকা লগ্ন যাচাই করা প্রয়োজন।'
+            : 'এটি মাসের সাধারণ পঞ্জিকা দিন; বিয়ের জন্য নির্ধারিত শুভ দিন ও ক্ষণ মিলিয়ে নেওয়া উত্তম।';
 
         document.getElementById('planetGuidanceBox').innerHTML =
           `<strong>বিবাহ পঞ্জিকা বার্তা:</strong> ${escapeHtml(verdict)} রাহুকালের সময় এড়িয়ে শুভ ক্ষণে কাজ শুরু করুন।`;
@@ -2427,9 +2254,7 @@
     function updateRashiWidget() {
       try {
         const sign = document.getElementById('rashiSelector').value;
-        const text = RASHI_DETAILS[sign] || '';
-        document.getElementById('rashiResultBox').innerHTML =
-          `<strong>${escapeHtml(sign)}:</strong> ${escapeHtml(text)}`;
+        document.getElementById('rashiResultBox').innerHTML = `<strong>${escapeHtml(sign)}:</strong> ${escapeHtml(RASHI_DETAILS[sign] || '')}`;
       } catch {}
     }
 
@@ -2437,93 +2262,87 @@
       const allArticles = loadArticles();
       updateNewsTicker(allArticles);
 
+      const subNav = document.getElementById('entertainmentSubNav');
+      if (subNav) {
+        if (activeCategory === 'বিনোদন') {
+          subNav.classList.remove('hidden');
+        } else {
+          subNav.classList.add('hidden');
+          activeSubCategory = 'সব';
+          subNav.querySelectorAll('.subcat-btn').forEach((btn) => btn.classList.toggle('active', btn.dataset.subcat === 'সব'));
+        }
+      }
+
       const filtered = allArticles.filter((item) => {
         const categoryMatch = activeCategory === 'সব' || item.category === activeCategory;
-        if (!dashboardUnlocked) {
-          return categoryMatch && item.approved;
-        }
-        return categoryMatch && (adminViewMode === 'pending' ? !item.approved : item.approved);
+        const subCategoryMatch =
+          activeCategory !== 'বিনোদন' ||
+          activeSubCategory === 'সব' ||
+          (item.subCategory || '') === activeSubCategory;
+        return dashboardUnlocked
+          ? categoryMatch && subCategoryMatch && (adminViewMode === 'pending' ? !item.approved : item.approved)
+          : categoryMatch && subCategoryMatch && item.approved;
       });
 
       filtered.sort((a, b) => {
         const pinDiff = Number(Boolean(b.pinned)) - Number(Boolean(a.pinned));
-        if (pinDiff !== 0) return pinDiff;
-        return parseArticleTimestamp(b) - parseArticleTimestamp(a);
+        return pinDiff !== 0 ? pinDiff : parseArticleTimestamp(b) - parseArticleTimestamp(a);
       });
 
       const approvedCount = allArticles.filter((a) => a.approved).length;
-      document.getElementById('statusText').textContent =
-        `ক্যাটাগরি: ${activeCategory} | অনুমোদিত সংবাদ: ${approvedCount}টি`;
+      const subLabel = activeCategory === 'বিনোদন' && activeSubCategory !== 'সব' ? ` / ${activeSubCategory}` : '';
+      document.getElementById('statusText').textContent = `ক্যাটাগরি: ${activeCategory}${subLabel} | অনুমোদিত সংবাদ: ${approvedCount}টি`;
 
       const container = document.getElementById('newsContainer');
       if (filtered.length === 0) {
-        container.innerHTML = `
-          <div class="panel" style="grid-column: 1 / -1; text-align: center;">
-            এই ক্যাটাগরিতে বর্তমানে কোনো সংবাদ নেই।
-          </div>
-        `;
+        container.innerHTML = `<div class="panel" style="grid-column: 1 / -1; text-align: center;">এই ক্যাটাগরিতে বর্তমানে কোনো সংবাদ নেই।</div>`;
         return;
       }
 
-      container.innerHTML = filtered
-        .map((article) => {
-          const mediaHtml = renderMediaBlock(article);
-          const pinBadge = article.pinned ? '📌 পিন • ' : '';
-          const autoBadge = article.autoImported ? ' • ⏱️ ২৪ঘণ্টা অটো' : '';
-          const mediaBadge = article.videoUrl ? ' • 🎬 ভিডিও' : cleanImageUrl(article.image) ? ' • 🖼️ ছবি' : '';
+      container.innerHTML = filtered.map((article) => {
+        const mediaHtml = renderMediaBlock(article);
+        const pinBadge = article.pinned ? '📌 পিন • ' : '';
+        const subBadge = article.subCategory ? ` • ${escapeHtml(article.subCategory)}` : '';
+        const autoBadge = article.autoImported ? ' • ⏱️ ২৪ঘণ্টা অটো' : '';
+        const mediaBadge = article.videoUrl ? ' • 🎬 ভিডিও' : cleanImageUrl(article.image) ? ' • 🖼️ ছবি' : '';
 
-          return `
-            <article class="news-card ${article.pinned ? 'pinned' : ''}" data-id="${escapeHtml(article.id)}">
-              ${mediaHtml}
-              <div class="card-body">
-                <div class="card-tags">
-                  <span>${pinBadge}${escapeHtml(article.category)}${autoBadge}${mediaBadge}</span>
-                  <span class="card-date">${escapeHtml(article.createdAt || '')}</span>
-                </div>
-                <h3 class="card-title">${escapeHtml(article.title)}</h3>
-                <p class="card-summary">${escapeHtml(article.summary)}</p>
-                <div class="card-footer">
-                  <span class="source-label">দৈনিক কবলা-৭১</span>
-                  <button type="button" class="read-link" onclick="openArticleModal('${escapeHtml(article.id)}')">
-                    বিস্তারিত পড়ুন →
-                  </button>
-                </div>
-                ${
-                  dashboardUnlocked
-                    ? `
-                  <div class="admin-controls">
-                    <button type="button" class="btn-outline" onclick="editArticle('${escapeHtml(article.id)}')">
-                      এডিট করুন
-                    </button>
-                    <button type="button" class="btn-outline" onclick="togglePin('${escapeHtml(article.id)}')">
-                      ${article.pinned ? 'আনপিন করুন' : 'পিন করুন'}
-                    </button>
-                    <button type="button" class="btn-outline" onclick="toggleApprove('${escapeHtml(article.id)}')">
-                      ${article.approved ? 'আন-অ্যাপ্রুভ' : 'অনুমোদন দিন'}
-                    </button>
-                    <button type="button" class="btn-danger" onclick="deleteArticle('${escapeHtml(article.id)}')">
-                      ডিলিট
-                    </button>
-                  </div>
-                `
-                    : ''
-                }
+        return `
+          <article class="news-card ${article.pinned ? 'pinned' : ''}" data-id="${escapeHtml(article.id)}">
+            ${mediaHtml}
+            <div class="card-body">
+              <div class="card-tags">
+                <span>${pinBadge}${escapeHtml(article.category)}${subBadge}${autoBadge}${mediaBadge}</span>
+                <span class="card-date">${escapeHtml(article.createdAt || '')}</span>
               </div>
-            </article>
-          `;
-        })
-        .join('');
+              <h3 class="card-title">${escapeHtml(article.title)}</h3>
+              <p class="card-summary">${escapeHtml(article.summary)}</p>
+              <div class="card-footer">
+                <span class="source-label">দৈনিক কবলা-৭১</span>
+                <button type="button" class="read-link" onclick="openArticleModal('${escapeHtml(article.id)}')">বিস্তারিত পড়ুন →</button>
+              </div>
+              ${dashboardUnlocked ? `
+                <div class="admin-controls">
+                  <button type="button" class="btn-outline" onclick="editArticle('${escapeHtml(article.id)}')">এডিট করুন</button>
+                  <button type="button" class="btn-outline" onclick="togglePin('${escapeHtml(article.id)}')">${article.pinned ? 'আনপিন করুন' : 'পিন করুন'}</button>
+                  <button type="button" class="btn-outline" onclick="toggleApprove('${escapeHtml(article.id)}')">${article.approved ? 'আন-অ্যাপ্রুভ' : 'অনুমোদন দিন'}</button>
+                  <button type="button" class="btn-danger" onclick="deleteArticle('${escapeHtml(article.id)}')">ডিলিট</button>
+                </div>
+              ` : ''}
+            </div>
+          </article>
+        `;
+      }).join('');
     }
 
     window.editArticle = function (id) {
       if (!dashboardUnlocked) return;
       const target = loadArticles().find((item) => String(item.id) === String(id));
       if (!target) return;
-
       editingArticleId = String(target.id);
       document.getElementById('titleInput').value = target.title || '';
       document.getElementById('categoryInput').value = target.category || 'জাতীয়';
-
+      toggleSubCategoryFormField();
+      document.getElementById('subCategoryInput').value = target.subCategory || '';
       const imgVal = cleanImageUrl(target.image || '');
       if (imgVal.startsWith('data:image/')) {
         uploadedImageDataUrl = imgVal;
@@ -2534,45 +2353,28 @@
         document.getElementById('imageInput').value = imgVal;
         updateImagePreviewUi(imgVal, imgVal ? 'ছবির URL সংযুক্ত আছে' : '');
       }
-
       document.getElementById('videoInput').value = target.videoUrl || '';
       document.getElementById('summaryInput').value = target.summary || '';
       document.getElementById('pinnedInput').checked = Boolean(target.pinned);
       document.getElementById('approvedInput').checked = Boolean(target.approved);
-
       document.getElementById('formHeading').textContent = 'পোস্ট এডিট করুন';
       document.getElementById('submitArticleBtn').textContent = 'পরিবর্তন সংরক্ষণ করুন';
       document.getElementById('cancelEditBtn').classList.remove('hidden');
-
       document.getElementById('dashboardPanel').scrollIntoView({ behavior: 'smooth' });
     };
 
     window.togglePin = async function (id) {
       if (!dashboardUnlocked) return;
-      const list = loadArticles().map((item) =>
-        String(item.id) === String(id) ? { ...item, pinned: !item.pinned } : item
-      );
-      const saved = saveArticles(list);
+      const saved = saveArticles(loadArticles().map((item) => String(item.id) === String(id) ? { ...item, pinned: !item.pinned } : item));
       renderPortal();
-      if (hasCloudBackend()) {
-        try {
-          await postToAppsScript({ action: 'syncArticles', articles: saved });
-        } catch {}
-      }
+      if (hasCloudBackend()) { try { await postToAppsScript({ action: 'syncArticles', articles: saved }); } catch {} }
     };
 
     window.toggleApprove = async function (id) {
       if (!dashboardUnlocked) return;
-      const list = loadArticles().map((item) =>
-        String(item.id) === String(id) ? { ...item, approved: !item.approved } : item
-      );
-      const saved = saveArticles(list);
+      const saved = saveArticles(loadArticles().map((item) => String(item.id) === String(id) ? { ...item, approved: !item.approved } : item));
       renderPortal();
-      if (hasCloudBackend()) {
-        try {
-          await postToAppsScript({ action: 'syncArticles', articles: saved });
-        } catch {}
-      }
+      if (hasCloudBackend()) { try { await postToAppsScript({ action: 'syncArticles', articles: saved }); } catch {} }
     };
 
     window.deleteArticle = async function (id) {
@@ -2580,36 +2382,23 @@
       const deletedIds = getDeletedIds();
       deletedIds.push(String(id));
       saveDeletedIds(deletedIds);
-
-      const remaining = loadArticles().filter((item) => String(item.id) !== String(id));
-      const saved = saveArticles(remaining);
-      if (editingArticleId === String(id)) {
-        resetFormMode();
-      }
+      const saved = saveArticles(loadArticles().filter((item) => String(item.id) !== String(id)));
+      if (editingArticleId === String(id)) resetFormMode();
       renderPortal();
-      if (hasCloudBackend()) {
-        try {
-          await postToAppsScript({ action: 'deleteArticle', id: String(id), articles: saved });
-        } catch {}
-      }
+      if (hasCloudBackend()) { try { await postToAppsScript({ action: 'deleteArticle', id: String(id), articles: saved }); } catch {} }
     };
 
     window.openArticleModal = function (id) {
       const article = loadArticles().find((item) => String(item.id) === String(id));
       if (!article) return;
-
-      document.getElementById('modalCategory').textContent = article.category;
+      document.getElementById('modalCategory').textContent = article.subCategory ? `${article.category} • ${article.subCategory}` : article.category;
       document.getElementById('modalTitle').textContent = article.title;
       document.getElementById('modalDate').textContent = article.createdAt || '';
       document.getElementById('modalBody').textContent = article.summary;
-
-      const mediaContainer = document.getElementById('modalMedia');
-      mediaContainer.innerHTML = renderMediaBlock(article);
-
+      document.getElementById('modalMedia').innerHTML = renderMediaBlock(article);
       document.getElementById('detailModal').classList.add('open');
     };
 
-    /* ইভেন্ট লিসেনারসমূহ */
     document.getElementById('scrollSubscribeBtn').addEventListener('click', () => {
       document.getElementById('oneClickBellBtn').click();
       document.getElementById('subscribeBoxSection').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
@@ -2620,55 +2409,47 @@
       const feedback = document.getElementById('subscribeFeedback');
       const list = loadSubscribers();
       const idx = list.findIndex((s) => String(s.id || s.email || '') === deviceId);
-
       if (idx >= 0) {
         list.splice(idx, 1);
         saveSubscribers(list);
         renderVisitorAndSubscriberStats();
         feedback.textContent = '🔕 বেল সাবস্ক্রিপশন বন্ধ করা হয়েছে।';
-        if (hasCloudBackend()) {
-          try {
-            await postToAppsScript({ action: 'deleteSubscriber', id: deviceId });
-          } catch {}
-        }
+        if (hasCloudBackend()) { try { await postToAppsScript({ action: 'deleteSubscriber', id: deviceId }); } catch {} }
         return;
       }
-
       const entry = {
         id: deviceId,
         name: 'বেল সাবস্ক্রাইবার (' + deviceId + ')',
         email: deviceId + '@bell.local',
-        subscribedAt: new Date().toLocaleString('bn-BD', {
-          day: 'numeric',
-          month: 'short',
-          year: 'numeric',
-          hour: 'numeric',
-          minute: '2-digit'
-        })
+        subscribedAt: new Date().toLocaleString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' })
       };
       list.unshift(entry);
       saveSubscribers(list);
       renderVisitorAndSubscriberStats();
       feedback.textContent = '🔔 ধন্যবাদ! এক ক্লিকে বেল সাবস্ক্রাইব সম্পন্ন হয়েছে।';
-
-      if (hasCloudBackend()) {
-        try {
-          await postToAppsScript({ action: 'subscribeBell', subscriber: entry });
-        } catch {}
-      }
+      if (hasCloudBackend()) { try { await postToAppsScript({ action: 'subscribeBell', subscriber: entry }); } catch {} }
     });
 
     document.getElementById('saveLiveSettingsBtn').addEventListener('click', () => {
       if (!dashboardUnlocked) return;
-      const title = document.getElementById('liveTitleInput').value.trim() || DEFAULT_LIVE_STREAM.title;
-      const url = document.getElementById('liveUrlInput').value.trim() || DEFAULT_LIVE_STREAM.url;
-      const desc = document.getElementById('liveDescInput').value.trim() || DEFAULT_LIVE_STREAM.desc;
-      saveLiveStreamConfig({ title, url, desc });
+      saveLiveStreamConfig({
+        title: document.getElementById('liveTitleInput').value.trim() || DEFAULT_LIVE_STREAM.title,
+        url: document.getElementById('liveUrlInput').value.trim() || DEFAULT_LIVE_STREAM.url,
+        desc: document.getElementById('liveDescInput').value.trim() || DEFAULT_LIVE_STREAM.desc
+      });
       renderLiveStreamWidget();
     });
 
-    document.getElementById('tickerText').addEventListener('click', (e) => {
-      e.currentTarget.classList.toggle('paused');
+    document.getElementById('tickerText').addEventListener('click', (e) => e.currentTarget.classList.toggle('paused'));
+    document.getElementById('categoryInput').addEventListener('change', toggleSubCategoryFormField);
+
+    document.getElementById('entertainmentSubNav').addEventListener('click', (e) => {
+      const btn = e.target.closest('.subcat-btn');
+      if (!btn) return;
+      document.querySelectorAll('#entertainmentSubNav .subcat-btn').forEach((b) => b.classList.remove('active'));
+      btn.classList.add('active');
+      activeSubCategory = btn.dataset.subcat;
+      renderPortal();
     });
 
     document.getElementById('imageFileInput').addEventListener('change', async (e) => {
@@ -2703,30 +2484,19 @@
     });
 
     document.getElementById('toggleDashboardBtn').addEventListener('click', () => {
-      if (dashboardUnlocked) {
-        lockDashboardPanel();
-        return;
-      }
+      if (dashboardUnlocked) { lockDashboardPanel(); return; }
       document.getElementById('pinErrorMsg').textContent = '';
       document.getElementById('pinPasswordInput').value = '';
       document.getElementById('pinModal').classList.add('open');
       document.getElementById('pinPasswordInput').focus();
     });
 
-    document.getElementById('closePinModalBtn').addEventListener('click', () => {
-      document.getElementById('pinModal').classList.remove('open');
-    });
-
-    document.getElementById('pinModal').addEventListener('click', (e) => {
-      if (e.target.id === 'pinModal') {
-        e.currentTarget.classList.remove('open');
-      }
-    });
+    document.getElementById('closePinModalBtn').addEventListener('click', () => document.getElementById('pinModal').classList.remove('open'));
+    document.getElementById('pinModal').addEventListener('click', (e) => { if (e.target.id === 'pinModal') e.currentTarget.classList.remove('open'); });
 
     document.getElementById('pinLoginForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const entered = document.getElementById('pinPasswordInput').value.trim();
-      if (entered === getDashboardPin()) {
+      if (document.getElementById('pinPasswordInput').value.trim() === getDashboardPin()) {
         document.getElementById('pinModal').classList.remove('open');
         document.getElementById('pinErrorMsg').textContent = '';
         openDashboardPanel();
@@ -2742,19 +2512,15 @@
       document.getElementById('newPinInput').value = '';
     });
 
-    document.getElementById('autoGoldPulseInput').addEventListener('change', (e) => {
-      setGoldAutoPulseEnabled(e.target.checked);
-    });
-
+    document.getElementById('autoGoldPulseInput').addEventListener('change', (e) => setGoldAutoPulseEnabled(e.target.checked));
     document.getElementById('saveGoldRatesBtn').addEventListener('click', () => {
       setGoldAutoPulseEnabled(document.getElementById('autoGoldPulseInput').checked);
-      const updated = {
+      saveGoldPerBhori({
         k22: Number(document.getElementById('gold22Input').value) || DEFAULT_GOLD_PER_BHORI.k22,
         k21: Number(document.getElementById('gold21Input').value) || DEFAULT_GOLD_PER_BHORI.k21,
         k18: Number(document.getElementById('gold18Input').value) || DEFAULT_GOLD_PER_BHORI.k18,
         traditional: Number(document.getElementById('goldTradInput').value) || DEFAULT_GOLD_PER_BHORI.traditional
-      };
-      saveGoldPerBhori(updated);
+      });
       renderGoldWidget();
     });
 
@@ -2767,6 +2533,7 @@
       document.querySelectorAll('.nav-btn').forEach((b) => b.classList.remove('active'));
       btn.classList.add('active');
       activeCategory = btn.dataset.category;
+      activeSubCategory = 'সব';
       renderPortal();
     });
 
@@ -2785,16 +2552,8 @@
       renderPortal();
     });
 
-    document.getElementById('showApprovedBtn').addEventListener('click', () => {
-      adminViewMode = 'approved';
-      renderPortal();
-    });
-
-    document.getElementById('showPendingBtn').addEventListener('click', () => {
-      adminViewMode = 'pending';
-      renderPortal();
-    });
-
+    document.getElementById('showApprovedBtn').addEventListener('click', () => { adminViewMode = 'approved'; renderPortal(); });
+    document.getElementById('showPendingBtn').addEventListener('click', () => { adminViewMode = 'pending'; renderPortal(); });
     document.getElementById('advancePanchikaDate').addEventListener('change', updatePanchikaWidget);
     document.getElementById('rashiSelector').addEventListener('change', updateRashiWidget);
 
@@ -2803,13 +2562,12 @@
       if (!dashboardUnlocked) return;
       const title = document.getElementById('titleInput').value.trim();
       const category = document.getElementById('categoryInput').value;
-      const imageUrl = cleanImageUrl(document.getElementById('imageInput').value);
-      const image = uploadedImageDataUrl || imageUrl;
+      const subCategory = category === 'বিনোদন' ? document.getElementById('subCategoryInput').value.trim() : '';
+      const image = uploadedImageDataUrl || cleanImageUrl(document.getElementById('imageInput').value);
       const videoUrl = document.getElementById('videoInput').value.trim();
       const summary = document.getElementById('summaryInput').value.trim();
       const pinned = document.getElementById('pinnedInput').checked;
       const approved = document.getElementById('approvedInput').checked;
-
       if (!title || !summary) return;
 
       const current = loadArticles();
@@ -2818,35 +2576,19 @@
       const nowMs = Date.now();
 
       if (editingArticleId) {
-        const updatedList = current.map((item) => {
+        savedList = saveArticles(current.map((item) => {
           if (String(item.id) === String(editingArticleId)) {
-            targetArticle = {
-              ...item,
-              title,
-              category,
-              image,
-              videoUrl,
-              summary,
-              pinned,
-              approved,
-              updatedAt: new Date(nowMs).toLocaleString('bn-BD', {
-                day: 'numeric',
-                month: 'short',
-                year: 'numeric',
-                hour: 'numeric',
-                minute: '2-digit'
-              })
-            };
+            targetArticle = { ...item, title, category, subCategory, image, videoUrl, summary, pinned, approved, updatedAt: new Date(nowMs).toLocaleString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) };
             return targetArticle;
           }
           return item;
-        });
-        savedList = saveArticles(updatedList);
+        }));
       } else {
         targetArticle = {
           id: 'art-' + nowMs,
           title,
           category,
+          subCategory,
           image,
           videoUrl,
           summary,
@@ -2854,13 +2596,7 @@
           approved,
           autoImported: false,
           createdAtMs: nowMs,
-          createdAt: new Date(nowMs).toLocaleString('bn-BD', {
-            day: 'numeric',
-            month: 'short',
-            year: 'numeric',
-            hour: 'numeric',
-            minute: '2-digit'
-          })
+          createdAt: new Date(nowMs).toLocaleString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' })
         };
         savedList = saveArticles([targetArticle, ...current]);
       }
@@ -2870,36 +2606,17 @@
 
       if (hasCloudBackend() && targetArticle) {
         try {
-          await postToAppsScript({
-            action: 'upsertArticle',
-            article: targetArticle,
-            articles: savedList
-          });
-          updateSyncBanner(
-            'ক্লাউড সিঙ্ক সক্রিয়: নতুন নিউজ সংরক্ষিত হয়েছে ও অন্য ডিভাইসে দেখা যাবে।',
-            'LIVE CLOUD',
-            true
-          );
+          await postToAppsScript({ action: 'upsertArticle', article: targetArticle, articles: savedList });
+          updateSyncBanner('ক্লাউড সিঙ্ক সক্রিয়: নতুন নিউজ সংরক্ষিত হয়েছে ও অন্য ডিভাইসে দেখা যাবে।', 'LIVE CLOUD', true);
         } catch {
-          updateSyncBanner(
-            'লোকালি সেভ হয়েছে; ক্লাউড সিঙ্কে পুনরায় চেষ্টা করুন।',
-            'অফলাইন ক্যাশ',
-            false
-          );
+          updateSyncBanner('লোকালি সেভ হয়েছে; ক্লাউড সিঙ্কে পুনরায় চেষ্টা করুন।', 'অফলাইন ক্যাশ', false);
         }
       }
     });
 
     document.getElementById('resetDemoBtn').addEventListener('click', () => {
       try {
-        localStorage.removeItem(STORAGE_KEY);
-        localStorage.removeItem(DELETED_IDS_KEY);
-        localStorage.removeItem(GOLD_RATES_KEY);
-        localStorage.removeItem(GOLD_AUTO_PULSE_KEY);
-        localStorage.removeItem(DASHBOARD_PIN_KEY);
-        localStorage.removeItem(LIVE_STREAM_KEY);
-        localStorage.removeItem(AUTO_LAST_RUN_KEY);
-        localStorage.removeItem(AUTO_BATCH_INDEX_KEY);
+        [STORAGE_KEY, DELETED_IDS_KEY, GOLD_RATES_KEY, GOLD_AUTO_PULSE_KEY, DASHBOARD_PIN_KEY, LIVE_STREAM_KEY, AUTO_LAST_RUN_KEY, AUTO_BATCH_INDEX_KEY].forEach((k) => localStorage.removeItem(k));
       } catch {}
       resetFormMode();
       runAutoNewsUpdate(true);
@@ -2908,16 +2625,8 @@
       renderPortal();
     });
 
-    document.getElementById('closeModalBtn').addEventListener('click', () => {
-      document.getElementById('detailModal').classList.remove('open');
-    });
-
-    document.getElementById('detailModal').addEventListener('click', (e) => {
-      if (e.target.id === 'detailModal') {
-        e.currentTarget.classList.remove('open');
-      }
-    });
-
+    document.getElementById('closeModalBtn').addEventListener('click', () => document.getElementById('detailModal').classList.remove('open'));
+    document.getElementById('detailModal').addEventListener('click', (e) => { if (e.target.id === 'detailModal') e.currentTarget.classList.remove('open'); });
     window.addEventListener('resize', renderMarketGraph);
 
     trackAndRenderVisitorStats();
@@ -2932,17 +2641,8 @@
     syncFromCloud();
 
     setInterval(updateClockOnly, 1000);
-    setInterval(() => {
-      updateMarketLive();
-      applyGoldAutoPulseIfEnabled();
-      renderGoldWidget();
-    }, 4000);
-    setInterval(() => {
-      const cleaned = purgeExpiredAutoNews(loadArticles());
-      saveArticles(cleaned);
-      runAutoNewsUpdate(false);
-      renderPortal();
-    }, 60000);
+    setInterval(() => { updateMarketLive(); applyGoldAutoPulseIfEnabled(); renderGoldWidget(); }, 4000);
+    setInterval(() => { saveArticles(purgeExpiredAutoNews(loadArticles())); runAutoNewsUpdate(false); renderPortal(); }, 60000);
   </script>
 </body>
 </html>
