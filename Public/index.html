@@ -1404,7 +1404,7 @@
     const FB_AUTO_ENABLED_KEY = 'dainik_kobla_71_fb_auto_enabled_v1';
     const FB_AUTO_QUEUE_KEY = 'dainik_kobla_71_fb_auto_queue_v1';
 
-    const STORAGE_KEY = 'dainik_kobla_71_articles_v10';
+    const STORAGE_KEY = 'dainik_kobla_71_articles_v11';
     const DELETED_IDS_KEY = 'dainik_kobla_71_deleted_ids_v4';
     const GOLD_RATES_KEY = 'dainik_kobla_71_gold_per_bhori_v3';
     const GOLD_AUTO_PULSE_KEY = 'dainik_kobla_71_gold_auto_pulse_v3';
@@ -1697,17 +1697,61 @@
       return str.replace(/\[[^\]]*\]/g, '').trim();
     }
 
+    function parseBanglaOrIsoDate(raw = '') {
+      const str = String(raw || '').trim();
+      if (!str) return 0;
+      const direct = Date.parse(str);
+      if (Number.isFinite(direct) && direct > 0) return direct;
+
+      const bnDigits = '০১২৩৪৫৬৭৮৯';
+      const normalized = str.replace(/[০-৯]/g, (d) => String(bnDigits.indexOf(d)));
+      const months = {
+        'জানুয়ারি': 0, 'জানু': 0,
+        'ফেব্রুয়ারি': 1, 'ফেব্রু': 1,
+        'মার্চ': 2,
+        'এপ্রিল': 3,
+        'মে': 4,
+        'জুন': 5,
+        'জুলাই': 6,
+        'আগস্ট': 7, 'আগ': 7,
+        'সেপ্টেম্বর': 8, 'সেপ্টে': 8,
+        'অক্টোবর': 9, 'অক্টো': 9,
+        'নভেম্বর': 10, 'নভে': 10,
+        'ডিসেম্বর': 11, 'ডিসে': 11
+      };
+
+      const m = normalized.match(/(\d{1,2})\s+([অ-হ]+),?\s*(\d{4})/);
+      if (m) {
+        const day = Number(m[1]);
+        const month = months[m[2]];
+        const year = Number(m[3]);
+        if (month !== undefined && year > 1900) {
+          return new Date(year, month, day, 12, 0, 0).getTime();
+        }
+      }
+      return 0;
+    }
+
     function parseArticleTimestamp(article) {
-      const candidates = [
+      const numericCandidates = [
         article?.updatedAtMs,
         article?.createdAtMs,
-        Date.parse(article?.updatedAt || ''),
-        Date.parse(article?.createdAt || ''),
-        Date.parse(article?.date || '')
+        article?.timestampMs
       ];
-      for (const val of candidates) {
+      for (const val of numericCandidates) {
         if (typeof val === 'number' && Number.isFinite(val) && val > 0) return val;
       }
+
+      const dateCandidates = [
+        article?.updatedAt,
+        article?.createdAt,
+        article?.date
+      ];
+      for (const raw of dateCandidates) {
+        const parsed = parseBanglaOrIsoDate(raw);
+        if (parsed > 0) return parsed;
+      }
+
       const idMatch = String(article?.id || '').match(/(\d{12,14})/);
       return idMatch ? Number(idMatch[1]) : 0;
     }
@@ -1716,7 +1760,11 @@
       const title = String(row.title || '').trim();
       const content = String(row.content || row.summary || '').trim();
       if (!title && !content) return null;
-      const parsedDateMs = Date.parse(row.date || row.createdAt || '');
+      const dateStr = String(row.date || row.createdAt || '').trim();
+      const parsedDateMs = parseBanglaOrIsoDate(dateStr);
+      const explicitMs = Number(row.updatedAtMs || row.createdAtMs || row.timestampMs || 0);
+      const finalMs = explicitMs > 0 ? explicitMs : (parsedDateMs > 0 ? parsedDateMs : 0);
+
       return {
         id: String(row.id ?? `sheet-${index + 1}`),
         title: title || 'শিরোনামহীন সংবাদ',
@@ -1727,8 +1775,9 @@
         videoUrl: String(row.videoUrl || row.video || '').trim(),
         pinned: Boolean(row.pinned),
         approved: row.approved !== false,
-        createdAt: String(row.date || row.createdAt || '').trim() || 'সদ্য প্রকাশিত',
-        createdAtMs: Number.isFinite(parsedDateMs) ? parsedDateMs : Date.now() - index * 1000,
+        createdAt: dateStr || 'সদ্য প্রকাশিত',
+        createdAtMs: finalMs,
+        sheetOrder: index,
         fromSheet: true,
         autoImported: false
       };
@@ -1779,6 +1828,15 @@
           const keepLocal = currentCleaned.filter((a) => !a.fromSheet && !String(a.id).startsWith('seed-'));
           const sheetIds = new Set(sheetArticles.map((a) => String(a.id)));
           const merged = [...sheetArticles, ...keepLocal.filter((a) => !sheetIds.has(String(a.id)))];
+
+          merged.sort((a, b) => {
+            const pinDiff = Number(Boolean(b.pinned)) - Number(Boolean(a.pinned));
+            if (pinDiff !== 0) return pinDiff;
+            const timeDiff = parseArticleTimestamp(b) - parseArticleTimestamp(a);
+            if (timeDiff !== 0) return timeDiff;
+            return (a.sheetOrder ?? 9999) - (b.sheetOrder ?? 9999);
+          });
+
           saveArticles(merged);
           renderPortal();
         }
@@ -1844,11 +1902,6 @@
         if (!match) return null;
         return { id: match[1], isShorts: /\/shorts\//.test(trimmed) };
       }
-    }
-
-    function extractYouTubeId(url = '') {
-      const info = parseYouTubeUrl(url);
-      return info ? info.id : null;
     }
 
     function loadLiveStreamConfig() {
@@ -2446,7 +2499,7 @@
         if (pinDiff !== 0) return pinDiff;
         const timeDiff = parseArticleTimestamp(b) - parseArticleTimestamp(a);
         if (timeDiff !== 0) return timeDiff;
-        return String(b.id).localeCompare(String(a.id));
+        return (a.sheetOrder ?? 9999) - (b.sheetOrder ?? 9999);
       });
 
       const approvedCount = allArticles.filter((a) => a.approved).length;
