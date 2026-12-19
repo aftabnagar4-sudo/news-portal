@@ -49,23 +49,25 @@
     .topbar {
       max-width: 1160px;
       margin: 0 auto;
-      padding: 14px 16px;
+      padding: 12px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 12px;
+      gap: 10px;
     }
 
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
+      min-width: 0;
+      flex: 1 1 240px;
     }
 
     .brand-logo {
-      width: 58px;
-      height: 58px;
+      width: 52px;
+      height: 52px;
       flex-shrink: 0;
       border-radius: 50%;
       overflow: hidden;
@@ -75,19 +77,23 @@
     }
 
     .brand h1 {
-      font-size: 1.5rem;
+      font-size: 1.38rem;
       font-weight: 800;
       letter-spacing: 0.3px;
+      line-height: 1.2;
     }
 
     .brand p {
-      font-size: 0.85rem;
+      font-size: 0.8rem;
       color: #cbd5e1;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
     .header-actions {
       display: flex;
-      gap: 8px;
+      gap: 6px;
       flex-wrap: wrap;
       align-items: center;
     }
@@ -104,8 +110,9 @@
     .btn-primary {
       background: var(--crimson);
       color: #fff;
-      padding: 9px 14px;
-      font-size: 0.9rem;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      white-space: nowrap;
     }
 
     .btn-primary:hover {
@@ -115,8 +122,9 @@
     .btn-secondary {
       background: #1e293b;
       color: #fff;
-      padding: 9px 14px;
-      font-size: 0.9rem;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      white-space: nowrap;
     }
 
     .btn-secondary:hover {
@@ -126,8 +134,9 @@
     .btn-subscribe {
       background: #0f766e;
       color: #fff;
-      padding: 9px 14px;
-      font-size: 0.9rem;
+      padding: 8px 12px;
+      font-size: 0.85rem;
+      white-space: nowrap;
     }
 
     .btn-subscribe:hover {
@@ -159,6 +168,74 @@
 
     .btn-danger:hover {
       background: #fecaca;
+    }
+
+    /* মোবাইল কমপ্যাক্ট হেডার ও ড্যাশবোর্ড বাটন */
+    @media (max-width: 640px) {
+      .topbar {
+        padding: 8px 12px;
+        gap: 6px;
+        flex-wrap: nowrap;
+      }
+
+      .brand {
+        gap: 8px;
+        flex: 1 1 auto;
+      }
+
+      .brand-logo {
+        width: 40px;
+        height: 40px;
+      }
+
+      .brand h1 {
+        font-size: 1.08rem;
+      }
+
+      .brand p {
+        font-size: 0.7rem;
+      }
+
+      .header-actions {
+        flex-wrap: nowrap;
+        gap: 4px;
+        flex-shrink: 0;
+      }
+
+      .header-actions button {
+        padding: 5px 7px;
+        font-size: 0.7rem;
+        border-radius: 6px;
+        line-height: 1.2;
+      }
+
+      #toggleDashboardBtn {
+        max-width: 96px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+      }
+
+      .ticker-bar {
+        min-height: 30px;
+      }
+
+      .ticker-label {
+        padding: 5px 9px;
+        font-size: 0.74rem;
+      }
+
+      .ticker-viewport {
+        padding: 5px 0;
+      }
+
+      .ticker-text {
+        font-size: 0.8rem;
+      }
+
+      .nav-btn {
+        padding: 8px 10px;
+        font-size: 0.82rem;
+      }
     }
 
     .ticker-bar {
@@ -240,7 +317,7 @@
 
     .container {
       max-width: 1160px;
-      margin: 22px auto;
+      margin: 18px auto;
       padding: 0 16px;
     }
 
@@ -249,9 +326,9 @@
       border: 1px solid #bfdbfe;
       color: #1e3a8a;
       border-radius: 12px;
-      padding: 10px 14px;
-      margin-bottom: 18px;
-      font-size: 0.86rem;
+      padding: 9px 14px;
+      margin-bottom: 16px;
+      font-size: 0.84rem;
       font-weight: 600;
       display: flex;
       justify-content: space-between;
@@ -974,9 +1051,9 @@
         </div>
       </div>
       <div class="header-actions">
-        <button id="scrollSubscribeBtn" class="btn-subscribe">🔔 বেল সাবস্ক্রাইব</button>
-        <button id="toggleDashboardBtn" class="btn-secondary">🔒 ড্যাশবোর্ড খুলুন / লক করুন</button>
-        <button id="refreshBtn" class="btn-primary">এখনই রিফ্রেশ করুন</button>
+        <button id="scrollSubscribeBtn" class="btn-subscribe" title="বেল সাবস্ক্রাইব">🔔 বেল</button>
+        <button id="toggleDashboardBtn" class="btn-secondary" title="ড্যাশবোর্ড খুলুন / লক করুন">🔒 ড্যাশবোর্ড</button>
+        <button id="refreshBtn" class="btn-primary" title="এখনই রিফ্রেশ করুন">↻ রিফ্রেশ</button>
       </div>
     </div>
 
@@ -1972,6 +2049,11 @@
       const btn = document.getElementById('oneClickBellBtn');
       const icon = document.getElementById('bellIconSpan');
       const label = document.getElementById('bellBtnLabel');
+      const headerBell = document.getElementById('scrollSubscribeBtn');
+      if (headerBell) {
+        headerBell.classList.toggle('subscribed', isSubscribed);
+        headerBell.textContent = isSubscribed ? '🔕 চালু' : '🔔 বেল';
+      }
       if (!btn || !icon || !label) return;
       if (isSubscribed) {
         btn.classList.add('subscribed');
@@ -2119,6 +2201,7 @@
 
     function openDashboardPanel() {
       dashboardUnlocked = true;
+      document.getElementById('toggleDashboardBtn').textContent = '🔓 লক করুন';
       document.getElementById('dashboardPanel').classList.remove('hidden');
       document.getElementById('adminFilterBar').classList.remove('hidden');
       toggleSubCategoryFormField();
@@ -2130,6 +2213,7 @@
 
     function lockDashboardPanel() {
       dashboardUnlocked = false;
+      document.getElementById('toggleDashboardBtn').textContent = '🔒 ড্যাশবোর্ড';
       document.getElementById('dashboardPanel').classList.add('hidden');
       document.getElementById('adminFilterBar').classList.add('hidden');
       resetFormMode();
