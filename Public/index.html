@@ -327,6 +327,12 @@
       position: relative;
     }
 
+    .live-player-wrap.shorts-mode {
+      aspect-ratio: 9 / 16;
+      max-height: 460px;
+      margin: 0 auto;
+    }
+
     .live-player-wrap iframe {
       width: 100%;
       height: 100%;
@@ -671,6 +677,11 @@
       aspect-ratio: 16 / 9;
       background: #0f172a;
       overflow: hidden;
+    }
+
+    .card-media.shorts-media {
+      aspect-ratio: 9 / 16;
+      max-height: 440px;
     }
 
     .card-media img,
@@ -1792,11 +1803,46 @@
       return `${y}-${m}-${d}`;
     }
 
+    // YouTube Shorts, watch, live, embed ও youtu.be লিংক থেকে ID ও type বের করে
+    function parseYouTubeUrl(url = '') {
+      const trimmed = String(url || '').trim();
+      if (!trimmed) return null;
+      if (/^[A-Za-z0-9_-]{11}$/.test(trimmed)) {
+        return { id: trimmed, isShorts: false };
+      }
+      try {
+        const parsed = new URL(trimmed.startsWith('http') ? trimmed : `https://${trimmed}`);
+        const host = parsed.hostname.replace(/^www\.|^m\./, '');
+        let id = '';
+        let isShorts = false;
+
+        if (host === 'youtu.be') {
+          id = parsed.pathname.split('/').filter(Boolean)[0] || '';
+        } else if (host.endsWith('youtube.com')) {
+          const parts = parsed.pathname.split('/').filter(Boolean);
+          if (parts[0] === 'shorts' && parts[1]) {
+            id = parts[1];
+            isShorts = true;
+          } else if ((parts[0] === 'embed' || parts[0] === 'live' || parts[0] === 'v') && parts[1]) {
+            id = parts[1];
+          } else if (parsed.searchParams.get('v')) {
+            id = parsed.searchParams.get('v');
+          }
+        }
+
+        id = String(id || '').replace(/[^A-Za-z0-9_-]/g, '');
+        if (!/^[A-Za-z0-9_-]{6,}$/.test(id)) return null;
+        return { id, isShorts };
+      } catch {
+        const match = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/|v\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
+        if (!match) return null;
+        return { id: match[1], isShorts: /\/shorts\//.test(trimmed) };
+      }
+    }
+
     function extractYouTubeId(url = '') {
-      const trimmed = String(url).trim();
-      if (/^[A-Za-z0-9_-]{11}$/.test(trimmed)) return trimmed;
-      const match = trimmed.match(/(?:youtube\.com\/(?:watch\?v=|shorts\/|embed\/|live\/)|youtu\.be\/)([A-Za-z0-9_-]{6,})/);
-      return match ? match[1] : null;
+      const info = parseYouTubeUrl(url);
+      return info ? info.id : null;
     }
 
     function loadLiveStreamConfig() {
@@ -1820,10 +1866,14 @@
 
     function renderLiveStreamWidget() {
       const cfg = loadLiveStreamConfig();
-      const ytId = extractYouTubeId(cfg.url) || 'U_eIcscq3t4';
+      const ytInfo = parseYouTubeUrl(cfg.url) || { id: 'U_eIcscq3t4', isShorts: false };
+      const wrap = document.querySelector('.live-player-wrap');
+      if (wrap) {
+        wrap.classList.toggle('shorts-mode', Boolean(ytInfo.isShorts));
+      }
       document.getElementById('liveStreamHeading').textContent = cfg.title;
       document.getElementById('liveStreamSubtext').textContent = cfg.desc;
-      document.getElementById('liveYoutubeFrame').src = `https://www.youtube.com/embed/${encodeURIComponent(ytId)}`;
+      document.getElementById('liveYoutubeFrame').src = `https://www.youtube.com/embed/${encodeURIComponent(ytInfo.id)}`;
       document.getElementById('liveTitleInput').value = cfg.title;
       document.getElementById('liveUrlInput').value = cfg.url;
       document.getElementById('liveDescInput').value = cfg.desc;
@@ -2226,9 +2276,10 @@
       const hasVideo = Boolean(article.videoUrl && String(article.videoUrl).trim() !== '');
       if (!hasImage && !hasVideo) return '';
       if (hasVideo) {
-        const ytId = extractYouTubeId(article.videoUrl);
-        if (ytId) {
-          return `<div class="card-media"><iframe src="https://www.youtube.com/embed/${escapeHtml(ytId)}" title="${escapeHtml(article.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe></div>`;
+        const ytInfo = parseYouTubeUrl(article.videoUrl);
+        if (ytInfo) {
+          const shortsClass = ytInfo.isShorts ? ' shorts-media' : '';
+          return `<div class="card-media${shortsClass}"><iframe src="https://www.youtube.com/embed/${escapeHtml(ytInfo.id)}" title="${escapeHtml(article.title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>`;
         }
         return `<div class="card-media"><video src="${escapeHtml(article.videoUrl)}" controls playsinline preload="metadata"></video></div>`;
       }
