@@ -1698,8 +1698,15 @@
     }
 
     function parseArticleTimestamp(article) {
-      if (article && typeof article.createdAtMs === 'number' && Number.isFinite(article.createdAtMs)) {
-        return article.createdAtMs;
+      const candidates = [
+        article?.updatedAtMs,
+        article?.createdAtMs,
+        Date.parse(article?.updatedAt || ''),
+        Date.parse(article?.createdAt || ''),
+        Date.parse(article?.date || '')
+      ];
+      for (const val of candidates) {
+        if (typeof val === 'number' && Number.isFinite(val) && val > 0) return val;
       }
       const idMatch = String(article?.id || '').match(/(\d{12,14})/);
       return idMatch ? Number(idMatch[1]) : 0;
@@ -1803,7 +1810,6 @@
       return `${y}-${m}-${d}`;
     }
 
-    // YouTube Shorts, watch, live, embed ও youtu.be লিংক থেকে ID ও type বের করে
     function parseYouTubeUrl(url = '') {
       const trimmed = String(url || '').trim();
       if (!trimmed) return null;
@@ -2437,7 +2443,10 @@
 
       filtered.sort((a, b) => {
         const pinDiff = Number(Boolean(b.pinned)) - Number(Boolean(a.pinned));
-        return pinDiff !== 0 ? pinDiff : parseArticleTimestamp(b) - parseArticleTimestamp(a);
+        if (pinDiff !== 0) return pinDiff;
+        const timeDiff = parseArticleTimestamp(b) - parseArticleTimestamp(a);
+        if (timeDiff !== 0) return timeDiff;
+        return String(b.id).localeCompare(String(a.id));
       });
 
       const approvedCount = allArticles.filter((a) => a.approved).length;
@@ -2743,7 +2752,19 @@
       if (editingArticleId) {
         savedList = saveArticles(current.map((item) => {
           if (String(item.id) === String(editingArticleId)) {
-            targetArticle = { ...item, title, category, subCategory, image, videoUrl, summary, pinned, approved, updatedAt: new Date(nowMs).toLocaleString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' }) };
+            targetArticle = {
+              ...item,
+              title,
+              category,
+              subCategory,
+              image,
+              videoUrl,
+              summary,
+              pinned,
+              approved,
+              updatedAtMs: nowMs,
+              updatedAt: new Date(nowMs).toLocaleString('bn-BD', { day: 'numeric', month: 'short', year: 'numeric', hour: 'numeric', minute: '2-digit' })
+            };
             return targetArticle;
           }
           return item;
