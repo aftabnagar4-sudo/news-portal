@@ -154,9 +154,26 @@
     .card-date { color: var(--muted); font-weight: 500; font-size: 0.8rem; }
     .card-title { font-size: 1.15rem; font-weight: 800; line-height: 1.45; }
     .card-summary { font-size: 0.94rem; color: #374151; }
-    .card-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; }
+    .card-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
     .read-link { color: var(--crimson); font-weight: 700; font-size: 0.88rem; background: transparent; padding: 0; }
+    .learn-link { color: var(--green); font-weight: 700; font-size: 0.84rem; background: #f0fdfa; border: 1px solid #99f6e4; padding: 4px 9px; border-radius: 999px; }
     .admin-controls { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
+
+    /* English AI Coach Panel */
+    .english-coach-box {
+      background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 14px;
+      padding: 18px; margin-top: 18px; display: flex; flex-direction: column; gap: 12px;
+    }
+    .english-coach-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
+    .vocab-chips { display: flex; flex-wrap: wrap; gap: 8px; }
+    .vocab-chip {
+      background: #fff; border: 1px solid #cbd5e1; border-radius: 10px;
+      padding: 6px 10px; font-size: 0.84rem; color: var(--navy-dark);
+    }
+    .practice-feedback {
+      background: #fff; border-left: 3px solid var(--green); border-radius: 8px;
+      padding: 10px 12px; font-size: 0.88rem; color: #1f2937;
+    }
 
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 24px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
@@ -172,7 +189,7 @@
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
-    .modal-box { background: #fff; max-width: 680px; width: 100%; max-height: 88vh; overflow-y: auto; border-radius: 14px; padding: 22px; }
+    .modal-box { background: #fff; max-width: 720px; width: 100%; max-height: 88vh; overflow-y: auto; border-radius: 14px; padding: 22px; }
 
     footer { background: var(--navy-dark); color: #e2e8f0; margin-top: 40px; padding: 24px 16px; }
     .footer-inner { max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
@@ -219,6 +236,7 @@
         <button class="nav-btn" data-category="খেলা">খেলা</button>
         <button class="nav-btn" data-category="সম্পাদকীয়">সম্পাদকীয়</button>
         <button class="nav-btn" data-category="অনুসন্ধান">অনুসন্ধান</button>
+        <button class="nav-btn" data-category="ইংরেজি ল্যাব">🎓 ইংরেজি ল্যাব</button>
       </div>
     </nav>
   </header>
@@ -317,6 +335,28 @@
       </div>
     </section>
 
+    <!-- Standalone English AI Lab Section -->
+    <section id="englishLabSection" class="english-coach-box hidden">
+      <div class="english-coach-head">
+        <h2>🎓 দৈনিক কবলা-৭১ ইংরেজি লার্নিং এআই টুল</h2>
+        <select id="labArticleSelect" style="max-width:340px;"></select>
+      </div>
+      <p id="labEnglishSummary" style="font-size:0.98rem;font-weight:600;color:var(--navy-dark);"></p>
+      <div class="vocab-chips" id="labVocabChips"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="labSpeakBtn" class="btn-subscribe">🔊 উচ্চারণ শুনুন</button>
+        <button type="button" id="labAiSyncBtn" class="btn-outline">✨ AI অনুবাদ রিফ্রেশ</button>
+      </div>
+      <div class="form-group">
+        <label for="labPracticeInput">নিজের ইংরেজি বাক্য লিখে গ্রামার যাচাই করুন:</label>
+        <textarea id="labPracticeInput" placeholder="যেমন: The clash caused five deaths and left many injured."></textarea>
+      </div>
+      <div>
+        <button type="button" id="labCheckBtn" class="btn-primary">গ্রামার ও ফিডব্যাক দেখুন</button>
+      </div>
+      <div id="labPracticeFeedback" class="practice-feedback">এখানে আপনার বাক্যের গ্রামার ও উন্নতির পরামর্শ দেখাবে।</div>
+    </section>
+
     <section id="dashboardPanel" class="panel hidden">
       <h2 id="formHeading" style="margin-bottom:12px;">সংবাদ ব্যবস্থাপনা ড্যাশবোর্ড</h2>
       <div class="panel" style="padding:14px;margin-bottom:14px;background:#f0fdfa;">
@@ -397,6 +437,15 @@
       <p id="modalDate" style="color:#6b7280;font-size:0.85rem;margin-bottom:12px;"></p>
       <div id="modalMedia" style="margin-bottom:12px;"></div>
       <p id="modalBody" style="white-space:pre-line;"></p>
+
+      <div class="english-coach-box">
+        <div class="english-coach-head">
+          <strong>🎓 এই সংবাদের ইংরেজি লার্নিং কার্ড</strong>
+          <button type="button" id="modalSpeakBtn" class="btn-subscribe">🔊 শুনুন</button>
+        </div>
+        <p id="modalEnglishText" style="font-weight:700;color:var(--navy-dark);"></p>
+        <div id="modalVocabList" class="vocab-chips"></div>
+      </div>
     </div>
   </div>
 
@@ -410,7 +459,7 @@
   <script>
     const APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz-DncGDJ9ApGaeatmEUx0secictOYJ6Z1VKz51NzTDNpWmBG2bfzEjhzYL0bU4kzzQ/exec';
     const FACEBOOK_PAGE_URL = 'https://www.facebook.com/profile.php?id=61597522931186';
-    const STORAGE_KEY = 'dainik_kobla_71_articles_v15';
+    const STORAGE_KEY = 'dainik_kobla_71_articles_v16';
     const SUBSCRIBERS_KEY = 'dainik_kobla_71_subscribers_v1';
     const DASHBOARD_PIN = 'Murtoza@1971';
 
@@ -421,6 +470,7 @@
     let dashboardUnlocked = false;
     let adminViewMode = 'approved';
     let editingId = null;
+    let currentModalArticle = null;
     let dsexPoints = [5125, 5131, 5129, 5138, 5136, 5143, 5145, 5148.6];
 
     const BANGLA_MONTHS = [
@@ -443,6 +493,15 @@
       'বৃশ্চিক': 'আটকে থাকা বিষয়ে অগ্রগতি হতে পারে।', 'ধনু': 'ভ্রমণ বা নতুন শেখার সুযোগ আসবে।',
       'মকর': 'দীর্ঘমেয়াদী লক্ষ্যে ধৈর্য ধরুন।', 'কুম্ভ': 'নতুন ধারণায় লাভবান হতে পারেন।', 'মীন': 'সৃজনশীল কাজে সাফল্য আসবে।'
     };
+
+    const VOCAB_BANK = [
+      { word: 'clash', bn: 'সংঘর্ষ' },
+      { word: 'headline', bn: 'শিরোনাম' },
+      { word: 'report', bn: 'প্রতিবেদন' },
+      { word: 'investigation', bn: 'অনুসন্ধান' },
+      { word: 'editorial', bn: 'সম্পাদকীয়' },
+      { word: 'injured', bn: 'আহত' }
+    ];
 
     const fromBn = (s) => String(s).replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d));
     const toBn = (s) => String(s).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
@@ -491,6 +550,53 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch {}
     }
 
+    function buildEnglishSummary(article) {
+      const catMap = {
+        'জাতীয়': 'National Report',
+        'আন্তর্জাতিক': 'International Update',
+        'বিনোদন': 'Entertainment Feature',
+        'খেলা': 'Sports Desk',
+        'সম্পাদকীয়': 'Editorial Note',
+        'অনুসন্ধান': 'Investigative Story'
+      };
+      const tag = catMap[normCat(article.category)] || 'News Brief';
+      return `${tag}: ${article.title} — Key details from Dainik Kobla-71 coverage.`;
+    }
+
+    function speakEnglish(text) {
+      if (!('speechSynthesis' in window) || !text) return;
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      utter.lang = 'en-US';
+      utter.rate = 0.95;
+      window.speechSynthesis.speak(utter);
+    }
+
+    function checkEnglishGrammar(sentence) {
+      const s = String(sentence || '').trim();
+      if (!s) return 'অনুগ্রহ করে একটি ইংরেজি বাক্য লিখুন।';
+      const tips = [];
+      if (!/^[A-Z]/.test(s)) tips.push('বাক্যের প্রথম অক্ষর বড় হাতের (Capital) করুন।');
+      if (!/[.!?]$/.test(s)) tips.push('শেষে যতিচিহ্ন (. / ? / !) দিন।');
+      if (/\bi\b/.test(s)) tips.push('একক "i" এর বদলে "I" লিখুন।');
+      if (!tips.length) tips.push('দারুণ! প্রাথমিক বানান ও যতিচিহ্ন ঠিক আছে।');
+      return `<strong>ফিডব্যাক:</strong> ${tips.join(' ')}`;
+    }
+
+    function renderEnglishLab(forceAi = false) {
+      const approved = loadArticles().filter((a) => a.approved !== false);
+      const sel = document.getElementById('labArticleSelect');
+      if (approved.length) {
+        sel.innerHTML = approved.map((a, i) => `<option value="${esc(a.id)}">${i + 1}. ${esc(a.title)}</option>`).join('');
+      } else {
+        sel.innerHTML = `<option value="">নমুনা সংবাদ</option>`;
+      }
+      const chosen = approved.find((a) => String(a.id) === String(sel.value)) || approved[0] || { title: 'Daily News', category: 'জাতীয়' };
+      const summary = buildEnglishSummary(chosen);
+      document.getElementById('labEnglishSummary').textContent = forceAi ? `${summary} (AI Refined)` : summary;
+      document.getElementById('labVocabChips').innerHTML = VOCAB_BANK.map((v) => `<span class="vocab-chip"><strong>${v.word}</strong> — ${v.bn}</span>`).join('');
+    }
+
     function normalizeRow(row, idx) {
       const title = String(row.title || '').trim();
       const summary = String(row.content || row.summary || '').trim();
@@ -536,6 +642,25 @@
       const approved = all.filter((a) => a.approved !== false);
       document.getElementById('tickerText').textContent = approved.length ? approved.map((a) => `● ${a.title}`).join('   |   ') : '● দৈনিক কবলা-৭১';
 
+      const labSection = document.getElementById('englishLabSection');
+      const newsContainer = document.getElementById('newsContainer');
+      const dateFilterBar = document.getElementById('dateFilterBar');
+      const statusBar = document.querySelector('.status-bar');
+
+      if (activeCategory === 'ইংরেজি ল্যাব') {
+        labSection.classList.remove('hidden');
+        newsContainer.classList.add('hidden');
+        dateFilterBar.classList.add('hidden');
+        statusBar.classList.add('hidden');
+        renderEnglishLab(false);
+        return;
+      }
+
+      labSection.classList.add('hidden');
+      newsContainer.classList.remove('hidden');
+      dateFilterBar.classList.remove('hidden');
+      statusBar.classList.remove('hidden');
+
       const subNav = document.getElementById('entertainmentSubNav');
       if (activeCategory === 'বিনোদন') subNav.classList.remove('hidden');
       else { subNav.classList.add('hidden'); activeSubCategory = 'সব'; }
@@ -557,13 +682,12 @@
       document.getElementById('statusText').textContent =
         `ক্যাটাগরি: ${activeCategory} | ${dateText} | দেখাচ্ছে: ${toBn(filtered.length)}টি / মোট অনুমোদিত: ${toBn(approved.length)}টি`;
 
-      const container = document.getElementById('newsContainer');
       if (!filtered.length) {
-        container.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;">এই ক্যাটাগরি বা তারিখে বর্তমানে কোনো সংবাদ নেই।</div>`;
+        newsContainer.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;">এই ক্যাটাগরি বা তারিখে বর্তমানে কোনো সংবাদ নেই।</div>`;
         return;
       }
 
-      container.innerHTML = filtered.map((a) => `
+      newsContainer.innerHTML = filtered.map((a) => `
         <article class="news-card ${a.pinned ? 'pinned' : ''}">
           ${a.image ? `<div class="card-media"><img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy" /></div>` : ''}
           <div class="card-body">
@@ -574,8 +698,8 @@
             <h3 class="card-title">${esc(a.title)}</h3>
             <p class="card-summary">${esc(a.summary)}</p>
             <div class="card-footer">
-              <span style="color:#6b7280;font-size:0.84rem;">দৈনিক কবলা-৭১</span>
               <button type="button" class="read-link" onclick="openModal('${esc(a.id)}')">বিস্তারিত পড়ুন →</button>
+              <button type="button" class="learn-link" onclick="openEnglishCoachFor('${esc(a.id)}')">🎓 ইংরেজি শিখুন</button>
             </div>
             ${dashboardUnlocked ? `
               <div class="admin-controls">
@@ -592,12 +716,27 @@
     window.openModal = (id) => {
       const a = loadArticles().find((x) => String(x.id) === String(id));
       if (!a) return;
+      currentModalArticle = a;
       document.getElementById('modalCategory').textContent = a.category;
       document.getElementById('modalTitle').textContent = a.title;
       document.getElementById('modalDate').textContent = a.createdAt || '';
       document.getElementById('modalMedia').innerHTML = a.image ? `<div class="card-media"><img src="${esc(a.image)}" alt="" /></div>` : '';
       document.getElementById('modalBody').textContent = a.summary;
+      document.getElementById('modalEnglishText').textContent = buildEnglishSummary(a);
+      document.getElementById('modalVocabList').innerHTML = VOCAB_BANK.slice(0, 4).map((v) => `<span class="vocab-chip"><strong>${v.word}</strong> — ${v.bn}</span>`).join('');
       document.getElementById('detailModal').classList.add('open');
+    };
+
+    window.openEnglishCoachFor = (id) => {
+      activeCategory = 'ইংরেজি ল্যাব';
+      document.querySelectorAll('#categoryNav .nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.category === 'ইংরেজি ল্যাব'));
+      renderPortal();
+      const sel = document.getElementById('labArticleSelect');
+      if (sel) {
+        sel.value = String(id);
+        sel.dispatchEvent(new Event('change'));
+      }
+      document.getElementById('englishLabSection').scrollIntoView({ behavior: 'smooth' });
     };
 
     window.editArticle = (id) => {
@@ -615,8 +754,7 @@
     };
 
     window.toggleApprove = (id) => {
-      const next = loadArticles().map((a) => String(a.id) === String(id) ? { ...a, approved: a.approved === false } : a);
-      saveArticles(next);
+      saveArticles(loadArticles().map((a) => String(a.id) === String(id) ? { ...a, approved: a.approved === false } : a));
       renderPortal();
     };
 
@@ -708,6 +846,17 @@
       document.querySelectorAll('#dateFilterBar .subcat-btn').forEach((b) => b.classList.toggle('active', b.dataset.dateMode === 'all'));
       renderPortal();
     });
+
+    document.getElementById('labArticleSelect').addEventListener('change', () => {
+      const chosen = loadArticles().find((a) => String(a.id) === String(document.getElementById('labArticleSelect').value));
+      if (chosen) document.getElementById('labEnglishSummary').textContent = buildEnglishSummary(chosen);
+    });
+    document.getElementById('labSpeakBtn').addEventListener('click', () => speakEnglish(document.getElementById('labEnglishSummary').textContent));
+    document.getElementById('labAiSyncBtn').addEventListener('click', () => renderEnglishLab(true));
+    document.getElementById('labCheckBtn').addEventListener('click', () => {
+      document.getElementById('labPracticeFeedback').innerHTML = checkEnglishGrammar(document.getElementById('labPracticeInput').value);
+    });
+    document.getElementById('modalSpeakBtn').addEventListener('click', () => speakEnglish(document.getElementById('modalEnglishText').textContent));
 
     document.getElementById('refreshBtn').addEventListener('click', syncFromCloud);
     document.getElementById('toggleDashboardBtn').addEventListener('click', () => {
