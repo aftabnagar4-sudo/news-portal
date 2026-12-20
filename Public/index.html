@@ -159,7 +159,6 @@
     .learn-link { color: var(--green); font-weight: 700; font-size: 0.84rem; background: #f0fdfa; border: 1px solid #99f6e4; padding: 4px 9px; border-radius: 999px; }
     .admin-controls { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 
-    /* English AI Coach Panel */
     .english-coach-box {
       background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 14px;
       padding: 18px; margin-top: 18px; display: flex; flex-direction: column; gap: 12px;
@@ -335,7 +334,6 @@
       </div>
     </section>
 
-    <!-- Standalone English AI Lab Section -->
     <section id="englishLabSection" class="english-coach-box hidden">
       <div class="english-coach-head">
         <h2>🎓 দৈনিক কবলা-৭১ ইংরেজি লার্নিং এআই টুল</h2>
@@ -349,7 +347,7 @@
       </div>
       <div class="form-group">
         <label for="labPracticeInput">নিজের ইংরেজি বাক্য লিখে গ্রামার যাচাই করুন:</label>
-        <textarea id="labPracticeInput" placeholder="যেমন: The clash caused five deaths and left many injured."></textarea>
+        <textarea id="labPracticeInput" placeholder="যেমন: I will go to dhaka"></textarea>
       </div>
       <div>
         <button type="button" id="labCheckBtn" class="btn-primary">গ্রামার ও ফিডব্যাক দেখুন</button>
@@ -459,7 +457,7 @@
   <script>
     const APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz-DncGDJ9ApGaeatmEUx0secictOYJ6Z1VKz51NzTDNpWmBG2bfzEjhzYL0bU4kzzQ/exec';
     const FACEBOOK_PAGE_URL = 'https://www.facebook.com/profile.php?id=61597522931186';
-    const STORAGE_KEY = 'dainik_kobla_71_articles_v16';
+    const STORAGE_KEY = 'dainik_kobla_71_articles_v17';
     const SUBSCRIBERS_KEY = 'dainik_kobla_71_subscribers_v1';
     const DASHBOARD_PIN = 'Murtoza@1971';
 
@@ -470,7 +468,6 @@
     let dashboardUnlocked = false;
     let adminViewMode = 'approved';
     let editingId = null;
-    let currentModalArticle = null;
     let dsexPoints = [5125, 5131, 5129, 5138, 5136, 5143, 5145, 5148.6];
 
     const BANGLA_MONTHS = [
@@ -573,14 +570,61 @@
     }
 
     function checkEnglishGrammar(sentence) {
-      const s = String(sentence || '').trim();
-      if (!s) return 'অনুগ্রহ করে একটি ইংরেজি বাক্য লিখুন।';
+      const raw = String(sentence || '').trim().replace(/\s+/g, ' ');
+      if (!raw) return 'অনুগ্রহ করে একটি ইংরেজি বাক্য লিখুন।';
+
+      let fixed = raw;
       const tips = [];
-      if (!/^[A-Z]/.test(s)) tips.push('বাক্যের প্রথম অক্ষর বড় হাতের (Capital) করুন।');
-      if (!/[.!?]$/.test(s)) tips.push('শেষে যতিচিহ্ন (. / ? / !) দিন।');
-      if (/\bi\b/.test(s)) tips.push('একক "i" এর বদলে "I" লিখুন।');
-      if (!tips.length) tips.push('দারুণ! প্রাথমিক বানান ও যতিচিহ্ন ঠিক আছে।');
-      return `<strong>ফিডব্যাক:</strong> ${tips.join(' ')}`;
+
+      if (!/^[A-Z]/.test(fixed)) {
+        fixed = fixed.charAt(0).toUpperCase() + fixed.slice(1);
+        tips.push('বাক্যের শুরু বড় হাতের (Capital) করুন।');
+      }
+
+      if (/\bi\b/.test(fixed)) {
+        fixed = fixed.replace(/\bi\b/g, 'I');
+        tips.push('একক "i" এর বদলে "I" লিখুন।');
+      }
+
+      const properNouns = ['dhaka', 'bangladesh', 'chittagong', 'sylhet', 'khulna', 'rajshahi', 'india', 'london', 'america'];
+      properNouns.forEach((name) => {
+        const re = new RegExp(`\\b${name}\\b`, 'gi');
+        if (re.test(fixed)) {
+          const cap = name.charAt(0).toUpperCase() + name.slice(1);
+          fixed = fixed.replace(re, cap);
+          tips.push(`"${cap}" এর প্রথম অক্ষর বড় হাতের হবে।`);
+        }
+      });
+
+      const typoMap = [
+        [/\bteh\b/gi, 'the'],
+        [/\brecieve\b/gi, 'receive'],
+        [/\balot\b/gi, 'a lot'],
+        [/\bdont\b/gi, "don't"],
+        [/\bcant\b/gi, "can't"],
+        [/\bwont\b/gi, "won't"]
+      ];
+      typoMap.forEach(([re, replacement]) => {
+        if (re.test(fixed)) {
+          fixed = fixed.replace(re, replacement);
+          tips.push(`বানান/অ্যাপোস্ট্রফি ঠিক করে "${replacement}" করা হয়েছে।`);
+        }
+      });
+
+      if (!/[.!?]$/.test(fixed)) {
+        fixed += '.';
+        tips.push('শেষে যতিচিহ্ন (.) যোগ করা হয়েছে।');
+      }
+
+      const uniqueTips = [...new Set(tips)];
+      const tipHtml = uniqueTips.length
+        ? uniqueTips.map((t) => `<li>${esc(t)}</li>`).join('')
+        : '<li>দারুণ! গ্রামার ও বানান ঠিক আছে।</li>';
+
+      return `
+        <div><strong>সংশোধিত বাক্য:</strong> ${esc(fixed)}</div>
+        <ul style="margin:6px 0 0 18px;">${tipHtml}</ul>
+      `;
     }
 
     function renderEnglishLab(forceAi = false) {
@@ -716,7 +760,6 @@
     window.openModal = (id) => {
       const a = loadArticles().find((x) => String(x.id) === String(id));
       if (!a) return;
-      currentModalArticle = a;
       document.getElementById('modalCategory').textContent = a.category;
       document.getElementById('modalTitle').textContent = a.title;
       document.getElementById('modalDate').textContent = a.createdAt || '';
