@@ -457,7 +457,7 @@
   <script>
     const APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz-DncGDJ9ApGaeatmEUx0secictOYJ6Z1VKz51NzTDNpWmBG2bfzEjhzYL0bU4kzzQ/exec';
     const FACEBOOK_PAGE_URL = 'https://www.facebook.com/profile.php?id=61597522931186';
-    const STORAGE_KEY = 'dainik_kobla_71_articles_v18';
+    const STORAGE_KEY = 'dainik_kobla_71_articles_v19';
     const SUBSCRIBERS_KEY = 'dainik_kobla_71_subscribers_v1';
     const DASHBOARD_PIN = 'Murtoza@1971';
 
@@ -468,6 +468,7 @@
     let dashboardUnlocked = false;
     let adminViewMode = 'approved';
     let editingId = null;
+    let labRefreshCount = 0;
     let dsexPoints = [5125, 5131, 5129, 5138, 5136, 5143, 5145, 5148.6];
 
     const BANGLA_MONTHS = [
@@ -491,14 +492,76 @@
       'মকর': 'দীর্ঘমেয়াদী লক্ষ্যে ধৈর্য ধরুন।', 'কুম্ভ': 'নতুন ধারণায় লাভবান হতে পারেন।', 'মীন': 'সৃজনশীল কাজে সাফল্য আসবে।'
     };
 
-    const VOCAB_BANK = [
-      { word: 'clash', bn: 'সংঘর্ষ' },
-      { word: 'headline', bn: 'শিরোনাম' },
-      { word: 'report', bn: 'প্রতিবেদন' },
-      { word: 'investigation', bn: 'অনুসন্ধান' },
-      { word: 'editorial', bn: 'সম্পাদকীয়' },
-      { word: 'injured', bn: 'আহত' }
-    ];
+    const VOCAB_SETS = {
+      'জাতীয়': [
+        [
+          { word: 'fog', bn: 'কুয়াশা' },
+          { word: 'severity', bn: 'তীব্রতা' },
+          { word: 'commuter', bn: 'যাত্রী' },
+          { word: 'administration', bn: 'প্রশাসন' },
+          { word: 'advisory', bn: 'সতর্কতা' },
+          { word: 'visibility', bn: 'দৃশ্যমানতা' }
+        ],
+        [
+          { word: 'parliament', bn: 'সংসদ' },
+          { word: 'cabinet', bn: 'মন্ত্রিসভা' },
+          { word: 'budget', bn: 'বাজেট' },
+          { word: 'citizen', bn: 'নাগরিক' },
+          { word: 'policy', bn: 'নীতি' },
+          { word: 'infrastructure', bn: 'অবকাঠামো' }
+        ]
+      ],
+      'আন্তর্জাতিক': [
+        [
+          { word: 'diplomacy', bn: 'কূটনীতি' },
+          { word: 'summit', bn: 'শীর্ষ সম্মেলন' },
+          { word: 'sanction', bn: 'নিষেধাজ্ঞা' },
+          { word: 'envoy', bn: 'দূত' },
+          { word: 'treaty', bn: 'চুক্তি' },
+          { word: 'global', bn: 'বৈশ্বিক' }
+        ]
+      ],
+      'খেলা': [
+        [
+          { word: 'fixture', bn: 'খেলার সূচি' },
+          { word: 'squad', bn: 'দল' },
+          { word: 'wicket', bn: 'উইকেট' },
+          { word: 'qualifier', bn: 'বাছাইপর্ব' },
+          { word: 'trophy', bn: 'ট্রফি' },
+          { word: 'captaincy', bn: 'অধিনায়কত্ব' }
+        ]
+      ],
+      'বিনোদন': [
+        [
+          { word: 'premiere', bn: 'প্রথম প্রদর্শনী' },
+          { word: 'mystery', bn: 'রহস্য' },
+          { word: 'wonder', bn: 'বিস্ময়' },
+          { word: 'script', bn: 'চিত্রনাট্য' },
+          { word: 'audience', bn: 'দর্শক' },
+          { word: 'critique', bn: 'সমালোচনা' }
+        ]
+      ],
+      'সম্পাদকীয়': [
+        [
+          { word: 'editorial', bn: 'সম্পাদকীয়' },
+          { word: 'perspective', bn: 'দৃষ্টিভঙ্গি' },
+          { word: 'accountability', bn: 'জবাবদিহি' },
+          { word: 'consensus', bn: 'ঐকমত্য' },
+          { word: 'reform', bn: 'সংস্কার' },
+          { word: 'ethics', bn: 'নৈতিকতা' }
+        ]
+      ],
+      'অনুসন্ধান': [
+        [
+          { word: 'investigation', bn: 'অনুসন্ধান' },
+          { word: 'evidence', bn: 'প্রমাণ' },
+          { word: 'disclosure', bn: 'প্রকাশ' },
+          { word: 'audit', bn: 'নিরীক্ষা' },
+          { word: 'whistleblower', bn: 'তথ্যফাঁসকারী' },
+          { word: 'probe', bn: 'তদন্ত' }
+        ]
+      ]
+    };
 
     const fromBn = (s) => String(s).replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d));
     const toBn = (s) => String(s).replace(/[0-9]/g, (d) => '০১২৩৪৫৬৭৮৯'[Number(d)]);
@@ -547,17 +610,37 @@
       try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch {}
     }
 
-    function buildEnglishSummary(article) {
-      const catMap = {
-        'জাতীয়': 'National Report',
-        'আন্তর্জাতিক': 'International Update',
-        'বিনোদন': 'Entertainment Feature',
-        'খেলা': 'Sports Desk',
-        'সম্পাদকীয়': 'Editorial Note',
-        'অনুসন্ধান': 'Investigative Story'
-      };
-      const tag = catMap[normCat(article.category)] || 'News Brief';
-      return `${tag}: ${article.title} — Key details from Dainik Kobla-71 coverage.`;
+    function getVocabForArticle(article, refreshIdx = 0) {
+      const cat = normCat(article?.category || 'জাতীয়');
+      const pools = VOCAB_SETS[cat] || VOCAB_SETS['জাতীয়'];
+      const allSets = Object.values(VOCAB_SETS).flat();
+      const combined = [...pools, ...allSets];
+      return combined[refreshIdx % combined.length];
+    }
+
+    function buildFallbackEnglishSummary(article, refreshIdx = 0) {
+      const cat = normCat(article?.category || 'জাতীয়');
+      const styles = [
+        `[${cat}] Coverage from Dainik Kobla-71: ${article?.title || 'Daily News'}`,
+        `Simple English: Read the latest report on "${article?.title || 'Daily News'}" in clear terms.`,
+        `Headline Brief: Key developments around ${article?.title || 'today’s story'}.`
+      ];
+      return styles[refreshIdx % styles.length];
+    }
+
+    async function translateBnToEn(text) {
+      const q = String(text || '').trim().slice(0, 260);
+      if (!q) return '';
+      try {
+        const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=bn|en`);
+        if (!res.ok) return '';
+        const data = await res.json();
+        const translated = data?.responseData?.translatedText || '';
+        if (!translated || /MYMEMORY WARNING/i.test(translated)) return '';
+        return translated;
+      } catch {
+        return '';
+      }
     }
 
     function speakEnglish(text) {
@@ -674,18 +757,31 @@
       `;
     }
 
-    function renderEnglishLab(forceAi = false) {
+    async function renderEnglishLab(forceAi = false) {
       const approved = loadArticles().filter((a) => a.approved !== false);
       const sel = document.getElementById('labArticleSelect');
+      const prevVal = sel.value;
+
       if (approved.length) {
         sel.innerHTML = approved.map((a, i) => `<option value="${esc(a.id)}">${i + 1}. ${esc(a.title)}</option>`).join('');
+        if (prevVal && approved.some((a) => String(a.id) === String(prevVal))) sel.value = prevVal;
       } else {
         sel.innerHTML = `<option value="">নমুনা সংবাদ</option>`;
       }
+
       const chosen = approved.find((a) => String(a.id) === String(sel.value)) || approved[0] || { title: 'Daily News', category: 'জাতীয়' };
-      const summary = buildEnglishSummary(chosen);
-      document.getElementById('labEnglishSummary').textContent = forceAi ? `${summary} (AI Refined)` : summary;
-      document.getElementById('labVocabChips').innerHTML = VOCAB_BANK.map((v) => `<span class="vocab-chip"><strong>${v.word}</strong> — ${v.bn}</span>`).join('');
+      if (forceAi) labRefreshCount += 1;
+
+      const vocab = getVocabForArticle(chosen, labRefreshCount);
+      document.getElementById('labVocabChips').innerHTML = vocab.map((v) => `<span class="vocab-chip"><strong>${esc(v.word)}</strong> — ${esc(v.bn)}</span>`).join('');
+
+      const summaryEl = document.getElementById('labEnglishSummary');
+      summaryEl.textContent = 'অনুবাদ লোড হচ্ছে...';
+      const translated = await translateBnToEn(chosen.title);
+      const baseText = translated || buildFallbackEnglishSummary(chosen, labRefreshCount);
+      summaryEl.textContent = forceAi
+        ? `${baseText} (AI Refined #${labRefreshCount})`
+        : baseText;
     }
 
     function normalizeRow(row, idx) {
@@ -804,7 +900,7 @@
       `).join('');
     }
 
-    window.openModal = (id) => {
+    window.openModal = async (id) => {
       const a = loadArticles().find((x) => String(x.id) === String(id));
       if (!a) return;
       document.getElementById('modalCategory').textContent = a.category;
@@ -812,8 +908,14 @@
       document.getElementById('modalDate').textContent = a.createdAt || '';
       document.getElementById('modalMedia').innerHTML = a.image ? `<div class="card-media"><img src="${esc(a.image)}" alt="" /></div>` : '';
       document.getElementById('modalBody').textContent = a.summary;
-      document.getElementById('modalEnglishText').textContent = buildEnglishSummary(a);
-      document.getElementById('modalVocabList').innerHTML = VOCAB_BANK.slice(0, 4).map((v) => `<span class="vocab-chip"><strong>${v.word}</strong> — ${v.bn}</span>`).join('');
+
+      const englishEl = document.getElementById('modalEnglishText');
+      englishEl.textContent = 'অনুবাদ লোড হচ্ছে...';
+      const translated = await translateBnToEn(a.title);
+      englishEl.textContent = translated || buildFallbackEnglishSummary(a, 0);
+
+      const vocab = getVocabForArticle(a, 0).slice(0, 4);
+      document.getElementById('modalVocabList').innerHTML = vocab.map((v) => `<span class="vocab-chip"><strong>${esc(v.word)}</strong> — ${esc(v.bn)}</span>`).join('');
       document.getElementById('detailModal').classList.add('open');
     };
 
@@ -937,10 +1039,7 @@
       renderPortal();
     });
 
-    document.getElementById('labArticleSelect').addEventListener('change', () => {
-      const chosen = loadArticles().find((a) => String(a.id) === String(document.getElementById('labArticleSelect').value));
-      if (chosen) document.getElementById('labEnglishSummary').textContent = buildEnglishSummary(chosen);
-    });
+    document.getElementById('labArticleSelect').addEventListener('change', () => renderEnglishLab(false));
     document.getElementById('labSpeakBtn').addEventListener('click', () => speakEnglish(document.getElementById('labEnglishSummary').textContent));
     document.getElementById('labAiSyncBtn').addEventListener('click', () => renderEnglishLab(true));
     document.getElementById('labCheckBtn').addEventListener('click', async () => {
