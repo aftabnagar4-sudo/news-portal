@@ -168,7 +168,16 @@
     .vocab-chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .vocab-chip {
       background: #fff; border: 1px solid #cbd5e1; border-radius: 10px;
-      padding: 6px 10px; font-size: 0.84rem; color: var(--navy-dark);
+      padding: 6px 12px; font-size: 0.86rem; color: var(--navy-dark);
+      display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
+    }
+    .vocab-chip:hover, .vocab-chip.speaking {
+      background: #ccfbf1; border-color: #0f766e;
+    }
+    .translation-box {
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px;
+      padding: 10px 12px; font-size: 0.92rem; color: var(--navy-dark);
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
     .practice-feedback {
       background: #fff; border-left: 3px solid var(--green); border-radius: 8px;
@@ -347,13 +356,18 @@
         <button type="button" id="labAiSyncBtn" class="btn-outline">✨ AI অনুবাদ রিফ্রেশ</button>
       </div>
       <div class="form-group">
-        <label for="labPracticeInput">নিজের ইংরেজি বাক্য লিখে গ্রামার যাচাই করুন:</label>
-        <textarea id="labPracticeInput" placeholder="যেমন: I have nothing to say."></textarea>
+        <label for="labPracticeInput">বাংলা বা ইংরেজি বাক্য লিখুন (অনুবাদ ও গ্রামার যাচাই):</label>
+        <textarea id="labPracticeInput" placeholder="যেমন: আজ আবহাওয়া খুব ভালো। অথবা: I have nothing to say."></textarea>
       </div>
-      <div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button type="button" id="labTranslateBtn" class="btn-subscribe">🌐 ইংরেজিতে ট্রান্সলেট করুন</button>
+        <button type="button" id="labSpeakTranslatedBtn" class="btn-outline">🔊 অনুবাদ শুনুন</button>
         <button type="button" id="labCheckBtn" class="btn-primary">গ্রামার ও ফিডব্যাক দেখুন</button>
       </div>
-      <div id="labPracticeFeedback" class="practice-feedback">এখানে আপনার বাক্যের গ্রামার ও উন্নতির পরামর্শ দেখাবে।</div>
+      <div id="labTranslatedOutput" class="translation-box">
+        <span><strong>ইংরেজি অনুবাদ:</strong> <span id="labTranslatedText">এখানে অনুবাদ দেখাবে।</span></span>
+      </div>
+      <div id="labPracticeFeedback" class="practice-feedback">এখানে আপনার বাক্যের গ্রামার, উচ্চারণ স্ট্যাটাস ও উন্নতির পরামর্শ দেখাবে।</div>
     </section>
 
     <section id="dashboardPanel" class="panel hidden">
@@ -475,6 +489,7 @@
     let editingId = null;
     let labRefreshCount = 0;
     let currentModalId = '';
+    let activeAudioEl = null;
     let dsexPoints = [5125, 5131, 5129, 5138, 5136, 5143, 5145, 5148.6];
 
     const BANGLA_MONTHS = [
@@ -536,6 +551,7 @@
     const normCat = (s) => String(s || '').replace(/\s+/g, ' ').trim();
     const toIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+    const hasBangla = (s) => /[\u0980-\u09FF]/.test(String(s || ''));
     const cleanImg = (u) => {
       const s = String(u || '').trim();
       const m = s.match(/\]\((https?:\/\/[^)]+)\)/);
@@ -622,7 +638,7 @@
     }
 
     async function translateBnToEn(text) {
-      const q = String(text || '').trim().slice(0, 260);
+      const q = String(text || '').trim().slice(0, 400);
       if (!q) return '';
       try {
         const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=bn|en`);
@@ -636,18 +652,86 @@
       }
     }
 
-    function speakEnglish(text) {
-      if (!('speechSynthesis' in window) || !text) return;
-      window.speechSynthesis.cancel();
-      const utter = new SpeechSynthesisUtterance(text);
-      utter.lang = 'en-US';
-      utter.rate = 0.95;
-      window.speechSynthesis.speak(utter);
+    function speakEnglish(text, statusElId = '', activeChip = null) {
+      const cleanText = String(text || '').trim();
+      if (!cleanText || cleanText === 'অনুবাদ লোড হচ্ছে...') return;
+
+      document.querySelectorAll('.vocab-chip.speaking').forEach((el) => el.classList.remove('speaking'));
+      if (activeChip) activeChip.classList.add('speaking');
+
+      const setStatus = (msg) => {
+        if (!statusElId) return;
+        const el = document.getElementById(statusElId);
+        if (el) el.textContent = msg;
+      };
+
+      const finish = () => {
+        if (activeChip) activeChip.classList.remove('speaking');
+      };
+
+      if (activeAudioEl) {
+        activeAudioEl.pause();
+        activeAudioEl = null;
+      }
+
+      let handled = false;
+      const fallbackToAudio = () => {
+        if (handled) return;
+        handled = true;
+        const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=${encodeURIComponent(cleanText)}`;
+        const audio = new Audio(url);
+        activeAudioEl = audio;
+        audio.onended = finish;
+        audio.onerror = () => {
+          finish();
+          setStatus(`উচ্চারণ: "${cleanText}" — এই ব্রাউজারে অডিও ব্লক করা আছে; Chrome-এ খুলুন।`);
+        };
+        audio.play().catch(() => {
+          finish();
+          setStatus(`উচ্চারণ: "${cleanText}" — এই ব্রাউজারে অডিও ব্লক করা আছে; Chrome-এ খুলুন।`);
+        });
+      };
+
+      if ('speechSynthesis' in window) {
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(cleanText);
+          utter.lang = 'en-US';
+          utter.rate = 0.92;
+
+          const voices = window.speechSynthesis.getVoices();
+          const enVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
+          if (enVoice) utter.voice = enVoice;
+
+          const timer = setTimeout(fallbackToAudio, 1200);
+          utter.onstart = () => {
+            handled = true;
+            clearTimeout(timer);
+            setStatus(`🔊 উচ্চারণ চলছে: "${cleanText}"`);
+          };
+          utter.onend = () => {
+            clearTimeout(timer);
+            finish();
+          };
+          utter.onerror = () => {
+            clearTimeout(timer);
+            fallbackToAudio();
+          };
+
+          window.speechSynthesis.speak(utter);
+          return;
+        } catch {
+          fallbackToAudio();
+          return;
+        }
+      }
+
+      fallbackToAudio();
     }
 
     function buildLocalGrammarResult(sentence) {
       const raw = String(sentence || '').trim().replace(/\s+/g, ' ');
-      if (!raw) return { fixed: '', notes: ['অনুগ্রহ করে একটি ইংরেজি বাক্য লিখুন।'], apiIssues: [] };
+      if (!raw) return { fixed: '', notes: ['অনুগ্রহ করে একটি বাক্য লিখুন।'], apiIssues: [] };
 
       let fixed = raw;
       const notes = [];
@@ -680,8 +764,22 @@
     }
 
     async function checkEnglishGrammar(sentence) {
-      const local = buildLocalGrammarResult(sentence);
-      if (!local.fixed) return local.notes[0];
+      const raw = String(sentence || '').trim();
+      if (!raw) return 'অনুগ্রহ করে একটি বাংলা বা ইংরেজি বাক্য লিখুন।';
+
+      let targetSentence = raw;
+      let translatedPrefix = '';
+      if (hasBangla(raw)) {
+        const en = await translateBnToEn(raw);
+        if (en) {
+          targetSentence = en;
+          translatedPrefix = `<div><strong>বাংলা থেকে ইংরেজি অনুবাদ:</strong> ${esc(en)}</div>`;
+        } else {
+          return 'বাংলা বাক্য অনুবাদ করা যায়নি; অনুগ্রহ করে ইংরেজিতে লিখে চেষ্টা করুন।';
+        }
+      }
+
+      const local = buildLocalGrammarResult(targetSentence);
       let apiIssues = [];
       let apiFixed = local.fixed;
       let sourceLabel = 'লোকাল চেকার';
@@ -717,7 +815,24 @@
       }
       const items = [...local.notes, ...apiIssues].filter(Boolean);
       const listHtml = items.length ? `<ul style="margin:6px 0 0 18px;">${items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
-      return `<div><strong>সংশোধিত বাক্য:</strong> ${esc(apiFixed)} <span style="color:#6b7280;font-size:0.78rem;">(${esc(sourceLabel)})</span></div>${listHtml}`;
+      return `${translatedPrefix}<div><strong>সংশোধিত ইংরেজি বাক্য:</strong> ${esc(apiFixed)} <span style="color:#6b7280;font-size:0.78rem;">(${esc(sourceLabel)})</span></div>${listHtml}`;
+    }
+
+    async function translateLabInput() {
+      const inputEl = document.getElementById('labPracticeInput');
+      const outEl = document.getElementById('labTranslatedText');
+      const raw = inputEl.value.trim();
+      if (!raw) {
+        outEl.textContent = 'আগে বাংলা বা ইংরেজি বাক্য লিখুন।';
+        return;
+      }
+      if (!hasBangla(raw)) {
+        outEl.textContent = raw;
+        return;
+      }
+      outEl.textContent = 'অনুবাদ হচ্ছে...';
+      const translated = await translateBnToEn(raw);
+      outEl.textContent = translated || 'অনুবাদ করা যায়নি, আবার চেষ্টা করুন।';
     }
 
     async function renderEnglishLab(forceAi = false) {
@@ -733,7 +848,9 @@
       const chosen = approved.find((a) => String(a.id) === String(sel.value)) || approved[0] || { title: 'Daily News', category: 'জাতীয়' };
       if (forceAi) labRefreshCount += 1;
       const vocab = getVocabForArticle(chosen, labRefreshCount);
-      document.getElementById('labVocabChips').innerHTML = vocab.map((v) => `<span class="vocab-chip"><strong>${esc(v.word)}</strong> — ${esc(v.bn)}</span>`).join('');
+      document.getElementById('labVocabChips').innerHTML = vocab
+        .map((v) => `<button type="button" class="vocab-chip" data-speak-word="${esc(v.word)}">🔊 <strong>${esc(v.word)}</strong> — ${esc(v.bn)}</button>`)
+        .join('');
       const summaryEl = document.getElementById('labEnglishSummary');
       summaryEl.textContent = 'অনুবাদ লোড হচ্ছে...';
       const translated = await translateBnToEn(chosen.title);
@@ -877,7 +994,9 @@
       englishEl.textContent = translated || buildFallbackEnglishSummary(a, 0);
 
       const vocab = getVocabForArticle(a, 0).slice(0, 4);
-      document.getElementById('modalVocabList').innerHTML = vocab.map((v) => `<span class="vocab-chip"><strong>${esc(v.word)}</strong> — ${esc(v.bn)}</span>`).join('');
+      document.getElementById('modalVocabList').innerHTML = vocab
+        .map((v) => `<button type="button" class="vocab-chip" data-speak-word="${esc(v.word)}">🔊 <strong>${esc(v.word)}</strong> — ${esc(v.bn)}</button>`)
+        .join('');
       document.getElementById('detailModal').classList.add('open');
     };
 
@@ -955,6 +1074,15 @@
         : '<li class="subscriber-item">কোনো সাবস্ক্রাইবার নেই</li>';
     }
 
+    document.addEventListener('click', (e) => {
+      const chip = e.target.closest('[data-speak-word]');
+      if (chip) {
+        const word = chip.dataset.speakWord;
+        const statusTarget = document.getElementById('detailModal').classList.contains('open') ? 'modalShareStatus' : 'labPracticeFeedback';
+        speakEnglish(word, statusTarget, chip);
+      }
+    });
+
     document.getElementById('categoryNav').addEventListener('click', (e) => {
       const btn = e.target.closest('.nav-btn'); if (!btn) return;
       document.querySelectorAll('#categoryNav .nav-btn').forEach((b) => b.classList.remove('active'));
@@ -979,14 +1107,25 @@
       document.querySelectorAll('#dateFilterBar .subcat-btn').forEach((b) => b.classList.toggle('active', b.dataset.dateMode === 'all')); renderPortal();
     });
     document.getElementById('labArticleSelect').addEventListener('change', () => renderEnglishLab(false));
-    document.getElementById('labSpeakBtn').addEventListener('click', () => speakEnglish(document.getElementById('labEnglishSummary').textContent));
+    document.getElementById('labSpeakBtn').addEventListener('click', () => speakEnglish(document.getElementById('labEnglishSummary').textContent, 'labPracticeFeedback'));
     document.getElementById('labAiSyncBtn').addEventListener('click', () => renderEnglishLab(true));
+    document.getElementById('labTranslateBtn').addEventListener('click', translateLabInput);
+    document.getElementById('labSpeakTranslatedBtn').addEventListener('click', async () => {
+      const current = document.getElementById('labTranslatedText').textContent.trim();
+      if (!current || current === 'এখানে অনুবাদ দেখাবে।') {
+        await translateLabInput();
+      }
+      const textToSpeak = document.getElementById('labTranslatedText').textContent.trim();
+      if (textToSpeak && !textToSpeak.startsWith('অনুবাদ')) {
+        speakEnglish(textToSpeak, 'labPracticeFeedback');
+      }
+    });
     document.getElementById('labCheckBtn').addEventListener('click', async () => {
       const box = document.getElementById('labPracticeFeedback');
       box.innerHTML = 'যাচাই করা হচ্ছে...';
       box.innerHTML = await checkEnglishGrammar(document.getElementById('labPracticeInput').value);
     });
-    document.getElementById('modalSpeakBtn').addEventListener('click', () => speakEnglish(document.getElementById('modalEnglishText').textContent));
+    document.getElementById('modalSpeakBtn').addEventListener('click', () => speakEnglish(document.getElementById('modalEnglishText').textContent, 'modalShareStatus'));
     document.getElementById('modalCopyLinkBtn').addEventListener('click', () => { if (currentModalId) copyArticleLink(currentModalId, 'modalShareStatus'); });
     document.getElementById('refreshBtn').addEventListener('click', syncFromCloud);
     document.getElementById('toggleDashboardBtn').addEventListener('click', () => {
