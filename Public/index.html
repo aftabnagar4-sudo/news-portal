@@ -516,7 +516,8 @@
 
     const DEFAULT_FB_GROUPS = [
       { id: 'grp-1', name: 'দৈনিক কবলা-৭১ পেজ', url: FACEBOOK_PAGE_URL },
-      { id: 'grp-2', name: 'অনল দ্রোহী', url: 'https://www.facebook.com/share/g/1DNsRYeRb4/' }
+      { id: 'grp-2', name: 'অনল দ্রোহী', url: 'https://www.facebook.com/share/g/1DNsRYeRb4/' },
+      { id: 'grp-3', name: 'বাংলাদেশ আওয়ামী স্বেচ্ছাসেবক লীগ', url: 'https://www.facebook.com/share/g/1CnwpCU8TD/' }
     ];
 
     let activeCategory = 'সব';
@@ -606,9 +607,14 @@
     function loadFbGroups() {
       try {
         const parsed = JSON.parse(localStorage.getItem(FB_GROUPS_KEY) || 'null');
-        return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_FB_GROUPS;
+        if (!Array.isArray(parsed) || !parsed.length) return [...DEFAULT_FB_GROUPS];
+        const byUrl = new Map();
+        [...DEFAULT_FB_GROUPS, ...parsed].forEach((g) => {
+          if (g && g.url) byUrl.set(String(g.url).trim(), g);
+        });
+        return Array.from(byUrl.values());
       } catch {
-        return DEFAULT_FB_GROUPS;
+        return [...DEFAULT_FB_GROUPS];
       }
     }
     function saveFbGroups(list) {
