@@ -323,7 +323,7 @@
 
       <div class="widget-box">
         <div class="widget-head"><h2>স্বর্ণের দাম (প্রতি ভরি)</h2><span class="gold-badge">বাজুস দর</span></div>
-        <ul class="panchika-items">
+        <ul class="panchika-items" id="goldRateList">
           <li><span>২২ ক্যারেট</span><strong id="gold22Rate" class="gold-price-val">৳ ২,০৬,৮০৩ / ভরি</strong></li>
           <li><span>২১ ক্যারেট</span><strong id="gold21Rate" class="gold-price-val">৳ ১,৯৭,৪৭২ / ভরি</strong></li>
           <li><span>১৮ ক্যারেট</span><strong id="gold18Rate" class="gold-price-val">৳ ১,৬৯,৬৫৩ / ভরি</strong></li>
@@ -535,6 +535,24 @@
       { id: 'grp-3', name: 'বাংলাদেশ আওয়ামী স্বেচ্ছাসেবক লীগ', url: 'https://www.facebook.com/share/g/1CnwpCU8TD/' }
     ];
 
+    const DEFAULT_GOLD_RATES = {
+      k22: 206803,
+      k21: 197472,
+      k18: 169653,
+      traditional: 138218
+    };
+
+    const KARAT_LABELS = {
+      k22: '২২ ক্যারেট',
+      k21: '২১ ক্যারেট',
+      k18: '১৮ ক্যারেট',
+      traditional: 'সনাতন'
+    };
+
+    let liveGoldRates = { ...DEFAULT_GOLD_RATES };
+    let livePanchikaRow = null;
+    let liveRashiMap = {};
+
     let activeCategory = 'সব';
     let activeSubCategory = 'সব';
     let activeDateMode = 'all';
@@ -618,6 +636,7 @@
     const toIso = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
     const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const hasBangla = (s) => /[\u0980-\u09FF]/.test(String(s || ''));
+    const cleanText = (v) => String(v ?? '').trim();
     const cleanImg = (u) => {
       const s = String(u || '').trim();
       const m = s.match(/\]\((https?:\/\/[^)]+)\)/);
@@ -788,8 +807,8 @@
     }
 
     function speakEnglish(text, statusElId = '', activeChip = null) {
-      const cleanText = String(text || '').trim();
-      if (!cleanText || cleanText === 'অনুবাদ লোড হচ্ছে...') return;
+      const cleanStr = String(text || '').trim();
+      if (!cleanStr || cleanStr === 'অনুবাদ লোড হচ্ছে...') return;
 
       document.querySelectorAll('.vocab-chip.speaking').forEach((el) => el.classList.remove('speaking'));
       if (activeChip) activeChip.classList.add('speaking');
@@ -807,25 +826,25 @@
       const fallbackToAudio = () => {
         if (handled) return;
         handled = true;
-        const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=${encodeURIComponent(cleanText)}`;
+        const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=${encodeURIComponent(cleanStr)}`;
         const audio = new Audio(url);
         activeAudioEl = audio;
         audio.onended = finish;
-        audio.onerror = () => { finish(); setStatus(`উচ্চারণ: "${cleanText}"`); };
-        audio.play().catch(() => { finish(); setStatus(`উচ্চারণ: "${cleanText}"`); });
+        audio.onerror = () => { finish(); setStatus(`উচ্চারণ: "${cleanStr}"`); };
+        audio.play().catch(() => { finish(); setStatus(`উচ্চারণ: "${cleanStr}"`); });
       };
 
       if ('speechSynthesis' in window) {
         try {
           window.speechSynthesis.cancel();
-          const utter = new SpeechSynthesisUtterance(cleanText);
+          const utter = new SpeechSynthesisUtterance(cleanStr);
           utter.lang = 'en-US';
           utter.rate = 0.92;
           const voices = window.speechSynthesis.getVoices();
           const enVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
           if (enVoice) utter.voice = enVoice;
           const timer = setTimeout(fallbackToAudio, 1200);
-          utter.onstart = () => { handled = true; clearTimeout(timer); setStatus(`🔊 উচ্চারণ চলছে: "${cleanText}"`); };
+          utter.onstart = () => { handled = true; clearTimeout(timer); setStatus(`🔊 উচ্চারণ চলছে: "${cleanStr}"`); };
           utter.onend = () => { clearTimeout(timer); finish(); };
           utter.onerror = () => { clearTimeout(timer); fallbackToAudio(); };
           window.speechSynthesis.speak(utter);
@@ -896,6 +915,79 @@
       summaryEl.textContent = translated || buildFallbackEnglishSummary(chosen, labRefreshCount);
     }
 
+    function parsePriceNumber(val) {
+      const num = Number(fromBn(String(val ?? '')).replace(/[^0-9.]/g, ''));
+      return Number.isFinite(num) && num > 0 ? num : null;
+    }
+
+    function renderGoldRate(rows) {
+      if (!Array.isArray(rows) || !rows.length) {
+        updateGoldCalc();
+        return;
+      }
+
+      const nextRates = { ...DEFAULT_GOLD_RATES };
+      rows.forEach((r) => {
+        const key = cleanText(r.karat).toLowerCase();
+        const priceNum = parsePriceNumber(r.price);
+        if (priceNum !== null && Object.prototype.hasOwnProperty.call(nextRates, key)) {
+          nextRates[key] = priceNum;
+        }
+      });
+      liveGoldRates = nextRates;
+
+      const el22 = document.getElementById('gold22Rate');
+      const el21 = document.getElementById('gold21Rate');
+      const el18 = document.getElementById('gold18Rate');
+      const elTrad = document.getElementById('goldTradRate');
+      if (el22) el22.textContent = `৳ ${liveGoldRates.k22.toLocaleString('bn-BD')} / ভরি`;
+      if (el21) el21.textContent = `৳ ${liveGoldRates.k21.toLocaleString('bn-BD')} / ভরি`;
+      if (el18) el18.textContent = `৳ ${liveGoldRates.k18.toLocaleString('bn-BD')} / ভরি`;
+      if (elTrad) elTrad.textContent = `৳ ${liveGoldRates.traditional.toLocaleString('bn-BD')} / ভরি`;
+
+      updateGoldCalc();
+    }
+
+    function formatPanchikaDate(val) {
+      const str = cleanText(val);
+      if (!str) return '';
+      const d = new Date(str);
+      if (Number.isNaN(d.getTime())) return str;
+      return d.toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
+    function renderPanchika(rows) {
+      if (!Array.isArray(rows) || !rows.length) {
+        livePanchikaRow = null;
+        updatePanchika();
+        return;
+      }
+      livePanchikaRow = rows[0];
+      const rawDate = cleanText(livePanchikaRow.date);
+      const isoMatch = rawDate.match(/^(\d{4}-\d{2}-\d{2})/);
+      const inp = document.getElementById('advancePanchikaDate');
+      if (isoMatch && inp && !inp.dataset.userPicked) {
+        inp.value = isoMatch[1];
+      }
+      updatePanchika();
+    }
+
+    function renderRashi(rows) {
+      if (!Array.isArray(rows) || !rows.length) {
+        liveRashiMap = {};
+        document.getElementById('rashiSelector').dispatchEvent(new Event('change'));
+        return;
+      }
+      const map = {};
+      rows.forEach((r) => {
+        const sign = cleanText(r.sign);
+        const text = cleanText(r.text);
+        if (sign) map[sign] = text;
+      });
+      liveRashiMap = map;
+      document.getElementById('rashiSelector').dispatchEvent(new Event('change'));
+    }
+
     function normalizeRow(row, idx) {
       const title = String(row.title || '').trim();
       const summary = String(row.content || row.summary || '').trim();
@@ -920,7 +1012,7 @@
 
     async function syncFromCloud() {
       try {
-        const res = await fetch(APPS_SCRIPT_WEB_APP_URL, { cache: 'no-store' });
+        const res = await fetch(`${APPS_SCRIPT_WEB_APP_URL}?t=${Date.now()}`, { cache: 'no-store' });
         const data = await res.json();
         const rows = Array.isArray(data.data) ? data.data : Array.isArray(data.articles) ? data.articles : [];
         const normalized = rows.map(normalizeRow).filter(Boolean);
@@ -929,6 +1021,9 @@
           document.getElementById('cloudSyncStatusText').textContent = `ক্লাউড সিঙ্ক সক্রিয়: ${normalized.length}টি সংবাদ লোড হয়েছে।`;
           document.getElementById('cloudSyncBadge').textContent = 'LIVE CLOUD';
         }
+        renderGoldRate(data.goldRate || []);
+        renderPanchika(data.panchika || []);
+        renderRashi(data.rashi || []);
       } catch {
         document.getElementById('cloudSyncStatusText').textContent = 'লোকাল ক্যাশ থেকে সংবাদ দেখানো হচ্ছে।';
         document.getElementById('cloudSyncBadge').textContent = 'OFFLINE';
@@ -1154,20 +1249,27 @@
     }
 
     function updateGoldCalc() {
-      const rates = { k22: 206803, k21: 197472, k18: 169653, traditional: 138218 };
       const k = document.getElementById('goldKaratSelect').value;
       const q = Math.max(0.01, parseFloat(document.getElementById('goldBhoriQty').value) || 1);
-      document.getElementById('goldCalculatedTotal').innerHTML = `<strong>মোট মূল্য:</strong> ৳ ${Math.round((rates[k] || rates.k22) * q).toLocaleString('bn-BD')} (${q} ভরি)`;
+      const unitRate = liveGoldRates[k] || DEFAULT_GOLD_RATES.k22;
+      document.getElementById('goldCalculatedTotal').innerHTML = `<strong>মোট মূল্য:</strong> ৳ ${Math.round(unitRate * q).toLocaleString('bn-BD')} (${q} ভরি)`;
     }
 
     function updatePanchika() {
       const inp = document.getElementById('advancePanchikaDate');
       const d = inp.value ? new Date(inp.value + 'T12:00:00') : new Date();
       if (!inp.value) inp.value = toIso(d);
-      document.getElementById('panchikaEngDate').textContent = d.toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
-      document.getElementById('marriageShubhoKhon').textContent = 'সকাল ০৮:২০–১০:১০ ও সন্ধ্যা ০৬:১৫–০৮:০০';
-      document.getElementById('todayRahukal').textContent = 'বিকাল ০৪:৩০–০৬:০০';
-      document.getElementById('planetGuidanceBox').textContent = 'রাহুকাল এড়িয়ে শুভ ক্ষণে কাজ শুরু করুন।';
+
+      const p = livePanchikaRow || {};
+      const dateLabel = cleanText(p.date) ? formatPanchikaDate(p.date) : d.toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
+      const shubho = cleanText(p.shubho) || 'সকাল ০৮:২০–১০:১০ ও সন্ধ্যা ০৬:১৫–০৮:০০';
+      const rahukal = cleanText(p.rahukal) || 'বিকাল ০৪:৩০–০৬:০০';
+      const note = cleanText(p.note) || 'রাহুকাল এড়িয়ে শুভ ক্ষণে কাজ শুরু করুন।';
+
+      document.getElementById('panchikaEngDate').textContent = dateLabel;
+      document.getElementById('marriageShubhoKhon').textContent = shubho;
+      document.getElementById('todayRahukal').textContent = rahukal;
+      document.getElementById('planetGuidanceBox').textContent = note;
     }
 
     function renderSubscribers() {
@@ -1306,8 +1408,15 @@
     document.getElementById('scrollSubscribeBtn').addEventListener('click', () => document.getElementById('oneClickBellBtn').click());
     document.getElementById('goldKaratSelect').addEventListener('change', updateGoldCalc);
     document.getElementById('goldBhoriQty').addEventListener('input', updateGoldCalc);
-    document.getElementById('advancePanchikaDate').addEventListener('change', updatePanchika);
-    document.getElementById('rashiSelector').addEventListener('change', (e) => { document.getElementById('rashiResultBox').innerHTML = `<strong>${esc(e.target.value)}:</strong> ${esc(RASHI[e.target.value] || '')}`; });
+    document.getElementById('advancePanchikaDate').addEventListener('change', (e) => {
+      e.target.dataset.userPicked = '1';
+      updatePanchika();
+    });
+    document.getElementById('rashiSelector').addEventListener('change', (e) => {
+      const sign = e.target.value;
+      const text = liveRashiMap[sign] || RASHI[sign] || '';
+      document.getElementById('rashiResultBox').innerHTML = `<strong>${esc(sign)}:</strong> ${esc(text)}`;
+    });
     document.getElementById('closeModalBtn').addEventListener('click', () => { document.getElementById('detailModal').classList.remove('open'); history.replaceState(null, '', window.location.pathname + window.location.search); });
     document.getElementById('detailModal').addEventListener('click', (e) => { if (e.target.id === 'detailModal') { e.currentTarget.classList.remove('open'); history.replaceState(null, '', window.location.pathname + window.location.search); } });
     document.getElementById('pinModal').addEventListener('click', (e) => { if (e.target.id === 'pinModal') e.currentTarget.classList.remove('open'); });
