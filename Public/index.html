@@ -528,6 +528,7 @@
     const SUBSCRIBERS_KEY = 'dainik_kobla_71_subscribers_v1';
     const FB_GROUPS_KEY = 'dainik_kobla_71_fb_groups_v2';
     const DASHBOARD_PIN = 'Murtoza@1971';
+    const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000; // ৫ মিনিট
 
     const DEFAULT_FB_GROUPS = [
       { id: 'grp-1', name: 'দৈনিক কবলা-৭১ পেজ', url: FACEBOOK_PAGE_URL },
@@ -552,6 +553,7 @@
     let liveGoldRates = { ...DEFAULT_GOLD_RATES };
     let livePanchikaRow = null;
     let liveRashiMap = {};
+    let autoSyncTimer = null;
 
     let activeCategory = 'সব';
     let activeSubCategory = 'সব';
@@ -1018,7 +1020,8 @@
         const normalized = rows.map(normalizeRow).filter(Boolean);
         if (normalized.length) {
           saveArticles(normalized);
-          document.getElementById('cloudSyncStatusText').textContent = `ক্লাউড সিঙ্ক সক্রিয়: ${normalized.length}টি সংবাদ লোড হয়েছে।`;
+          const timeStr = new Date().toLocaleTimeString('bn-BD');
+          document.getElementById('cloudSyncStatusText').textContent = `ক্লাউড সিঙ্ক সক্রিয় (${timeStr}): ${normalized.length}টি সংবাদ লোড হয়েছে।`;
           document.getElementById('cloudSyncBadge').textContent = 'LIVE CLOUD';
         }
         renderGoldRate(data.goldRate || []);
@@ -1030,6 +1033,19 @@
       }
       renderPortal();
       openArticleFromHash();
+    }
+
+    function startAutoSyncTimer() {
+      if (autoSyncTimer) clearInterval(autoSyncTimer);
+
+      autoSyncTimer = setInterval(() => {
+        if (document.hidden) return;
+        if (document.getElementById('detailModal')?.classList.contains('open')) return;
+        if (document.getElementById('pinModal')?.classList.contains('open')) return;
+        if (document.getElementById('fbGroupModal')?.classList.contains('open')) return;
+
+        syncFromCloud();
+      }, AUTO_SYNC_INTERVAL_MS);
     }
 
     function renderPortal() {
@@ -1422,10 +1438,16 @@
     document.getElementById('pinModal').addEventListener('click', (e) => { if (e.target.id === 'pinModal') e.currentTarget.classList.remove('open'); });
     window.addEventListener('hashchange', openArticleFromHash);
 
+    document.addEventListener('visibilitychange', () => {
+      if (!document.hidden) {
+        syncFromCloud();
+      }
+    });
+
     setInterval(() => { document.getElementById('liveTimeBadge').textContent = new Date().toLocaleTimeString('bn-BD'); }, 1000);
     setInterval(refreshMarketFeed, 30000);
     document.getElementById('rashiSelector').dispatchEvent(new Event('change'));
-    updateGoldCalc(); updatePanchika(); renderMarketGraph(); renderStockList(); renderSubscribers(); renderAdminFbGroups(); renderPortal(); openArticleFromHash(); syncFromCloud();
+    updateGoldCalc(); updatePanchika(); renderMarketGraph(); renderStockList(); renderSubscribers(); renderAdminFbGroups(); renderPortal(); openArticleFromHash(); syncFromCloud(); startAutoSyncTimer();
   </script>
 </body>
 </html>
