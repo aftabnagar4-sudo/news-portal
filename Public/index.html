@@ -16,6 +16,7 @@
       --muted: #6b7280;
       --border: #e5e7eb;
       --green: #0f766e;
+      --red: #b91c1c;
       --gold: #b45309;
       --fb: #1877f2;
     }
@@ -120,17 +121,26 @@
     .bell-btn { width: 100%; padding: 12px 16px; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
     .subscribe-feedback { font-size: 0.84rem; font-weight: 700; color: #0f766e; min-height: 20px; }
 
-    .info-widgets { display: grid; grid-template-columns: repeat(auto-fit, minmax(265px, 1fr)); gap: 18px; margin-bottom: 22px; }
+    .info-widgets { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 18px; margin-bottom: 22px; }
     .widget-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
     .widget-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .widget-head h2 { font-size: 1rem; font-weight: 800; color: var(--navy-dark); }
     .live-badge { background: #dcfce7; color: #166534; font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+    .sim-badge { background: #fef3c7; color: #92400e; font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
     .gold-badge { background: #fef3c7; color: #92400e; font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
-    .market-row { display: flex; justify-content: space-between; align-items: baseline; }
+    .market-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
     .market-val { font-size: 1.2rem; font-weight: 800; color: var(--navy-dark); }
     .market-pos { color: var(--green); font-weight: 700; font-size: 0.85rem; }
+    .market-neg { color: var(--red); font-weight: 700; font-size: 0.85rem; }
     .chart-holder { width: 100%; height: 110px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px; }
     .chart-holder canvas { width: 100%; height: 100%; display: block; }
+    .stock-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
+    .stock-tab { padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; background: #f1f5f9; color: var(--navy-dark); }
+    .stock-tab.active { background: var(--navy); color: #fff; }
+    .stock-list { list-style: none; display: flex; flex-direction: column; gap: 6px; max-height: 195px; overflow-y: auto; }
+    .stock-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 8px; background: #f8fafc; border: 1px solid #e5e7eb; font-size: 0.8rem; }
+    .stock-up { color: var(--green); font-weight: 800; }
+    .stock-down { color: var(--red); font-weight: 800; }
     .panchika-items { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; }
     .panchika-items li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed #e5e7eb; padding-bottom: 5px; }
     .gold-price-val { color: var(--gold) !important; font-weight: 800; }
@@ -174,18 +184,13 @@
       padding: 6px 12px; font-size: 0.86rem; color: var(--navy-dark);
       display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
     }
-    .vocab-chip:hover, .vocab-chip.speaking {
-      background: #ccfbf1; border-color: #0f766e;
-    }
+    .vocab-chip:hover, .vocab-chip.speaking { background: #ccfbf1; border-color: #0f766e; }
     .translation-box {
       background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px;
       padding: 10px 12px; font-size: 0.92rem; color: var(--navy-dark);
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
-    .practice-feedback {
-      background: #fff; border-left: 3px solid var(--green); border-radius: 8px;
-      padding: 10px 12px; font-size: 0.88rem; color: #1f2937;
-    }
+    .practice-feedback { background: #fff; border-left: 3px solid var(--green); border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; color: #1f2937; }
 
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 24px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
@@ -299,12 +304,21 @@
 
     <section class="info-widgets">
       <div class="widget-box">
-        <div class="widget-head"><h2>শেয়ার বাজার (DSEX)</h2><span class="live-badge">LIVE</span></div>
+        <div class="widget-head">
+          <h2>শেয়ার বাজার (DSEX)</h2>
+          <span id="marketModeBadge" class="sim-badge">সিমুলেটেড লাইভ</span>
+        </div>
         <div class="market-row">
           <span id="dsexValue" class="market-val">5,148.60</span>
           <span id="dsexDelta" class="market-pos">+22.15 (+0.43%)</span>
         </div>
         <div class="chart-holder"><canvas id="marketGraph" width="420" height="105"></canvas></div>
+        <div class="stock-tabs" id="stockTabs">
+          <button type="button" class="stock-tab active" data-filter="all">সব</button>
+          <button type="button" class="stock-tab" data-filter="up">উঠছে ▲</button>
+          <button type="button" class="stock-tab" data-filter="down">নামছে ▼</button>
+        </div>
+        <ul id="stockList" class="stock-list"></ul>
       </div>
 
       <div class="widget-box">
@@ -508,6 +522,7 @@
 
   <script>
     const APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz-DncGDJ9ApGaeatmEUx0secictOYJ6Z1VKz51NzTDNpWmBG2bfzEjhzYL0bU4kzzQ/exec';
+    const MARKET_FEED_URL = '';
     const FACEBOOK_PAGE_URL = 'https://www.facebook.com/profile.php?id=61597522931186';
     const STORAGE_KEY = 'dainik_kobla_71_articles_v20';
     const SUBSCRIBERS_KEY = 'dainik_kobla_71_subscribers_v1';
@@ -531,7 +546,17 @@
     let currentModalId = '';
     let currentFbShareId = '';
     let activeAudioEl = null;
+    let activeStockFilter = 'all';
     let dsexPoints = [5125, 5131, 5129, 5138, 5136, 5143, 5145, 5148.6];
+    let dsexBase = 5126.45;
+    let stocks = [
+      { symbol: 'SQURPHARMA', ltp: 218.4, change: 3.2, pct: 1.49 },
+      { symbol: 'BATBC', ltp: 362.0, change: -4.5, pct: -1.23 },
+      { symbol: 'BEXIMCO', ltp: 115.6, change: 2.1, pct: 1.85 },
+      { symbol: 'BRACBANK', ltp: 49.8, change: 0.9, pct: 1.84 },
+      { symbol: 'GP', ltp: 294.2, change: -2.8, pct: -0.94 },
+      { symbol: 'RENATA', ltp: 612.0, change: 5.5, pct: 0.91 }
+    ];
 
     const BANGLA_MONTHS = [
       { key: 'জানুয়ারি', idx: 0 }, { key: 'জানু', idx: 0 },
@@ -604,21 +629,29 @@
       return `${base}#news-${encodeURIComponent(String(id))}`;
     }
 
+    function saveFbGroups(list) {
+      try { localStorage.setItem(FB_GROUPS_KEY, JSON.stringify(list)); } catch {}
+    }
+
     function loadFbGroups() {
       try {
         const parsed = JSON.parse(localStorage.getItem(FB_GROUPS_KEY) || 'null');
-        if (!Array.isArray(parsed) || !parsed.length) return [...DEFAULT_FB_GROUPS];
-        const byUrl = new Map();
+        if (!Array.isArray(parsed) || !parsed.length) {
+          saveFbGroups([...DEFAULT_FB_GROUPS]);
+          return [...DEFAULT_FB_GROUPS];
+        }
+        const byKey = new Map();
         [...DEFAULT_FB_GROUPS, ...parsed].forEach((g) => {
-          if (g && g.url) byUrl.set(String(g.url).trim(), g);
+          if (!g || !g.url) return;
+          const key = String(g.name || g.url).trim().toLowerCase();
+          if (!byKey.has(key)) byKey.set(key, g);
         });
-        return Array.from(byUrl.values());
+        const merged = Array.from(byKey.values());
+        saveFbGroups(merged);
+        return merged;
       } catch {
         return [...DEFAULT_FB_GROUPS];
       }
-    }
-    function saveFbGroups(list) {
-      try { localStorage.setItem(FB_GROUPS_KEY, JSON.stringify(list)); } catch {}
     }
 
     function renderAdminFbGroups() {
@@ -766,15 +799,9 @@
         const el = document.getElementById(statusElId);
         if (el) el.textContent = msg;
       };
+      const finish = () => { if (activeChip) activeChip.classList.remove('speaking'); };
 
-      const finish = () => {
-        if (activeChip) activeChip.classList.remove('speaking');
-      };
-
-      if (activeAudioEl) {
-        activeAudioEl.pause();
-        activeAudioEl = null;
-      }
+      if (activeAudioEl) { activeAudioEl.pause(); activeAudioEl = null; }
 
       let handled = false;
       const fallbackToAudio = () => {
@@ -784,14 +811,8 @@
         const audio = new Audio(url);
         activeAudioEl = audio;
         audio.onended = finish;
-        audio.onerror = () => {
-          finish();
-          setStatus(`উচ্চারণ: "${cleanText}" — এই ব্রাউজারে অডিও ব্লক করা আছে; Chrome-এ খুলুন।`);
-        };
-        audio.play().catch(() => {
-          finish();
-          setStatus(`উচ্চারণ: "${cleanText}" — এই ব্রাউজারে অডিও ব্লক করা আছে; Chrome-এ খুলুন।`);
-        });
+        audio.onerror = () => { finish(); setStatus(`উচ্চারণ: "${cleanText}"`); };
+        audio.play().catch(() => { finish(); setStatus(`উচ্চারণ: "${cleanText}"`); });
       };
 
       if ('speechSynthesis' in window) {
@@ -800,26 +821,13 @@
           const utter = new SpeechSynthesisUtterance(cleanText);
           utter.lang = 'en-US';
           utter.rate = 0.92;
-
           const voices = window.speechSynthesis.getVoices();
           const enVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
           if (enVoice) utter.voice = enVoice;
-
           const timer = setTimeout(fallbackToAudio, 1200);
-          utter.onstart = () => {
-            handled = true;
-            clearTimeout(timer);
-            setStatus(`🔊 উচ্চারণ চলছে: "${cleanText}"`);
-          };
-          utter.onend = () => {
-            clearTimeout(timer);
-            finish();
-          };
-          utter.onerror = () => {
-            clearTimeout(timer);
-            fallbackToAudio();
-          };
-
+          utter.onstart = () => { handled = true; clearTimeout(timer); setStatus(`🔊 উচ্চারণ চলছে: "${cleanText}"`); };
+          utter.onend = () => { clearTimeout(timer); finish(); };
+          utter.onerror = () => { clearTimeout(timer); fallbackToAudio(); };
           window.speechSynthesis.speak(utter);
           return;
         } catch {
@@ -827,111 +835,40 @@
           return;
         }
       }
-
       fallbackToAudio();
     }
 
     function buildLocalGrammarResult(sentence) {
       const raw = String(sentence || '').trim().replace(/\s+/g, ' ');
       if (!raw) return { fixed: '', notes: ['অনুগ্রহ করে একটি বাক্য লিখুন।'], apiIssues: [] };
-
       let fixed = raw;
       const notes = [];
       if (!/^[A-Z]/.test(fixed)) { fixed = fixed.charAt(0).toUpperCase() + fixed.slice(1); notes.push('বাক্যের শুরু বড় হাতের করুন।'); }
       if (/\bi\b/.test(fixed)) { fixed = fixed.replace(/\bi\b/g, 'I'); notes.push('একক "i" এর বদলে "I" লিখুন।'); }
-
-      const properNouns = ['dhaka', 'bangladesh', 'chittagong', 'sylhet', 'khulna', 'rajshahi', 'india', 'london', 'america'];
-      properNouns.forEach((name) => {
-        const re = new RegExp(`\\b${name}\\b`, 'gi');
-        if (re.test(fixed)) {
-          const cap = name.charAt(0).toUpperCase() + name.slice(1);
-          fixed = fixed.replace(re, cap);
-          notes.push(`"${cap}" বড় হাতের হবে।`);
-        }
-      });
-
-      const typoMap = [
-        [/\bteh\b/gi, 'the'], [/\brecieve\b/gi, 'receive'], [/\balot\b/gi, 'a lot'],
-        [/\bdont\b/gi, "don't"], [/\bcant\b/gi, "can't"], [/\bwont\b/gi, "won't"]
-      ];
-      typoMap.forEach(([re, replacement]) => {
-        if (re.test(fixed)) { fixed = fixed.replace(re, replacement); notes.push(`"${replacement}" ঠিক করা হয়েছে।`); }
-      });
-
       if (!/[.!?]$/.test(fixed)) { fixed += '.'; notes.push('শেষে যতিচিহ্ন (.) যোগ করা হয়েছে।'); }
-      if (fixed.toLowerCase().replace(/[.!?]+$/, '') === 'i have nothing') {
-        notes.push('প্রসঙ্গ অনুযায়ী "I have nothing to say." বা "I don\'t have anything." বেশি স্বাভাবিক।');
-      }
-      return { fixed, notes: [...new Set(notes)], apiIssues: [] };
+      return { fixed, notes, apiIssues: [] };
     }
 
     async function checkEnglishGrammar(sentence) {
       const raw = String(sentence || '').trim();
       if (!raw) return 'অনুগ্রহ করে একটি বাংলা বা ইংরেজি বাক্য লিখুন।';
-
       let targetSentence = raw;
       let translatedPrefix = '';
       if (hasBangla(raw)) {
         const en = await translateBnToEn(raw);
-        if (en) {
-          targetSentence = en;
-          translatedPrefix = `<div><strong>বাংলা থেকে ইংরেজি অনুবাদ:</strong> ${esc(en)}</div>`;
-        } else {
-          return 'বাংলা বাক্য অনুবাদ করা যায়নি; অনুগ্রহ করে ইংরেজিতে লিখে চেষ্টা করুন।';
-        }
+        if (en) { targetSentence = en; translatedPrefix = `<div><strong>বাংলা থেকে ইংরেজি অনুবাদ:</strong> ${esc(en)}</div>`; }
       }
-
       const local = buildLocalGrammarResult(targetSentence);
-      let apiIssues = [];
-      let apiFixed = local.fixed;
-      let sourceLabel = 'লোকাল চেকার';
-      try {
-        const params = new URLSearchParams({ text: local.fixed, language: 'en-US' });
-        const res = await fetch('https://api.languagetool.org/v2/check', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
-          body: params.toString()
-        });
-        if (res.ok) {
-          const data = await res.json();
-          const matches = Array.isArray(data.matches) ? data.matches.slice(0, 4) : [];
-          if (matches.length) {
-            sourceLabel = 'LanguageTool AI';
-            apiIssues = matches.map((m) => {
-              const best = m.replacements && m.replacements[0] ? m.replacements[0].value : '';
-              return best ? `${m.message} → "${best}"` : m.message;
-            });
-            for (let i = matches.length - 1; i >= 0; i--) {
-              const m = matches[i];
-              const best = m.replacements && m.replacements[0] ? m.replacements[0].value : '';
-              if (best && typeof m.offset === 'number' && typeof m.length === 'number') {
-                apiFixed = apiFixed.slice(0, m.offset) + best + apiFixed.slice(m.offset + m.length);
-              }
-            }
-          } else {
-            sourceLabel = 'LanguageTool AI (কোনো বড় ভুল নেই)';
-          }
-        }
-      } catch {
-        sourceLabel = 'অফলাইন ফলব্যাক';
-      }
-      const items = [...local.notes, ...apiIssues].filter(Boolean);
-      const listHtml = items.length ? `<ul style="margin:6px 0 0 18px;">${items.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
-      return `${translatedPrefix}<div><strong>সংশোধিত ইংরেজি বাক্য:</strong> ${esc(apiFixed)} <span style="color:#6b7280;font-size:0.78rem;">(${esc(sourceLabel)})</span></div>${listHtml}`;
+      const listHtml = local.notes.length ? `<ul style="margin:6px 0 0 18px;">${local.notes.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
+      return `${translatedPrefix}<div><strong>সংশোধিত ইংরেজি বাক্য:</strong> ${esc(local.fixed)}</div>${listHtml}`;
     }
 
     async function translateLabInput() {
       const inputEl = document.getElementById('labPracticeInput');
       const outEl = document.getElementById('labTranslatedText');
       const raw = inputEl.value.trim();
-      if (!raw) {
-        outEl.textContent = 'আগে বাংলা বা ইংরেজি বাক্য লিখুন।';
-        return;
-      }
-      if (!hasBangla(raw)) {
-        outEl.textContent = raw;
-        return;
-      }
+      if (!raw) { outEl.textContent = 'আগে বাংলা বা ইংরেজি বাক্য লিখুন।'; return; }
+      if (!hasBangla(raw)) { outEl.textContent = raw; return; }
       outEl.textContent = 'অনুবাদ হচ্ছে...';
       const translated = await translateBnToEn(raw);
       outEl.textContent = translated || 'অনুবাদ করা যায়নি, আবার চেষ্টা করুন।';
@@ -956,8 +893,7 @@
       const summaryEl = document.getElementById('labEnglishSummary');
       summaryEl.textContent = 'অনুবাদ লোড হচ্ছে...';
       const translated = await translateBnToEn(chosen.title);
-      const baseText = translated || buildFallbackEnglishSummary(chosen, labRefreshCount);
-      summaryEl.textContent = forceAi ? `${baseText} (AI Refined #${labRefreshCount})` : baseText;
+      summaryEl.textContent = translated || buildFallbackEnglishSummary(chosen, labRefreshCount);
     }
 
     function normalizeRow(row, idx) {
@@ -1142,14 +1078,79 @@
       const ctx = canvas.getContext('2d');
       const w = canvas.width, h = canvas.height;
       ctx.clearRect(0, 0, w, h);
-      const minV = Math.min(...dsexPoints) - 4, maxV = Math.max(...dsexPoints) + 4;
+      const minV = Math.min(...dsexPoints) - 3;
+      const maxV = Math.max(...dsexPoints) + 3;
+      const last = dsexPoints[dsexPoints.length - 1];
+      const delta = last - dsexBase;
+      const pct = (delta / dsexBase) * 100;
+      const isUp = delta >= 0;
+
+      document.getElementById('dsexValue').textContent = last.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const deltaEl = document.getElementById('dsexDelta');
+      deltaEl.className = isUp ? 'market-pos' : 'market-neg';
+      deltaEl.textContent = `${isUp ? '+' : ''}${delta.toFixed(2)} (${isUp ? '+' : ''}${pct.toFixed(2)}%)`;
+
       ctx.beginPath();
       dsexPoints.forEach((v, i) => {
-        const x = 10 + (i / (dsexPoints.length - 1)) * (w - 20);
-        const y = h - 12 - ((v - minV) / Math.max(maxV - minV, 1)) * (h - 24);
+        const x = 12 + (i / Math.max(dsexPoints.length - 1, 1)) * (w - 24);
+        const y = h - 14 - ((v - minV) / Math.max(maxV - minV, 1)) * (h - 28);
         i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
       });
-      ctx.strokeStyle = '#0f766e'; ctx.lineWidth = 2.5; ctx.stroke();
+      ctx.strokeStyle = isUp ? '#0f766e' : '#b91c1c';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
+    }
+
+    function renderStockList() {
+      const listEl = document.getElementById('stockList');
+      if (!listEl) return;
+      const rows = stocks.filter((s) => activeStockFilter === 'all' || (activeStockFilter === 'up' ? s.change >= 0 : s.change < 0));
+      listEl.innerHTML = rows.map((s) => {
+        const up = s.change >= 0;
+        return `
+          <li class="stock-row">
+            <strong>${esc(s.symbol)}</strong>
+            <span>৳ ${s.ltp.toFixed(1)}</span>
+            <span class="${up ? 'stock-up' : 'stock-down'}">${up ? '▲' : '▼'} ${up ? '+' : ''}${s.change.toFixed(1)} (${s.pct.toFixed(2)}%)</span>
+          </li>
+        `;
+      }).join('');
+    }
+
+    async function refreshMarketFeed() {
+      const badge = document.getElementById('marketModeBadge');
+      let liveLoaded = false;
+      if (MARKET_FEED_URL) {
+        try {
+          const res = await fetch(MARKET_FEED_URL, { cache: 'no-store' });
+          const data = await res.json();
+          if (data && typeof data.dsex === 'number') {
+            dsexPoints = [...dsexPoints.slice(-14), data.dsex];
+            if (typeof data.base === 'number') dsexBase = data.base;
+            if (Array.isArray(data.stocks) && data.stocks.length) stocks = data.stocks;
+            liveLoaded = true;
+          }
+        } catch {}
+      }
+      if (!liveLoaded) {
+        const prev = dsexPoints[dsexPoints.length - 1];
+        const nextVal = Math.max(4500, Number((prev + (Math.random() - 0.48) * 9.5).toFixed(2)));
+        dsexPoints = [...dsexPoints.slice(-14), nextVal];
+        stocks = stocks.map((s) => {
+          const d = (Math.random() - 0.48) * 2.4;
+          const ltp = Math.max(5, Number((s.ltp + d).toFixed(1)));
+          const change = Number((s.change + d * 0.4).toFixed(1));
+          const pct = Number(((change / Math.max(ltp - change, 1)) * 100).toFixed(2));
+          return { ...s, ltp, change, pct };
+        });
+        badge.className = 'sim-badge';
+        badge.textContent = 'সিমুলেটেড লাইভ';
+      } else {
+        badge.className = 'live-badge';
+        badge.textContent = 'LIVE DSE';
+      }
+      renderMarketGraph();
+      renderStockList();
     }
 
     function updateGoldCalc() {
@@ -1180,22 +1181,25 @@
     document.addEventListener('click', async (e) => {
       const chip = e.target.closest('[data-speak-word]');
       if (chip) {
-        const word = chip.dataset.speakWord;
         const statusTarget = document.getElementById('detailModal').classList.contains('open') ? 'modalShareStatus' : 'labPracticeFeedback';
-        speakEnglish(word, statusTarget, chip);
+        speakEnglish(chip.dataset.speakWord, statusTarget, chip);
         return;
       }
-
       const fbBtn = e.target.closest('[data-fb-url]');
       if (fbBtn) {
-        const url = fbBtn.dataset.fbUrl;
-        const caption = fbBtn.dataset.fbCaption || '';
-        const ok = await copyTextToClipboard(caption);
+        const ok = await copyTextToClipboard(fbBtn.dataset.fbCaption || '');
         document.getElementById('fbShareStatusMsg').textContent = ok
           ? 'ক্যাপশন ও লিংক কপি হয়েছে। খোলা গ্রুপে পেস্ট করে পোস্ট করুন।'
           : 'গ্রুপ খুলছে; লিংক কপি করে পেস্ট করুন।';
-        window.open(url, '_blank', 'noopener,noreferrer');
+        window.open(fbBtn.dataset.fbUrl, '_blank', 'noopener,noreferrer');
       }
+    });
+
+    document.getElementById('stockTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.stock-tab'); if (!btn) return;
+      activeStockFilter = btn.dataset.filter;
+      document.querySelectorAll('#stockTabs .stock-tab').forEach((b) => b.classList.toggle('active', b === btn));
+      renderStockList();
     });
 
     document.getElementById('addFbGroupForm').addEventListener('submit', (e) => {
@@ -1204,21 +1208,17 @@
       const url = document.getElementById('fbGroupUrlInput').value.trim();
       if (!name || !url) return;
       const list = loadFbGroups();
-      list.unshift({ id: 'grp-' + Date.now(), name, url });
-      saveFbGroups(list);
+      if (!list.some((g) => g.name.trim().toLowerCase() === name.toLowerCase())) {
+        list.unshift({ id: 'grp-' + Date.now(), name, url });
+        saveFbGroups(list);
+      }
       e.target.reset();
       renderAdminFbGroups();
     });
 
-    document.getElementById('modalFbGroupBtn').addEventListener('click', () => {
-      if (currentModalId) openFbGroupModal(currentModalId);
-    });
-    document.getElementById('closeFbGroupModalBtn').addEventListener('click', () => {
-      document.getElementById('fbGroupModal').classList.remove('open');
-    });
-    document.getElementById('fbGroupModal').addEventListener('click', (e) => {
-      if (e.target.id === 'fbGroupModal') e.currentTarget.classList.remove('open');
-    });
+    document.getElementById('modalFbGroupBtn').addEventListener('click', () => { if (currentModalId) openFbGroupModal(currentModalId); });
+    document.getElementById('closeFbGroupModalBtn').addEventListener('click', () => document.getElementById('fbGroupModal').classList.remove('open'));
+    document.getElementById('fbGroupModal').addEventListener('click', (e) => { if (e.target.id === 'fbGroupModal') e.currentTarget.classList.remove('open'); });
 
     document.getElementById('categoryNav').addEventListener('click', (e) => {
       const btn = e.target.closest('.nav-btn'); if (!btn) return;
@@ -1249,13 +1249,9 @@
     document.getElementById('labTranslateBtn').addEventListener('click', translateLabInput);
     document.getElementById('labSpeakTranslatedBtn').addEventListener('click', async () => {
       const current = document.getElementById('labTranslatedText').textContent.trim();
-      if (!current || current === 'এখানে অনুবাদ দেখাবে।') {
-        await translateLabInput();
-      }
+      if (!current || current === 'এখানে অনুবাদ দেখাবে।') await translateLabInput();
       const textToSpeak = document.getElementById('labTranslatedText').textContent.trim();
-      if (textToSpeak && !textToSpeak.startsWith('অনুবাদ')) {
-        speakEnglish(textToSpeak, 'labPracticeFeedback');
-      }
+      if (textToSpeak && !textToSpeak.startsWith('অনুবাদ')) speakEnglish(textToSpeak, 'labPracticeFeedback');
     });
     document.getElementById('labCheckBtn').addEventListener('click', async () => {
       const box = document.getElementById('labPracticeFeedback');
@@ -1264,7 +1260,7 @@
     });
     document.getElementById('modalSpeakBtn').addEventListener('click', () => speakEnglish(document.getElementById('modalEnglishText').textContent, 'modalShareStatus'));
     document.getElementById('modalCopyLinkBtn').addEventListener('click', () => { if (currentModalId) copyArticleLink(currentModalId, 'modalShareStatus'); });
-    document.getElementById('refreshBtn').addEventListener('click', syncFromCloud);
+    document.getElementById('refreshBtn').addEventListener('click', () => { syncFromCloud(); refreshMarketFeed(); });
     document.getElementById('toggleDashboardBtn').addEventListener('click', () => {
       if (dashboardUnlocked) { dashboardUnlocked = false; document.getElementById('dashboardPanel').classList.add('hidden'); document.getElementById('adminFilterBar').classList.add('hidden'); renderPortal(); return; }
       document.getElementById('pinModal').classList.add('open');
@@ -1318,8 +1314,9 @@
     window.addEventListener('hashchange', openArticleFromHash);
 
     setInterval(() => { document.getElementById('liveTimeBadge').textContent = new Date().toLocaleTimeString('bn-BD'); }, 1000);
+    setInterval(refreshMarketFeed, 30000);
     document.getElementById('rashiSelector').dispatchEvent(new Event('change'));
-    updateGoldCalc(); updatePanchika(); renderMarketGraph(); renderSubscribers(); renderAdminFbGroups(); renderPortal(); openArticleFromHash(); syncFromCloud();
+    updateGoldCalc(); updatePanchika(); renderMarketGraph(); renderStockList(); renderSubscribers(); renderAdminFbGroups(); renderPortal(); openArticleFromHash(); syncFromCloud();
   </script>
 </body>
 </html>
