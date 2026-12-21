@@ -17,6 +17,7 @@
       --border: #e5e7eb;
       --green: #0f766e;
       --gold: #b45309;
+      --fb: #1877f2;
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -67,6 +68,7 @@
     .btn-subscribe.subscribed { background: #b45309; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); padding: 6px 11px; font-size: 0.82rem; }
     .btn-danger { background: #fee2e2; color: #991b1b; padding: 6px 11px; font-size: 0.82rem; }
+    .btn-fb { background: var(--fb); color: #fff; padding: 6px 10px; font-size: 0.82rem; }
 
     @media (max-width: 640px) {
       .topbar { padding: 8px 12px; gap: 8px; flex-direction: column; align-items: stretch; }
@@ -158,6 +160,7 @@
     .read-link { color: var(--crimson); font-weight: 700; font-size: 0.88rem; background: transparent; padding: 0; }
     .learn-link { color: var(--green); font-weight: 700; font-size: 0.82rem; background: #f0fdfa; border: 1px solid #99f6e4; padding: 4px 8px; border-radius: 999px; }
     .share-link-btn { color: var(--navy-dark); font-weight: 700; font-size: 0.82rem; background: #eff6ff; border: 1px solid #bfdbfe; padding: 4px 8px; border-radius: 999px; }
+    .fb-group-btn { color: #fff; font-weight: 700; font-size: 0.8rem; background: var(--fb); padding: 4px 9px; border-radius: 999px; }
     .admin-controls { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 
     .english-coach-box {
@@ -195,6 +198,12 @@
     .checkbox-row input[type="checkbox"] { width: auto; }
     .subscriber-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 220px; overflow-y: auto; }
     .subscriber-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.85rem; }
+
+    .group-launcher-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
+    .group-launcher-row {
+      display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
+      padding: 10px 12px; border: 1px solid #dbeafe; background: #f8fafc; border-radius: 10px;
+    }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
@@ -379,7 +388,18 @@
         </div>
         <ul id="adminSubscriberList" class="subscriber-list"></ul>
       </div>
-      <div id="fbAutoQueueStatus" style="font-size:0.84rem;color:#1e40af;font-weight:600;margin-bottom:12px;">ফেসবুক কিউ: অপেক্ষমাণ</div>
+
+      <div class="panel" style="padding:14px;margin-bottom:14px;background:#eff6ff;">
+        <strong style="display:block;margin-bottom:8px;">ফেসবুক গ্রুপ তালিকা ম্যানেজ করুন</strong>
+        <form id="addFbGroupForm" class="form-grid" style="margin-bottom:8px;">
+          <input id="fbGroupNameInput" type="text" placeholder="গ্রুপের নাম (যেমন: অনল দ্রোহী)" required />
+          <input id="fbGroupUrlInput" type="url" placeholder="https://www.facebook.com/share/g/..." required />
+          <button type="submit" class="btn-fb">+ গ্রুপ যুক্ত করুন</button>
+        </form>
+        <ul id="adminFbGroupList" class="subscriber-list"></ul>
+      </div>
+
+      <div id="fbAutoQueueStatus" style="font-size:0.84rem;color:#1e40af;font-weight:600;margin-bottom:12px;">ফেসবুক কিউ: নিরাপদ ম্যানুয়াল গ্রুপ শেয়ার সক্রিয়</div>
 
       <form id="articleForm" class="form-grid">
         <div class="form-group"><label for="titleInput">শিরোনাম *</label><input id="titleInput" type="text" required /></div>
@@ -440,11 +460,24 @@
     </div>
   </div>
 
+  <div id="fbGroupModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:540px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:10px;">
+        <strong>ফেসবুক গ্রুপে শেয়ার করুন</strong>
+        <button id="closeFbGroupModalBtn" class="btn-outline">বন্ধ করুন ✕</button>
+      </div>
+      <p id="fbShareArticleTitle" style="font-weight:800;color:var(--navy-dark);margin-bottom:6px;"></p>
+      <p id="fbShareStatusMsg" style="font-size:0.84rem;color:#0f766e;font-weight:700;margin-bottom:10px;"></p>
+      <div id="fbGroupLauncherList" class="group-launcher-list"></div>
+    </div>
+  </div>
+
   <div id="detailModal" class="modal-backdrop">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
         <strong id="modalCategory" style="color:#c81e1e;"></strong>
-        <div style="display:flex;gap:6px;align-items:center;">
+        <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
+          <button id="modalFbGroupBtn" class="fb-group-btn">👥 FB গ্রুপ</button>
           <button id="modalCopyLinkBtn" class="share-link-btn">🔗 লিংক কপি</button>
           <button id="closeModalBtn" class="btn-outline">বন্ধ করুন ✕</button>
         </div>
@@ -478,7 +511,13 @@
     const FACEBOOK_PAGE_URL = 'https://www.facebook.com/profile.php?id=61597522931186';
     const STORAGE_KEY = 'dainik_kobla_71_articles_v20';
     const SUBSCRIBERS_KEY = 'dainik_kobla_71_subscribers_v1';
+    const FB_GROUPS_KEY = 'dainik_kobla_71_fb_groups_v2';
     const DASHBOARD_PIN = 'Murtoza@1971';
+
+    const DEFAULT_FB_GROUPS = [
+      { id: 'grp-1', name: 'দৈনিক কবলা-৭১ পেজ', url: FACEBOOK_PAGE_URL },
+      { id: 'grp-2', name: 'অনল দ্রোহী', url: 'https://www.facebook.com/share/g/1DNsRYeRb4/' }
+    ];
 
     let activeCategory = 'সব';
     let activeSubCategory = 'সব';
@@ -489,6 +528,7 @@
     let editingId = null;
     let labRefreshCount = 0;
     let currentModalId = '';
+    let currentFbShareId = '';
     let activeAudioEl = null;
     let dsexPoints = [5125, 5131, 5129, 5138, 5136, 5143, 5145, 5148.6];
 
@@ -563,25 +603,81 @@
       return `${base}#news-${encodeURIComponent(String(id))}`;
     }
 
-    async function copyArticleLink(id, statusElId = '') {
-      const url = getArticleLink(id);
-      let copied = false;
+    function loadFbGroups() {
       try {
-        await navigator.clipboard.writeText(url);
-        copied = true;
+        const parsed = JSON.parse(localStorage.getItem(FB_GROUPS_KEY) || 'null');
+        return Array.isArray(parsed) && parsed.length ? parsed : DEFAULT_FB_GROUPS;
+      } catch {
+        return DEFAULT_FB_GROUPS;
+      }
+    }
+    function saveFbGroups(list) {
+      try { localStorage.setItem(FB_GROUPS_KEY, JSON.stringify(list)); } catch {}
+    }
+
+    function renderAdminFbGroups() {
+      const list = loadFbGroups();
+      const el = document.getElementById('adminFbGroupList');
+      if (!el) return;
+      el.innerHTML = list.map((g) => `
+        <li class="subscriber-item">
+          <span><strong>${esc(g.name)}</strong> — <small>${esc(g.url)}</small></span>
+          <button type="button" class="btn-danger" onclick="removeFbGroup('${esc(g.id)}')">মুছুন</button>
+        </li>
+      `).join('');
+    }
+
+    window.removeFbGroup = (id) => {
+      const next = loadFbGroups().filter((g) => String(g.id) !== String(id));
+      saveFbGroups(next.length ? next : DEFAULT_FB_GROUPS);
+      renderAdminFbGroups();
+    };
+
+    async function copyTextToClipboard(text) {
+      try {
+        await navigator.clipboard.writeText(text);
+        return true;
       } catch {
         const tmp = document.createElement('input');
-        tmp.value = url;
+        tmp.value = text;
         document.body.appendChild(tmp);
         tmp.select();
-        copied = document.execCommand('copy');
+        const ok = document.execCommand('copy');
         document.body.removeChild(tmp);
+        return ok;
       }
+    }
+
+    async function copyArticleLink(id, statusElId = '') {
+      const url = getArticleLink(id);
+      const copied = await copyTextToClipboard(url);
       if (statusElId) {
         const el = document.getElementById(statusElId);
         if (el) el.textContent = copied ? `লিংক কপি হয়েছে: ${url}` : url;
       }
     }
+
+    window.openFbGroupModal = (id) => {
+      const article = loadArticles().find((x) => String(x.id) === String(id));
+      if (!article) return;
+      currentFbShareId = String(article.id);
+      const url = getArticleLink(article.id);
+      const caption = `${article.title}\n${url}`;
+      const groups = loadFbGroups();
+
+      document.getElementById('fbShareArticleTitle').textContent = article.title;
+      document.getElementById('fbShareStatusMsg').textContent = `লিংক প্রস্তুত: ${url}`;
+      document.getElementById('fbGroupLauncherList').innerHTML = groups.map((g) => `
+        <div class="group-launcher-row">
+          <div>
+            <strong>${esc(g.name)}</strong>
+            <div style="font-size:0.78rem;color:#6b7280;">${esc(g.url)}</div>
+          </div>
+          <button type="button" class="btn-fb" data-fb-url="${esc(g.url)}" data-fb-caption="${esc(caption)}">কপি ও খুলুন</button>
+        </div>
+      `).join('');
+      document.getElementById('fbGroupModal').classList.add('open');
+    };
 
     function parseDateMs(raw = '') {
       const norm = fromBn(String(raw || '')).replace(/,/g, ' ').replace(/\s+/g, ' ').trim();
@@ -962,6 +1058,7 @@
             <div class="card-footer">
               <button type="button" class="read-link" onclick="openModal('${esc(a.id)}')">বিস্তারিত পড়ুন →</button>
               <button type="button" class="learn-link" onclick="openEnglishCoachFor('${esc(a.id)}')">🎓 ইংরেজি</button>
+              <button type="button" class="fb-group-btn" onclick="openFbGroupModal('${esc(a.id)}')">👥 FB গ্রুপ</button>
               <button type="button" class="share-link-btn" onclick="copyArticleLink('${esc(a.id)}', 'cloudSyncStatusText')">🔗 লিংক</button>
             </div>
             ${dashboardUnlocked ? `
@@ -1074,13 +1171,47 @@
         : '<li class="subscriber-item">কোনো সাবস্ক্রাইবার নেই</li>';
     }
 
-    document.addEventListener('click', (e) => {
+    document.addEventListener('click', async (e) => {
       const chip = e.target.closest('[data-speak-word]');
       if (chip) {
         const word = chip.dataset.speakWord;
         const statusTarget = document.getElementById('detailModal').classList.contains('open') ? 'modalShareStatus' : 'labPracticeFeedback';
         speakEnglish(word, statusTarget, chip);
+        return;
       }
+
+      const fbBtn = e.target.closest('[data-fb-url]');
+      if (fbBtn) {
+        const url = fbBtn.dataset.fbUrl;
+        const caption = fbBtn.dataset.fbCaption || '';
+        const ok = await copyTextToClipboard(caption);
+        document.getElementById('fbShareStatusMsg').textContent = ok
+          ? 'ক্যাপশন ও লিংক কপি হয়েছে। খোলা গ্রুপে পেস্ট করে পোস্ট করুন।'
+          : 'গ্রুপ খুলছে; লিংক কপি করে পেস্ট করুন।';
+        window.open(url, '_blank', 'noopener,noreferrer');
+      }
+    });
+
+    document.getElementById('addFbGroupForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fbGroupNameInput').value.trim();
+      const url = document.getElementById('fbGroupUrlInput').value.trim();
+      if (!name || !url) return;
+      const list = loadFbGroups();
+      list.unshift({ id: 'grp-' + Date.now(), name, url });
+      saveFbGroups(list);
+      e.target.reset();
+      renderAdminFbGroups();
+    });
+
+    document.getElementById('modalFbGroupBtn').addEventListener('click', () => {
+      if (currentModalId) openFbGroupModal(currentModalId);
+    });
+    document.getElementById('closeFbGroupModalBtn').addEventListener('click', () => {
+      document.getElementById('fbGroupModal').classList.remove('open');
+    });
+    document.getElementById('fbGroupModal').addEventListener('click', (e) => {
+      if (e.target.id === 'fbGroupModal') e.currentTarget.classList.remove('open');
     });
 
     document.getElementById('categoryNav').addEventListener('click', (e) => {
@@ -1136,7 +1267,8 @@
       e.preventDefault();
       if (document.getElementById('pinPasswordInput').value.trim() === DASHBOARD_PIN) {
         dashboardUnlocked = true; document.getElementById('pinModal').classList.remove('open');
-        document.getElementById('dashboardPanel').classList.remove('hidden'); document.getElementById('adminFilterBar').classList.remove('hidden'); renderPortal();
+        document.getElementById('dashboardPanel').classList.remove('hidden'); document.getElementById('adminFilterBar').classList.remove('hidden');
+        renderAdminFbGroups(); renderPortal();
       } else document.getElementById('pinErrorMsg').textContent = 'ভুল পাসওয়ার্ড';
     });
     document.getElementById('showApprovedBtn').addEventListener('click', () => { adminViewMode = 'approved'; renderPortal(); });
@@ -1181,7 +1313,7 @@
 
     setInterval(() => { document.getElementById('liveTimeBadge').textContent = new Date().toLocaleTimeString('bn-BD'); }, 1000);
     document.getElementById('rashiSelector').dispatchEvent(new Event('change'));
-    updateGoldCalc(); updatePanchika(); renderMarketGraph(); renderSubscribers(); renderPortal(); openArticleFromHash(); syncFromCloud();
+    updateGoldCalc(); updatePanchika(); renderMarketGraph(); renderSubscribers(); renderAdminFbGroups(); renderPortal(); openArticleFromHash(); syncFromCloud();
   </script>
 </body>
 </html>
