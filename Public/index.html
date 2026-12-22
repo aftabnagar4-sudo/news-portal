@@ -146,6 +146,9 @@
     .gold-price-val { color: var(--gold) !important; font-weight: 800; }
     .bhori-calc-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; color: #78350f; display: flex; flex-direction: column; gap: 6px; }
     .bhori-calc-controls { display: flex; gap: 6px; align-items: center; }
+    .gold-source-note { font-size: 0.76rem; color: var(--muted); }
+    .gold-source-note a { color: var(--navy); font-weight: 700; text-decoration: none; }
+    .gold-source-note a:hover { text-decoration: underline; }
     .planet-note { background: #fff7ed; border: 1px solid #fed7aa; border-left: 3px solid #ea580c; border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; color: #431407; }
     .rashi-result { font-size: 0.88rem; color: #374151; background: #f9fafb; padding: 10px; border-radius: 8px; border-left: 3px solid var(--crimson); }
 
@@ -324,10 +327,10 @@
       <div class="widget-box">
         <div class="widget-head"><h2>স্বর্ণের দাম (প্রতি ভরি)</h2><span class="gold-badge">বাজুস দর</span></div>
         <ul class="panchika-items" id="goldRateList">
-          <li><span>২২ ক্যারেট</span><strong id="gold22Rate" class="gold-price-val">৳ ২,০৬,৮০৩ / ভরি</strong></li>
-          <li><span>২১ ক্যারেট</span><strong id="gold21Rate" class="gold-price-val">৳ ১,৯৭,৪৭২ / ভরি</strong></li>
-          <li><span>১৮ ক্যারেট</span><strong id="gold18Rate" class="gold-price-val">৳ ১,৬৯,৬৫৩ / ভরি</strong></li>
-          <li><span>সনাতন</span><strong id="goldTradRate" class="gold-price-val">৳ ১,৩৮,২১৮ / ভরি</strong></li>
+          <li><span>২২ ক্যারেট</span><strong id="gold22Rate" class="gold-price-val">৳ ২,০০,০৯৬ / ভরি</strong></li>
+          <li><span>২১ ক্যারেট</span><strong id="gold21Rate" class="gold-price-val">৳ ১,৯০,৯৯৮ / ভরি</strong></li>
+          <li><span>১৮ ক্যারেট</span><strong id="gold18Rate" class="gold-price-val">৳ ১,৬৩,৭১৬ / ভরি</strong></li>
+          <li><span>সনাতন</span><strong id="goldTradRate" class="gold-price-val">৳ ১,৩৬,০১৪ / ভরি</strong></li>
         </ul>
         <div class="bhori-calc-box">
           <strong>ভরি হিসাব:</strong>
@@ -340,7 +343,10 @@
             </select>
             <input id="goldBhoriQty" type="number" min="0.01" step="0.01" value="1" />
           </div>
-          <div id="goldCalculatedTotal"><strong>মোট মূল্য:</strong> ৳ ২,০৬,৮০৩ (১ ভরি)</div>
+          <div id="goldCalculatedTotal"><strong>মোট মূল্য:</strong> ৳ ২,০০,০৯৬ (১ ভরি)</div>
+        </div>
+        <div class="gold-source-note">
+          সূত্র: বাজুস / <a href="https://elitemart.com.bd" target="_blank" rel="noopener noreferrer">elitemart.com.bd</a> (সংগৃহীত)
         </div>
       </div>
 
@@ -523,6 +529,7 @@
 
   <script>
     const APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz-DncGDJ9ApGaeatmEUx0secictOYJ6Z1VKz51NzTDNpWmBG2bfzEjhzYL0bU4kzzQ/exec';
+    const GOLD_RATE_CSV_URL = ''; // ঐচ্ছিক: Google Sheets "Gold Rate" ট্যাবের Publish to web (.csv) লিংক দিলে স্বয়ংক্রিয়ভাবে পড়বে
     const LIVE_YOUTUBE_VIDEO_ID = 'U_eIcscq3t4'; // ২৩ ডিসেম্বরের লাইভের ১১ অক্ষরের VIDEO_ID এখানে বসান
     const MARKET_FEED_URL = '';
     const FACEBOOK_PAGE_URL = 'https://www.facebook.com/profile.php?id=61597522931186';
@@ -538,7 +545,7 @@
       { id: 'grp-3', name: 'বাংলাদেশ আওয়ামী স্বেচ্ছাসেবক লীগ', url: 'https://www.facebook.com/share/g/1CnwpCU8TD/' }
     ];
 
-    const DEFAULT_GOLD_RATES = { k22: 206803, k21: 197472, k18: 169653, traditional: 138218 };
+    const DEFAULT_GOLD_RATES = { k22: 200096, k21: 190998, k18: 163716, traditional: 136014 };
 
     let liveGoldRates = { ...DEFAULT_GOLD_RATES };
     let livePanchikaRow = null;
@@ -885,20 +892,46 @@
       return Number.isFinite(num) && num > 0 ? num : null;
     }
 
+    function normalizeKaratKey(raw) {
+      const k = cleanText(raw).toLowerCase();
+      if (k === 'k22' || k === '22k' || k === '22') return 'k22';
+      if (k === 'k21' || k === '21k' || k === '21') return 'k21';
+      if (k === 'k18' || k === '18k' || k === '18') return 'k18';
+      if (k === 'traditional' || k === 'trad') return 'traditional';
+      return '';
+    }
+
     function renderGoldRate(rows) {
-      if (!Array.isArray(rows) || !rows.length) { updateGoldCalc(); return; }
       const nextRates = { ...DEFAULT_GOLD_RATES };
-      rows.forEach((r) => {
-        const key = cleanText(r.karat).toLowerCase();
-        const priceNum = parsePriceNumber(r.price);
-        if (priceNum !== null && Object.prototype.hasOwnProperty.call(nextRates, key)) nextRates[key] = priceNum;
-      });
+      if (Array.isArray(rows) && rows.length) {
+        rows.forEach((r) => {
+          const key = normalizeKaratKey(r.karat);
+          const priceNum = parsePriceNumber(r.price);
+          if (key && priceNum !== null) nextRates[key] = priceNum;
+        });
+      }
       liveGoldRates = nextRates;
       document.getElementById('gold22Rate').textContent = `৳ ${liveGoldRates.k22.toLocaleString('bn-BD')} / ভরি`;
       document.getElementById('gold21Rate').textContent = `৳ ${liveGoldRates.k21.toLocaleString('bn-BD')} / ভরি`;
       document.getElementById('gold18Rate').textContent = `৳ ${liveGoldRates.k18.toLocaleString('bn-BD')} / ভরি`;
       document.getElementById('goldTradRate').textContent = `৳ ${liveGoldRates.traditional.toLocaleString('bn-BD')} / ভরি`;
       updateGoldCalc();
+    }
+
+    async function syncGoldRateFromCsv() {
+      if (!GOLD_RATE_CSV_URL) return;
+      try {
+        const res = await fetch(`${GOLD_RATE_CSV_URL}${GOLD_RATE_CSV_URL.includes('?') ? '&' : '?'}t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const csvText = await res.text();
+        const lines = csvText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        if (lines.length < 2) return;
+        const rows = lines.slice(1).map((line) => {
+          const parts = line.split(',').map((p) => p.replace(/^"|"$/g, '').trim());
+          return { karat: parts[0] || '', price: parts[1] || '' };
+        });
+        renderGoldRate(rows);
+      } catch {}
     }
 
     function formatPanchikaDate(val) {
@@ -962,6 +995,7 @@
     }
 
     async function syncFromCloud() {
+      syncGoldRateFromCsv();
       try {
         const res = await fetch(`${APPS_SCRIPT_WEB_APP_URL}?t=${Date.now()}`, { cache: 'no-store' });
         const data = await res.json();
@@ -974,7 +1008,7 @@
           document.getElementById('cloudSyncStatusText').textContent = `ক্লাউড সিঙ্ক সক্রিয় (${timeStr}): ${merged.length}টি সংবাদ লোড হয়েছে।`;
           document.getElementById('cloudSyncBadge').textContent = 'LIVE CLOUD';
         }
-        renderGoldRate(data.goldRate || []);
+        if (Array.isArray(data.goldRate) && data.goldRate.length) renderGoldRate(data.goldRate);
         renderPanchika(data.panchika || []);
         renderRashi(data.rashi || []);
       } catch {
@@ -1392,7 +1426,7 @@
     setInterval(refreshMarketFeed, 30000);
     applyLiveStreamPlayer(LIVE_YOUTUBE_VIDEO_ID);
     document.getElementById('rashiSelector').dispatchEvent(new Event('change'));
-    updateGoldCalc(); updatePanchika(); renderMarketGraph(); renderStockList(); renderSubscribers(); renderAdminFbGroups(); renderPortal(); openArticleFromHash(); syncFromCloud(); startAutoSyncTimer();
+    renderGoldRate([]); updatePanchika(); renderMarketGraph(); renderStockList(); renderSubscribers(); renderAdminFbGroups(); renderPortal(); openArticleFromHash(); syncFromCloud(); startAutoSyncTimer();
   </script>
 </body>
 </html>
