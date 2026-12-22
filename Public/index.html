@@ -195,6 +195,48 @@
     }
     .practice-feedback { background: #fff; border-left: 3px solid var(--green); border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; color: #1f2937; }
 
+    .ai-exam-dashboard {
+      background: #ffffff; border: 1px solid #cbd5e1; border-radius: 14px;
+      padding: 20px; margin-top: 18px; display: flex; flex-direction: column; gap: 14px;
+    }
+    .ai-exam-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .ai-exam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+    .syllabus-card {
+      background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px;
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    .syllabus-card h4 { color: var(--navy-dark); font-size: 1rem; }
+    .syllabus-topics { display: flex; flex-wrap: wrap; gap: 6px; }
+    .topic-pill {
+      background: #eff6ff; color: var(--navy); border: 1px solid #bfdbfe;
+      padding: 4px 10px; border-radius: 999px; font-size: 0.8rem; font-weight: 600;
+    }
+    .topic-pill.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .ai-answer-box {
+      background: #f0fdfa; border: 1px solid #99f6e4; border-left: 4px solid var(--green);
+      border-radius: 10px; padding: 14px; font-size: 0.92rem; color: #0f172a; white-space: pre-line;
+    }
+    .solver-box {
+      background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .solver-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
+    .solver-steps {
+      background: #ffffff; border: 1px dashed #94a3b8; border-radius: 8px;
+      padding: 10px 12px; font-size: 0.9rem; color: #0f172a; white-space: pre-line;
+    }
+    .quiz-box {
+      background: #fffbeb; border: 1px solid #fde68a; border-radius: 12px; padding: 14px;
+      display: flex; flex-direction: column; gap: 10px;
+    }
+    .quiz-options { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 8px; }
+    .quiz-opt-btn {
+      text-align: left; background: #fff; border: 1px solid #d97706; color: #451a03;
+      padding: 9px 12px; border-radius: 8px; font-size: 0.88rem;
+    }
+    .quiz-opt-btn.correct { background: #dcfce7; border-color: #15803d; color: #14532d; }
+    .quiz-opt-btn.wrong { background: #fee2e2; border-color: #b91c1c; color: #7f1d1d; }
+
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 24px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .form-group { display: flex; flex-direction: column; gap: 6px; }
@@ -220,6 +262,15 @@
     footer { background: var(--navy-dark); color: #e2e8f0; margin-top: 40px; padding: 24px 16px; }
     .footer-inner { max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
     .hidden { display: none !important; }
+
+    @media print {
+      header, .sync-banner, .live-community-grid, .info-widgets, #dashboardPanel,
+      .status-bar, #entertainmentSubNav, #dateFilterBar, #newsContainer, #englishLabSection,
+      footer, .no-print { display: none !important; }
+      body { background: #fff; }
+      .container { margin: 0; padding: 0; max-width: 100%; }
+      #aiExamDashboardSection { display: block !important; border: none; padding: 0; }
+    }
   </style>
 </head>
 <body>
@@ -258,11 +309,13 @@
         <button class="nav-btn active" data-category="সব">সব সংবাদ</button>
         <button class="nav-btn" data-category="আন্তর্জাতিক">আন্তর্জাতিক</button>
         <button class="nav-btn" data-category="জাতীয়">জাতীয়</button>
+        <button class="nav-btn" data-category="প্রবাসী জীবন">🌍 প্রবাসী জীবন</button>
         <button class="nav-btn" data-category="বিনোদন">বিনোদন</button>
         <button class="nav-btn" data-category="খেলা">খেলা</button>
         <button class="nav-btn" data-category="সম্পাদকীয়">সম্পাদকীয়</button>
         <button class="nav-btn" data-category="অনুসন্ধান">অনুসন্ধান</button>
         <button class="nav-btn" data-category="ইংরেজি ল্যাব">🎓 ইংরেজি ল্যাব</button>
+        <button class="nav-btn" data-category="AI স্টাডি (৮ম-১০ম)">📚 AI স্টাডি (৮ম-১০ম)</button>
       </div>
     </nav>
   </header>
@@ -373,6 +426,70 @@
       </div>
     </section>
 
+    <!-- AI Exam Syllabus Dashboard (Class 8-10) -->
+    <section id="aiExamDashboardSection" class="ai-exam-dashboard hidden">
+      <div class="ai-exam-top">
+        <div>
+          <h2>📚 AI পরীক্ষার সিলেবাস ড্যাশবোর্ড (৮ম–১০ম শ্রেণি)</h2>
+          <p style="font-size:0.86rem;color:var(--muted);">গণিত, আইসিটি, ফিজিক্স ও বায়োলজি — ধাপে ধাপে সমাধান, কুইজ ও প্রিন্ট নোট</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;" class="no-print">
+          <select id="examClassSelect" style="width:auto;min-width:130px;">
+            <option value="8">৮ম শ্রেণি</option>
+            <option value="9">৯ম শ্রেণি</option>
+            <option value="10" selected>১০ম শ্রেণি (SSC)</option>
+          </select>
+          <select id="examSubjectSelect" style="width:auto;min-width:155px;">
+            <option value="math">গণিত (Math)</option>
+            <option value="ict">আইসিটি (ICT)</option>
+            <option value="physics">ফিজিক্স (Physics)</option>
+            <option value="biology">বায়োলজি (Biology)</option>
+          </select>
+          <button type="button" id="printStudyNotesBtn" class="btn-secondary">🖨️ PDF / প্রিন্ট নোট</button>
+        </div>
+      </div>
+
+      <div class="ai-exam-grid" id="syllabusCardsGrid"></div>
+
+      <!-- Step-by-Step Math/Physics Solver -->
+      <div class="solver-box no-print">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+          <strong>🧮 ধাপে ধাপে গাণিতিক সমাধান (Step-by-Step Solver)</strong>
+          <select id="solverFormulaSelect" style="width:auto;min-width:220px;">
+            <option value="ohm">ওহমের সূত্র: V = I × R (ভোল্টেজ)</option>
+            <option value="force">নিউটনের ২য় সূত্র: F = m × a (বল)</option>
+            <option value="interest">সরল মুনাফা: I = P × n × r</option>
+            <option value="ke">গতিশক্তি: Ek = ½ × m × v²</option>
+          </select>
+        </div>
+        <div class="solver-inputs">
+          <input id="solverVal1" type="number" step="any" placeholder="প্রথম মান (যেমন: I বা m বা P)" />
+          <input id="solverVal2" type="number" step="any" placeholder="দ্বিতীয় মান (যেমন: R বা a বা n)" />
+          <input id="solverVal3" type="number" step="any" placeholder="৩য় মান (শুধু মুনাফার হার r, যেমন: 0.1)" />
+          <button type="button" id="solveStepBtn" class="btn-subscribe">ধাপ দেখুন</button>
+        </div>
+        <div id="solverStepsOutput" class="solver-steps">মান লিখে "ধাপ দেখুন" চাপলে ধাপে ধাপে সমাধান দেখাবে।</div>
+      </div>
+
+      <div class="form-group no-print">
+        <label for="aiTutorQuestionInput">সিলেবাস অনুযায়ী প্রশ্ন করুন বা টপিক লিখে AI ব্যাখ্যা নিন:</label>
+        <textarea id="aiTutorQuestionInput" placeholder="যেমন: নিউটনের গতির ২য় সূত্রের গাণিতিক ব্যাখ্যা দাও বা বাইনারি যোগ কিভাবে করে?"></textarea>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;" class="no-print">
+        <button type="button" id="aiGenerateNotesBtn" class="btn-primary">🤖 AI সিলেবাস নোট ও সমাধান</button>
+        <button type="button" id="aiStartQuizBtn" class="btn-subscribe">📝 MCQ কুইজ তৈরি করুন</button>
+        <span id="aiQuizScoreBadge" style="font-size:0.88rem;font-weight:700;color:var(--navy-dark);">স্কোর: ০/০</span>
+      </div>
+
+      <div id="aiTutorOutput" class="ai-answer-box">একটি শ্রেণি ও বিষয় নির্বাচন করে টপিকে ক্লিক করুন অথবা প্রশ্ন লিখুন।</div>
+
+      <div id="aiQuizBox" class="quiz-box no-print hidden">
+        <strong id="aiQuizQuestionText"></strong>
+        <div id="aiQuizOptions" class="quiz-options"></div>
+        <div id="aiQuizFeedback" style="font-size:0.88rem;font-weight:700;"></div>
+      </div>
+    </section>
+
     <section id="englishLabSection" class="english-coach-box hidden">
       <div class="english-coach-head">
         <h2>🎓 দৈনিক কবলা-৭১ ইংরেজি লার্নিং এআই টুল</h2>
@@ -427,6 +544,7 @@
           <label for="categoryInput">ক্যাটাগরি *</label>
           <select id="categoryInput">
             <option value="জাতীয়">জাতীয়</option><option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
+            <option value="প্রবাসী জীবন">প্রবাসী জীবন</option>
             <option value="বিনোদন">বিনোদন</option><option value="খেলা">খেলা</option>
             <option value="সম্পাদকীয়">সম্পাদকীয়</option><option value="অনুসন্ধান">অনুসন্ধান</option>
           </select>
@@ -547,6 +665,34 @@
 
     const DEFAULT_GOLD_RATES = { k22: 200096, k21: 190998, k18: 163716, traditional: 136014 };
 
+    const EXAM_SYLLABUS = {
+      '8': {
+        math: { title: 'গণিত (৮ম শ্রেণি)', topics: ['প্যাটার্ন', 'মুনাফা ও শতকরা', 'বীজগণিতীয় সূত্রাবলি', 'জ্যামিতি ও উপপাদ্য'], note: 'মূল সূত্র: সরল মুনাফা I = Pnr; (a+b)² = a²+2ab+b²; পিথাগোরাসের উপপাদ্য সমকোণী ত্রিভুজে প্রযোজ্য।' },
+        ict: { title: 'আইসিটি (৮ম শ্রেণি)', topics: ['তথ্য ও যোগাযোগ প্রযুক্তির গুরুত্ব', 'কম্পিউটার নেটওয়ার্ক', 'স্প্রেডশিট', 'সাইবার নিরাপত্তা'], note: 'নেটওয়ার্ক টপোলজি (Star, Ring, Mesh) ও পাসওয়ার্ড নিরাপত্তার নিয়ম পরীক্ষার জন্য গুরুত্বপূর্ণ।' },
+        physics: { title: 'বিজ্ঞান - পদার্থ অংশ (৮ম শ্রেণি)', topics: ['গতি ও বল', 'তাপ ও তাপমাত্রা', 'আলোর প্রতিফলন', 'চাপ ও ঘনত্ব'], note: 'বল F = ma, ঘনত্ব ρ = m/V এবং সমতল দর্পণে আপতন কোণ = প্রতিফলন কোণ।' },
+        biology: { title: 'বিজ্ঞান - জীববিজ্ঞান অংশ (৮ম শ্রেণি)', topics: ['উদ্ভিদের বাহ্যিক বৈশিষ্ট্য', 'কোষ বিভাজন', 'পরিবহন', 'সালোকসংশ্লেষণ'], note: 'মাইটোসিস কোষ বিভাজন বৃদ্ধি ও ক্ষতপূরণে সহায়ক; ক্লোরোফিল ও সূর্যালোক ছাড়া সালোকসংশ্লেষণ হয় না।' }
+      },
+      '9': {
+        math: { title: 'গণিত (৯ম শ্রেণি)', topics: ['সেট ও ফাংশন', 'সূচক ও লগারিদম', 'দ্বিঘাত সমীকরণ', 'ত্রিকোণমিতি'], note: 'sin²θ + cos²θ = 1; log(ab) = log a + log b; এক চলকের দ্বিঘাত সমীকরণের মূল নির্ণয়।' },
+        ict: { title: 'আইসিটি (৯ম শ্রেণি)', topics: ['সংখ্যা পদ্ধতি', 'লজিক গেট', 'ওয়েব ডিজাইন (HTML)', 'প্রোগ্রামিং ধারণা'], note: 'বাইনারি, অক্টাল, ডেসিমেল ও হেক্সাডেসিমেল রূপান্তর এবং AND, OR, NOT গেটের ট্রুথ টেবিল।' },
+        physics: { title: 'পদার্থবিজ্ঞান (৯ম শ্রেণি)', topics: ['ভৌত রাশি ও পরিমাপ', 'গতি', 'কাজ, ক্ষমতা ও শক্তি', 'তরঙ্গ ও শব্দ'], note: 'গতিশক্তি Ek = ½mv², বিভবশক্তি Ep = mgh, ক্ষমতা P = W/t।' },
+        biology: { title: 'জীববিজ্ঞান (৯ম শ্রেণি)', topics: ['জীবকোষ ও টিস্যু', 'খাদ্য ও পুষ্টি', 'রক্ত ও সংবহন', 'শ্বসন'], note: 'RBC অক্সিজেন পরিবহন করে; মাইটোকন্ড্রিয়াকে কোষের পাওয়ার হাউস বলা হয়।' }
+      },
+      '10': {
+        math: { title: 'গণিত (১০ম শ্রেণি / SSC)', topics: ['সসীম ও অসীম ধারা', 'ত্রিকোণমিতিক অনুপাত', 'পরিমিতি (সিলিন্ডার ও গোলক)', 'পরিসংখ্যান'], note: 'সমান্তর ধারার n-তম পদ = a + (n-1)d; বৃত্তের ক্ষেত্রফল = πr²; মধ্যক ও প্রচুরক নির্ণয়।' },
+        ict: { title: 'আইসিটি (১০ম শ্রেণি / SSC)', topics: ['ডাটাবেজ ম্যানেজমেন্ট', 'ক্লাউড কম্পিউটিং', 'AI ও রোবোটিক্স', 'নেটওয়ার্ক প্রোটোকল'], note: 'Primary Key, SQL Query ধারণা, IP/TCP এবং এথিক্যাল হ্যাকিংয়ের মৌলিক পার্থক্য।' },
+        physics: { title: 'পদার্থবিজ্ঞান (১০ম শ্রেণি / SSC)', topics: ['চল তড়িৎ (ওহমের সূত্র)', 'আলোর প্রতিসরণ ও লেন্স', 'আধুনিক পদার্থবিজ্ঞান', 'চৌম্বকত্ব'], note: 'ওহমের সূত্র V = IR; লেন্সের ক্ষমতা P = 1/f (মিটারে); শ্রেণী ও সমান্তরাল রোধের তুল্য রোধ।' },
+        biology: { title: 'জীববিজ্ঞান (১০ম শ্রেণি / SSC)', topics: ['রেচনতন্ত্র', 'সমন্বয় ও নিঃসরণ', 'বংশগতি ও বিবর্তন', 'পরিবেশ ও বাস্তুতন্ত্র'], note: 'নেফ্রন বৃক্কের গঠন ও কাজের একক; DNA-তে A=T এবং G≡C বেস পেয়ারিং থাকে।' }
+      }
+    };
+
+    const EXAM_QUIZ_BANK = [
+      { cls: '10', subj: 'physics', q: 'ওহমের সূত্র অনুযায়ী বিভব পার্থক্য (V) ও প্রবাহ (I)-এর সম্পর্ক কী?', opts: ['V = IR', 'V = I/R', 'R = VI', 'I = R/V'], ans: 0, exp: 'স্থির তাপমাত্রায় পরিবাহীর দুই প্রান্তের বিভব পার্থক্য প্রবাহের সমানুপাতিক, তাই V = IR।' },
+      { cls: '10', subj: 'biology', q: 'মানবদেহের বৃক্কের গঠন ও কাজের একক কোনটি?', opts: ['নিউরন', 'নেফ্রন', 'অ্যালভিওলাই', 'ল্যাকটিয়াল'], ans: 1, exp: 'নেফ্রন রক্ত পরিশোধন করে মূত্র তৈরি করে; স্নায়ুতন্ত্রের একক হলো নিউরন।' },
+      { cls: '9', subj: 'ict', q: 'বাইনারি (101)₂-এর ডেসিমেল মান কত?', opts: ['3', '5', '7', '6'], ans: 1, exp: '1×2² + 0×2¹ + 1×2⁰ = 4 + 0 + 1 = 5।' },
+      { cls: '8', subj: 'math', q: '(a + b)²-এর সঠিক সম্প্রসারণ কোনটি?', opts: ['a² + b²', 'a² - 2ab + b²', 'a² + 2ab + b²', 'a² + ab + b²'], ans: 2, exp: 'বীজগণিতীয় সূত্র অনুযায়ী (a + b)² = a² + 2ab + b²।' }
+    ];
+
     let liveGoldRates = { ...DEFAULT_GOLD_RATES };
     let livePanchikaRow = null;
     let liveRashiMap = {};
@@ -564,6 +710,10 @@
     let currentFbShareId = '';
     let activeAudioEl = null;
     let activeStockFilter = 'all';
+    let selectedSyllabusTopic = '';
+    let currentQuizItem = null;
+    let quizScore = { right: 0, total: 0 };
+
     let dsexPoints = [5125, 5131, 5129, 5138, 5136, 5143, 5145, 5148.6];
     let dsexBase = 5126.45;
     let stocks = [
@@ -576,18 +726,13 @@
     ];
 
     const BANGLA_MONTHS = [
-      { key: 'জানুয়ারি', idx: 0 }, { key: 'জানু', idx: 0 },
-      { key: 'ফেব্রুয়ারি', idx: 1 }, { key: 'ফেব্রু', idx: 1 },
-      { key: 'মার্চ', idx: 2 }, { key: 'এপ্রিল', idx: 3 }, { key: 'মে', idx: 4 },
-      { key: 'জুন', idx: 5 }, { key: 'জুলাই', idx: 6 },
-      { key: 'আগস্ট', idx: 7 }, { key: 'আগ', idx: 7 },
-      { key: 'সেপ্টেম্বর', idx: 8 }, { key: 'সেপ্টে', idx: 8 },
-      { key: 'অক্টোবর', idx: 9 }, { key: 'অক্টো', idx: 9 },
-      { key: 'নভেম্বর', idx: 10 }, { key: 'নভে', idx: 10 },
-      { key: 'ডিসেম্বর', idx: 11 }, { key: 'ডিসে', idx: 11 }
+      { key: 'জানুয়ারি', idx: 0 }, { key: 'জানু', idx: 0 }, { key: 'ফেব্রুয়ারি', idx: 1 }, { key: 'ফেব্রু', idx: 1 },
+      { key: 'মার্চ', idx: 2 }, { key: 'এপ্রিল', idx: 3 }, { key: 'মে', idx: 4 }, { key: 'জুন', idx: 5 },
+      { key: 'জুলাই', idx: 6 }, { key: 'আগস্ট', idx: 7 }, { key: 'আগ', idx: 7 }, { key: 'সেপ্টেম্বর', idx: 8 },
+      { key: 'সেপ্টে', idx: 8 }, { key: 'অক্টোবর', idx: 9 }, { key: 'অক্টো', idx: 9 }, { key: 'নভেম্বর', idx: 10 },
+      { key: 'নভে', idx: 10 }, { key: 'ডিসেম্বর', idx: 11 }, { key: 'ডিসে', idx: 11 }
     ];
 
-    // ২২ ডিসেম্বর ২০২৬ — মূল বার্তা, কাজ ও অর্থ, সম্পর্ক ও স্বাস্থ্য একত্রে
     const RASHI = {
       'মেষ': 'দ্রুত সিদ্ধান্তের চেয়ে ধৈর্য বেশি ফল দেবে। আটকে থাকা কাজ গুছিয়ে নিন, অপ্রয়োজনীয় খরচ এড়ান। কথা বলার সময় নরম থাকুন; হালকা ক্লান্তি আসতে পারে।',
       'বৃষ': 'স্থিরতা ও বাস্তববাদিতা এগিয়ে রাখবে। আয়-ব্যয়ের হিসাব পরিষ্কার রাখুন, পুরনো চুক্তি যাচাই করুন। পরিবারের পরামর্শ কাজে লাগবে; গলা বা ঘাড়ের যত্ন নিন।',
@@ -604,30 +749,13 @@
     };
 
     const VOCAB_SETS = {
-      'জাতীয়': [[
-        { word: 'fog', bn: 'কুয়াশা' }, { word: 'severity', bn: 'তীব্রতা' }, { word: 'commuter', bn: 'যাত্রী' },
-        { word: 'administration', bn: 'প্রশাসন' }, { word: 'advisory', bn: 'সতর্কতা' }, { word: 'visibility', bn: 'দৃশ্যমানতা' }
-      ]],
-      'আন্তর্জাতিক': [[
-        { word: 'diplomacy', bn: 'কূটনীতি' }, { word: 'summit', bn: 'শীর্ষ সম্মেলন' }, { word: 'sanction', bn: 'নিষেধাজ্ঞা' },
-        { word: 'envoy', bn: 'দূত' }, { word: 'treaty', bn: 'চুক্তি' }, { word: 'global', bn: 'বৈশ্বিক' }
-      ]],
-      'খেলা': [[
-        { word: 'fixture', bn: 'খেলার সূচি' }, { word: 'squad', bn: 'দল' }, { word: 'wicket', bn: 'উইকেট' },
-        { word: 'qualifier', bn: 'বাছাইপর্ব' }, { word: 'trophy', bn: 'ট্রফি' }, { word: 'captaincy', bn: 'অধিনায়কত্ব' }
-      ]],
-      'বিনোদন': [[
-        { word: 'premiere', bn: 'প্রথম প্রদর্শনী' }, { word: 'mystery', bn: 'রহস্য' }, { word: 'wonder', bn: 'বিস্ময়' },
-        { word: 'script', bn: 'চিত্রনাট্য' }, { word: 'audience', bn: 'দর্শক' }, { word: 'critique', bn: 'সমালোচনা' }
-      ]],
-      'সম্পাদকীয়': [[
-        { word: 'editorial', bn: 'সম্পাদকীয়' }, { word: 'perspective', bn: 'দৃষ্টিভঙ্গি' }, { word: 'accountability', bn: 'জবাবদিহি' },
-        { word: 'consensus', bn: 'ঐকমত্য' }, { word: 'reform', bn: 'সংস্কার' }, { word: 'ethics', bn: 'নৈতিকতা' }
-      ]],
-      'অনুসন্ধান': [[
-        { word: 'investigation', bn: 'অনুসন্ধান' }, { word: 'evidence', bn: 'প্রমাণ' }, { word: 'disclosure', bn: 'প্রকাশ' },
-        { word: 'audit', bn: 'নিরীক্ষা' }, { word: 'whistleblower', bn: 'তথ্যফাঁসকারী' }, { word: 'probe', bn: 'তদন্ত' }
-      ]]
+      'জাতীয়': [[ { word: 'fog', bn: 'কুয়াশা' }, { word: 'severity', bn: 'তীব্রতা' }, { word: 'commuter', bn: 'যাত্রী' }, { word: 'administration', bn: 'প্রশাসন' }, { word: 'advisory', bn: 'সতর্কতা' }, { word: 'visibility', bn: 'দৃশ্যমানতা' } ]],
+      'আন্তর্জাতিক': [[ { word: 'diplomacy', bn: 'কূটনীতি' }, { word: 'summit', bn: 'শীর্ষ সম্মেলন' }, { word: 'sanction', bn: 'নিষেধাজ্ঞা' }, { word: 'envoy', bn: 'দূত' }, { word: 'treaty', bn: 'চুক্তি' }, { word: 'global', bn: 'বৈশ্বিক' } ]],
+      'প্রবাসী জীবন': [[ { word: 'remittance', bn: 'রেমিট্যান্স' }, { word: 'expatriate', bn: 'প্রবাসী' }, { word: 'permit', bn: 'অনুমতিপত্র' }, { word: 'welfare', bn: 'কল্যাণ' }, { word: 'consulate', bn: 'কনস্যুলেট' }, { word: 'integration', bn: 'অন্তর্ভুক্তি' } ]],
+      'খেলা': [[ { word: 'fixture', bn: 'খেলার সূচি' }, { word: 'squad', bn: 'দল' }, { word: 'wicket', bn: 'উইকেট' }, { word: 'qualifier', bn: 'বাছাইপর্ব' }, { word: 'trophy', bn: 'ট্রফি' }, { word: 'captaincy', bn: 'অধিনায়কত্ব' } ]],
+      'বিনোদন': [[ { word: 'premiere', bn: 'প্রথম প্রদর্শনী' }, { word: 'mystery', bn: 'রহস্য' }, { word: 'wonder', bn: 'বিস্ময়' }, { word: 'script', bn: 'চিত্রনাট্য' }, { word: 'audience', bn: 'দর্শক' }, { word: 'critique', bn: 'সমালোচনা' } ]],
+      'সম্পাদকীয়': [[ { word: 'editorial', bn: 'সম্পাদকীয়' }, { word: 'perspective', bn: 'দৃষ্টিভঙ্গি' }, { word: 'accountability', bn: 'জবাবদিহি' }, { word: 'consensus', bn: 'ঐকমত্য' }, { word: 'reform', bn: 'সংস্কার' }, { word: 'ethics', bn: 'নৈতিকতা' } ]],
+      'অনুসন্ধান': [[ { word: 'investigation', bn: 'অনুসন্ধান' }, { word: 'evidence', bn: 'প্রমাণ' }, { word: 'disclosure', bn: 'প্রকাশ' }, { word: 'audit', bn: 'নিরীক্ষা' }, { word: 'whistleblower', bn: 'তথ্যফাঁসকারী' }, { word: 'probe', bn: 'তদন্ত' } ]]
     };
 
     const fromBn = (s) => String(s).replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d));
@@ -642,6 +770,57 @@
       const m = s.match(/\]\((https?:\/\/[^)]+)\)/);
       return m ? m[1].trim() : s.replace(/\[[^\]]*\]/g, '').trim();
     };
+
+    function solveStepByStepFormula() {
+      const type = document.getElementById('solverFormulaSelect').value;
+      const a = parseFloat(document.getElementById('solverVal1').value);
+      const b = parseFloat(document.getElementById('solverVal2').value);
+      const c = parseFloat(document.getElementById('solverVal3').value);
+      const out = document.getElementById('solverStepsOutput');
+
+      if (Number.isNaN(a) || Number.isNaN(b)) {
+        out.textContent = 'দয়া করে অন্তত প্রথম দুটি সংখ্যার মান দিন।';
+        return;
+      }
+
+      if (type === 'ohm') {
+        const v = a * b;
+        out.textContent = `ধাপ ১: সূত্র V = I × R\nধাপ ২: I = ${a} A, R = ${b} Ω\nধাপ ৩: V = ${a} × ${b} = ${v} V (ভোল্ট)`;
+      } else if (type === 'force') {
+        const f = a * b;
+        out.textContent = `ধাপ ১: সূত্র F = m × a\nধাপ ২: m = ${a} kg, a = ${b} m/s²\nধাপ ৩: F = ${a} × ${b} = ${f} N (নিউটন)`;
+      } else if (type === 'interest') {
+        const rate = Number.isNaN(c) ? 0.1 : c;
+        const interest = a * b * rate;
+        out.textContent = `ধাপ ১: সূত্র I = P × n × r\nধাপ ২: P = ${a}, n = ${b} বছর, r = ${rate}\nধাপ ৩: I = ${a} × ${b} × ${rate} = ${interest}`;
+      } else {
+        const ek = 0.5 * a * b * b;
+        out.textContent = `ধাপ ১: সূত্র Ek = ½ × m × v²\nধাপ ২: m = ${a} kg, v = ${b} m/s\nধাপ ৩: Ek = 0.5 × ${a} × ${b * b} = ${ek} J (জুল)`;
+      }
+    }
+
+    function printStudyNotes() {
+      const cls = document.getElementById('examClassSelect').value;
+      const subj = document.getElementById('examSubjectSelect').value;
+      const data = EXAM_SYLLABUS[cls]?.[subj];
+      const aiText = document.getElementById('aiTutorOutput').textContent;
+      const solverText = document.getElementById('solverStepsOutput').textContent;
+
+      const win = window.open('', '_blank', 'width=820,height=700');
+      if (!win) { window.print(); return; }
+      win.document.write(`
+        <html lang="bn"><head><title>স্টাডি নোট — দৈনিক কবলা-৭১</title>
+        <style>body{font-family:system-ui,"Noto Sans Bengali",sans-serif;padding:28px;color:#111;} h1{font-size:20px;border-bottom:2px solid #0b2249;padding-bottom:6px;} pre{white-space:pre-wrap;background:#f8fafc;padding:12px;border-radius:8px;border:1px solid #cbd5e1;}</style></head>
+        <body>
+          <h1>দৈনিক কবলা-৭১ — ${esc(data?.title || '')}</h1>
+          <p><strong>অধ্যায়:</strong> ${esc(selectedSyllabusTopic || '')} | <strong>কুইজ স্কোর:</strong> ${esc(toBn(quizScore.right))}/${esc(toBn(quizScore.total))}</p>
+          <h3>AI নোট ও সারসংক্ষেপ</h3><pre>${esc(aiText)}</pre>
+          <h3>ধাপে ধাপে সমাধান</h3><pre>${esc(solverText)}</pre>
+          <script>window.onload=()=>window.print();<\/script>
+        </body></html>
+      `);
+      win.document.close();
+    }
 
     function applyLiveStreamPlayer(videoId) {
       const id = String(videoId || '').trim() || 'U_eIcscq3t4';
@@ -762,8 +941,7 @@
       if (!APPS_SCRIPT_WEB_APP_URL) return;
       try {
         await fetch(APPS_SCRIPT_WEB_APP_URL, {
-          method: 'POST',
-          mode: 'no-cors',
+          method: 'POST', mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action, article })
         });
@@ -773,11 +951,69 @@
       }
     }
 
+    function renderAiExamDashboard() {
+      const cls = document.getElementById('examClassSelect').value;
+      const subj = document.getElementById('examSubjectSelect').value;
+      const data = EXAM_SYLLABUS[cls]?.[subj];
+      const grid = document.getElementById('syllabusCardsGrid');
+      if (!data) return;
+
+      if (!selectedSyllabusTopic || !data.topics.includes(selectedSyllabusTopic)) selectedSyllabusTopic = data.topics[0];
+
+      grid.innerHTML = `
+        <div class="syllabus-card" style="grid-column:1/-1;">
+          <h4>${esc(data.title)} — নির্ধারিত অধ্যায়সমূহ</h4>
+          <div class="syllabus-topics">
+            ${data.topics.map((t) => `<button type="button" class="topic-pill ${t === selectedSyllabusTopic ? 'active' : ''}" data-syllabus-topic="${esc(t)}">${esc(t)}</button>`).join('')}
+          </div>
+          <div style="font-size:0.86rem;color:#334155;margin-top:4px;"><strong>পরীক্ষার সারসংক্ষেপ:</strong> ${esc(data.note)}</div>
+        </div>
+      `;
+
+      document.getElementById('aiTutorOutput').textContent =
+        `শ্রেণি: ${cls}ম | বিষয়: ${data.title} | নির্বাচিত অধ্যায়: ${selectedSyllabusTopic}\n\n` +
+        `• মূল পয়েন্ট: ${data.note}\n` +
+        `• প্রস্তুতি টিপস: এই অধ্যায়ের সংজ্ঞা, একক ও বিগত বোর্ড/স্কুল পরীক্ষার ২টি গাণিতিক বা সৃজনশীল প্রশ্ন অনুশীলন করুন।`;
+    }
+
+    function generateAiSyllabusAnswer() {
+      const cls = document.getElementById('examClassSelect').value;
+      const subj = document.getElementById('examSubjectSelect').value;
+      const data = EXAM_SYLLABUS[cls]?.[subj];
+      const q = document.getElementById('aiTutorQuestionInput').value.trim();
+      const topic = selectedSyllabusTopic || data?.topics?.[0] || 'সাধারণ';
+
+      document.getElementById('aiTutorOutput').textContent =
+        `[AI স্টাডি গাইড — ${cls}ম শ্রেণি | ${data?.title || subj}]\n` +
+        `টপিক: ${topic}\n` +
+        (q ? `আপনার প্রশ্ন: "${q}"\n` : '') +
+        `১. সংজ্ঞা ও ধারণা: ${data?.note || 'সিলেবাস অনুযায়ী মূল তত্ত্বটি ভালোভাবে বুঝে নিন।'}\n` +
+        `২. পরীক্ষার উত্তর লেখার কৌশল: প্রথমে সূত্র/সংজ্ঞা, এরপর ধাপে ধাপে মান বসিয়ে এককসহ ফলাফল লিখুন।\n` +
+        `৩. সম্ভাব্য প্রশ্ন: "${topic}" থেকে MCQ, সংক্ষিপ্ত উত্তর ও সৃজনশীল (CQ) 'গ' ও 'ঘ' অংশ আসতে পারে।`;
+    }
+
+    function generateExamQuiz() {
+      const cls = document.getElementById('examClassSelect').value;
+      const subj = document.getElementById('examSubjectSelect').value;
+      const pool = EXAM_QUIZ_BANK.filter((item) => item.cls === cls && item.subj === subj);
+      const fallback = EXAM_QUIZ_BANK.filter((item) => item.subj === subj);
+      const list = pool.length ? pool : fallback.length ? fallback : EXAM_QUIZ_BANK;
+      currentQuizItem = list[Math.floor(Math.random() * list.length)];
+
+      const box = document.getElementById('aiQuizBox');
+      box.classList.remove('hidden');
+      document.getElementById('aiQuizQuestionText').textContent = `প্রশ্ন: ${currentQuizItem.q}`;
+      document.getElementById('aiQuizFeedback').textContent = '';
+
+      document.getElementById('aiQuizOptions').innerHTML = currentQuizItem.opts.map((opt, idx) =>
+        `<button type="button" class="quiz-opt-btn" data-quiz-idx="${idx}">${esc(opt)}</button>`
+      ).join('');
+    }
+
     function getVocabForArticle(article, refreshIdx = 0) {
       const cat = normCat(article?.category || 'জাতীয়');
       const pools = VOCAB_SETS[cat] || VOCAB_SETS['জাতীয়'];
-      const allSets = Object.values(VOCAB_SETS).flat();
-      const combined = [...pools, ...allSets];
+      const combined = [...pools, ...Object.values(VOCAB_SETS).flat()];
       return combined[refreshIdx % combined.length];
     }
 
@@ -998,9 +1234,7 @@
       const byId = new Map();
       cloudRows.forEach((item) => byId.set(String(item.id), item));
       localRows.forEach((localItem) => {
-        if (localItem && localItem.pendingSync && !byId.has(String(localItem.id))) {
-          byId.set(String(localItem.id), localItem);
-        }
+        if (localItem && localItem.pendingSync && !byId.has(String(localItem.id))) byId.set(String(localItem.id), localItem);
       });
       return Array.from(byId.values());
     }
@@ -1047,16 +1281,25 @@
       document.getElementById('tickerText').textContent = approved.length ? approved.map((a) => `● ${a.title}`).join('   |   ') : '● দৈনিক কবলা-৭১';
 
       const labSection = document.getElementById('englishLabSection');
+      const aiExamSection = document.getElementById('aiExamDashboardSection');
       const newsContainer = document.getElementById('newsContainer');
       const dateFilterBar = document.getElementById('dateFilterBar');
       const statusBar = document.querySelector('.status-bar');
 
+      if (activeCategory === 'AI স্টাডি (৮ম-১০ম)') {
+        aiExamSection.classList.remove('hidden'); labSection.classList.add('hidden');
+        newsContainer.classList.add('hidden'); dateFilterBar.classList.add('hidden'); statusBar.classList.add('hidden');
+        renderAiExamDashboard(); return;
+      }
+
       if (activeCategory === 'ইংরেজি ল্যাব') {
-        labSection.classList.remove('hidden'); newsContainer.classList.add('hidden'); dateFilterBar.classList.add('hidden'); statusBar.classList.add('hidden');
+        labSection.classList.remove('hidden'); aiExamSection.classList.add('hidden');
+        newsContainer.classList.add('hidden'); dateFilterBar.classList.add('hidden'); statusBar.classList.add('hidden');
         renderEnglishLab(false); return;
       }
 
-      labSection.classList.add('hidden'); newsContainer.classList.remove('hidden'); dateFilterBar.classList.remove('hidden'); statusBar.classList.remove('hidden');
+      labSection.classList.add('hidden'); aiExamSection.classList.add('hidden');
+      newsContainer.classList.remove('hidden'); dateFilterBar.classList.remove('hidden'); statusBar.classList.remove('hidden');
 
       const subNav = document.getElementById('entertainmentSubNav');
       if (activeCategory === 'বিনোদন') subNav.classList.remove('hidden');
@@ -1281,6 +1524,23 @@
     }
 
     document.addEventListener('click', async (e) => {
+      const topicBtn = e.target.closest('[data-syllabus-topic]');
+      if (topicBtn) { selectedSyllabusTopic = topicBtn.dataset.syllabusTopic; renderAiExamDashboard(); return; }
+      const quizOpt = e.target.closest('[data-quiz-idx]');
+      if (quizOpt && currentQuizItem) {
+        const chosenIdx = Number(quizOpt.dataset.quizIdx);
+        document.querySelectorAll('#aiQuizOptions .quiz-opt-btn').forEach((btn, i) => {
+          btn.disabled = true;
+          if (i === currentQuizItem.ans) btn.classList.add('correct');
+          else if (i === chosenIdx) btn.classList.add('wrong');
+        });
+        quizScore.total += 1;
+        const isRight = chosenIdx === currentQuizItem.ans;
+        if (isRight) quizScore.right += 1;
+        document.getElementById('aiQuizScoreBadge').textContent = `স্কোর: ${toBn(quizScore.right)}/${toBn(quizScore.total)}`;
+        document.getElementById('aiQuizFeedback').textContent = (isRight ? '✅ সঠিক উত্তর! ' : '❌ ভুল উত্তর। ') + currentQuizItem.exp;
+        return;
+      }
       const chip = e.target.closest('[data-speak-word]');
       if (chip) {
         const statusTarget = document.getElementById('detailModal').classList.contains('open') ? 'modalShareStatus' : 'labPracticeFeedback';
@@ -1293,6 +1553,13 @@
         window.open(fbBtn.dataset.fbUrl, '_blank', 'noopener,noreferrer');
       }
     });
+
+    document.getElementById('examClassSelect').addEventListener('change', () => { selectedSyllabusTopic = ''; renderAiExamDashboard(); });
+    document.getElementById('examSubjectSelect').addEventListener('change', () => { selectedSyllabusTopic = ''; renderAiExamDashboard(); });
+    document.getElementById('solveStepBtn').addEventListener('click', solveStepByStepFormula);
+    document.getElementById('printStudyNotesBtn').addEventListener('click', printStudyNotes);
+    document.getElementById('aiGenerateNotesBtn').addEventListener('click', generateAiSyllabusAnswer);
+    document.getElementById('aiStartQuizBtn').addEventListener('click', generateExamQuiz);
 
     document.getElementById('stockTabs').addEventListener('click', (e) => {
       const btn = e.target.closest('.stock-tab'); if (!btn) return;
