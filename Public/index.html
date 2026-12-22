@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>দৈনিক কবলা-৭১ | অনলাইন নিউজ পোর্টাল</title>
+  <title>দৈনিক কবলা-৭১ | অনলাইন নিউজ পোর্টাল ও লাইভ শেয়ার বাজার</title>
   <style>
     :root {
       --navy: #0b2249;
@@ -67,6 +67,7 @@
     .btn-secondary { background: #1e293b; color: #fff; padding: 8px 12px; font-size: 0.85rem; white-space: nowrap; }
     .btn-subscribe { background: #0f766e; color: #fff; padding: 8px 12px; font-size: 0.85rem; white-space: nowrap; }
     .btn-subscribe.subscribed { background: #b45309; }
+    .btn-link { background: #1d4ed8; color: #fff; padding: 7px 11px; font-size: 0.82rem; white-space: nowrap; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); padding: 6px 11px; font-size: 0.82rem; }
     .btn-danger { background: #fee2e2; color: #991b1b; padding: 6px 11px; font-size: 0.82rem; }
     .btn-fb { background: var(--fb); color: #fff; padding: 6px 10px; font-size: 0.82rem; }
@@ -130,7 +131,7 @@
 
     .info-widgets { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 18px; margin-bottom: 22px; }
     .widget-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
-    .widget-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+    .widget-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .widget-head h2 { font-size: 1rem; font-weight: 800; color: var(--navy-dark); }
     .live-badge { background: #dcfce7; color: #166534; font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
     .sim-badge { background: #fef3c7; color: #92400e; font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
@@ -141,6 +142,18 @@
     .market-neg { color: var(--red); font-weight: 700; font-size: 0.85rem; }
     .chart-holder { width: 100%; height: 110px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px; }
     .chart-holder canvas { width: 100%; height: 100%; display: block; }
+    .market-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
+    .market-actions button { padding: 5px 9px; font-size: 0.76rem; }
+    .sim-link-mini {
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      font-size: 0.72rem;
+      background: #eff6ff;
+      border: 1px solid #bfdbfe;
+      color: var(--navy-dark);
+      padding: 5px 8px;
+      border-radius: 6px;
+      word-break: break-all;
+    }
     .stock-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
     .stock-tab { padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; background: #f1f5f9; color: var(--navy-dark); }
     .stock-tab.active { background: var(--navy); color: #fff; }
@@ -148,6 +161,7 @@
     .stock-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 8px; background: #f8fafc; border: 1px solid #e5e7eb; font-size: 0.8rem; }
     .stock-up { color: var(--green); font-weight: 800; }
     .stock-down { color: var(--red); font-weight: 800; }
+
     .panchika-items { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; }
     .panchika-items li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed #e5e7eb; padding-bottom: 5px; }
     .gold-price-val { color: var(--gold) !important; font-weight: 800; }
@@ -219,6 +233,19 @@
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
       padding: 10px 12px; border: 1px solid #dbeafe; background: #f8fafc; border-radius: 10px;
     }
+
+    .score-box {
+      background: #0f172a;
+      color: #f8fafc;
+      border-radius: 12px;
+      padding: 14px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin: 10px 0;
+    }
+    .score-box small { color: #94a3b8; display: block; font-size: 0.78rem; }
+    .score-box strong { font-size: 1.2rem; }
 
     .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
@@ -324,6 +351,14 @@
           <span id="dsexDelta" class="market-pos">+22.15 (+0.43%)</span>
         </div>
         <div class="chart-holder"><canvas id="marketGraph" width="420" height="105"></canvas></div>
+        <div class="market-actions">
+          <button type="button" id="openLiveScoreBtn" class="btn-primary">⚡ লাইভ স্কোর</button>
+          <button type="button" id="toggleSimBtn" class="btn-subscribe">⏸ বিরতি</button>
+          <button type="button" id="pulseMarketBtn" class="btn-outline">↻ পালস</button>
+          <button type="button" id="copySimLinkBtn" class="btn-link">🔗 লাইভ লিংক</button>
+        </div>
+        <div id="simLinkDisplay" class="sim-link-mini"></div>
+        <div id="simLinkStatus" style="font-size:0.76rem;color:#0f766e;font-weight:700;"></div>
         <div class="stock-tabs" id="stockTabs">
           <button type="button" class="stock-tab active" data-filter="all">সব</button>
           <button type="button" class="stock-tab" data-filter="up">উঠছে ▲</button>
@@ -479,6 +514,28 @@
     <section id="newsContainer" class="news-grid"></section>
   </main>
 
+  <!-- এক ক্লিকে শেয়ার বাজারের লাইভ স্কোর মডাল -->
+  <div id="scoreModal" class="modal-backdrop">
+    <div class="modal-box" style="max-width:480px;">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
+        <strong>⚡ এক ক্লিকে শেয়ার বাজারের লাইভ স্কোর</strong>
+        <button id="closeScoreModalBtn" class="btn-outline">বন্ধ ✕</button>
+      </div>
+      <div class="score-box">
+        <div><small>DSEX Score</small><strong id="modalDsex">5,148.60</strong></div>
+        <div><small>পরিবর্তন</small><strong id="modalDelta" class="stock-up">+22.15</strong></div>
+        <div><small>DS30 Score</small><strong id="modalDs30">1,912.40</strong></div>
+        <div><small>টার্নওভার</small><strong id="modalTurnover">৳ 485.20 Cr</strong></div>
+      </div>
+      <div id="modalTopMover" style="font-size:0.88rem;font-weight:700;margin-bottom:10px;"></div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <button id="modalRefreshScoreBtn" class="btn-subscribe">↻ নতুন স্কোর</button>
+        <button id="modalCopyScoreBtn" class="btn-link">📋 স্কোর কপি</button>
+      </div>
+      <div id="modalCopyScoreMsg" style="font-size:0.82rem;font-weight:700;color:#0f766e;margin-top:8px;"></div>
+    </div>
+  </div>
+
   <div id="pinModal" class="modal-backdrop">
     <div class="modal-box" style="max-width:400px;">
       <h3 style="margin-bottom:10px;">পাসওয়ার্ড দিন</h3>
@@ -574,8 +631,12 @@
     let activeAudioEl = null;
     let activeStockFilter = 'all';
 
+    const urlParams = new URLSearchParams(window.location.search);
+    let simRunning = urlParams.get('sim') !== 'paused';
     let dsexPoints = [5125, 5131, 5129, 5138, 5136, 5143, 5145, 5148.6];
     let dsexBase = 5126.45;
+    let ds30Score = 1912.4;
+    let turnoverCr = 485.2;
     let stocks = [
       { symbol: 'SQURPHARMA', ltp: 218.4, change: 3.2, pct: 1.49 },
       { symbol: 'BATBC', ltp: 362.0, change: -4.5, pct: -1.23 },
@@ -630,6 +691,33 @@
       const m = s.match(/\]\((https?:\/\/[^)]+)\)/);
       return m ? m[1].trim() : s.replace(/\[[^\]]*\]/g, '').trim();
     };
+
+    function buildSimulatedLiveUrl() {
+      const u = new URL(window.location.href);
+      u.searchParams.set('sim', 'live');
+      u.searchParams.set('feed', 'dsex-sim');
+      return u.toString();
+    }
+
+    function renderSimLink() {
+      const el = document.getElementById('simLinkDisplay');
+      if (el) el.textContent = buildSimulatedLiveUrl();
+    }
+
+    function syncScoreModal() {
+      const last = dsexPoints[dsexPoints.length - 1];
+      const delta = last - dsexBase;
+      const top = [...stocks].sort((a, b) => Math.abs(b.pct) - Math.abs(a.pct))[0];
+      document.getElementById('modalDsex').textContent = last.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      const mDelta = document.getElementById('modalDelta');
+      mDelta.className = delta >= 0 ? 'stock-up' : 'stock-down';
+      mDelta.textContent = `${delta >= 0 ? '+' : ''}${delta.toFixed(2)}`;
+      document.getElementById('modalDs30').textContent = ds30Score.toFixed(2);
+      document.getElementById('modalTurnover').textContent = `৳ ${turnoverCr.toFixed(2)} Cr`;
+      document.getElementById('modalTopMover').textContent = top
+        ? `শীর্ষ মুভার: ${top.symbol} (৳ ${top.ltp.toFixed(1)}, ${top.pct >= 0 ? '+' : ''}${top.pct.toFixed(2)}%)`
+        : '';
+    }
 
     function applyLiveStreamPlayer(videoId) {
       const id = String(videoId || '').trim() || 'U_eIcscq3t4';
@@ -1227,6 +1315,8 @@
         const prev = dsexPoints[dsexPoints.length - 1];
         const nextVal = Math.max(4500, Number((prev + (Math.random() - 0.48) * 9.5).toFixed(2)));
         dsexPoints = [...dsexPoints.slice(-14), nextVal];
+        ds30Score = Math.max(1500, Number((ds30Score + (Math.random() - 0.48) * 3.2).toFixed(2)));
+        turnoverCr = Math.max(120, Number((turnoverCr + (Math.random() - 0.45) * 14).toFixed(2)));
         stocks = stocks.map((s) => {
           const d = (Math.random() - 0.48) * 2.4;
           const ltp = Math.max(5, Number((s.ltp + d).toFixed(1)));
@@ -1234,9 +1324,15 @@
           const pct = Number(((change / Math.max(ltp - change, 1)) * 100).toFixed(2));
           return { ...s, ltp, change, pct };
         });
-        badge.className = 'sim-badge'; badge.textContent = 'সিমুলেটেড লাইভ';
-      } else { badge.className = 'live-badge'; badge.textContent = 'LIVE DSE'; }
-      renderMarketGraph(); renderStockList();
+        badge.className = simRunning ? 'live-badge' : 'sim-badge';
+        badge.textContent = simRunning ? 'সিমুলেটেড লাইভ' : 'বিরতিতে আছে';
+      } else {
+        badge.className = 'live-badge';
+        badge.textContent = 'LIVE DSE';
+      }
+      renderMarketGraph();
+      renderStockList();
+      syncScoreModal();
     }
 
     function updateGoldCalc() {
@@ -1278,6 +1374,35 @@
         document.getElementById('fbShareStatusMsg').textContent = ok ? 'ক্যাপশন ও লিংক কপি হয়েছে। খোলা গ্রুপে পেস্ট করে পোস্ট করুন।' : 'গ্রুপ খুলছে; লিংক কপি করে পেস্ট করুন।';
         window.open(fbBtn.dataset.fbUrl, '_blank', 'noopener,noreferrer');
       }
+    });
+
+    // এক ক্লিকে লাইভ স্কোর ও সিমুলেটেড লিংক কন্ট্রোল
+    document.getElementById('openLiveScoreBtn').addEventListener('click', () => {
+      syncScoreModal();
+      document.getElementById('scoreModal').classList.add('open');
+    });
+    document.getElementById('closeScoreModalBtn').addEventListener('click', () => {
+      document.getElementById('scoreModal').classList.remove('open');
+    });
+    document.getElementById('scoreModal').addEventListener('click', (e) => {
+      if (e.target.id === 'scoreModal') e.currentTarget.classList.remove('open');
+    });
+    document.getElementById('toggleSimBtn').addEventListener('click', (e) => {
+      simRunning = !simRunning;
+      e.currentTarget.textContent = simRunning ? '⏸ বিরতি' : '▶ চালু';
+      refreshMarketFeed();
+    });
+    document.getElementById('pulseMarketBtn').addEventListener('click', refreshMarketFeed);
+    document.getElementById('modalRefreshScoreBtn').addEventListener('click', refreshMarketFeed);
+    document.getElementById('copySimLinkBtn').addEventListener('click', async () => {
+      const ok = await copyTextToClipboard(buildSimulatedLiveUrl());
+      document.getElementById('simLinkStatus').textContent = ok ? 'সিমুলেটেড লাইভ লিংক কপি হয়েছে!' : 'লিংক কপি করা যায়নি।';
+    });
+    document.getElementById('modalCopyScoreBtn').addEventListener('click', async () => {
+      const last = dsexPoints[dsexPoints.length - 1];
+      const text = `DSEX: ${last.toFixed(2)} | DS30: ${ds30Score.toFixed(2)} | Turnover: ৳${turnoverCr.toFixed(2)} Cr`;
+      const ok = await copyTextToClipboard(text);
+      document.getElementById('modalCopyScoreMsg').textContent = ok ? 'লাইভ স্কোর কপি হয়েছে!' : '';
     });
 
     document.getElementById('stockTabs').addEventListener('click', (e) => {
@@ -1420,10 +1545,11 @@
     document.addEventListener('visibilitychange', () => { if (!document.hidden) syncFromCloud(); });
 
     setInterval(() => { document.getElementById('liveTimeBadge').textContent = new Date().toLocaleTimeString('bn-BD'); }, 1000);
-    setInterval(refreshMarketFeed, 30000);
+    setInterval(() => { if (simRunning) refreshMarketFeed(); }, 5000);
     applyLiveStreamPlayer(LIVE_YOUTUBE_VIDEO_ID);
+    renderSimLink();
     document.getElementById('rashiSelector').dispatchEvent(new Event('change'));
-    renderGoldRate([]); updatePanchika(); renderMarketGraph(); renderStockList(); renderSubscribers(); renderAdminFbGroups(); renderPortal(); openArticleFromHash(); syncFromCloud(); startAutoSyncTimer();
+    renderGoldRate([]); updatePanchika(); renderMarketGraph(); renderStockList(); syncScoreModal(); renderSubscribers(); renderAdminFbGroups(); renderPortal(); openArticleFromHash(); syncFromCloud(); startAutoSyncTimer();
   </script>
 </body>
 </html>
