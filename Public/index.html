@@ -362,7 +362,7 @@
       </div>
 
       <div class="widget-box">
-        <div class="widget-head"><h2>আজকের রাশিফল</h2></div>
+        <div class="widget-head"><h2>আজকের রাশিফল (২২ ডিসেম্বর ২০২৬)</h2></div>
         <select id="rashiSelector">
           <option value="মেষ">মেষ</option><option value="বৃষ">বৃষ</option><option value="মিথুন">মিথুন</option>
           <option value="কর্কট">কর্কট</option><option value="সিংহ">সিংহ</option><option value="কন্যা">কন্যা</option>
@@ -529,8 +529,8 @@
 
   <script>
     const APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz-DncGDJ9ApGaeatmEUx0secictOYJ6Z1VKz51NzTDNpWmBG2bfzEjhzYL0bU4kzzQ/exec';
-    const GOLD_RATE_CSV_URL = ''; // ঐচ্ছিক: Google Sheets "Gold Rate" ট্যাবের Publish to web (.csv) লিংক দিলে স্বয়ংক্রিয়ভাবে পড়বে
-    const LIVE_YOUTUBE_VIDEO_ID = 'U_eIcscq3t4'; // ২৩ ডিসেম্বরের লাইভের ১১ অক্ষরের VIDEO_ID এখানে বসান
+    const GOLD_RATE_CSV_URL = '';
+    const LIVE_YOUTUBE_VIDEO_ID = 'U_eIcscq3t4';
     const MARKET_FEED_URL = '';
     const FACEBOOK_PAGE_URL = 'https://www.facebook.com/profile.php?id=61597522931186';
     const STORAGE_KEY = 'dainik_kobla_71_articles_v20';
@@ -587,13 +587,20 @@
       { key: 'ডিসেম্বর', idx: 11 }, { key: 'ডিসে', idx: 11 }
     ];
 
+    // ২২ ডিসেম্বর ২০২৬ — মূল বার্তা, কাজ ও অর্থ, সম্পর্ক ও স্বাস্থ্য একত্রে
     const RASHI = {
-      'মেষ': 'কর্মক্ষেত্রে নতুন দায়িত্ব আসতে পারে। তাড়াহুড়ো এড়িয়ে সিদ্ধান্ত নিলে সুফল মিলবে।',
-      'বৃষ': 'আর্থিক লেনদেনে সতর্ক থাকুন।', 'মিথুন': 'যোগাযোগ ও লেখালেখিতে অগ্রগতি হবে।',
-      'কর্কট': 'ঘরোয়া পরিবেশে শান্তি থাকবে।', 'সিংহ': 'নেতৃত্বের সুযোগ তৈরি হতে পারে।',
-      'কন্যা': 'কাজের খুঁটিনাটিতে মনোযোগ বাড়বে।', 'তুলা': 'সহকর্মীদের সাথে বোঝাপড়া ভালো থাকবে।',
-      'বৃশ্চিক': 'আটকে থাকা বিষয়ে অগ্রগতি হতে পারে।', 'ধনু': 'ভ্রমণ বা নতুন শেখার সুযোগ আসবে।',
-      'মকর': 'দীর্ঘমেয়াদী লক্ষ্যে ধৈর্য ধরুন।', 'কুম্ভ': 'নতুন ধারণায় লাভবান হতে পারেন।', 'মীন': 'সৃজনশীল কাজে সাফল্য আসবে।'
+      'মেষ': 'দ্রুত সিদ্ধান্তের চেয়ে ধৈর্য বেশি ফল দেবে। আটকে থাকা কাজ গুছিয়ে নিন, অপ্রয়োজনীয় খরচ এড়ান। কথা বলার সময় নরম থাকুন; হালকা ক্লান্তি আসতে পারে।',
+      'বৃষ': 'স্থিরতা ও বাস্তববাদিতা এগিয়ে রাখবে। আয়-ব্যয়ের হিসাব পরিষ্কার রাখুন, পুরনো চুক্তি যাচাই করুন। পরিবারের পরামর্শ কাজে লাগবে; গলা বা ঘাড়ের যত্ন নিন।',
+      'মিথুন': 'যোগাযোগ ও আলোচনায় নতুন সূত্র মিলতে পারে। একাধিক কাজ না নিয়ে অগ্রাধিকার ঠিক করুন। পুরনো পরিচিতের সাথে কথা হতে পারে; ঘুমের রুটিন মানুন।',
+      'কর্কট': 'নিজের সীমা বুঝে কাজ করলে মানসিক চাপ কমবে। দলগত কাজে সমন্বয় জরুরি, বড় বিনিয়োগে তাড়াহুড়ো নয়। আবেগের বশে প্রতিক্রিয়া এড়ান; পেটের যত্ন নিন।',
+      'সিংহ': 'নেতৃত্বের সুযোগ এলেও অন্যের মত শুনুন। সৃজনশীল বা উপস্থাপনার কাজে প্রশংসা মিলতে পারে। সঙ্গীর সাথে সময় কাটান; অতিরিক্ত চাপ থেকে বিরতি নিন।',
+      'কন্যা': 'খুঁটিনাটি যাচাই করলে বড় ভুল এড়ানো যাবে। নথিপত্র, বিল বা সময়সূচি গুছিয়ে রাখুন। ছোটখাটো বিষয়ে খুঁতখুঁতে ভাব কমান; বিশ্রাম নিন।',
+      'তুলা': 'ভারসাম্য বজায় রাখাই প্রধান চাবিকাঠি। অংশীদারিত্বের কাজে স্বচ্ছতা রাখুন, ব্যয়ে সংযমী হন। মতবিরোধ মিটিয়ে নেওয়ার অনুকূল সময়; পানি পানে মন দিন।',
+      'বৃশ্চিক': 'অন্তর্দৃষ্টি কাজ করবে, তবে গোপনীয়তা বজায় রাখুন। গবেষণা বা বিশ্লেষণে গতি আসবে, ঋণ এড়িয়ে চলুন। বিশ্বাসের জায়গা যাচাই করুন; মানসিক প্রশান্তির চর্চা করুন।',
+      'ধনু': 'নতুন পরিকল্পনা বা শেখার আগ্রহ বাড়তে পারে। ভ্রমণ বা দূরবর্তী যোগাযোগে অগ্রগতি হতে পারে। খোলামেলা আলোচনায় ভুল বোঝাবুঝি কাটবে; হাঁটাচলা রাখুন।',
+      'মকর': 'দায়িত্বশীলতা ও শৃঙ্খলায় দিনটি সামলে নিতে পারবেন। ক্যারিয়ারে দীর্ঘমেয়াদী লক্ষ্যে নজর দিন। কাজের চাপে পরিবারকে অবহেলা করবেন না; কোমরের যত্ন নিন।',
+      'কুম্ভ': 'ভিন্নধর্মী সমাধান পুরনো জট খুলতে পারে। নেটওয়ার্কিং ও প্রযুক্তিভিত্তিক কাজে সুবিধা মিলতে পারে। বন্ধুদের সাথে মতবিনিময় ভালো লাগবে; স্ক্রিন টাইম কমান।',
+      'মীন': 'কল্পনার সাথে বাস্তব সময়সূচি মিলিয়ে চলুন। বকেয়া কাজ শেষ করুন, অস্পষ্ট প্রতিশ্রুতি নয়। সহানুভূতিশীল থাকুন, তবে নিজের কাজ পিছিয়ে দেবেন না।'
     };
 
     const VOCAB_SETS = {
@@ -953,9 +960,13 @@
     }
 
     function renderRashi(rows) {
-      if (!Array.isArray(rows) || !rows.length) { liveRashiMap = {}; document.getElementById('rashiSelector').dispatchEvent(new Event('change')); return; }
+      if (!Array.isArray(rows) || !rows.length) {
+        liveRashiMap = {};
+        document.getElementById('rashiSelector').dispatchEvent(new Event('change'));
+        return;
+      }
       const map = {};
-      rows.forEach((r) => { const sign = cleanText(r.sign); const text = cleanText(r.text); if (sign) map[sign] = text; });
+      rows.forEach((r) => { const sign = cleanText(r.sign); const text = cleanText(r.text); if (sign && text) map[sign] = text; });
       liveRashiMap = map;
       document.getElementById('rashiSelector').dispatchEvent(new Event('change'));
     }
@@ -1009,8 +1020,8 @@
           document.getElementById('cloudSyncBadge').textContent = 'LIVE CLOUD';
         }
         if (Array.isArray(data.goldRate) && data.goldRate.length) renderGoldRate(data.goldRate);
-        renderPanchika(data.panchika || []);
-        renderRashi(data.rashi || []);
+        if (Array.isArray(data.panchika) && data.panchika.length) renderPanchika(data.panchika);
+        if (Array.isArray(data.rashi) && data.rashi.length) renderRashi(data.rashi);
       } catch {
         document.getElementById('cloudSyncStatusText').textContent = 'লোকাল ক্যাশ থেকে সংবাদ দেখানো হচ্ছে।';
         document.getElementById('cloudSyncBadge').textContent = 'OFFLINE';
