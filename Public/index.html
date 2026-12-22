@@ -54,9 +54,10 @@
     .brand {
       display: flex;
       align-items: center;
-      gap: 12px;
+      gap: 10px;
       min-width: 0;
-      flex: 1 1 320px;
+      flex: 0 1 auto;
+      max-width: 100%;
       background: #ffffff;
       color: var(--navy-dark);
       padding: 5px 10px;
@@ -70,14 +71,34 @@
       flex-shrink: 0;
       overflow: hidden;
       border-radius: 8px;
+      max-height: 50px;
     }
     .brand-logo-wrap img {
       height: 50px;
       width: auto;
-      max-width: 260px;
-      object-fit: cover;
+      max-width: 220px;
+      object-fit: contain;
       display: block;
     }
+    .brand-fallback {
+      display: none;
+      align-items: center;
+      gap: 6px;
+      font-weight: 900;
+      font-size: 1rem;
+      color: var(--navy-dark);
+      padding: 2px 4px;
+      white-space: nowrap;
+    }
+    .brand-fallback .badge-71 {
+      background: var(--crimson);
+      color: #fff;
+      font-size: 0.78rem;
+      padding: 2px 7px;
+      border-radius: 6px;
+    }
+    .brand.logo-missing .brand-logo-wrap { display: none; }
+    .brand.logo-missing .brand-fallback { display: flex; }
     .brand-meta {
       border-left: 2px solid var(--navy-dark);
       padding-left: 10px;
@@ -113,8 +134,9 @@
 
     @media (max-width: 640px) {
       .topbar { padding: 8px 12px; gap: 8px; flex-direction: column; align-items: stretch; }
-      .brand { padding: 5px 8px; gap: 8px; }
-      .brand-logo-wrap img { height: 42px; max-width: 210px; }
+      .brand { padding: 5px 10px; gap: 8px; justify-content: center; }
+      .brand-logo-wrap { max-height: 44px; }
+      .brand-logo-wrap img { height: 44px; max-width: 200px; }
       .brand-meta { display: none; }
       .header-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
       .header-actions button { padding: 6px 6px; font-size: 0.74rem; width: 100%; }
@@ -332,9 +354,13 @@
 <body>
   <header>
     <div class="topbar">
-      <div class="brand">
+      <div class="brand" id="brandBox">
         <div class="brand-logo-wrap">
           <img id="brandLogoImg" src="1000100260.png" alt="দৈনিক কবলা-৭১ লোগো" />
+        </div>
+        <div class="brand-fallback" id="brandFallback">
+          <span class="badge-71">৭১</span>
+          <span>দৈনিক কবলা-৭১</span>
         </div>
         <div class="brand-meta">
           <div class="tagline">সত্যের সাথে, সাহসের সাথে • Since 1971</div>
@@ -580,7 +606,7 @@
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
           <button type="button" id="saveLogoBtn" class="btn-primary">লোগো সংরক্ষণ</button>
-          <button type="button" id="resetLogoBtn" class="btn-outline">আপলোডকৃত লোগোতে ফিরুন</button>
+          <button type="button" id="resetLogoBtn" class="btn-outline">ডিফল্ট লোগোতে ফিরুন</button>
           <span id="logoSaveStatus" style="font-size:0.84rem;font-weight:700;color:var(--green);"></span>
         </div>
       </div>
@@ -808,8 +834,19 @@
     function applyBrandLogo() {
       let saved = '';
       try { saved = localStorage.getItem(LOGO_KEY) || ''; } catch {}
+      const brandBox = document.getElementById('brandBox');
       const img = document.getElementById('brandLogoImg');
-      if (img) img.src = saved || DEFAULT_LOGO_URL;
+      if (!img || !brandBox) return;
+
+      const targetSrc = saved || DEFAULT_LOGO_URL;
+      brandBox.classList.remove('logo-missing');
+      img.onload = () => { brandBox.classList.remove('logo-missing'); };
+      img.onerror = () => { brandBox.classList.add('logo-missing'); };
+      img.src = targetSrc;
+      if (img.complete && img.naturalWidth === 0) {
+        brandBox.classList.add('logo-missing');
+      }
+
       const urlInput = document.getElementById('logoUrlInput');
       if (urlInput && saved && saved.startsWith('http')) urlInput.value = saved;
     }
@@ -1299,7 +1336,7 @@
 
       newsContainer.innerHTML = filtered.map((a) => `
         <article class="news-card ${a.pinned ? 'pinned' : ''}" id="card-${esc(a.id)}">
-          ${a.image ? `<div class="card-media"><img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy" /></div>` : ''}
+          ${a.image ? `<div class="card-media"><img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy" onerror="this.parentElement.style.display='none'" /></div>` : ''}
           <div class="card-body">
             <div class="card-tags">
               <span>${a.pinned ? '📌 পিন • ' : ''}${esc(a.category)}${a.image ? ' • 🖼️ ছবি' : ''}</span>
@@ -1343,7 +1380,7 @@
       document.getElementById('modalTitle').textContent = a.title;
       document.getElementById('modalDate').textContent = a.createdAt || '';
       document.getElementById('modalShareStatus').textContent = `লিংক: ${getArticleLink(a.id)}`;
-      document.getElementById('modalMedia').innerHTML = a.image ? `<div class="card-media"><img src="${esc(a.image)}" alt="" /></div>` : '';
+      document.getElementById('modalMedia').innerHTML = a.image ? `<div class="card-media"><img src="${esc(a.image)}" alt="" onerror="this.parentElement.style.display='none'" /></div>` : '';
       document.getElementById('modalBody').textContent = a.summary;
 
       const englishEl = document.getElementById('modalEnglishText');
@@ -1547,7 +1584,7 @@
       document.getElementById('logoFileInput').value = '';
       try { localStorage.removeItem(LOGO_KEY); } catch {}
       applyBrandLogo();
-      document.getElementById('logoSaveStatus').textContent = 'আপলোডকৃত কবলা-৭১ লোগোতে ফেরা হয়েছে।';
+      document.getElementById('logoSaveStatus').textContent = 'ডিফল্ট লোগোতে ফেরা হয়েছে।';
     });
 
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
