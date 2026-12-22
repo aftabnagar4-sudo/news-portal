@@ -85,13 +85,20 @@
     .ticker-bar { background: var(--crimson); color: #fff; display: flex; align-items: center; overflow: hidden; min-height: 36px; }
     .ticker-label { background: #7f1d1d; padding: 7px 14px; font-size: 0.84rem; font-weight: 800; white-space: nowrap; }
     .ticker-viewport { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; padding: 7px 0; }
-    .ticker-text { display: inline-block; padding-left: 100%; animation: tickerSlowMove 90s linear infinite; font-size: 0.9rem; font-weight: 600; }
+    .ticker-text { display: inline-block; padding-left: 24px; animation: tickerSlowMove 90s linear infinite; font-size: 0.9rem; font-weight: 600; }
     .ticker-bar:hover .ticker-text, .ticker-text.paused { animation-play-state: paused; }
     @keyframes tickerSlowMove { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
     nav { background: var(--navy); border-top: 1px solid rgba(255, 255, 255, 0.1); }
-    .nav-list { max-width: 1160px; margin: 0 auto; padding: 0 16px; display: flex; gap: 6px; overflow-x: auto; }
-    .nav-btn { background: transparent; color: #e2e8f0; padding: 11px 14px; font-size: 0.92rem; border-radius: 0; border-bottom: 3px solid transparent; white-space: nowrap; }
+    .nav-list {
+      max-width: 1160px; margin: 0 auto; padding: 0 16px; display: flex; gap: 6px;
+      overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
+    }
+    .nav-list::-webkit-scrollbar { display: none; }
+    .nav-btn {
+      flex-shrink: 0; background: transparent; color: #e2e8f0; padding: 11px 14px;
+      font-size: 0.92rem; border-radius: 0; border-bottom: 3px solid transparent; white-space: nowrap;
+    }
     .nav-btn.active { color: #fff; border-bottom-color: #ef4444; background: rgba(255, 255, 255, 0.06); }
 
     .container { max-width: 1160px; margin: 18px auto; padding: 0 16px; }
@@ -200,6 +207,7 @@
       padding: 20px; margin-top: 18px; display: flex; flex-direction: column; gap: 14px;
     }
     .ai-exam-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .ai-exam-controls { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
     .ai-exam-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .syllabus-card {
       background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 14px;
@@ -221,6 +229,7 @@
       background: #f8fafc; border: 1px solid #cbd5e1; border-radius: 12px; padding: 14px;
       display: flex; flex-direction: column; gap: 10px;
     }
+    .solver-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .solver-inputs { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 8px; }
     .solver-steps {
       background: #ffffff; border: 1px dashed #94a3b8; border-radius: 8px;
@@ -237,6 +246,17 @@
     }
     .quiz-opt-btn.correct { background: #dcfce7; border-color: #15803d; color: #14532d; }
     .quiz-opt-btn.wrong { background: #fee2e2; border-color: #b91c1c; color: #7f1d1d; }
+
+    @media (max-width: 640px) {
+      .ai-exam-dashboard { padding: 14px; gap: 12px; }
+      .ai-exam-controls { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+      .ai-exam-controls select { width: 100% !important; min-width: 0 !important; }
+      #printStudyNotesBtn { grid-column: 1 / -1; width: 100%; }
+      .solver-head { flex-direction: column; align-items: stretch; }
+      .solver-head select { width: 100% !important; min-width: 0 !important; }
+      .solver-inputs { grid-template-columns: 1fr; }
+      .topic-pill { font-size: 0.76rem; padding: 5px 9px; }
+    }
 
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 24px; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
@@ -316,7 +336,7 @@
         <button class="nav-btn" data-category="সম্পাদকীয়">সম্পাদকীয়</button>
         <button class="nav-btn" data-category="অনুসন্ধান">অনুসন্ধান</button>
         <button class="nav-btn" data-category="ইংরেজি ল্যাব">🎓 ইংরেজি ল্যাব</button>
-        <button class="nav-btn" data-category="AI স্টাডি (৮ম-১০ম)">📚 AI স্টাডি (৮ম-১০ম ও HSC)</button>
+        <button class="nav-btn" data-category="AI স্টাডি (৮ম-HSC)">📚 AI স্টাডি (৮ম–HSC)</button>
       </div>
     </nav>
   </header>
@@ -434,7 +454,7 @@
           <h2>📚 AI পরীক্ষার সিলেবাস ড্যাশবোর্ড (৮ম–১০ম শ্রেণি ও HSC)</h2>
           <p style="font-size:0.86rem;color:var(--muted);">গণিত, আইসিটি, ফিজিক্স, বায়োলজি + HSC ইংরেজি, গণিত, ইলেকট্রিক ম্যাথ, অ্যাকাউন্টিং (পৃষ্ঠা নম্বর নিজ বইয়ের সূচিপত্র থেকে মিলিয়ে নিন)</p>
         </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;" class="no-print">
+        <div class="ai-exam-controls no-print">
           <select id="examClassSelect" style="width:auto;min-width:145px;">
             <option value="8">৮ম শ্রেণি</option>
             <option value="9">৯ম শ্রেণি</option>
@@ -450,7 +470,7 @@
 
       <!-- Step-by-Step Math/Physics/Electric/Accounting Solver -->
       <div class="solver-box no-print">
-        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+        <div class="solver-head">
           <strong>🧮 ধাপে ধাপে গাণিতিক ও অ্যাকাউন্টিং সমাধান (Step-by-Step Solver)</strong>
           <select id="solverFormulaSelect" style="width:auto;min-width:255px;">
             <option value="ohm">ওহমের সূত্র: V = I × R (ভোল্টেজ)</option>
@@ -802,6 +822,19 @@
       else if (keys.length) subjSelect.value = keys[0];
     }
 
+    function autoSyncSolverFormula() {
+      const subjVal = document.getElementById('examSubjectSelect').value;
+      const solverSel = document.getElementById('solverFormulaSelect');
+      const map = {
+        hsc_accounting: 'outstanding',
+        hsc_electric: 'impedance_i',
+        physics: 'ohm',
+        math: 'interest',
+        hsc_math: 'interest'
+      };
+      if (map[subjVal]) solverSel.value = map[subjVal];
+    }
+
     function solveStepByStepFormula() {
       const type = document.getElementById('solverFormulaSelect').value;
       const a = parseFloat(document.getElementById('solverVal1').value);
@@ -990,6 +1023,7 @@
 
     function renderAiExamDashboard() {
       syncSubjectOptionsForClass();
+      autoSyncSolverFormula();
       const cls = document.getElementById('examClassSelect').value;
       const subj = document.getElementById('examSubjectSelect').value;
       const data = EXAM_SYLLABUS[cls]?.[subj];
@@ -1328,7 +1362,7 @@
       const dateFilterBar = document.getElementById('dateFilterBar');
       const statusBar = document.querySelector('.status-bar');
 
-      if (activeCategory === 'AI স্টাডি (৮ম-১০ম)') {
+      if (activeCategory === 'AI স্টাডি (৮ম-HSC)') {
         aiExamSection.classList.remove('hidden'); labSection.classList.add('hidden');
         newsContainer.classList.add('hidden'); dateFilterBar.classList.add('hidden'); statusBar.classList.add('hidden');
         renderAiExamDashboard(); return;
@@ -1746,6 +1780,7 @@
     setInterval(refreshMarketFeed, 30000);
     applyLiveStreamPlayer(LIVE_YOUTUBE_VIDEO_ID);
     syncSubjectOptionsForClass();
+    autoSyncSolverFormula();
     document.getElementById('rashiSelector').dispatchEvent(new Event('change'));
     renderGoldRate([]); updatePanchika(); renderMarketGraph(); renderStockList(); renderSubscribers(); renderAdminFbGroups(); renderPortal(); openArticleFromHash(); syncFromCloud(); startAutoSyncTimer();
   </script>
