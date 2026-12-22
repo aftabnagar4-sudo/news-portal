@@ -10,11 +10,11 @@
       --navy-dark: #071733;
       --crimson: #c81e1e;
       --crimson-dark: #991b1b;
-      --bg: #f4f6f9;
+      --bg: #f1f5f9;
       --card: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
+      --text: #0f172a;
+      --muted: #64748b;
+      --border: #e2e8f0;
       --green: #0f766e;
       --red: #b91c1c;
       --gold: #b45309;
@@ -32,54 +32,136 @@
     }
 
     header {
-      background: var(--navy-dark);
+      background: linear-gradient(180deg, #071733 0%, #0b2249 100%);
       color: #fff;
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      box-shadow: 0 6px 24px rgba(2, 6, 23, 0.25);
     }
 
     .topbar {
       max-width: 1160px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 10px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 0 1 auto;
+      max-width: 100%;
+      background: linear-gradient(135deg, #ffffff 0%, #f8fafc 100%);
+      color: var(--navy-dark);
+      padding: 6px 14px 6px 10px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.75);
+      box-shadow: 0 8px 22px rgba(2, 6, 23, 0.28), inset 0 1px 0 #fff;
+    }
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      flex-shrink: 0;
+      overflow: hidden;
+      border-radius: 10px;
+      max-height: 48px;
+    }
+    .brand-logo-wrap img {
+      height: 48px;
+      width: auto;
+      max-width: 220px;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-fallback {
+      display: none;
+      align-items: center;
       gap: 10px;
+      white-space: nowrap;
+    }
+    .brand-crest {
+      width: 40px;
+      height: 40px;
+      border-radius: 11px;
+      background: linear-gradient(145deg, var(--crimson) 0%, #7f1d1d 100%);
+      color: #fff;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      line-height: 1;
+      box-shadow: 0 4px 12px rgba(153, 27, 27, 0.35);
+      border: 1px solid rgba(255, 255, 255, 0.35);
+    }
+    .brand-crest .num { font-size: 0.98rem; font-weight: 900; letter-spacing: -0.5px; }
+    .brand-crest .lbl { font-size: 0.54rem; font-weight: 700; opacity: 0.9; margin-top: 1px; }
+    .brand-wordmark { display: flex; flex-direction: column; line-height: 1.15; }
+    .brand-wordmark .name { font-size: 1.08rem; font-weight: 900; color: var(--navy-dark); letter-spacing: -0.2px; }
+    .brand-wordmark .edition { font-size: 0.66rem; font-weight: 700; color: var(--crimson-dark); }
+    .brand.logo-missing .brand-logo-wrap { display: none; }
+    .brand.logo-missing .brand-fallback { display: flex; }
+
+    .brand-meta {
+      border-left: 1.5px solid #cbd5e1;
+      padding-left: 12px;
+      min-width: 0;
+    }
+    .brand-meta .tagline {
+      font-size: 0.75rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-meta .sub {
+      font-size: 0.68rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 240px; }
-    .brand-logo {
-      width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); border: 2px solid #e2e8f0; background: #0b2249;
+    .header-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
+
+    button, a.sim-badge {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      transition: 0.18s ease;
+      text-decoration: none;
     }
-    .brand h1 { font-size: 1.38rem; font-weight: 800; line-height: 1.2; }
-    .brand p { font-size: 0.8rem; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
-
-    .header-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
-
-    button, a.badge-link { cursor: pointer; border: none; border-radius: 8px; font-family: inherit; font-weight: 600; transition: 0.18s ease; text-decoration: none; }
-    .btn-primary { background: var(--crimson); color: #fff; padding: 8px 12px; font-size: 0.85rem; white-space: nowrap; }
-    .btn-primary:hover { background: var(--crimson-dark); }
-    .btn-secondary { background: #1e293b; color: #fff; padding: 8px 12px; font-size: 0.85rem; white-space: nowrap; }
-    .btn-subscribe { background: #0f766e; color: #fff; padding: 8px 12px; font-size: 0.85rem; white-space: nowrap; }
-    .btn-subscribe.subscribed { background: #b45309; }
-    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); padding: 6px 11px; font-size: 0.82rem; }
-    .btn-danger { background: #fee2e2; color: #991b1b; padding: 6px 11px; font-size: 0.82rem; }
-    .btn-fb { background: var(--fb); color: #fff; padding: 6px 10px; font-size: 0.82rem; }
+    button:active { transform: scale(0.98); }
+    .btn-primary { background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); color: #fff; padding: 9px 14px; font-size: 0.84rem; white-space: nowrap; box-shadow: 0 4px 12px rgba(153, 27, 27, 0.28); }
+    .btn-primary:hover { filter: brightness(1.06); }
+    .btn-secondary { background: rgba(255, 255, 255, 0.12); color: #fff; padding: 9px 14px; font-size: 0.84rem; white-space: nowrap; border: 1px solid rgba(255, 255, 255, 0.18); }
+    .btn-secondary:hover { background: rgba(255, 255, 255, 0.2); }
+    .btn-subscribe { background: linear-gradient(135deg, #0d9488 0%, #0f766e 100%); color: #fff; padding: 9px 14px; font-size: 0.84rem; white-space: nowrap; box-shadow: 0 4px 12px rgba(15, 118, 110, 0.25); }
+    .btn-subscribe.subscribed { background: linear-gradient(135deg, #d97706 0%, #b45309 100%); }
+    .btn-outline { background: #fff; color: var(--text); border: 1px solid #cbd5e1; padding: 7px 12px; font-size: 0.82rem; }
+    .btn-outline:hover { background: #f8fafc; border-color: #94a3b8; }
+    .btn-danger { background: #fef2f2; color: #b91c1c; border: 1px solid #fecaca; padding: 7px 12px; font-size: 0.82rem; }
+    .btn-danger:hover { background: #fee2e2; }
+    .btn-fb { background: var(--fb); color: #fff; padding: 7px 12px; font-size: 0.82rem; }
 
     @media (max-width: 640px) {
       .topbar { padding: 8px 12px; gap: 8px; flex-direction: column; align-items: stretch; }
-      .brand { gap: 8px; flex: none; width: 100%; }
-      .brand-logo { width: 38px; height: 38px; }
-      .brand h1 { font-size: 1.08rem; }
-      .brand p { font-size: 0.72rem; }
+      .brand { padding: 6px 12px; gap: 8px; justify-content: center; }
+      .brand-logo-wrap { max-height: 42px; }
+      .brand-logo-wrap img { height: 42px; max-width: 200px; }
+      .brand-meta { display: none; }
       .header-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
-      .header-actions button { padding: 6px 6px; font-size: 0.74rem; width: 100%; }
-      .nav-btn { padding: 8px 10px; font-size: 0.82rem; }
+      .header-actions button { padding: 8px 6px; font-size: 0.76rem; width: 100%; }
+      .nav-btn { padding: 9px 11px; font-size: 0.82rem; }
     }
 
     .ticker-bar { background: var(--crimson); color: #fff; display: flex; align-items: center; overflow: hidden; min-height: 36px; }
@@ -92,41 +174,52 @@
     nav { background: var(--navy); border-top: 1px solid rgba(255, 255, 255, 0.1); }
     .nav-list { max-width: 1160px; margin: 0 auto; padding: 0 16px; display: flex; gap: 6px; overflow-x: auto; }
     .nav-btn { background: transparent; color: #e2e8f0; padding: 11px 14px; font-size: 0.92rem; border-radius: 0; border-bottom: 3px solid transparent; white-space: nowrap; }
-    .nav-btn.active { color: #fff; border-bottom-color: #ef4444; background: rgba(255, 255, 255, 0.06); }
+    .nav-btn.active { color: #fff; border-bottom-color: #ef4444; background: rgba(255, 255, 255, 0.07); }
 
     .container { max-width: 1160px; margin: 18px auto; padding: 0 16px; }
     .sync-banner {
-      background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 12px;
-      padding: 9px 14px; margin-bottom: 16px; font-size: 0.84rem; font-weight: 600;
+      background: #fff; border: 1px solid #cbd5e1; border-left: 4px solid var(--navy); color: var(--navy-dark); border-radius: 14px;
+      padding: 10px 16px; margin-bottom: 14px; font-size: 0.84rem; font-weight: 700;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
+    }
+    .score-banner { border-left-color: var(--crimson); }
+    .score-pill { background: var(--crimson); color: #fff; padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; margin-right: 8px; }
+    #cloudSyncBadge {
+      background: #dcfce7; color: #166534; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
     }
 
     .live-community-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; margin-bottom: 22px; }
     @media (max-width: 860px) { .live-community-grid { grid-template-columns: 1fr; } }
 
-    .live-stream-card { background: #0f172a; color: #f8fafc; border-radius: 14px; overflow: hidden; border: 1px solid #1e293b; }
+    .live-stream-card { background: #0f172a; color: #f8fafc; border-radius: 16px; overflow: hidden; border: 1px solid #1e293b; box-shadow: 0 10px 25px rgba(15, 23, 42, 0.12); }
     .live-stream-head { padding: 12px 16px; background: #071733; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .live-pulse-tag { display: inline-flex; align-items: center; gap: 6px; background: #dc2626; color: #fff; font-size: 0.78rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; }
     .live-player-wrap { width: 100%; aspect-ratio: 16 / 9; max-height: 260px; background: #020617; }
     .live-player-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
-    .live-stream-foot { padding: 10px 16px; font-size: 0.85rem; color: #cbd5e1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .live-stream-foot { padding: 10px 16px; font-size: 0.84rem; color: #cbd5e1; display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
 
-    .subscribe-visitor-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .subscribe-visitor-card { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; box-shadow: 0 6px 20px rgba(15, 23, 42, 0.05); }
     .visitor-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .stat-pill { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 8px; text-align: center; }
+    .stat-pill { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; padding: 10px 8px; text-align: center; }
     .stat-pill strong { display: block; font-size: 1.15rem; font-weight: 800; color: var(--navy-dark); }
-    .stat-pill span { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
-    .subscribe-form-box { background: #f0fdfa; border: 1px solid #ccfbf1; border-radius: 12px; padding: 16px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
-    .bell-btn { width: 100%; padding: 12px 16px; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
+    .stat-pill span { font-size: 0.75rem; color: var(--muted); font-weight: 600; }
+    .subscribe-form-box { background: linear-gradient(180deg, #f0fdfa 0%, #ccfbf1 100%); border: 1px solid #99f6e4; border-radius: 14px; padding: 16px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
+    .bell-btn { width: 100%; padding: 12px 16px; font-size: 0.98rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
     .subscribe-feedback { font-size: 0.84rem; font-weight: 700; color: #0f766e; min-height: 20px; }
 
     .info-widgets { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 18px; margin-bottom: 22px; }
-    .widget-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .widget-box { background: var(--card); border: 1px solid var(--border); border-radius: 16px; padding: 16px; display: flex; flex-direction: column; gap: 8px; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04); }
     .widget-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .widget-head h2 { font-size: 1rem; font-weight: 800; color: var(--navy-dark); }
     .live-badge { background: #dcfce7; color: #166534; font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
-    .sim-badge { background: #fef3c7; color: #92400e; font-size: 0.74rem; font-weight: 800; padding: 3px 9px; border-radius: 999px; border: 1px solid #fcd34d; display: inline-flex; align-items: center; gap: 4px; }
+    .sim-badge {
+      background: #fef3c7; color: #92400e; font-size: 0.74rem; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px; border: 1px solid #fcd34d;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .sim-badge:hover { background: #fde68a; color: #78350f; }
     .gold-badge { background: #fef3c7; color: #92400e; font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
     .market-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
     .market-val { font-size: 1.2rem; font-weight: 800; color: var(--navy-dark); }
@@ -144,7 +237,7 @@
     .panchika-items { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; }
     .panchika-items li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed #e5e7eb; padding-bottom: 5px; }
     .gold-price-val { color: var(--gold) !important; font-weight: 800; }
-    .bhori-calc-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; color: #78350f; display: flex; flex-direction: column; gap: 6px; }
+    .bhori-calc-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 10px; padding: 8px 10px; font-size: 0.82rem; color: #78350f; display: flex; flex-direction: column; gap: 6px; }
     .bhori-calc-controls { display: flex; gap: 6px; align-items: center; }
     .gold-source-note { font-size: 0.76rem; color: var(--muted); }
     .gold-source-note a { color: var(--navy); font-weight: 700; text-decoration: none; }
@@ -152,50 +245,45 @@
     .planet-note { background: #fff7ed; border: 1px solid #fed7aa; border-left: 3px solid #ea580c; border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; color: #431407; }
     .rashi-result { font-size: 0.88rem; color: #374151; background: #f9fafb; padding: 10px; border-radius: 8px; border-left: 3px solid var(--crimson); }
 
-    /* YouTube Live Dashboard & Market Sim Sections */
-    .special-dash {
+    .market-sim-page {
       background: linear-gradient(145deg, #071733 0%, #0f172a 100%);
       color: #f8fafc;
-      border-radius: 18px;
-      padding: 22px;
-      margin-bottom: 22px;
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 24px;
       border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: 0 20px 45px rgba(2, 6, 23, 0.25);
     }
-    .special-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 14px; }
-    .special-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; }
-    @media (max-width: 860px) { .special-grid { grid-template-columns: 1fr; } }
-    .special-card { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 14px; padding: 16px; }
-    .special-iframe-wrap { width: 100%; aspect-ratio: 16 / 9; border-radius: 12px; overflow: hidden; background: #020617; margin-bottom: 12px; }
-    .special-iframe-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
-    .share-link-bar { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; background: rgba(2, 6, 23, 0.55); padding: 10px 12px; border-radius: 10px; font-size: 0.84rem; }
-    .share-link-bar a { color: #6ee7b7; font-weight: 700; word-break: break-all; }
-    .stream-list { list-style: none; margin-top: 12px; display: flex; flex-direction: column; gap: 8px; max-height: 240px; overflow-y: auto; }
-    .stream-item { background: rgba(2, 6, 23, 0.55); border: 1px solid rgba(255, 255, 255, 0.12); border-radius: 10px; padding: 10px 12px; display: flex; justify-content: space-between; align-items: center; gap: 8px; flex-wrap: wrap; }
-    .stream-item.active { border-color: #ef4444; }
+    .sim-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .sim-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; }
+    @media (max-width: 860px) { .sim-grid { grid-template-columns: 1fr; } }
+    .sim-card { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 16px; padding: 18px; }
     .sim-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
-    .sim-kpi { background: rgba(2, 6, 23, 0.45); border-radius: 10px; padding: 10px; text-align: center; }
-    .sim-kpi strong { display: block; font-size: 1.08rem; color: #fff; }
-    .sim-kpi span { font-size: 0.75rem; color: #cbd5e1; }
-    .trade-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 8px; }
+    .sim-kpi { background: rgba(2, 6, 23, 0.45); border-radius: 12px; padding: 12px; text-align: center; }
+    .sim-kpi strong { display: block; font-size: 1.15rem; color: #fff; }
+    .sim-kpi span { font-size: 0.76rem; color: #cbd5e1; }
+    .trade-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
     .trade-form .full { grid-column: 1 / -1; }
+    .trade-log { list-style: none; display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto; margin-top: 12px; }
+    .trade-item { display: flex; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: 10px; background: rgba(2, 6, 23, 0.4); font-size: 0.84rem; }
 
     .status-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .status-meta { font-size: 0.95rem; color: #374151; font-weight: 600; }
+    .status-meta { font-size: 0.95rem; color: #334155; font-weight: 700; }
     .subcat-bar, .date-filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
     .subcat-btn { background: #fff; color: var(--navy-dark); border: 1px solid var(--border); padding: 6px 13px; font-size: 0.85rem; border-radius: 999px; }
     .subcat-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-    .date-filter-bar input[type="date"] { width: auto; min-width: 155px; padding: 6px 10px; font-size: 0.85rem; border-radius: 999px; border: 1px solid #d1d5db; }
+    .date-filter-bar input[type="date"] { width: auto; min-width: 155px; padding: 6px 10px; font-size: 0.85rem; border-radius: 999px; border: 1px solid #cbd5e1; }
 
     .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
-    .news-card { background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid var(--border); display: flex; flex-direction: column; }
+    .news-card { background: var(--card); border-radius: 16px; overflow: hidden; border: 1px solid var(--border); display: flex; flex-direction: column; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04); }
     .news-card.pinned { border: 2px solid var(--crimson); }
     .card-media { width: 100%; aspect-ratio: 16 / 9; max-height: 210px; background: #0f172a; overflow: hidden; }
-    .card-media img, .card-media iframe, .card-media video { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .card-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .card-tags { display: flex; justify-content: space-between; gap: 8px; font-size: 0.82rem; color: var(--crimson-dark); font-weight: 700; }
     .card-date { color: var(--muted); font-weight: 500; font-size: 0.8rem; }
     .card-title { font-size: 1.15rem; font-weight: 800; line-height: 1.45; }
-    .card-summary { font-size: 0.94rem; color: #374151; }
+    .card-summary { font-size: 0.94rem; color: #334155; }
     .card-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .read-link { color: var(--crimson); font-weight: 700; font-size: 0.88rem; background: transparent; padding: 0; }
     .learn-link { color: var(--green); font-weight: 700; font-size: 0.82rem; background: #f0fdfa; border: 1px solid #99f6e4; padding: 4px 8px; border-radius: 999px; }
@@ -204,7 +292,7 @@
     .admin-controls { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 
     .english-coach-box {
-      background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 14px;
+      background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 16px;
       padding: 18px; margin-top: 18px; display: flex; flex-direction: column; gap: 12px;
     }
     .english-coach-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
@@ -222,17 +310,67 @@
     }
     .practice-feedback { background: #fff; border-left: 3px solid var(--green); border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; color: #1f2937; }
 
-    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 24px; }
+    .panel {
+      background: linear-gradient(145deg, #0b1c38 0%, #102a54 55%, #0f172a 100%);
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 24px;
+      color: #f8fafc;
+      box-shadow: 0 20px 45px rgba(2, 6, 23, 0.28);
+    }
+    .dash-header {
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      padding-bottom: 16px; border-bottom: 1px solid rgba(148, 163, 184, 0.2); margin-bottom: 18px;
+    }
+    .dash-header h2 { color: #fff; font-size: 1.32rem; font-weight: 900; letter-spacing: -0.2px; }
+    .dash-header p { color: #94a3b8; font-size: 0.85rem; }
+    .dash-badge {
+      display: inline-flex; align-items: center; gap: 6px;
+      background: rgba(16, 185, 129, 0.16); color: #6ee7b7;
+      border: 1px solid rgba(110, 231, 183, 0.3);
+      font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;
+    }
+    .dash-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 18px; }
+    .dash-kpi {
+      background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.12); border-top: 3px solid #60a5fa;
+      border-radius: 16px; padding: 14px 16px;
+    }
+    .dash-kpi.crimson { border-top-color: #f87171; }
+    .dash-kpi.green { border-top-color: #34d399; }
+    .dash-kpi.gold { border-top-color: #fbbf24; }
+    .dash-kpi strong { display: block; font-size: 1.45rem; font-weight: 900; color: #fff; line-height: 1.15; }
+    .dash-kpi span { font-size: 0.78rem; color: #cbd5e1; font-weight: 700; margin-top: 4px; display: block; }
+    .dash-tabs {
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;
+      background: rgba(2, 6, 23, 0.35); padding: 6px; border-radius: 14px; border: 1px solid rgba(148, 163, 184, 0.16);
+    }
+    .dash-tab { background: transparent; color: #cbd5e1; padding: 9px 15px; border-radius: 10px; font-size: 0.85rem; flex: 1 1 auto; }
+    .dash-tab:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
+    .dash-tab.active { background: #ffffff; color: var(--navy-dark); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22); }
+    .dash-card { background: #ffffff; color: var(--text); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-bottom: 12px; box-shadow: 0 10px 25px rgba(2, 6, 23, 0.16); }
+    .dash-search-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+    .dash-search-row input { flex: 1 1 240px; }
+    .logo-preview-stage {
+      display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
+      background: linear-gradient(135deg, #071733 0%, #0b2249 100%);
+      border-radius: 16px; padding: 18px; margin-bottom: 16px; color: #fff;
+    }
+    .logo-preview-stage .hint { font-size: 0.8rem; color: #cbd5e1; }
+
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .form-group { display: flex; flex-direction: column; gap: 6px; }
+    .form-group label { font-size: 0.84rem; font-weight: 700; color: #334155; }
     .form-group.full { grid-column: 1 / -1; }
-    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #d1d5db; border-radius: 8px; font-family: inherit; font-size: 0.92rem; background: #fff; color: var(--text); }
+    input, select, textarea { width: 100%; padding: 10px 12px; border: 1px solid #cbd5e1; border-radius: 10px; font-family: inherit; font-size: 0.92rem; background: #fff; color: var(--text); }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: var(--navy); box-shadow: 0 0 0 3px rgba(11, 34, 73, 0.12); }
     textarea { min-height: 95px; }
     .checkbox-row { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
     .checkbox-row label { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
     .checkbox-row input[type="checkbox"] { width: auto; }
-    .subscriber-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 220px; overflow-y: auto; }
-    .subscriber-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.85rem; }
+    .subscriber-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 280px; overflow-y: auto; }
+    .subscriber-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 10px 14px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 12px; font-size: 0.85rem; }
 
     .group-launcher-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .group-launcher-row {
@@ -240,9 +378,9 @@
       padding: 10px 12px; border: 1px solid #dbeafe; background: #f8fafc; border-radius: 10px;
     }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(2, 6, 23, 0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
-    .modal-box { background: #fff; max-width: 720px; width: 100%; max-height: 88vh; overflow-y: auto; border-radius: 14px; padding: 22px; }
+    .modal-box { background: #fff; max-width: 720px; width: 100%; max-height: 88vh; overflow-y: auto; border-radius: 18px; padding: 24px; box-shadow: 0 24px 60px rgba(2, 6, 23, 0.35); }
 
     footer { background: var(--navy-dark); color: #e2e8f0; margin-top: 40px; padding: 24px 16px; }
     .footer-inner { max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
@@ -252,18 +390,23 @@
 <body>
   <header>
     <div class="topbar">
-      <div class="brand">
-        <div class="brand-logo">
-          <svg viewBox="0 0 120 120" width="100%" height="100%">
-            <circle cx="60" cy="60" r="58" fill="#0b2249" />
-            <circle cx="71" cy="48" r="11" fill="#c81e1e" />
-            <text x="71" y="52" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">৭১</text>
-            <text x="60" y="75" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="800">দৈনিক কবলা-৭১</text>
-          </svg>
+      <div class="brand" id="brandBox">
+        <div class="brand-logo-wrap">
+          <img id="brandLogoImg" src="1000100260.png" alt="দৈনিক কবলা-৭১ লোগো" />
         </div>
-        <div>
-          <h1>দৈনিক কবলা-৭১</h1>
-          <p>সত্যের সাথে, সময়ের সাথে • সম্পাদকীয় ও সংবাদ পোর্টাল</p>
+        <div class="brand-fallback" id="brandFallback">
+          <div class="brand-crest">
+            <span class="num">৭১</span>
+            <span class="lbl">ESTD</span>
+          </div>
+          <div class="brand-wordmark">
+            <span class="name">দৈনিক কবলা-৭১</span>
+            <span class="edition">সত্যের সাথে • সাহসের সাথে</span>
+          </div>
+        </div>
+        <div class="brand-meta">
+          <div class="tagline">সত্যের সাথে, সাহসের সাথে • Since 1971</div>
+          <div class="sub">সম্পাদকীয় ও অনলাইন নিউজ পোর্টাল</div>
         </div>
       </div>
       <div class="header-actions">
@@ -276,7 +419,7 @@
     <div class="ticker-bar">
       <div class="ticker-label">সর্বশেষ সংবাদ</div>
       <div class="ticker-viewport">
-        <div id="tickerText" class="ticker-text">● দৈনিক কবলা-৭১ — সত্যের সাথে, সময়ের সাথে</div>
+        <div id="tickerText" class="ticker-text">● দৈনিক কবলা-৭১ — সত্যের সাথে, সাহসের সাথে</div>
       </div>
     </div>
 
@@ -290,8 +433,7 @@
         <button class="nav-btn" data-category="সম্পাদকীয়">সম্পাদকীয়</button>
         <button class="nav-btn" data-category="অনুসন্ধান">অনুসন্ধান</button>
         <button class="nav-btn" data-category="ইংরেজি ল্যাব">🎓 ইংরেজি ল্যাব</button>
-        <button class="nav-btn" data-category="ইউটিউব লাইভ">📺 লাইভ ড্যাশবোর্ড</button>
-        <button class="nav-btn" data-category="শেয়ার বাজার সিমুলেটর">📈 সিমুলেটেড লাইভ</button>
+        <button class="nav-btn" data-category="শেয়ার বাজার সিমুলেটর">📈 শেয়ার বাজার সিমুলেটর</button>
       </div>
     </nav>
   </header>
@@ -302,88 +444,180 @@
       <span id="cloudSyncBadge">SYNC</span>
     </div>
 
-    <!-- YouTube Live Dashboard Section (#yt-live?v=VIDEO_ID) -->
-    <section id="ytLiveDashboard" class="special-dash hidden">
-      <div class="special-head">
-        <div>
-          <span class="live-pulse-tag"><span class="live-dot"></span> LIVE ড্যাশবোর্ড</span>
-          <h2 id="ytDashTitle" style="margin-top:6px;">দৈনিক কবলা-৭১ ইউটিউব লাইভ কানেকশন</h2>
-        </div>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="copyYtShareLinkBtn" class="btn-subscribe">🔗 লাইভ লিংক কপি</button>
-          <a id="openYtWatchBtn" href="https://www.youtube.com/watch?v=U_eIcscq3t4" target="_blank" rel="noopener noreferrer" class="btn-primary badge-link">YouTube-এ খুলুন ↗</a>
-          <button type="button" id="closeYtDashBtn" class="btn-secondary">← সংবাদে ফিরুন</button>
-        </div>
+    <section id="liveScoreBar" class="sync-banner score-banner">
+      <div>
+        <span id="liveScoreStatus" class="score-pill">LIVE</span>
+        <strong id="liveScoreTitle">লাইভ স্কোর লোড হচ্ছে...</strong>
+        <span id="liveScoreValue" style="margin-left:8px;color:var(--green);"></span>
       </div>
-
-      <div class="special-grid">
-        <div class="special-card">
-          <div class="special-iframe-wrap">
-            <iframe id="ytDashFrame" src="https://www.youtube.com/embed/U_eIcscq3t4?autoplay=1&mute=1" title="YouTube Live Dashboard Player" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" allowfullscreen></iframe>
-          </div>
-          <div class="share-link-bar">
-            <span>ক্লিকযোগ্য লাইভ লিংক:</span>
-            <a id="ytDashShareAnchor" href="#yt-live?v=U_eIcscq3t4"></a>
-          </div>
-        </div>
-
-        <div class="special-card">
-          <h3 style="margin-bottom:10px;">নতুন ইউটিউব লাইভ লিংক যুক্ত করুন</h3>
-          <form id="ytAddStreamForm" style="display:flex;flex-direction:column;gap:10px;">
-            <input id="ytStreamTitleInput" type="text" placeholder="অনুষ্ঠানের নাম (যেমন: বিশেষ টকশো)" required />
-            <input id="ytStreamUrlInput" type="url" placeholder="https://www.youtube.com/watch?v=... বা youtu.be/..." required />
-            <button type="submit" class="btn-primary">+ লাইভ সংযোগ চালু করুন</button>
-            <div id="ytDashMsg" style="font-size:0.84rem;color:#6ee7b7;font-weight:700;"></div>
-          </form>
-          <ul id="ytStreamList" class="stream-list"></ul>
-        </div>
-      </div>
+      <small id="liveScoreNote" style="color:var(--muted);"></small>
     </section>
 
-    <!-- Simulated Market Live Page (#market-sim?live=1) -->
-    <section id="marketSimDashboard" class="special-dash hidden">
-      <div class="special-head">
+    <section id="marketSimPage" class="market-sim-page hidden">
+      <div class="sim-top">
         <div>
-          <span class="sim-badge" id="simLiveBadge">● LIVE সিমুলেটেড পেজ</span>
-          <h2 style="margin-top:6px;">শেয়ার বাজার সিমুলেটর (DSEX Live Demo)</h2>
+          <span class="sim-badge">📈 সিমুলেটেড পেজ</span>
+          <h2 style="margin-top:6px;">শেয়ার বাজার সিমুলেটর (DSEX Demo Trading)</h2>
+          <p style="font-size:0.86rem;color:#cbd5e1;">ভার্চুয়াল ব্যালেন্স দিয়ে শেয়ার কেনাবেচা ও সিমুলেটেড মুভমেন্ট অনুশীলন করুন</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
-          <button type="button" id="toggleSimAutoBtn" class="btn-subscribe">⏸ অটো-লাইভ থামান</button>
-          <button type="button" id="simTickBtn" class="btn-outline">⚡ ১ টিক</button>
-          <button type="button" id="closeSimDashBtn" class="btn-secondary">← সংবাদে ফিরুন</button>
+          <button type="button" id="simTickBtn" class="btn-subscribe">⚡ ১ টিক আপডেট</button>
+          <button type="button" id="backToPortalBtn" class="btn-secondary">← মূল পোর্টালে ফিরুন</button>
         </div>
       </div>
-      <div class="share-link-bar" style="margin-bottom:14px;">
-        <span>শেয়ারযোগ্য সিমুলেটেড লিংক:</span>
-        <a id="simShareAnchor" href="#market-sim?live=1"></a>
-        <button type="button" id="copySimLinkBtn" class="btn-outline">🔗 কপি</button>
-      </div>
+
       <div class="sim-kpis">
         <div class="sim-kpi"><strong id="simCashDisplay">৳ ১০,০০,০০০</strong><span>নগদ ব্যালেন্স</span></div>
         <div class="sim-kpi"><strong id="simHoldingsDisplay">৳ ০</strong><span>হোল্ডিং ভ্যালু</span></div>
-        <div class="sim-kpi"><strong id="simPnlDisplay">৳ ০ (0.00%)</strong><span>লাভ/ক্ষতি</span></div>
+        <div class="sim-kpi"><strong id="simPnlDisplay">৳ ০ (0.00%)</strong><span>মোট লাভ/ক্ষতি</span></div>
       </div>
-      <div class="special-grid">
-        <div class="special-card">
-          <div class="chart-holder" style="height:180px;background:#020617;border-color:#1e293b;">
-            <canvas id="simMarketGraph" width="620" height="170"></canvas>
+
+      <div class="sim-grid">
+        <div class="sim-card">
+          <div class="market-row" style="margin-bottom:10px;">
+            <strong>DSEX সিমুলেটেড চার্ট</strong>
+            <span id="simDsexReadout" class="market-pos">5,148.60</span>
           </div>
-          <ul id="simMarketTable" class="stream-list"></ul>
+          <div class="chart-holder" style="height:190px;background:#020617;border-color:#1e293b;">
+            <canvas id="simMarketGraph" width="620" height="180"></canvas>
+          </div>
+          <ul id="simMarketTable" class="trade-log"></ul>
         </div>
-        <div class="special-card">
+
+        <div class="sim-card">
+          <strong>ট্রেড অর্ডার প্যানেল</strong>
           <form id="simTradeForm" class="trade-form">
-            <div class="form-group"><label for="simStockSelect" style="color:#e2e8f0;">শেয়ার</label><select id="simStockSelect"></select></div>
-            <div class="form-group"><label for="simQtyInput" style="color:#e2e8f0;">পরিমাণ</label><input id="simQtyInput" type="number" min="1" value="10" required /></div>
-            <button type="submit" class="btn-subscribe">কিনুন (BUY)</button>
-            <button type="button" id="simSellBtn" class="btn-danger">বিক্রি (SELL)</button>
+            <div class="form-group">
+              <label for="simStockSelect" style="color:#e2e8f0;">শেয়ার</label>
+              <select id="simStockSelect"></select>
+            </div>
+            <div class="form-group">
+              <label for="simQtyInput" style="color:#e2e8f0;">পরিমাণ (শেয়ার)</label>
+              <input id="simQtyInput" type="number" min="1" value="10" required />
+            </div>
+            <button type="submit" data-side="buy" class="btn-subscribe">কিনুন (BUY)</button>
+            <button type="button" id="simSellBtn" class="btn-danger">বিক্রি করুন (SELL)</button>
             <div id="simTradeMsg" class="full" style="font-size:0.84rem;color:#6ee7b7;font-weight:700;"></div>
           </form>
-          <ul id="simTradeHistory" class="stream-list"></ul>
+          <ul id="simTradeHistory" class="trade-log"></ul>
         </div>
       </div>
     </section>
 
-    <div id="portalHomeContent">
+    <section id="dashboardPanel" class="panel hidden">
+      <div class="dash-header">
+        <div>
+          <span class="dash-badge">● সম্পাদকীয় কন্ট্রোল রুম</span>
+          <h2 id="formHeading">দৈনিক কবলা-৭১ ড্যাশবোর্ড</h2>
+          <p>সংবাদ প্রকাশ, ব্র্যান্ড লোগো, ফেসবুক গ্রুপ ও পাঠক সাবস্ক্রাইবার নিয়ন্ত্রণ</p>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="exportJsonBtn" class="btn-secondary">⬇ JSON ব্যাকআপ</button>
+          <button type="button" id="lockDashboardBtn" class="btn-danger">লক করুন</button>
+        </div>
+      </div>
+
+      <div class="dash-kpis">
+        <div class="dash-kpi"><strong id="kpiTotalNews">০</strong><span>মোট সংবাদ</span></div>
+        <div class="dash-kpi green"><strong id="kpiApprovedNews">০</strong><span>অনুমোদিত</span></div>
+        <div class="dash-kpi crimson"><strong id="kpiPendingNews">০</strong><span>অপেক্ষমাণ</span></div>
+        <div class="dash-kpi gold"><strong id="kpiSubscribers">০</strong><span>বেল সাবস্ক্রাইবার</span></div>
+      </div>
+
+      <div class="dash-tabs" id="dashTabs">
+        <button type="button" class="dash-tab active" data-dash-tab="compose">✍️ সংবাদ লিখুন</button>
+        <button type="button" class="dash-tab" data-dash-tab="manage">📰 সংবাদ তালিকা</button>
+        <button type="button" class="dash-tab" data-dash-tab="branding">🎨 লোগো ও ব্র্যান্ডিং</button>
+        <button type="button" class="dash-tab" data-dash-tab="community">👥 FB গ্রুপ ও সাবস্ক্রাইবার</button>
+      </div>
+
+      <div id="dashTab-compose" class="dash-card">
+        <form id="articleForm" class="form-grid">
+          <div class="form-group"><label for="titleInput">শিরোনাম *</label><input id="titleInput" type="text" required /></div>
+          <div class="form-group">
+            <label for="categoryInput">ক্যাটাগরি *</label>
+            <select id="categoryInput">
+              <option value="জাতীয়">জাতীয়</option><option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
+              <option value="বিনোদন">বিনোদন</option><option value="খেলা">খেলা</option>
+              <option value="সম্পাদকীয়">সম্পাদকীয়</option><option value="অনুসন্ধান">অনুসন্ধান</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="imageInput">ছবির URL</label><input id="imageInput" type="url" placeholder="https://..." /></div>
+          <div class="form-group full"><label for="summaryInput">বিবরণ *</label><textarea id="summaryInput" required></textarea></div>
+          <div class="form-group full">
+            <div class="checkbox-row">
+              <label><input id="pinnedInput" type="checkbox" /> পিন সংবাদ</label>
+              <label><input id="approvedInput" type="checkbox" checked /> অনুমোদিত</label>
+            </div>
+          </div>
+          <div class="form-group full" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button id="submitArticleBtn" type="submit" class="btn-primary">সংরক্ষণ করুন</button>
+            <button id="cancelEditBtn" type="button" class="btn-outline hidden">বাতিল</button>
+            <span id="saveStatusMsg" style="font-size:0.85rem;font-weight:700;color:#0f766e;"></span>
+          </div>
+        </form>
+      </div>
+
+      <div id="dashTab-manage" class="dash-card hidden">
+        <div class="dash-search-row">
+          <input id="dashSearchInput" type="search" placeholder="শিরোনাম বা ক্যাটাগরি দিয়ে খুঁজুন..." />
+          <select id="dashStatusFilter" style="max-width:190px;">
+            <option value="all">সব সংবাদ</option>
+            <option value="approved">শুধু অনুমোদিত</option>
+            <option value="pending">শুধু অপেক্ষমাণ</option>
+          </select>
+        </div>
+        <ul id="dashArticleList" class="subscriber-list" style="max-height:360px;"></ul>
+      </div>
+
+      <div id="dashTab-branding" class="dash-card hidden">
+        <div class="logo-preview-stage">
+          <div>
+            <div style="font-weight:800;font-size:0.95rem;margin-bottom:4px;">লাইভ হেডার লোগো প্রিভিউ</div>
+            <div class="hint">URL বা ফাইল দিলে সাথে সাথে হেডারে যুক্ত হবে</div>
+          </div>
+          <div id="dashLogoPreviewSlot" class="brand" style="box-shadow:none;"></div>
+        </div>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="logoUrlInput">লোগো ইমেজ URL (ঐচ্ছিক)</label>
+            <input id="logoUrlInput" type="url" placeholder="https://.../logo.png" />
+          </div>
+          <div class="form-group">
+            <label for="logoFileInput">অথবা ডিভাইস থেকে লোগো ফাইল নির্বাচন</label>
+            <input id="logoFileInput" type="file" accept="image/*" />
+          </div>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:14px;align-items:center;">
+          <button type="button" id="saveLogoBtn" class="btn-primary">লোগো সংরক্ষণ</button>
+          <button type="button" id="resetLogoBtn" class="btn-outline">ডিফল্ট লোগোতে ফিরুন</button>
+          <span id="logoSaveStatus" style="font-size:0.84rem;font-weight:700;color:var(--green);"></span>
+        </div>
+      </div>
+
+      <div id="dashTab-community" class="dash-card hidden">
+        <div class="dash-card" style="background:#f0fdfa;border-color:#99f6e4;box-shadow:none;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <strong>বেল সাবস্ক্রাইবার তালিকা</strong>
+            <span id="adminVisitorSummary"></span>
+          </div>
+          <ul id="adminSubscriberList" class="subscriber-list"></ul>
+        </div>
+
+        <div class="dash-card" style="background:#eff6ff;border-color:#bfdbfe;box-shadow:none;margin-bottom:0;">
+          <strong style="display:block;margin-bottom:8px;">ফেসবুক গ্রুপ তালিকা ম্যানেজ করুন</strong>
+          <form id="addFbGroupForm" class="form-grid" style="margin-bottom:8px;">
+            <input id="fbGroupNameInput" type="text" placeholder="গ্রুপের নাম (যেমন: অনল দ্রোহী)" required />
+            <input id="fbGroupUrlInput" type="url" placeholder="https://www.facebook.com/share/g/..." required />
+            <button type="submit" class="btn-fb">+ গ্রুপ যুক্ত করুন</button>
+          </form>
+          <ul id="adminFbGroupList" class="subscriber-list"></ul>
+        </div>
+        <div id="fbAutoQueueStatus" style="font-size:0.84rem;color:#1e40af;font-weight:600;margin-top:10px;">ফেসবুক কিউ: নিরাপদ ম্যানুয়াল গ্রুপ শেয়ার সক্রিয়</div>
+      </div>
+    </section>
+
+    <div id="portalHomeSections">
       <section class="live-community-grid">
         <div class="live-stream-card">
           <div class="live-stream-head">
@@ -395,7 +629,7 @@
           </div>
           <div class="live-stream-foot">
             <span id="liveStreamSubtext">সরাসরি টকশো ও বিশেষ আলোচনা</span>
-            <button type="button" id="openYtDashFromCardBtn" class="btn-primary" style="padding:4px 10px;font-size:0.78rem;">📺 লাইভ ড্যাশবোর্ড</button>
+            <span>@দৈনিককবলা৭১</span>
           </div>
         </div>
 
@@ -420,7 +654,7 @@
         <div class="widget-box">
           <div class="widget-head">
             <h2>শেয়ার বাজার (DSEX)</h2>
-            <a id="marketModeBadge" href="#market-sim?live=1" class="sim-badge badge-link">সিমুলেটেড লাইভ ↗</a>
+            <a id="marketModeBadge" href="#market-sim" class="sim-badge" title="সিমুলেটেড পেজে যান">সিমুলেটেড লাইভ ↗</a>
           </div>
           <div class="market-row">
             <span id="dsexValue" class="market-val">5,148.60</span>
@@ -473,7 +707,7 @@
         </div>
 
         <div class="widget-box">
-          <div class="widget-head"><h2>আজকের রাশিফল (২২ ডিসেম্বর ২০২৬)</h2></div>
+          <div class="widget-head"><h2>আজকের রাশিফল</h2></div>
           <select id="rashiSelector">
             <option value="মেষ">মেষ</option><option value="বৃষ">বৃষ</option><option value="মিথুন">মিথুন</option>
             <option value="কর্কট">কর্কট</option><option value="সিংহ">সিংহ</option><option value="কন্যা">কন্যা</option>
@@ -510,54 +744,6 @@
         <div id="labPracticeFeedback" class="practice-feedback">এখানে আপনার বাক্যের গ্রামার, উচ্চারণ স্ট্যাটাস ও উন্নতির পরামর্শ দেখাবে।</div>
       </section>
 
-      <section id="dashboardPanel" class="panel hidden">
-        <h2 id="formHeading" style="margin-bottom:12px;">সংবাদ ব্যবস্থাপনা ড্যাশবোর্ড</h2>
-        <div class="panel" style="padding:14px;margin-bottom:14px;background:#f0fdfa;">
-          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-            <strong>বেল সাবস্ক্রাইবার তালিকা</strong>
-            <span id="adminVisitorSummary"></span>
-          </div>
-          <ul id="adminSubscriberList" class="subscriber-list"></ul>
-        </div>
-
-        <div class="panel" style="padding:14px;margin-bottom:14px;background:#eff6ff;">
-          <strong style="display:block;margin-bottom:8px;">ফেসবুক গ্রুপ তালিকা ম্যানেজ করুন</strong>
-          <form id="addFbGroupForm" class="form-grid" style="margin-bottom:8px;">
-            <input id="fbGroupNameInput" type="text" placeholder="গ্রুপের নাম (যেমন: অনল দ্রোহী)" required />
-            <input id="fbGroupUrlInput" type="url" placeholder="https://www.facebook.com/share/g/..." required />
-            <button type="submit" class="btn-fb">+ গ্রুপ যুক্ত করুন</button>
-          </form>
-          <ul id="adminFbGroupList" class="subscriber-list"></ul>
-        </div>
-
-        <div id="fbAutoQueueStatus" style="font-size:0.84rem;color:#1e40af;font-weight:600;margin-bottom:12px;">ফেসবুক কিউ: নিরাপদ ম্যানুয়াল গ্রুপ শেয়ার সক্রিয়</div>
-
-        <form id="articleForm" class="form-grid">
-          <div class="form-group"><label for="titleInput">শিরোনাম *</label><input id="titleInput" type="text" required /></div>
-          <div class="form-group">
-            <label for="categoryInput">ক্যাটাগরি *</label>
-            <select id="categoryInput">
-              <option value="জাতীয়">জাতীয়</option><option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
-              <option value="বিনোদন">বিনোদন</option><option value="খেলা">খেলা</option>
-              <option value="সম্পাদকীয়">সম্পাদকীয়</option><option value="অনুসন্ধান">অনুসন্ধান</option>
-            </select>
-          </div>
-          <div class="form-group"><label for="imageInput">ছবির URL</label><input id="imageInput" type="url" /></div>
-          <div class="form-group full"><label for="summaryInput">বিবরণ *</label><textarea id="summaryInput" required></textarea></div>
-          <div class="form-group full">
-            <div class="checkbox-row">
-              <label><input id="pinnedInput" type="checkbox" /> পিন</label>
-              <label><input id="approvedInput" type="checkbox" checked /> অনুমোদিত</label>
-            </div>
-          </div>
-          <div class="form-group full" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-            <button id="submitArticleBtn" type="submit" class="btn-primary">সংরক্ষণ করুন</button>
-            <button id="cancelEditBtn" type="button" class="btn-outline hidden">বাতিল</button>
-            <span id="saveStatusMsg" style="font-size:0.85rem;font-weight:700;color:#0f766e;"></span>
-          </div>
-        </form>
-      </section>
-
       <div class="status-bar">
         <div id="statusText" class="status-meta">লোড হচ্ছে...</div>
         <div id="adminFilterBar" class="hidden" style="display:flex;gap:8px;">
@@ -584,9 +770,9 @@
 
   <div id="pinModal" class="modal-backdrop">
     <div class="modal-box" style="max-width:400px;">
-      <h3 style="margin-bottom:10px;">পাসওয়ার্ড দিন</h3>
-      <form id="pinLoginForm" style="display:flex;flex-direction:column;gap:10px;">
-        <input id="pinPasswordInput" type="password" required placeholder="পাসওয়ার্ড" />
+      <h3 style="margin-bottom:10px;color:var(--navy-dark);">ড্যাশবোর্ড পাসওয়ার্ড</h3>
+      <form id="pinLoginForm" style="display:flex;flex-direction:column;gap:12px;">
+        <input id="pinPasswordInput" type="password" required placeholder="পাসওয়ার্ড দিন" />
         <div id="pinErrorMsg" style="color:#c81e1e;font-weight:700;"></div>
         <button type="submit" class="btn-primary">প্রবেশ করুন</button>
       </form>
@@ -636,15 +822,15 @@
     <div class="footer-inner">
       <div><strong>দৈনিক কবলা-৭১</strong> • aftabnagar4@gmail.com</div>
       <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="#yt-live?v=U_eIcscq3t4" id="footerYtLiveLink" style="color:#6ee7b7;font-weight:700;text-decoration:none;">📺 ইউটিউব লাইভ ড্যাশবোর্ড</a>
-        <a href="#market-sim?live=1" id="footerSimLink" style="color:#fbbf24;font-weight:700;text-decoration:none;">📈 সিমুলেটেড লাইভ</a>
-        <a id="facebookAutoLink" href="https://www.facebook.com/profile.php?id=61597522931186" target="_blank" style="color:#93c5fd;">Facebook</a>
+        <a href="#market-sim" id="footerSimLink" style="color:#fbbf24;font-weight:700;text-decoration:none;">📈 শেয়ার বাজার সিমুলেটর</a>
+        <a id="facebookAutoLink" href="https://www.facebook.com/profile.php?id=61597522931186" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;">Facebook</a>
       </div>
     </div>
   </footer>
 
   <script>
     const APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz-DncGDJ9ApGaeatmEUx0secictOYJ6Z1VKz51NzTDNpWmBG2bfzEjhzYL0bU4kzzQ/exec';
+    const SCORE_FEED_URL = '';
     const GOLD_RATE_CSV_URL = '';
     const LIVE_YOUTUBE_VIDEO_ID = 'U_eIcscq3t4';
     const MARKET_FEED_URL = '';
@@ -652,19 +838,17 @@
     const STORAGE_KEY = 'dainik_kobla_71_articles_v20';
     const SUBSCRIBERS_KEY = 'dainik_kobla_71_subscribers_v1';
     const FB_GROUPS_KEY = 'dainik_kobla_71_fb_groups_v2';
-    const YT_STREAMS_KEY = 'dainik_kobla_71_yt_streams_v1';
+    const LOGO_KEY = 'dainik_kobla_71_custom_logo_v1';
     const SIM_WALLET_KEY = 'dainik_kobla_71_sim_wallet_v1';
+    const DEFAULT_LOGO_URL = '1000100260.png';
     const DASHBOARD_PIN = 'Murtoza@1971';
     const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
+    const SCORE_SYNC_INTERVAL_MS = 20 * 1000;
 
     const DEFAULT_FB_GROUPS = [
       { id: 'grp-1', name: 'দৈনিক কবলা-৭১ পেজ', url: FACEBOOK_PAGE_URL },
       { id: 'grp-2', name: 'অনল দ্রোহী', url: 'https://www.facebook.com/share/g/1DNsRYeRb4/' },
       { id: 'grp-3', name: 'বাংলাদেশ আওয়ামী স্বেচ্ছাসেবক লীগ', url: 'https://www.facebook.com/share/g/1CnwpCU8TD/' }
-    ];
-
-    const DEFAULT_YT_STREAMS = [
-      { id: 'U_eIcscq3t4', title: 'দৈনিক কবলা-৭১ সরাসরি সম্প্রচার' }
     ];
 
     const DEFAULT_GOLD_RATES = { k22: 200096, k21: 190998, k18: 163716, traditional: 136014 };
@@ -673,14 +857,12 @@
     let livePanchikaRow = null;
     let liveRashiMap = {};
     let autoSyncTimer = null;
-    let simAutoTimer = null;
-    let simAutoActive = true;
+    let scoreSyncTimer = null;
 
     let activeCategory = 'সব';
     let activeSubCategory = 'সব';
     let activeDateMode = 'all';
     let activeNewsDate = '';
-    let activeYtId = LIVE_YOUTUBE_VIDEO_ID;
     let dashboardUnlocked = false;
     let adminViewMode = 'approved';
     let editingId = null;
@@ -689,6 +871,7 @@
     let currentFbShareId = '';
     let activeAudioEl = null;
     let activeStockFilter = 'all';
+    let pendingLogoData = '';
     let dsexPoints = [5125, 5131, 5129, 5138, 5136, 5143, 5145, 5148.6];
     let dsexBase = 5126.45;
     let stocks = [
@@ -713,18 +896,18 @@
     ];
 
     const RASHI = {
-      'মেষ': 'দ্রুত সিদ্ধান্তের চেয়ে ধৈর্য বেশি ফল দেবে। আটকে থাকা কাজ গুছিয়ে নিন, অপ্রয়োজনীয় খরচ এড়ান। কথা বলার সময় নরম থাকুন; হালকা ক্লান্তি আসতে পারে।',
-      'বৃষ': 'স্থিরতা ও বাস্তববাদিতা এগিয়ে রাখবে। আয়-ব্যয়ের হিসাব পরিষ্কার রাখুন, পুরনো চুক্তি যাচাই করুন। পরিবারের পরামর্শ কাজে লাগবে; গলা বা ঘাড়ের যত্ন নিন।',
-      'মিথুন': 'যোগাযোগ ও আলোচনায় নতুন সূত্র মিলতে পারে। একাধিক কাজ না নিয়ে অগ্রাধিকার ঠিক করুন। পুরনো পরিচিতের সাথে কথা হতে পারে; ঘুমের রুটিন মানুন।',
-      'কর্কট': 'নিজের সীমা বুঝে কাজ করলে মানসিক চাপ কমবে। দলগত কাজে সমন্বয় জরুরি, বড় বিনিয়োগে তাড়াহুড়ো নয়। আবেগের বশে প্রতিক্রিয়া এড়ান; পেটের যত্ন নিন।',
-      'সিংহ': 'নেতৃত্বের সুযোগ এলেও অন্যের মত শুনুন। সৃজনশীল বা উপস্থাপনার কাজে প্রশংসা মিলতে পারে। সঙ্গীর সাথে সময় কাটান; অতিরিক্ত চাপ থেকে বিরতি নিন।',
-      'কন্যা': 'খুঁটিনাটি যাচাই করলে বড় ভুল এড়ানো যাবে। নথিপত্র, বিল বা সময়সূচি গুছিয়ে রাখুন। ছোটখাটো বিষয়ে খুঁতখুঁতে ভাব কমান; বিশ্রাম নিন।',
-      'তুলা': 'ভারসাম্য বজায় রাখাই প্রধান চাবিকাঠি। অংশীদারিত্বের কাজে স্বচ্ছতা রাখুন, ব্যয়ে সংযমী হন। মতবিরোধ মিটিয়ে নেওয়ার অনুকূল সময়; পানি পানে মন দিন।',
-      'বৃশ্চিক': 'অন্তর্দৃষ্টি কাজ করবে, তবে গোপনীয়তা বজায় রাখুন। গবেষণা বা বিশ্লেষণে গতি আসবে, ঋণ এড়িয়ে চলুন। বিশ্বাসের জায়গা যাচাই করুন; মানসিক প্রশান্তির চর্চা করুন।',
-      'ধনু': 'নতুন পরিকল্পনা বা শেখার আগ্রহ বাড়তে পারে। ভ্রমণ বা দূরবর্তী যোগাযোগে অগ্রগতি হতে পারে। খোলামেলা আলোচনায় ভুল বোঝাবুঝি কাটবে; হাঁটাচলা রাখুন।',
-      'মকর': 'দায়িত্বশীলতা ও শৃঙ্খলায় দিনটি সামলে নিতে পারবেন। ক্যারিয়ারে দীর্ঘমেয়াদী লক্ষ্যে নজর দিন। কাজের চাপে পরিবারকে অবহেলা করবেন না; কোমরের যত্ন নিন।',
-      'কুম্ভ': 'ভিন্নধর্মী সমাধান পুরনো জট খুলতে পারে। নেটওয়ার্কিং ও প্রযুক্তিভিত্তিক কাজে সুবিধা মিলতে পারে। বন্ধুদের সাথে মতবিনিময় ভালো লাগবে; স্ক্রিন টাইম কমান।',
-      'মীন': 'কল্পনার সাথে বাস্তব সময়সূচি মিলিয়ে চলুন। বকেয়া কাজ শেষ করুন, অস্পষ্ট প্রতিশ্রুতি নয়। সহানুভূতিশীল থাকুন, তবে নিজের কাজ পিছিয়ে দেবেন না।'
+      'মেষ': 'দ্রুত সিদ্ধান্তের চেয়ে ধৈর্য বেশি ফল দেবে। আটকে থাকা কাজ গুছিয়ে নিন, অপ্রয়োজনীয় খরচ এড়ান।',
+      'বৃষ': 'স্থিরতা ও বাস্তববাদিতা এগিয়ে রাখবে। আয়-ব্যয়ের হিসাব পরিষ্কার রাখুন, পুরনো চুক্তি যাচাই করুন।',
+      'মিথুন': 'যোগাযোগ ও আলোচনায় নতুন সূত্র মিলতে পারে। একাধিক কাজ না নিয়ে অগ্রাধিকার ঠিক করুন।',
+      'কর্কট': 'নিজের সীমা বুঝে কাজ করলে মানসিক চাপ কমবে। দলগত কাজে সমন্বয় জরুরি।',
+      'সিংহ': 'নেতৃত্বের সুযোগ এলেও অন্যের মত শুনুন। সৃজনশীল বা উপস্থাপনার কাজে প্রশংসা মিলতে পারে।',
+      'কন্যা': 'খুঁটিনাটি যাচাই করলে বড় ভুল এড়ানো যাবে। নথিপত্র, বিল বা সময়সূচি গুছিয়ে রাখুন।',
+      'তুলা': 'ভারসাম্য বজায় রাখাই প্রধান চাবিকাঠি। অংশীদারিত্বের কাজে স্বচ্ছতা রাখুন।',
+      'বৃশ্চিক': 'অন্তর্দৃষ্টি কাজ করবে, তবে গোপনীয়তা বজায় রাখুন। গবেষণা বা বিশ্লেষণে গতি আসবে।',
+      'ধনু': 'নতুন পরিকল্পনা বা শেখার আগ্রহ বাড়তে পারে। ভ্রমণ বা দূরবর্তী যোগাযোগে অগ্রগতি হতে পারে।',
+      'মকর': 'দায়িত্বশীলতা ও শৃঙ্খলায় দিনটি সামলে নিতে পারবেন। ক্যারিয়ারে দীর্ঘমেয়াদী লক্ষ্যে নজর দিন।',
+      'কুম্ভ': 'ভিন্নধর্মী সমাধান পুরনো জট খুলতে পারে। নেটওয়ার্কিং ও প্রযুক্তিভিত্তিক কাজে সুবিধা মিলতে পারে।',
+      'মীন': 'কল্পনার সাথে বাস্তব সময়সূচি মিলিয়ে চলুন। বকেয়া কাজ শেষ করুন।'
     };
 
     const VOCAB_SETS = {
@@ -749,161 +932,155 @@
       return m ? m[1].trim() : s.replace(/\[[^\]]*\]/g, '').trim();
     };
 
-    function extractYouTubeId(input = '') {
-      const raw = String(input || '').trim();
-      if (/^[a-zA-Z0-9_-]{11}$/.test(raw)) return raw;
-      try {
-        const u = new URL(raw);
-        if (u.hostname.includes('youtu.be')) return u.pathname.replace('/', '').slice(0, 11);
-        if (u.searchParams.get('v')) return u.searchParams.get('v').slice(0, 11);
-        const parts = u.pathname.split('/').filter(Boolean);
-        const idx = parts.findIndex((p) => ['live', 'embed', 'shorts'].includes(p));
-        if (idx !== -1 && parts[idx + 1]) return parts[idx + 1].slice(0, 11);
-      } catch {}
-      return '';
-    }
-
-    function loadYtStreams() {
-      try {
-        const arr = JSON.parse(localStorage.getItem(YT_STREAMS_KEY) || 'null');
-        return Array.isArray(arr) && arr.length ? arr : [...DEFAULT_YT_STREAMS];
-      } catch { return [...DEFAULT_YT_STREAMS]; }
-    }
-    function saveYtStreams(arr) { try { localStorage.setItem(YT_STREAMS_KEY, JSON.stringify(arr)); } catch {} }
-
-    function getYtShareUrl(videoId) {
-      return `${window.location.origin}${window.location.pathname}#yt-live?v=${encodeURIComponent(videoId)}`;
-    }
-    function getSimShareUrl() {
-      return `${window.location.origin}${window.location.pathname}#market-sim?live=1`;
-    }
-
-    function renderYtStreams() {
-      const streams = loadYtStreams();
-      const list = document.getElementById('ytStreamList');
-      if (!list) return;
-      list.innerHTML = streams.map((s) => `
-        <li class="stream-item ${s.id === activeYtId ? 'active' : ''}">
-          <div>
-            <strong>${esc(s.title)}</strong>
-            <div style="font-size:0.75rem;color:#94a3b8;">ID: ${esc(s.id)}</div>
-          </div>
-          <div style="display:flex;gap:6px;">
-            <button type="button" class="btn-subscribe" onclick="selectYtStream('${esc(s.id)}')">চালান</button>
-            ${streams.length > 1 ? `<button type="button" class="btn-danger" onclick="deleteYtStream('${esc(s.id)}')">✕</button>` : ''}
-          </div>
-        </li>
-      `).join('');
-    }
-
-    window.selectYtStream = (videoId, title = '') => {
-      const id = extractYouTubeId(videoId) || LIVE_YOUTUBE_VIDEO_ID;
-      activeYtId = id;
-      const streams = loadYtStreams();
-      const found = streams.find((s) => s.id === id);
-      const heading = title || found?.title || `দৈনিক কবলা-৭১ লাইভ (${id})`;
-      document.getElementById('ytDashTitle').textContent = heading;
-      document.getElementById('liveStreamHeading').textContent = heading;
-      document.getElementById('ytDashFrame').src = `https://www.youtube.com/embed/${encodeURIComponent(id)}?autoplay=1&mute=1`;
-      document.getElementById('liveYoutubeFrame').src = `https://www.youtube.com/embed/${encodeURIComponent(id)}`;
-      document.getElementById('openYtWatchBtn').href = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
-      const shareUrl = getYtShareUrl(id);
-      const anchor = document.getElementById('ytDashShareAnchor');
-      anchor.href = shareUrl;
-      anchor.textContent = shareUrl;
-      document.getElementById('footerYtLiveLink').href = `#yt-live?v=${encodeURIComponent(id)}`;
-      renderYtStreams();
-    };
-
-    window.deleteYtStream = (id) => {
-      const next = loadYtStreams().filter((s) => s.id !== id);
-      saveYtStreams(next.length ? next : DEFAULT_YT_STREAMS);
-      if (activeYtId === id) selectYtStream(next[0]?.id || LIVE_YOUTUBE_VIDEO_ID);
-      else renderYtStreams();
-    };
-
-    function showSpecialView(viewName, updateHash = true) {
-      const ytDash = document.getElementById('ytLiveDashboard');
-      const simDash = document.getElementById('marketSimDashboard');
-      const portalHome = document.getElementById('portalHomeContent');
-
-      ytDash.classList.toggle('hidden', viewName !== 'yt');
-      simDash.classList.toggle('hidden', viewName !== 'sim');
-      portalHome.classList.toggle('hidden', viewName !== 'portal');
-
-      document.querySelectorAll('#categoryNav .nav-btn').forEach((b) => {
-        const c = b.dataset.category;
-        b.classList.toggle('active',
-          (viewName === 'yt' && c === 'ইউটিউব লাইভ') ||
-          (viewName === 'sim' && c === 'শেয়ার বাজার সিমুলেটর') ||
-          (viewName === 'portal' && c === activeCategory)
-        );
-      });
-
-      if (viewName === 'yt') {
-        stopSimLoop();
-        selectYtStream(activeYtId);
-        if (updateHash) history.replaceState(null, '', `#yt-live?v=${encodeURIComponent(activeYtId)}`);
-      } else if (viewName === 'sim') {
-        const simUrl = getSimShareUrl();
-        const a = document.getElementById('simShareAnchor');
-        a.href = simUrl; a.textContent = simUrl;
-        renderMarketSimPage();
-        startSimLoop();
-        if (updateHash) history.replaceState(null, '', '#market-sim?live=1');
-      } else {
-        stopSimLoop();
-        if (updateHash && (window.location.hash.startsWith('#yt-live') || window.location.hash.startsWith('#market-sim'))) {
-          history.replaceState(null, '', window.location.pathname + window.location.search);
-        }
+    function applyLiveScoreData(data) {
+      const statusEl = document.getElementById('liveScoreStatus');
+      const titleEl = document.getElementById('liveScoreTitle');
+      const valEl = document.getElementById('liveScoreValue');
+      const noteEl = document.getElementById('liveScoreNote');
+      if (!data || !titleEl) return;
+      const s = data.liveScore || data.score || null;
+      if (!s || !s.title) {
+        statusEl.textContent = 'IDLE';
+        titleEl.textContent = 'এই মুহূর্তে কোনো লাইভ ম্যাচ নেই';
+        valEl.textContent = '';
+        noteEl.textContent = '';
+        return;
       }
-      window.scrollTo({ top: 0, behavior: 'smooth' });
+      statusEl.textContent = s.status || 'LIVE';
+      titleEl.textContent = s.title;
+      valEl.textContent = s.score || '';
+      noteEl.textContent = s.note || s.updatedAt || '';
+    }
+
+    async function syncLiveScore() {
+      const targetUrl = SCORE_FEED_URL || APPS_SCRIPT_WEB_APP_URL;
+      const titleEl = document.getElementById('liveScoreTitle');
+      const statusEl = document.getElementById('liveScoreStatus');
+      const noteEl = document.getElementById('liveScoreNote');
+      if (!targetUrl) {
+        if (titleEl) titleEl.textContent = 'লাইভ স্কোর ফিড সেট করা নেই';
+        return;
+      }
+      try {
+        const res = await fetch(`${targetUrl}${targetUrl.includes('?') ? '&' : '?'}t=${Date.now()}`, { cache: 'no-store' });
+        const data = await res.json();
+        applyLiveScoreData(data);
+      } catch {
+        if (statusEl) statusEl.textContent = 'OFFLINE';
+        if (noteEl) noteEl.textContent = 'স্কোর ফিড সংযোগ করা যায়নি';
+      }
     }
 
     function loadWallet() {
-      try { const w = JSON.parse(localStorage.getItem(SIM_WALLET_KEY) || 'null'); if (w && typeof w.cash === 'number') return w; } catch {}
+      try {
+        const w = JSON.parse(localStorage.getItem(SIM_WALLET_KEY) || 'null');
+        if (w && typeof w.cash === 'number') return w;
+      } catch {}
       return { cash: 1000000, holdings: {}, history: [] };
     }
     function saveWallet(w) { try { localStorage.setItem(SIM_WALLET_KEY, JSON.stringify(w)); } catch {} }
 
-    function startSimLoop() {
-      stopSimLoop();
-      if (!simAutoActive) return;
-      simAutoTimer = setInterval(() => {
-        if (!document.hidden && !document.getElementById('marketSimDashboard').classList.contains('hidden')) {
-          refreshMarketFeed();
-        }
-      }, 3000);
+    function openMarketSimPage(updateHash = true) {
+      document.getElementById('portalHomeSections').classList.add('hidden');
+      document.getElementById('marketSimPage').classList.remove('hidden');
+      document.querySelectorAll('#categoryNav .nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.category === 'শেয়ার বাজার সিমুলেটর'));
+      if (updateHash && window.location.hash !== '#market-sim') history.replaceState(null, '', '#market-sim');
+      renderMarketSimPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
     }
-    function stopSimLoop() { if (simAutoTimer) { clearInterval(simAutoTimer); simAutoTimer = null; } }
+
+    function closeMarketSimPage(updateHash = true) {
+      document.getElementById('marketSimPage').classList.add('hidden');
+      document.getElementById('portalHomeSections').classList.remove('hidden');
+      if (updateHash && window.location.hash === '#market-sim') history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
 
     function renderMarketSimPage() {
-      const w = loadWallet();
+      const wallet = loadWallet();
       const sel = document.getElementById('simStockSelect');
       const prev = sel.value;
       sel.innerHTML = stocks.map((s) => `<option value="${esc(s.symbol)}">${esc(s.symbol)} (৳ ${s.ltp.toFixed(1)})</option>`).join('');
       if (prev && stocks.some((s) => s.symbol === prev)) sel.value = prev;
+
       let holdingsVal = 0;
-      Object.entries(w.holdings || {}).forEach(([sym, qty]) => { const st = stocks.find((x) => x.symbol === sym); if (st && qty > 0) holdingsVal += st.ltp * qty; });
-      const pnl = (w.cash + holdingsVal) - 1000000;
-      document.getElementById('simCashDisplay').textContent = `৳ ${Math.round(w.cash).toLocaleString('bn-BD')}`;
+      Object.entries(wallet.holdings || {}).forEach(([sym, qty]) => {
+        const st = stocks.find((x) => x.symbol === sym);
+        if (st && qty > 0) holdingsVal += st.ltp * qty;
+      });
+      const totalEquity = wallet.cash + holdingsVal;
+      const pnl = totalEquity - 1000000;
+      const pnlPct = (pnl / 1000000) * 100;
+
+      document.getElementById('simCashDisplay').textContent = `৳ ${Math.round(wallet.cash).toLocaleString('bn-BD')}`;
       document.getElementById('simHoldingsDisplay').textContent = `৳ ${Math.round(holdingsVal).toLocaleString('bn-BD')}`;
-      document.getElementById('simPnlDisplay').textContent = `${pnl >= 0 ? '+' : ''}৳ ${Math.round(pnl).toLocaleString('bn-BD')} (${((pnl / 1000000) * 100).toFixed(2)}%)`;
-      const c = document.getElementById('simMarketGraph'), ctx = c.getContext('2d');
-      ctx.clearRect(0, 0, c.width, c.height);
-      const minV = Math.min(...dsexPoints) - 3, maxV = Math.max(...dsexPoints) + 3;
+      const pnlEl = document.getElementById('simPnlDisplay');
+      pnlEl.textContent = `${pnl >= 0 ? '+' : ''}৳ ${Math.round(pnl).toLocaleString('bn-BD')} (${pnlPct.toFixed(2)}%)`;
+      pnlEl.style.color = pnl >= 0 ? '#34d399' : '#f87171';
+
+      const last = dsexPoints[dsexPoints.length - 1];
+      document.getElementById('simDsexReadout').textContent = `DSEX: ${last.toFixed(2)}`;
+
+      const canvas = document.getElementById('simMarketGraph');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const minV = Math.min(...dsexPoints) - 3;
+      const maxV = Math.max(...dsexPoints) + 3;
       ctx.beginPath();
-      dsexPoints.forEach((v, i) => { const x = 16 + (i / Math.max(dsexPoints.length - 1, 1)) * (c.width - 32); const y = c.height - 16 - ((v - minV) / Math.max(maxV - minV, 1)) * (c.height - 32); i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); });
-      ctx.strokeStyle = '#34d399'; ctx.lineWidth = 3; ctx.stroke();
-      document.getElementById('simMarketTable').innerHTML = stocks.map((s) => `<li class="stream-item"><span><strong>${esc(s.symbol)}</strong> • হোল্ডিং: ${w.holdings?.[s.symbol] || 0}</span><span>৳ ${s.ltp.toFixed(1)}</span></li>`).join('');
-      document.getElementById('simTradeHistory').innerHTML = (w.history || []).length ? w.history.map((h) => `<li class="stream-item"><span>${esc(h.text)}</span><small>${esc(h.time)}</small></li>`).join('') : '<li class="stream-item">এখনো কোনো ট্রেড হয়নি।</li>';
+      dsexPoints.forEach((v, i) => {
+        const x = 16 + (i / Math.max(dsexPoints.length - 1, 1)) * (canvas.width - 32);
+        const y = canvas.height - 18 - ((v - minV) / Math.max(maxV - minV, 1)) * (canvas.height - 36);
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      document.getElementById('simMarketTable').innerHTML = stocks.map((s) => {
+        const qty = wallet.holdings?.[s.symbol] || 0;
+        const up = s.change >= 0;
+        return `<li class="trade-item"><span><strong>${esc(s.symbol)}</strong> • হোল্ডিং: ${qty}</span><span class="${up ? 'stock-up' : 'stock-down'}">৳ ${s.ltp.toFixed(1)} (${up ? '+' : ''}${s.pct.toFixed(2)}%)</span></li>`;
+      }).join('');
+
+      document.getElementById('simTradeHistory').innerHTML = (wallet.history || []).length
+        ? wallet.history.map((h) => `<li class="trade-item"><span>${esc(h.text)}</span><small>${esc(h.time)}</small></li>`).join('')
+        : '<li class="trade-item">এখনো কোনো ট্রেড হয়নি।</li>';
+    }
+
+    function syncLogoPreview() {
+      const slot = document.getElementById('dashLogoPreviewSlot');
+      const brandBox = document.getElementById('brandBox');
+      if (!slot || !brandBox) return;
+      if (brandBox.classList.contains('logo-missing')) {
+        slot.classList.add('logo-missing');
+        slot.innerHTML = `<div class="brand-fallback" style="display:flex;"><div class="brand-crest"><span class="num">৭১</span><span class="lbl">ESTD</span></div><div class="brand-wordmark"><span class="name">দৈনিক কবলা-৭১</span><span class="edition">সত্যের সাথে • সাহসের সাথে</span></div></div>`;
+      } else {
+        slot.classList.remove('logo-missing');
+        const imgSrc = document.getElementById('brandLogoImg')?.getAttribute('src') || DEFAULT_LOGO_URL;
+        slot.innerHTML = `<div class="brand-logo-wrap"><img src="${esc(imgSrc)}" alt="লোগো প্রিভিউ" /></div>`;
+      }
+    }
+
+    function applyBrandLogo() {
+      let saved = '';
+      try { saved = localStorage.getItem(LOGO_KEY) || ''; } catch {}
+      const brandBox = document.getElementById('brandBox');
+      const img = document.getElementById('brandLogoImg');
+      if (!img || !brandBox) return;
+      const targetSrc = saved || DEFAULT_LOGO_URL;
+      brandBox.classList.remove('logo-missing');
+      img.onload = () => { brandBox.classList.remove('logo-missing'); syncLogoPreview(); };
+      img.onerror = () => { brandBox.classList.add('logo-missing'); syncLogoPreview(); };
+      img.src = targetSrc;
+      if (img.complete && img.naturalWidth === 0) brandBox.classList.add('logo-missing');
+      syncLogoPreview();
+      const urlInput = document.getElementById('logoUrlInput');
+      if (urlInput && saved && saved.startsWith('http')) urlInput.value = saved;
     }
 
     function applyLiveStreamPlayer(videoId) {
-      const id = String(videoId || '').trim() || 'U_eIcscq3t4';
       const frame = document.getElementById('liveYoutubeFrame');
       if (frame) {
-        const expectedSrc = `https://www.youtube.com/embed/${encodeURIComponent(id)}`;
+        const expectedSrc = `https://www.youtube.com/embed/${encodeURIComponent(videoId || 'U_eIcscq3t4')}`;
         if (frame.getAttribute('src') !== expectedSrc) frame.setAttribute('src', expectedSrc);
       }
     }
@@ -915,30 +1092,67 @@
         const parsed = JSON.parse(localStorage.getItem(FB_GROUPS_KEY) || 'null');
         if (!Array.isArray(parsed) || !parsed.length) { saveFbGroups([...DEFAULT_FB_GROUPS]); return [...DEFAULT_FB_GROUPS]; }
         const byKey = new Map();
-        [...DEFAULT_FB_GROUPS, ...parsed].forEach((g) => { if (g && g.url) { const key = String(g.name || g.url).trim().toLowerCase(); if (!byKey.has(key)) byKey.set(key, g); } });
-        const merged = Array.from(byKey.values()); saveFbGroups(merged); return merged;
+        [...DEFAULT_FB_GROUPS, ...parsed].forEach((g) => {
+          if (g && g.url) {
+            const key = String(g.name || g.url).trim().toLowerCase();
+            if (!byKey.has(key)) byKey.set(key, g);
+          }
+        });
+        const merged = Array.from(byKey.values());
+        saveFbGroups(merged);
+        return merged;
       } catch { return [...DEFAULT_FB_GROUPS]; }
     }
+
     function renderAdminFbGroups() {
-      const el = document.getElementById('adminFbGroupList'); if (!el) return;
-      el.innerHTML = loadFbGroups().map((g) => `<li class="subscriber-item"><span><strong>${esc(g.name)}</strong> — <small>${esc(g.url)}</small></span><button type="button" class="btn-danger" onclick="removeFbGroup('${esc(g.id)}')">মুছুন</button></li>`).join('');
+      const list = loadFbGroups();
+      const el = document.getElementById('adminFbGroupList');
+      if (!el) return;
+      el.innerHTML = list.map((g) => `
+        <li class="subscriber-item">
+          <span><strong>${esc(g.name)}</strong> — <small>${esc(g.url)}</small></span>
+          <button type="button" class="btn-danger" onclick="removeFbGroup('${esc(g.id)}')">মুছুন</button>
+        </li>
+      `).join('');
     }
-    window.removeFbGroup = (id) => { const next = loadFbGroups().filter((g) => String(g.id) !== String(id)); saveFbGroups(next.length ? next : DEFAULT_FB_GROUPS); renderAdminFbGroups(); };
+    window.removeFbGroup = (id) => {
+      const next = loadFbGroups().filter((g) => String(g.id) !== String(id));
+      saveFbGroups(next.length ? next : DEFAULT_FB_GROUPS);
+      renderAdminFbGroups();
+    };
 
     async function copyTextToClipboard(text) {
       try { await navigator.clipboard.writeText(text); return true; }
-      catch { const tmp = document.createElement('input'); tmp.value = text; document.body.appendChild(tmp); tmp.select(); const ok = document.execCommand('copy'); document.body.removeChild(tmp); return ok; }
+      catch {
+        const tmp = document.createElement('input');
+        tmp.value = text; document.body.appendChild(tmp); tmp.select();
+        const ok = document.execCommand('copy'); document.body.removeChild(tmp); return ok;
+      }
     }
+
     async function copyArticleLink(id, statusElId = '') {
-      const url = getArticleLink(id); const copied = await copyTextToClipboard(url);
-      if (statusElId) { const el = document.getElementById(statusElId); if (el) el.textContent = copied ? `লিংক কপি হয়েছে: ${url}` : url; }
+      const url = getArticleLink(id);
+      const copied = await copyTextToClipboard(url);
+      if (statusElId) {
+        const el = document.getElementById(statusElId);
+        if (el) el.textContent = copied ? `লিংক কপি হয়েছে: ${url}` : url;
+      }
     }
+
     window.openFbGroupModal = (id) => {
-      const article = loadArticles().find((x) => String(x.id) === String(id)); if (!article) return;
-      currentFbShareId = String(article.id); const url = getArticleLink(article.id);
+      const article = loadArticles().find((x) => String(x.id) === String(id));
+      if (!article) return;
+      currentFbShareId = String(article.id);
+      const url = getArticleLink(article.id);
+      const caption = `${article.title}\n${url}`;
       document.getElementById('fbShareArticleTitle').textContent = article.title;
       document.getElementById('fbShareStatusMsg').textContent = `লিংক প্রস্তুত: ${url}`;
-      document.getElementById('fbGroupLauncherList').innerHTML = loadFbGroups().map((g) => `<div class="group-launcher-row"><div><strong>${esc(g.name)}</strong><div style="font-size:0.78rem;color:#6b7280;">${esc(g.url)}</div></div><button type="button" class="btn-fb" data-fb-url="${esc(g.url)}" data-fb-caption="${esc(`${article.title}\n${url}`)}">কপি ও খুলুন</button></div>`).join('');
+      document.getElementById('fbGroupLauncherList').innerHTML = loadFbGroups().map((g) => `
+        <div class="group-launcher-row">
+          <div><strong>${esc(g.name)}</strong><div style="font-size:0.78rem;color:#6b7280;">${esc(g.url)}</div></div>
+          <button type="button" class="btn-fb" data-fb-url="${esc(g.url)}" data-fb-caption="${esc(caption)}">কপি ও খুলুন</button>
+        </div>
+      `).join('');
       document.getElementById('fbGroupModal').classList.add('open');
     };
 
@@ -952,10 +1166,14 @@
       const nums = norm.match(/\d+/g);
       if (nums && nums.length >= 2) {
         const day = Number(nums[0]); const year = Number(nums[nums.length - 1]);
-        for (const m of BANGLA_MONTHS) { if (norm.includes(m.key) && day >= 1 && day <= 31 && year > 1900) return new Date(year, m.idx, day, 12, 0, 0).getTime(); }
+        for (const m of BANGLA_MONTHS) {
+          if (norm.includes(m.key) && day >= 1 && day <= 31 && year > 1900) return new Date(year, m.idx, day, 12, 0, 0).getTime();
+        }
       }
-      const t = Date.parse(norm); return Number.isFinite(t) ? t : 0;
+      const t = Date.parse(norm);
+      return Number.isFinite(t) ? t : 0;
     }
+
     function getArticleIso(a) {
       const ms = parseDateMs(a.createdAt || a.date || '');
       if (ms > 0) return toIso(new Date(ms));
@@ -963,43 +1181,77 @@
       if (raw.includes('20') && raw.includes('ডিসে')) return '2026-12-20';
       return '';
     }
-    const loadArticles = () => { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; } };
-    const saveArticles = (arr) => { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch {} };
+
+    function loadArticles() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; } }
+    function saveArticles(arr) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch {} }
 
     async function pushArticleToCloud(action, article) {
       const statusEl = document.getElementById('saveStatusMsg');
       if (!APPS_SCRIPT_WEB_APP_URL) return;
       try {
-        await fetch(APPS_SCRIPT_WEB_APP_URL, { method: 'POST', mode: 'no-cors', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify({ action, article }) });
+        await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: 'POST', mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, article })
+        });
         if (statusEl) statusEl.textContent = 'লোকাল ও ক্লাউডে সিঙ্ক পাঠানো হয়েছে।';
-      } catch { if (statusEl) statusEl.textContent = 'লোকালি সংরক্ষিত হয়েছে।'; }
+      } catch {
+        if (statusEl) statusEl.textContent = 'লোকালি সংরক্ষিত হয়েছে।';
+      }
     }
 
     function getVocabForArticle(article, refreshIdx = 0) {
-      const pools = VOCAB_SETS[normCat(article?.category || 'জাতীয়')] || VOCAB_SETS['জাতীয়'];
+      const cat = normCat(article?.category || 'জাতীয়');
+      const pools = VOCAB_SETS[cat] || VOCAB_SETS['জাতীয়'];
       const combined = [...pools, ...Object.values(VOCAB_SETS).flat()];
       return combined[refreshIdx % combined.length];
     }
+
     function buildFallbackEnglishSummary(article, refreshIdx = 0) {
       const cat = normCat(article?.category || 'জাতীয়');
-      return [`[${cat}] ${article?.title || 'Daily News'}`, `Simple English: ${article?.title || 'Daily News'}`][refreshIdx % 2];
+      const styles = [
+        `[${cat}] Coverage from Dainik Kobla-71: ${article?.title || 'Daily News'}`,
+        `Simple English: ${article?.title || 'Daily News'}`,
+        `Headline Brief: ${article?.title || 'Today’s story'}`
+      ];
+      return styles[refreshIdx % styles.length];
     }
+
     async function translateBnToEn(text) {
-      const q = String(text || '').trim().slice(0, 400); if (!q) return '';
-      try { const d = await (await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=bn|en`)).json(); const t = d?.responseData?.translatedText || ''; return (!t || /MYMEMORY WARNING/i.test(t)) ? '' : t; } catch { return ''; }
+      const q = String(text || '').trim().slice(0, 400);
+      if (!q) return '';
+      try {
+        const res = await fetch(`https://api.mymemory.translated.net/get?q=${encodeURIComponent(q)}&langpair=bn|en`);
+        if (!res.ok) return '';
+        const data = await res.json();
+        const translated = data?.responseData?.translatedText || '';
+        return (!translated || /MYMEMORY WARNING/i.test(translated)) ? '' : translated;
+      } catch { return ''; }
     }
+
     function speakEnglish(text, statusElId = '', activeChip = null) {
-      const cleanStr = String(text || '').trim(); if (!cleanStr || cleanStr === 'অনুবাদ লোড হচ্ছে...') return;
+      const cleanStr = String(text || '').trim();
+      if (!cleanStr || cleanStr === 'অনুবাদ লোড হচ্ছে...') return;
       document.querySelectorAll('.vocab-chip.speaking').forEach((el) => el.classList.remove('speaking'));
       if (activeChip) activeChip.classList.add('speaking');
       const finish = () => { if (activeChip) activeChip.classList.remove('speaking'); };
       if (activeAudioEl) { activeAudioEl.pause(); activeAudioEl = null; }
       if ('speechSynthesis' in window) {
-        try { window.speechSynthesis.cancel(); const u = new SpeechSynthesisUtterance(cleanStr); u.lang = 'en-US'; u.rate = 0.92; u.onend = finish; u.onerror = finish; window.speechSynthesis.speak(u); return; } catch {}
+        try {
+          window.speechSynthesis.cancel();
+          const utter = new SpeechSynthesisUtterance(cleanStr);
+          utter.lang = 'en-US'; utter.rate = 0.92;
+          utter.onend = finish; utter.onerror = finish;
+          window.speechSynthesis.speak(utter);
+          if (statusElId) { const el = document.getElementById(statusElId); if (el) el.textContent = `🔊 উচ্চারণ চলছে: "${cleanStr}"`; }
+          return;
+        } catch {}
       }
       const audio = new Audio(`https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=${encodeURIComponent(cleanStr)}`);
-      activeAudioEl = audio; audio.onended = finish; audio.onerror = finish; audio.play().catch(finish);
+      activeAudioEl = audio; audio.onended = finish; audio.onerror = finish;
+      audio.play().catch(finish);
     }
+
     function buildLocalGrammarResult(sentence) {
       const raw = String(sentence || '').trim().replace(/\s+/g, ' ');
       if (!raw) return { fixed: '', notes: ['অনুগ্রহ করে একটি বাক্য লিখুন।'] };
@@ -1009,83 +1261,150 @@
       if (!/[.!?]$/.test(fixed)) { fixed += '.'; notes.push('শেষে যতিচিহ্ন (.) যোগ করা হয়েছে।'); }
       return { fixed, notes };
     }
+
     async function checkEnglishGrammar(sentence) {
-      const raw = String(sentence || '').trim(); if (!raw) return 'অনুগ্রহ করে একটি বাংলা বা ইংরেজি বাক্য লিখুন।';
-      let target = raw, prefix = '';
-      if (hasBangla(raw)) { const en = await translateBnToEn(raw); if (en) { target = en; prefix = `<div><strong>অনুবাদ:</strong> ${esc(en)}</div>`; } }
-      const local = buildLocalGrammarResult(target);
-      return `${prefix}<div><strong>সংশোধিত:</strong> ${esc(local.fixed)}</div>${local.notes.length ? `<ul style="margin:6px 0 0 18px;">${local.notes.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : ''}`;
-    }
-    async function translateLabInput() {
-      const raw = document.getElementById('labPracticeInput').value.trim(), out = document.getElementById('labTranslatedText');
-      if (!raw) { out.textContent = 'আগে বাংলা বা ইংরেজি বাক্য লিখুন।'; return; }
-      if (!hasBangla(raw)) { out.textContent = raw; return; }
-      out.textContent = 'অনুবাদ হচ্ছে...'; out.textContent = (await translateBnToEn(raw)) || 'অনুবাদ করা যায়নি।';
-    }
-    async function renderEnglishLab(forceAi = false) {
-      const approved = loadArticles().filter((a) => a.approved !== false), sel = document.getElementById('labArticleSelect'), prev = sel.value;
-      sel.innerHTML = approved.length ? approved.map((a, i) => `<option value="${esc(a.id)}">${i + 1}. ${esc(a.title)}</option>`).join('') : `<option value="">নমুনা সংবাদ</option>`;
-      if (prev && approved.some((a) => String(a.id) === String(prev))) sel.value = prev;
-      const chosen = approved.find((a) => String(a.id) === String(sel.value)) || approved[0] || { title: 'Daily News', category: 'জাতীয়' };
-      if (forceAi) labRefreshCount += 1;
-      document.getElementById('labVocabChips').innerHTML = getVocabForArticle(chosen, labRefreshCount).map((v) => `<button type="button" class="vocab-chip" data-speak-word="${esc(v.word)}">🔊 <strong>${esc(v.word)}</strong> — ${esc(v.bn)}</button>`).join('');
-      const el = document.getElementById('labEnglishSummary'); el.textContent = 'অনুবাদ লোড হচ্ছে...'; el.textContent = (await translateBnToEn(chosen.title)) || buildFallbackEnglishSummary(chosen, labRefreshCount);
+      const raw = String(sentence || '').trim();
+      if (!raw) return 'অনুগ্রহ করে একটি বাংলা বা ইংরেজি বাক্য লিখুন।';
+      let targetSentence = raw; let translatedPrefix = '';
+      if (hasBangla(raw)) {
+        const en = await translateBnToEn(raw);
+        if (en) { targetSentence = en; translatedPrefix = `<div><strong>বাংলা থেকে ইংরেজি অনুবাদ:</strong> ${esc(en)}</div>`; }
+      }
+      const local = buildLocalGrammarResult(targetSentence);
+      const listHtml = local.notes.length ? `<ul style="margin:6px 0 0 18px;">${local.notes.map((t) => `<li>${esc(t)}</li>`).join('')}</ul>` : '';
+      return `${translatedPrefix}<div><strong>সংশোধিত ইংরেজি বাক্য:</strong> ${esc(local.fixed)}</div>${listHtml}`;
     }
 
-    function parsePriceNumber(val) { const num = Number(fromBn(String(val ?? '')).replace(/[^0-9.]/g, '')); return Number.isFinite(num) && num > 0 ? num : null; }
-    function normalizeKaratKey(raw) { const k = cleanText(raw).toLowerCase(); return ['k22','22k','22'].includes(k)?'k22':['k21','21k','21'].includes(k)?'k21':['k18','18k','18'].includes(k)?'k18':['traditional','trad'].includes(k)?'traditional':''; }
+    async function translateLabInput() {
+      const raw = document.getElementById('labPracticeInput').value.trim();
+      const outEl = document.getElementById('labTranslatedText');
+      if (!raw) { outEl.textContent = 'আগে বাংলা বা ইংরেজি বাক্য লিখুন।'; return; }
+      if (!hasBangla(raw)) { outEl.textContent = raw; return; }
+      outEl.textContent = 'অনুবাদ হচ্ছে...';
+      outEl.textContent = (await translateBnToEn(raw)) || 'অনুবাদ করা যায়নি।';
+    }
+
+    async function renderEnglishLab(forceAi = false) {
+      const approved = loadArticles().filter((a) => a.approved !== false);
+      const sel = document.getElementById('labArticleSelect');
+      const prevVal = sel.value;
+      sel.innerHTML = approved.length
+        ? approved.map((a, i) => `<option value="${esc(a.id)}">${i + 1}. ${esc(a.title)}</option>`).join('')
+        : `<option value="">নমুনা সংবাদ</option>`;
+      if (prevVal && approved.some((a) => String(a.id) === String(prevVal))) sel.value = prevVal;
+      const chosen = approved.find((a) => String(a.id) === String(sel.value)) || approved[0] || { title: 'Daily News', category: 'জাতীয়' };
+      if (forceAi) labRefreshCount += 1;
+      document.getElementById('labVocabChips').innerHTML = getVocabForArticle(chosen, labRefreshCount)
+        .map((v) => `<button type="button" class="vocab-chip" data-speak-word="${esc(v.word)}">🔊 <strong>${esc(v.word)}</strong> — ${esc(v.bn)}</button>`).join('');
+      const summaryEl = document.getElementById('labEnglishSummary');
+      summaryEl.textContent = 'অনুবাদ লোড হচ্ছে...';
+      summaryEl.textContent = (await translateBnToEn(chosen.title)) || buildFallbackEnglishSummary(chosen, labRefreshCount);
+    }
+
+    function parsePriceNumber(val) {
+      const num = Number(fromBn(String(val ?? '')).replace(/[^0-9.]/g, ''));
+      return Number.isFinite(num) && num > 0 ? num : null;
+    }
+
+    function normalizeKaratKey(raw) {
+      const k = cleanText(raw).toLowerCase();
+      if (['k22', '22k', '22'].includes(k)) return 'k22';
+      if (['k21', '21k', '21'].includes(k)) return 'k21';
+      if (['k18', '18k', '18'].includes(k)) return 'k18';
+      if (['traditional', 'trad'].includes(k)) return 'traditional';
+      return '';
+    }
+
     function renderGoldRate(rows) {
-      const next = { ...DEFAULT_GOLD_RATES };
-      if (Array.isArray(rows)) rows.forEach((r) => { const k = normalizeKaratKey(r.karat), p = parsePriceNumber(r.price); if (k && p !== null) next[k] = p; });
-      liveGoldRates = next;
+      const nextRates = { ...DEFAULT_GOLD_RATES };
+      if (Array.isArray(rows)) rows.forEach((r) => { const k = normalizeKaratKey(r.karat); const p = parsePriceNumber(r.price); if (k && p !== null) nextRates[k] = p; });
+      liveGoldRates = nextRates;
       document.getElementById('gold22Rate').textContent = `৳ ${liveGoldRates.k22.toLocaleString('bn-BD')} / ভরি`;
       document.getElementById('gold21Rate').textContent = `৳ ${liveGoldRates.k21.toLocaleString('bn-BD')} / ভরি`;
       document.getElementById('gold18Rate').textContent = `৳ ${liveGoldRates.k18.toLocaleString('bn-BD')} / ভরি`;
       document.getElementById('goldTradRate').textContent = `৳ ${liveGoldRates.traditional.toLocaleString('bn-BD')} / ভরি`;
       updateGoldCalc();
     }
+
     async function syncGoldRateFromCsv() {
       if (!GOLD_RATE_CSV_URL) return;
       try {
-        const lines = (await (await fetch(`${GOLD_RATE_CSV_URL}?t=${Date.now()}`, { cache: 'no-store' })).text()).split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
-        if (lines.length >= 2) renderGoldRate(lines.slice(1).map((l) => { const p = l.split(',').map((x) => x.replace(/^"|"$/g, '').trim()); return { karat: p[0] || '', price: p[1] || '' }; }));
+        const res = await fetch(`${GOLD_RATE_CSV_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) return;
+        const lines = (await res.text()).split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        if (lines.length < 2) return;
+        renderGoldRate(lines.slice(1).map((line) => {
+          const parts = line.split(',').map((p) => p.replace(/^"|"$/g, '').trim());
+          return { karat: parts[0] || '', price: parts[1] || '' };
+        }));
       } catch {}
     }
-    function formatPanchikaDate(val) { const s = cleanText(val); if (!s) return ''; const d = new Date(s); return Number.isNaN(d.getTime()) ? s : d.toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' }); }
+
+    function formatPanchikaDate(val) {
+      const str = cleanText(val);
+      if (!str) return '';
+      const d = new Date(str);
+      return Number.isNaN(d.getTime()) ? str : d.toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
+    }
+
     function renderPanchika(rows) {
       livePanchikaRow = Array.isArray(rows) && rows.length ? rows[0] : null;
-      const inp = document.getElementById('advancePanchikaDate'), m = cleanText(livePanchikaRow?.date).match(/^(\d{4}-\d{2}-\d{2})/);
+      const inp = document.getElementById('advancePanchikaDate');
+      const m = cleanText(livePanchikaRow?.date).match(/^(\d{4}-\d{2}-\d{2})/);
       if (m && inp && !inp.dataset.userPicked) inp.value = m[1];
       updatePanchika();
     }
+
     function renderRashi(rows) {
       const map = {};
-      if (Array.isArray(rows)) rows.forEach((r) => { const s = cleanText(r.sign), t = cleanText(r.text); if (s && t) map[s] = t; });
-      liveRashiMap = map; document.getElementById('rashiSelector').dispatchEvent(new Event('change'));
+      if (Array.isArray(rows)) rows.forEach((r) => { const s = cleanText(r.sign); const t = cleanText(r.text); if (s && t) map[s] = t; });
+      liveRashiMap = map;
+      document.getElementById('rashiSelector').dispatchEvent(new Event('change'));
     }
+
     function normalizeRow(row, idx) {
-      const title = String(row.title || '').trim(), summary = String(row.content || row.summary || '').trim();
+      const title = String(row.title || '').trim();
+      const summary = String(row.content || row.summary || '').trim();
       if (!title && !summary) return null;
       const dateStr = String(row.date || row.createdAt || row.publishedAt || row.f || '').trim();
-      return { id: String(row.id ?? `sheet-${idx + 1}`), title: title || 'শিরোনামহীন সংবাদ', category: normCat(row.category || 'জাতীয়') || 'জাতীয়', subCategory: normCat(row.subCategory || row.subcategory || ''), summary, image: cleanImg(row.image || ''), pinned: Boolean(row.pinned), approved: row.approved !== false, createdAt: dateStr || '২০ ডিসেম্বর ২০২৬', ts: parseDateMs(dateStr), order: idx };
+      return {
+        id: String(row.id ?? `sheet-${idx + 1}`),
+        title: title || 'শিরোনামহীন সংবাদ',
+        category: normCat(row.category || 'জাতীয়') || 'জাতীয়',
+        subCategory: normCat(row.subCategory || row.subcategory || ''),
+        summary,
+        image: cleanImg(row.image || ''),
+        pinned: Boolean(row.pinned),
+        approved: row.approved !== false,
+        createdAt: dateStr || '২০ ডিসেম্বর ২০২৬',
+        ts: parseDateMs(dateStr),
+        order: idx
+      };
     }
+
     function mergeCloudAndLocal(cloudRows) {
       const byId = new Map();
-      cloudRows.forEach((i) => byId.set(String(i.id), i));
-      loadArticles().forEach((l) => { if (l && l.pendingSync && !byId.has(String(l.id))) byId.set(String(l.id), l); });
+      cloudRows.forEach((item) => byId.set(String(item.id), item));
+      loadArticles().forEach((localItem) => {
+        if (localItem && localItem.pendingSync && !byId.has(String(localItem.id))) byId.set(String(localItem.id), localItem);
+      });
       return Array.from(byId.values());
     }
+
     async function syncFromCloud() {
       syncGoldRateFromCsv();
       try {
-        const data = await (await fetch(`${APPS_SCRIPT_WEB_APP_URL}?t=${Date.now()}`, { cache: 'no-store' })).json();
+        const res = await fetch(`${APPS_SCRIPT_WEB_APP_URL}?t=${Date.now()}`, { cache: 'no-store' });
+        const data = await res.json();
         const rows = Array.isArray(data.data) ? data.data : Array.isArray(data.articles) ? data.articles : [];
         const normalized = rows.map(normalizeRow).filter(Boolean);
         if (normalized.length) {
-          const merged = mergeCloudAndLocal(normalized); saveArticles(merged);
+          const merged = mergeCloudAndLocal(normalized);
+          saveArticles(merged);
           document.getElementById('cloudSyncStatusText').textContent = `ক্লাউড সিঙ্ক সক্রিয় (${new Date().toLocaleTimeString('bn-BD')}): ${merged.length}টি সংবাদ লোড হয়েছে।`;
           document.getElementById('cloudSyncBadge').textContent = 'LIVE CLOUD';
         }
+        if (!SCORE_FEED_URL && (data.liveScore || data.score)) applyLiveScoreData(data);
         if (Array.isArray(data.goldRate) && data.goldRate.length) renderGoldRate(data.goldRate);
         if (Array.isArray(data.panchika) && data.panchika.length) renderPanchika(data.panchika);
         if (Array.isArray(data.rashi) && data.rashi.length) renderRashi(data.rashi);
@@ -1094,20 +1413,77 @@
         document.getElementById('cloudSyncBadge').textContent = 'OFFLINE';
       }
       renderPortal();
+      openArticleFromHash();
     }
+
     function startAutoSyncTimer() {
       if (autoSyncTimer) clearInterval(autoSyncTimer);
-      autoSyncTimer = setInterval(() => { if (!document.hidden && !document.querySelector('.modal-backdrop.open')) syncFromCloud(); }, AUTO_SYNC_INTERVAL_MS);
+      autoSyncTimer = setInterval(() => {
+        if (!document.hidden && !document.querySelector('.modal-backdrop.open')) syncFromCloud();
+      }, AUTO_SYNC_INTERVAL_MS);
+
+      if (scoreSyncTimer) clearInterval(scoreSyncTimer);
+      scoreSyncTimer = setInterval(() => {
+        if (!document.hidden) syncLiveScore();
+      }, SCORE_SYNC_INTERVAL_MS);
+    }
+
+    function renderDashboardStatsAndList() {
+      const all = loadArticles();
+      const approved = all.filter((a) => a.approved !== false);
+      const pending = all.filter((a) => a.approved === false);
+      let subs = []; try { subs = JSON.parse(localStorage.getItem(SUBSCRIBERS_KEY) || '[]'); } catch {}
+      document.getElementById('kpiTotalNews').textContent = toBn(all.length);
+      document.getElementById('kpiApprovedNews').textContent = toBn(approved.length);
+      document.getElementById('kpiPendingNews').textContent = toBn(pending.length);
+      document.getElementById('kpiSubscribers').textContent = toBn(subs.length);
+
+      const q = (document.getElementById('dashSearchInput')?.value || '').trim().toLowerCase();
+      const statusFilter = document.getElementById('dashStatusFilter')?.value || 'all';
+      const filtered = all.filter((a) => {
+        const sOk = statusFilter === 'all' || (statusFilter === 'approved' ? a.approved !== false : a.approved === false);
+        const qOk = !q || String(a.title || '').toLowerCase().includes(q) || String(a.category || '').toLowerCase().includes(q);
+        return sOk && qOk;
+      });
+      document.getElementById('dashArticleList').innerHTML = filtered.length
+        ? filtered.map((a) => `
+          <li class="subscriber-item">
+            <div style="min-width:0;">
+              <strong>${a.pinned ? '📌 ' : ''}${esc(a.title)}</strong>
+              <div style="font-size:0.78rem;color:var(--muted);">${esc(a.category)} • ${esc(a.createdAt || '')} • ${a.approved === false ? 'অপেক্ষমাণ' : 'অনুমোদিত'}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <button type="button" class="btn-outline" onclick="editArticle('${esc(a.id)}')">এডিট</button>
+              <button type="button" class="btn-outline" onclick="toggleApprove('${esc(a.id)}')">${a.approved === false ? 'অনুমোদন' : 'হোল্ড'}</button>
+              <button type="button" class="btn-danger" onclick="deleteArticle('${esc(a.id)}')">ডিলিট</button>
+            </div>
+          </li>
+        `).join('')
+        : '<li class="subscriber-item">কোনো সংবাদ পাওয়া যায়নি।</li>';
     }
 
     function renderPortal() {
-      const all = loadArticles(), approved = all.filter((a) => a.approved !== false);
+      const all = loadArticles();
+      const approved = all.filter((a) => a.approved !== false);
       document.getElementById('tickerText').textContent = approved.length ? approved.map((a) => `● ${a.title}`).join('   |   ') : '● দৈনিক কবলা-৭১';
-      const labSection = document.getElementById('englishLabSection'), newsContainer = document.getElementById('newsContainer'), dateFilterBar = document.getElementById('dateFilterBar'), statusBar = document.querySelector('.status-bar');
-      if (activeCategory === 'ইংরেজি ল্যাব') { labSection.classList.remove('hidden'); newsContainer.classList.add('hidden'); dateFilterBar.classList.add('hidden'); statusBar.classList.add('hidden'); renderEnglishLab(false); return; }
+
+      const labSection = document.getElementById('englishLabSection');
+      const newsContainer = document.getElementById('newsContainer');
+      const dateFilterBar = document.getElementById('dateFilterBar');
+      const statusBar = document.querySelector('.status-bar');
+
+      if (activeCategory === 'ইংরেজি ল্যাব') {
+        labSection.classList.remove('hidden'); newsContainer.classList.add('hidden'); dateFilterBar.classList.add('hidden'); statusBar.classList.add('hidden');
+        renderEnglishLab(false);
+        if (dashboardUnlocked) renderDashboardStatsAndList();
+        return;
+      }
+
       labSection.classList.add('hidden'); newsContainer.classList.remove('hidden'); dateFilterBar.classList.remove('hidden'); statusBar.classList.remove('hidden');
       const subNav = document.getElementById('entertainmentSubNav');
-      if (activeCategory === 'বিনোদন') subNav.classList.remove('hidden'); else { subNav.classList.add('hidden'); activeSubCategory = 'সব'; }
+      if (activeCategory === 'বিনোদন') subNav.classList.remove('hidden');
+      else { subNav.classList.add('hidden'); activeSubCategory = 'সব'; }
+
       const targetIso = activeDateMode === 'today' ? toIso(new Date()) : activeNewsDate;
       const filtered = all.filter((item) => {
         const catOk = activeCategory === 'সব' || normCat(item.category) === activeCategory;
@@ -1117,13 +1493,24 @@
         return catOk && subOk && dateOk && statusOk;
       });
       filtered.sort((a, b) => (b.ts || parseDateMs(b.createdAt)) - (a.ts || parseDateMs(a.createdAt)) || (a.order ?? 999) - (b.order ?? 999));
-      document.getElementById('statusText').textContent = `ক্যাটাগরি: ${activeCategory} | ${activeDateMode === 'all' ? 'সব তারিখ' : `তারিখ: ${targetIso}`} | দেখাচ্ছে: ${toBn(filtered.length)}টি / মোট অনুমোদিত: ${toBn(approved.length)}টি`;
-      if (!filtered.length) { newsContainer.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;">এই ক্যাটাগরি বা তারিখে বর্তমানে কোনো সংবাদ নেই।</div>`; return; }
+
+      document.getElementById('statusText').textContent =
+        `ক্যাটাগরি: ${activeCategory} | ${activeDateMode === 'all' ? 'সব তারিখ' : `তারিখ: ${targetIso}`} | দেখাচ্ছে: ${toBn(filtered.length)}টি / মোট অনুমোদিত: ${toBn(approved.length)}টি`;
+      if (dashboardUnlocked) renderDashboardStatsAndList();
+
+      if (!filtered.length) {
+        newsContainer.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;">এই ক্যাটাগরি বা তারিখে বর্তমানে কোনো সংবাদ নেই।</div>`;
+        return;
+      }
+
       newsContainer.innerHTML = filtered.map((a) => `
         <article class="news-card ${a.pinned ? 'pinned' : ''}" id="card-${esc(a.id)}">
-          ${a.image ? `<div class="card-media"><img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy" /></div>` : ''}
+          ${a.image ? `<div class="card-media"><img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy" onerror="this.parentElement.style.display='none'" /></div>` : ''}
           <div class="card-body">
-            <div class="card-tags"><span>${a.pinned ? '📌 পিন • ' : ''}${esc(a.category)}</span><span class="card-date">${esc(a.createdAt || '')}</span></div>
+            <div class="card-tags">
+              <span>${a.pinned ? '📌 পিন • ' : ''}${esc(a.category)}</span>
+              <span class="card-date">${esc(a.createdAt || '')}</span>
+            </div>
             <h3 class="card-title">${esc(a.title)}</h3>
             <p class="card-summary">${esc(a.summary)}</p>
             <div class="card-footer">
@@ -1132,162 +1519,376 @@
               <button type="button" class="fb-group-btn" onclick="openFbGroupModal('${esc(a.id)}')">👥 FB গ্রুপ</button>
               <button type="button" class="share-link-btn" onclick="copyArticleLink('${esc(a.id)}', 'cloudSyncStatusText')">🔗 লিংক</button>
             </div>
-            ${dashboardUnlocked ? `<div class="admin-controls"><button type="button" class="btn-outline" onclick="editArticle('${esc(a.id)}')">এডিট</button><button type="button" class="btn-outline" onclick="toggleApprove('${esc(a.id)}')">${a.approved === false ? 'অনুমোদন' : 'আন-অ্যাপ্রুভ'}</button><button type="button" class="btn-danger" onclick="deleteArticle('${esc(a.id)}')">ডিলিট</button></div>` : ''}
+            ${dashboardUnlocked ? `
+              <div class="admin-controls">
+                <button type="button" class="btn-outline" onclick="editArticle('${esc(a.id)}')">এডিট</button>
+                <button type="button" class="btn-outline" onclick="toggleApprove('${esc(a.id)}')">${a.approved === false ? 'অনুমোদন' : 'আন-অ্যাপ্রুভ'}</button>
+                <button type="button" class="btn-danger" onclick="deleteArticle('${esc(a.id)}')">ডিলিট</button>
+              </div>
+            ` : ''}
           </div>
         </article>
       `).join('');
     }
 
+    function switchDashTab(tabName) {
+      document.querySelectorAll('#dashTabs .dash-tab').forEach((b) => b.classList.toggle('active', b.dataset.dashTab === tabName));
+      ['compose', 'manage', 'branding', 'community'].forEach((t) => document.getElementById(`dashTab-${t}`)?.classList.toggle('hidden', t !== tabName));
+      if (tabName === 'branding') syncLogoPreview();
+      renderDashboardStatsAndList();
+    }
+
     window.openModal = async (id) => {
-      const a = loadArticles().find((x) => String(x.id) === String(id)); if (!a) return;
-      currentModalId = String(a.id); history.replaceState(null, '', `#news-${encodeURIComponent(currentModalId)}`);
-      document.getElementById('modalCategory').textContent = a.category; document.getElementById('modalTitle').textContent = a.title;
-      document.getElementById('modalDate').textContent = a.createdAt || ''; document.getElementById('modalShareStatus').textContent = `লিংক: ${getArticleLink(a.id)}`;
-      document.getElementById('modalMedia').innerHTML = a.image ? `<div class="card-media"><img src="${esc(a.image)}" alt="" /></div>` : '';
+      const a = loadArticles().find((x) => String(x.id) === String(id));
+      if (!a) return;
+      currentModalId = String(a.id);
+      history.replaceState(null, '', `#news-${encodeURIComponent(currentModalId)}`);
+      document.getElementById('modalCategory').textContent = a.category;
+      document.getElementById('modalTitle').textContent = a.title;
+      document.getElementById('modalDate').textContent = a.createdAt || '';
+      document.getElementById('modalShareStatus').textContent = `লিংক: ${getArticleLink(a.id)}`;
+      document.getElementById('modalMedia').innerHTML = a.image ? `<div class="card-media"><img src="${esc(a.image)}" alt="" onerror="this.parentElement.style.display='none'" /></div>` : '';
       document.getElementById('modalBody').textContent = a.summary;
-      const el = document.getElementById('modalEnglishText'); el.textContent = 'অনুবাদ লোড হচ্ছে...'; el.textContent = (await translateBnToEn(a.title)) || buildFallbackEnglishSummary(a, 0);
-      document.getElementById('modalVocabList').innerHTML = getVocabForArticle(a, 0).slice(0, 4).map((v) => `<button type="button" class="vocab-chip" data-speak-word="${esc(v.word)}">🔊 <strong>${esc(v.word)}</strong> — ${esc(v.bn)}</button>`).join('');
+      const englishEl = document.getElementById('modalEnglishText');
+      englishEl.textContent = 'অনুবাদ লোড হচ্ছে...';
+      englishEl.textContent = (await translateBnToEn(a.title)) || buildFallbackEnglishSummary(a, 0);
+      document.getElementById('modalVocabList').innerHTML = getVocabForArticle(a, 0).slice(0, 4)
+        .map((v) => `<button type="button" class="vocab-chip" data-speak-word="${esc(v.word)}">🔊 <strong>${esc(v.word)}</strong> — ${esc(v.bn)}</button>`).join('');
       document.getElementById('detailModal').classList.add('open');
     };
-    window.openEnglishCoachFor = (id) => { showSpecialView('portal', true); activeCategory = 'ইংরেজি ল্যাব'; renderPortal(); const sel = document.getElementById('labArticleSelect'); if (sel) { sel.value = String(id); sel.dispatchEvent(new Event('change')); } };
-    window.editArticle = (id) => { const a = loadArticles().find((x) => String(x.id) === String(id)); if (!a) return; editingId = String(a.id); document.getElementById('titleInput').value = a.title || ''; document.getElementById('categoryInput').value = normCat(a.category) || 'জাতীয়'; document.getElementById('imageInput').value = a.image || ''; document.getElementById('summaryInput').value = a.summary || ''; document.getElementById('pinnedInput').checked = Boolean(a.pinned); document.getElementById('approvedInput').checked = a.approved !== false; document.getElementById('cancelEditBtn').classList.remove('hidden'); document.getElementById('dashboardPanel').scrollIntoView({ behavior: 'smooth' }); };
-    window.toggleApprove = (id) => { let u = null; saveArticles(loadArticles().map((a) => { if (String(a.id) !== String(id)) return a; u = { ...a, approved: a.approved === false, pendingSync: true }; return u; })); if (u) pushArticleToCloud('update', u); renderPortal(); };
-    window.deleteArticle = (id) => { const t = loadArticles().find((a) => String(a.id) === String(id)); saveArticles(loadArticles().filter((a) => String(a.id) !== String(id))); if (t) pushArticleToCloud('delete', t); renderPortal(); };
+
+    function openArticleFromHash() {
+      const h = window.location.hash || '';
+      if (h === '#market-sim') { openMarketSimPage(false); return; }
+      if (!h.startsWith('#news-')) return;
+      const id = decodeURIComponent(h.slice(6));
+      if (id && loadArticles().some((a) => String(a.id) === id)) openModal(id);
+    }
+
+    window.openEnglishCoachFor = (id) => {
+      closeMarketSimPage(true);
+      activeCategory = 'ইংরেজি ল্যাব';
+      document.querySelectorAll('#categoryNav .nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.category === 'ইংরেজি ল্যাব'));
+      renderPortal();
+      const sel = document.getElementById('labArticleSelect');
+      if (sel) { sel.value = String(id); sel.dispatchEvent(new Event('change')); }
+      document.getElementById('englishLabSection').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    window.editArticle = (id) => {
+      const a = loadArticles().find((x) => String(x.id) === String(id));
+      if (!a) return;
+      editingId = String(a.id);
+      document.getElementById('titleInput').value = a.title || '';
+      document.getElementById('categoryInput').value = normCat(a.category) || 'জাতীয়';
+      document.getElementById('imageInput').value = a.image || '';
+      document.getElementById('summaryInput').value = a.summary || '';
+      document.getElementById('pinnedInput').checked = Boolean(a.pinned);
+      document.getElementById('approvedInput').checked = a.approved !== false;
+      document.getElementById('cancelEditBtn').classList.remove('hidden');
+      switchDashTab('compose');
+      document.getElementById('dashboardPanel').scrollIntoView({ behavior: 'smooth' });
+    };
+
+    window.toggleApprove = (id) => {
+      let updated = null;
+      saveArticles(loadArticles().map((a) => {
+        if (String(a.id) !== String(id)) return a;
+        updated = { ...a, approved: a.approved === false, pendingSync: true };
+        return updated;
+      }));
+      if (updated) pushArticleToCloud('update', updated);
+      renderPortal();
+    };
+
+    window.deleteArticle = (id) => {
+      const target = loadArticles().find((a) => String(a.id) === String(id));
+      saveArticles(loadArticles().filter((a) => String(a.id) !== String(id)));
+      if (target) pushArticleToCloud('delete', target);
+      renderPortal();
+    };
 
     function renderMarketGraph() {
-      const c = document.getElementById('marketGraph'); if (!c) return;
-      const ctx = c.getContext('2d'), w = c.width, h = c.height; ctx.clearRect(0, 0, w, h);
-      const minV = Math.min(...dsexPoints) - 3, maxV = Math.max(...dsexPoints) + 3, last = dsexPoints[dsexPoints.length - 1], delta = last - dsexBase, pct = (delta / dsexBase) * 100;
+      const canvas = document.getElementById('marketGraph');
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d');
+      const w = canvas.width, h = canvas.height;
+      ctx.clearRect(0, 0, w, h);
+      const minV = Math.min(...dsexPoints) - 3;
+      const maxV = Math.max(...dsexPoints) + 3;
+      const last = dsexPoints[dsexPoints.length - 1];
+      const delta = last - dsexBase;
+      const pct = (delta / dsexBase) * 100;
+      const isUp = delta >= 0;
       document.getElementById('dsexValue').textContent = last.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
-      const dEl = document.getElementById('dsexDelta'); dEl.className = delta >= 0 ? 'market-pos' : 'market-neg'; dEl.textContent = `${delta >= 0 ? '+' : ''}${delta.toFixed(2)} (${delta >= 0 ? '+' : ''}${pct.toFixed(2)}%)`;
-      ctx.beginPath(); dsexPoints.forEach((v, i) => { const x = 12 + (i / Math.max(dsexPoints.length - 1, 1)) * (w - 24); const y = h - 14 - ((v - minV) / Math.max(maxV - minV, 1)) * (h - 28); i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y); });
-      ctx.strokeStyle = delta >= 0 ? '#0f766e' : '#b91c1c'; ctx.lineWidth = 2.5; ctx.stroke();
+      const deltaEl = document.getElementById('dsexDelta');
+      deltaEl.className = isUp ? 'market-pos' : 'market-neg';
+      deltaEl.textContent = `${isUp ? '+' : ''}${delta.toFixed(2)} (${isUp ? '+' : ''}${pct.toFixed(2)}%)`;
+      ctx.beginPath();
+      dsexPoints.forEach((v, i) => {
+        const x = 12 + (i / Math.max(dsexPoints.length - 1, 1)) * (w - 24);
+        const y = h - 14 - ((v - minV) / Math.max(maxV - minV, 1)) * (h - 28);
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = isUp ? '#0f766e' : '#b91c1c';
+      ctx.lineWidth = 2.5;
+      ctx.stroke();
     }
+
     function renderStockList() {
-      const el = document.getElementById('stockList'); if (!el) return;
+      const listEl = document.getElementById('stockList');
+      if (!listEl) return;
       const rows = stocks.filter((s) => activeStockFilter === 'all' || (activeStockFilter === 'up' ? s.change >= 0 : s.change < 0));
-      el.innerHTML = rows.map((s) => `<li class="stock-row"><strong>${esc(s.symbol)}</strong><span>৳ ${s.ltp.toFixed(1)}</span><span class="${s.change >= 0 ? 'stock-up' : 'stock-down'}">${s.change >= 0 ? '▲' : '▼'} ${s.pct.toFixed(2)}%</span></li>`).join('');
+      listEl.innerHTML = rows.map((s) => {
+        const up = s.change >= 0;
+        return `<li class="stock-row"><strong>${esc(s.symbol)}</strong><span>৳ ${s.ltp.toFixed(1)}</span><span class="${up ? 'stock-up' : 'stock-down'}">${up ? '▲' : '▼'} ${up ? '+' : ''}${s.change.toFixed(1)} (${s.pct.toFixed(2)}%)</span></li>`;
+      }).join('');
     }
+
     async function refreshMarketFeed() {
+      const badge = document.getElementById('marketModeBadge');
       let liveLoaded = false;
       if (MARKET_FEED_URL) {
-        try { const d = await (await fetch(MARKET_FEED_URL, { cache: 'no-store' })).json(); if (d && typeof d.dsex === 'number') { dsexPoints = [...dsexPoints.slice(-14), d.dsex]; if (typeof d.base === 'number') dsexBase = d.base; if (Array.isArray(d.stocks) && d.stocks.length) stocks = d.stocks; liveLoaded = true; } } catch {}
+        try {
+          const data = await (await fetch(MARKET_FEED_URL, { cache: 'no-store' })).json();
+          if (data && typeof data.dsex === 'number') {
+            dsexPoints = [...dsexPoints.slice(-14), data.dsex];
+            if (typeof data.base === 'number') dsexBase = data.base;
+            if (Array.isArray(data.stocks) && data.stocks.length) stocks = data.stocks;
+            liveLoaded = true;
+          }
+        } catch {}
       }
       if (!liveLoaded) {
-        dsexPoints = [...dsexPoints.slice(-14), Math.max(4500, Number((dsexPoints[dsexPoints.length - 1] + (Math.random() - 0.48) * 9.5).toFixed(2)))];
-        stocks = stocks.map((s) => { const d = (Math.random() - 0.48) * 2.4, ltp = Math.max(5, Number((s.ltp + d).toFixed(1))), ch = Number((s.change + d * 0.4).toFixed(1)); return { ...s, ltp, change: ch, pct: Number(((ch / Math.max(ltp - ch, 1)) * 100).toFixed(2)) }; });
-      }
+        const prev = dsexPoints[dsexPoints.length - 1];
+        dsexPoints = [...dsexPoints.slice(-14), Math.max(4500, Number((prev + (Math.random() - 0.48) * 9.5).toFixed(2)))];
+        stocks = stocks.map((s) => {
+          const d = (Math.random() - 0.48) * 2.4;
+          const ltp = Math.max(5, Number((s.ltp + d).toFixed(1)));
+          const change = Number((s.change + d * 0.4).toFixed(1));
+          return { ...s, ltp, change, pct: Number(((change / Math.max(ltp - change, 1)) * 100).toFixed(2)) };
+        });
+        badge.className = 'sim-badge'; badge.innerHTML = 'সিমুলেটেড লাইভ ↗';
+      } else { badge.className = 'live-badge'; badge.textContent = 'LIVE DSE'; }
       renderMarketGraph(); renderStockList();
-      if (!document.getElementById('marketSimDashboard').classList.contains('hidden')) renderMarketSimPage();
+      if (!document.getElementById('marketSimPage').classList.contains('hidden')) renderMarketSimPage();
     }
-    function updateGoldCalc() { const k = document.getElementById('goldKaratSelect').value, q = Math.max(0.01, parseFloat(document.getElementById('goldBhoriQty').value) || 1); document.getElementById('goldCalculatedTotal').innerHTML = `<strong>মোট মূল্য:</strong> ৳ ${Math.round((liveGoldRates[k] || DEFAULT_GOLD_RATES.k22) * q).toLocaleString('bn-BD')} (${q} ভরি)`; }
+
+    function updateGoldCalc() {
+      const k = document.getElementById('goldKaratSelect').value;
+      const q = Math.max(0.01, parseFloat(document.getElementById('goldBhoriQty').value) || 1);
+      document.getElementById('goldCalculatedTotal').innerHTML = `<strong>মোট মূল্য:</strong> ৳ ${Math.round((liveGoldRates[k] || DEFAULT_GOLD_RATES.k22) * q).toLocaleString('bn-BD')} (${q} ভরি)`;
+    }
+
     function updatePanchika() {
-      const inp = document.getElementById('advancePanchikaDate'), d = inp.value ? new Date(inp.value + 'T12:00:00') : new Date(); if (!inp.value) inp.value = toIso(d);
+      const inp = document.getElementById('advancePanchikaDate');
+      const d = inp.value ? new Date(inp.value + 'T12:00:00') : new Date();
+      if (!inp.value) inp.value = toIso(d);
       const p = livePanchikaRow || {};
       document.getElementById('panchikaEngDate').textContent = cleanText(p.date) ? formatPanchikaDate(p.date) : d.toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
       document.getElementById('marriageShubhoKhon').textContent = cleanText(p.shubho) || 'সকাল ০৮:২০–১০:১০ ও সন্ধ্যা ০৬:১৫–০৮:০০';
       document.getElementById('todayRahukal').textContent = cleanText(p.rahukal) || 'বিকাল ০৪:৩০–০৬:০০';
       document.getElementById('planetGuidanceBox').textContent = cleanText(p.note) || 'রাহুকাল এড়িয়ে শুভ ক্ষণে কাজ শুরু করুন।';
     }
+
     function renderSubscribers() {
       let subs = []; try { subs = JSON.parse(localStorage.getItem(SUBSCRIBERS_KEY) || '[]'); } catch {}
       document.getElementById('subscriberCountDisplay').textContent = toBn(subs.length);
-      document.getElementById('adminSubscriberList').innerHTML = subs.length ? subs.map((s) => `<li class="subscriber-item"><span>${esc(s.id)}</span><span>${esc(s.at)}</span></li>`).join('') : '<li class="subscriber-item">কোনো সাবস্ক্রাইবার নেই</li>';
-    }
-
-    function handleHashRoute() {
-      const h = window.location.hash || '';
-      if (h.startsWith('#yt-live')) {
-        const m = h.match(/[?&]v=([a-zA-Z0-9_-]{11})/);
-        if (m && m[1]) {
-          const streams = loadYtStreams();
-          if (!streams.some((s) => s.id === m[1])) { streams.unshift({ id: m[1], title: `লাইভ স্ট্রিম (${m[1]})` }); saveYtStreams(streams); }
-          activeYtId = m[1];
-        }
-        showSpecialView('yt', false);
-        return;
-      }
-      if (h.startsWith('#market-sim')) { showSpecialView('sim', false); return; }
-      if (h.startsWith('#news-')) {
-        const id = decodeURIComponent(h.slice(6));
-        if (id && loadArticles().some((a) => String(a.id) === id)) openModal(id);
-      }
+      document.getElementById('adminSubscriberList').innerHTML = subs.length
+        ? subs.map((s) => `<li class="subscriber-item"><span>${esc(s.id)}</span><span>${esc(s.at)}</span></li>`).join('')
+        : '<li class="subscriber-item">কোনো সাবস্ক্রাইবার নেই</li>';
+      renderDashboardStatsAndList();
     }
 
     document.addEventListener('click', async (e) => {
-      const chip = e.target.closest('[data-speak-word]'); if (chip) { speakEnglish(chip.dataset.speakWord, '', chip); return; }
-      const fbBtn = e.target.closest('[data-fb-url]'); if (fbBtn) { await copyTextToClipboard(fbBtn.dataset.fbCaption || ''); document.getElementById('fbShareStatusMsg').textContent = 'ক্যাপশন ও লিংক কপি হয়েছে।'; window.open(fbBtn.dataset.fbUrl, '_blank', 'noopener,noreferrer'); }
+      const chip = e.target.closest('[data-speak-word]');
+      if (chip) {
+        speakEnglish(chip.dataset.speakWord, document.getElementById('detailModal').classList.contains('open') ? 'modalShareStatus' : 'labPracticeFeedback', chip);
+        return;
+      }
+      const fbBtn = e.target.closest('[data-fb-url]');
+      if (fbBtn) {
+        const ok = await copyTextToClipboard(fbBtn.dataset.fbCaption || '');
+        document.getElementById('fbShareStatusMsg').textContent = ok ? 'ক্যাপশন ও লিংক কপি হয়েছে। খোলা গ্রুপে পেস্ট করে পোস্ট করুন।' : 'গ্রুপ খুলছে।';
+        window.open(fbBtn.dataset.fbUrl, '_blank', 'noopener,noreferrer');
+      }
     });
 
-    document.getElementById('ytAddStreamForm').addEventListener('submit', (e) => {
-      e.preventDefault();
-      const title = document.getElementById('ytStreamTitleInput').value.trim(), rawUrl = document.getElementById('ytStreamUrlInput').value.trim(), vid = extractYouTubeId(rawUrl);
-      if (!vid) { document.getElementById('ytDashMsg').textContent = 'সঠিক YouTube লিংক দিন।'; return; }
-      const streams = loadYtStreams().filter((s) => s.id !== vid); streams.unshift({ id: vid, title }); saveYtStreams(streams);
-      document.getElementById('ytDashMsg').textContent = 'লাইভ সংযোগ সংরক্ষিত ও চালু হয়েছে।'; e.target.reset(); selectYtStream(vid, title);
-      history.replaceState(null, '', `#yt-live?v=${encodeURIComponent(vid)}`);
-    });
-    document.getElementById('copyYtShareLinkBtn').addEventListener('click', async () => { const url = getYtShareUrl(activeYtId); await copyTextToClipboard(url); document.getElementById('ytDashMsg').textContent = `লিংক কপি হয়েছে: ${url}`; });
-    document.getElementById('openYtDashFromCardBtn').addEventListener('click', () => showSpecialView('yt', true));
-    document.getElementById('closeYtDashBtn').addEventListener('click', () => showSpecialView('portal', true));
-    document.getElementById('footerYtLiveLink').addEventListener('click', (e) => { e.preventDefault(); showSpecialView('yt', true); });
-
-    document.getElementById('marketModeBadge').addEventListener('click', (e) => { e.preventDefault(); showSpecialView('sim', true); });
-    document.getElementById('footerSimLink').addEventListener('click', (e) => { e.preventDefault(); showSpecialView('sim', true); });
-    document.getElementById('closeSimDashBtn').addEventListener('click', () => showSpecialView('portal', true));
+    document.getElementById('marketModeBadge').addEventListener('click', (e) => { e.preventDefault(); openMarketSimPage(true); });
+    document.getElementById('footerSimLink').addEventListener('click', (e) => { e.preventDefault(); openMarketSimPage(true); });
+    document.getElementById('backToPortalBtn').addEventListener('click', () => { closeMarketSimPage(true); activeCategory = 'সব'; renderPortal(); });
     document.getElementById('simTickBtn').addEventListener('click', refreshMarketFeed);
-    document.getElementById('toggleSimAutoBtn').addEventListener('click', () => { simAutoActive = !simAutoActive; document.getElementById('toggleSimAutoBtn').textContent = simAutoActive ? '⏸ অটো-লাইভ থামান' : '▶ অটো-লাইভ চালু'; document.getElementById('simLiveBadge').textContent = simAutoActive ? '● LIVE সিমুলেটেড পেজ' : '⏸ PAUSED সিমুলেটেড পেজ'; startSimLoop(); });
-    document.getElementById('copySimLinkBtn').addEventListener('click', async () => { await copyTextToClipboard(getSimShareUrl()); document.getElementById('simTradeMsg').textContent = 'সিমুলেটেড লিংক কপি হয়েছে।'; });
-    document.getElementById('simTradeForm').addEventListener('submit', (e) => { e.preventDefault(); const sym = document.getElementById('simStockSelect').value, qty = Math.max(1, parseInt(document.getElementById('simQtyInput').value, 10) || 1), st = stocks.find((x) => x.symbol === sym), w = loadWallet(); if (!st || w.cash < st.ltp * qty) { document.getElementById('simTradeMsg').textContent = 'পর্যাপ্ত ব্যালেন্স নেই।'; return; } w.cash -= st.ltp * qty; w.holdings[sym] = (w.holdings[sym] || 0) + qty; w.history.unshift({ text: `BUY ${qty} ${sym}`, time: new Date().toLocaleTimeString('bn-BD') }); saveWallet(w); renderMarketSimPage(); });
-    document.getElementById('simSellBtn').addEventListener('click', () => { const sym = document.getElementById('simStockSelect').value, qty = Math.max(1, parseInt(document.getElementById('simQtyInput').value, 10) || 1), st = stocks.find((x) => x.symbol === sym), w = loadWallet(); if (!st || (w.holdings[sym] || 0) < qty) { document.getElementById('simTradeMsg').textContent = 'পর্যাপ্ত শেয়ার নেই।'; return; } w.cash += st.ltp * qty; w.holdings[sym] -= qty; w.history.unshift({ text: `SELL ${qty} ${sym}`, time: new Date().toLocaleTimeString('bn-BD') }); saveWallet(w); renderMarketSimPage(); });
 
-    document.getElementById('categoryNav').addEventListener('click', (e) => {
-      const btn = e.target.closest('.nav-btn'); if (!btn) return;
-      const cat = normCat(btn.dataset.category);
-      if (cat === 'ইউটিউব লাইভ') { showSpecialView('yt', true); return; }
-      if (cat === 'শেয়ার বাজার সিমুলেটর') { showSpecialView('sim', true); return; }
-      activeCategory = cat; showSpecialView('portal', true); renderPortal();
+    document.getElementById('simTradeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const sym = document.getElementById('simStockSelect').value;
+      const qty = Math.max(1, parseInt(document.getElementById('simQtyInput').value, 10) || 1);
+      const st = stocks.find((x) => x.symbol === sym); if (!st) return;
+      const w = loadWallet();
+      if (w.cash < st.ltp * qty) { document.getElementById('simTradeMsg').textContent = 'পর্যাপ্ত নগদ ব্যালেন্স নেই।'; return; }
+      w.cash -= st.ltp * qty;
+      w.holdings[sym] = (w.holdings[sym] || 0) + qty;
+      w.history.unshift({ text: `BUY ${qty} ${sym} @ ৳${st.ltp.toFixed(1)}`, time: new Date().toLocaleTimeString('bn-BD') });
+      saveWallet(w);
+      document.getElementById('simTradeMsg').textContent = `সফলভাবে ${qty}টি ${sym} কেনা হয়েছে।`;
+      renderMarketSimPage();
     });
 
-    document.getElementById('stockTabs').addEventListener('click', (e) => { const btn = e.target.closest('.stock-tab'); if (!btn) return; activeStockFilter = btn.dataset.filter; document.querySelectorAll('#stockTabs .stock-tab').forEach((b) => b.classList.toggle('active', b === btn)); renderStockList(); });
-    document.getElementById('addFbGroupForm').addEventListener('submit', (e) => { e.preventDefault(); const name = document.getElementById('fbGroupNameInput').value.trim(), url = document.getElementById('fbGroupUrlInput').value.trim(); const list = loadFbGroups(); if (!list.some((g) => g.name.trim().toLowerCase() === name.toLowerCase())) { list.unshift({ id: 'grp-' + Date.now(), name, url }); saveFbGroups(list); } e.target.reset(); renderAdminFbGroups(); });
+    document.getElementById('simSellBtn').addEventListener('click', () => {
+      const sym = document.getElementById('simStockSelect').value;
+      const qty = Math.max(1, parseInt(document.getElementById('simQtyInput').value, 10) || 1);
+      const st = stocks.find((x) => x.symbol === sym); if (!st) return;
+      const w = loadWallet();
+      if ((w.holdings[sym] || 0) < qty) { document.getElementById('simTradeMsg').textContent = 'বিক্রির মতো পর্যাপ্ত শেয়ার নেই।'; return; }
+      w.cash += st.ltp * qty;
+      w.holdings[sym] -= qty;
+      w.history.unshift({ text: `SELL ${qty} ${sym} @ ৳${st.ltp.toFixed(1)}`, time: new Date().toLocaleTimeString('bn-BD') });
+      saveWallet(w);
+      document.getElementById('simTradeMsg').textContent = `সফলভাবে ${qty}টি ${sym} বিক্রি হয়েছে।`;
+      renderMarketSimPage();
+    });
+
+    document.getElementById('dashTabs').addEventListener('click', (e) => { const b = e.target.closest('.dash-tab'); if (b) switchDashTab(b.dataset.dashTab); });
+    document.getElementById('dashSearchInput').addEventListener('input', renderDashboardStatsAndList);
+    document.getElementById('dashStatusFilter').addEventListener('change', renderDashboardStatsAndList);
+    document.getElementById('logoFileInput').addEventListener('change', (e) => {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader(); r.onload = () => { pendingLogoData = String(r.result || ''); document.getElementById('logoSaveStatus').textContent = 'ফাইল প্রস্তুত—সংরক্ষণ চাপুন।'; }; r.readAsDataURL(f);
+    });
+    document.getElementById('saveLogoBtn').addEventListener('click', () => {
+      const chosen = pendingLogoData || document.getElementById('logoUrlInput').value.trim();
+      if (!chosen) return;
+      try { localStorage.setItem(LOGO_KEY, chosen); } catch {}
+      pendingLogoData = ''; applyBrandLogo(); document.getElementById('logoSaveStatus').textContent = 'লোগো আপডেট হয়েছে।';
+    });
+    document.getElementById('resetLogoBtn').addEventListener('click', () => {
+      pendingLogoData = ''; document.getElementById('logoUrlInput').value = ''; document.getElementById('logoFileInput').value = '';
+      try { localStorage.removeItem(LOGO_KEY); } catch {}
+      applyBrandLogo(); document.getElementById('logoSaveStatus').textContent = 'ডিফল্ট লোগোতে ফেরা হয়েছে।';
+    });
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(loadArticles(), null, 2)], { type: 'application/json' }));
+      a.download = `kobla71-news-${toIso(new Date())}.json`; a.click();
+    });
+    document.getElementById('lockDashboardBtn').addEventListener('click', () => {
+      dashboardUnlocked = false; document.getElementById('dashboardPanel').classList.add('hidden'); document.getElementById('adminFilterBar').classList.add('hidden'); renderPortal();
+    });
+    document.getElementById('stockTabs').addEventListener('click', (e) => {
+      const b = e.target.closest('.stock-tab'); if (!b) return;
+      activeStockFilter = b.dataset.filter;
+      document.querySelectorAll('#stockTabs .stock-tab').forEach((x) => x.classList.toggle('active', x === b)); renderStockList();
+    });
+    document.getElementById('addFbGroupForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('fbGroupNameInput').value.trim();
+      const url = document.getElementById('fbGroupUrlInput').value.trim();
+      const list = loadFbGroups();
+      if (!list.some((g) => g.name.trim().toLowerCase() === name.toLowerCase())) { list.unshift({ id: 'grp-' + Date.now(), name, url }); saveFbGroups(list); }
+      e.target.reset(); renderAdminFbGroups();
+    });
     document.getElementById('modalFbGroupBtn').addEventListener('click', () => { if (currentModalId) openFbGroupModal(currentModalId); });
     document.getElementById('closeFbGroupModalBtn').addEventListener('click', () => document.getElementById('fbGroupModal').classList.remove('open'));
-    document.getElementById('entertainmentSubNav').addEventListener('click', (e) => { const btn = e.target.closest('.subcat-btn'); if (!btn) return; document.querySelectorAll('#entertainmentSubNav .subcat-btn').forEach((b) => b.classList.remove('active')); btn.classList.add('active'); activeSubCategory = btn.dataset.subcat; renderPortal(); });
-    document.getElementById('dateFilterBar').addEventListener('click', (e) => { const btn = e.target.closest('.subcat-btn'); if (!btn) return; activeDateMode = btn.dataset.dateMode; document.querySelectorAll('#dateFilterBar .subcat-btn').forEach((b) => b.classList.toggle('active', b === btn)); activeNewsDate = activeDateMode === 'all' ? '' : toIso(new Date()); document.getElementById('newsDatePicker').value = activeNewsDate; renderPortal(); });
+    document.getElementById('fbGroupModal').addEventListener('click', (e) => { if (e.target.id === 'fbGroupModal') e.currentTarget.classList.remove('open'); });
+    document.getElementById('categoryNav').addEventListener('click', (e) => {
+      const b = e.target.closest('.nav-btn'); if (!b) return;
+      const cat = normCat(b.dataset.category);
+      if (cat === 'শেয়ার বাজার সিমুলেটর') { openMarketSimPage(true); return; }
+      closeMarketSimPage(true);
+      document.querySelectorAll('#categoryNav .nav-btn').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active'); activeCategory = cat; renderPortal();
+    });
+    document.getElementById('entertainmentSubNav').addEventListener('click', (e) => {
+      const b = e.target.closest('.subcat-btn'); if (!b) return;
+      document.querySelectorAll('#entertainmentSubNav .subcat-btn').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active'); activeSubCategory = b.dataset.subcat; renderPortal();
+    });
+    document.getElementById('dateFilterBar').addEventListener('click', (e) => {
+      const b = e.target.closest('.subcat-btn'); if (!b) return;
+      activeDateMode = b.dataset.dateMode;
+      document.querySelectorAll('#dateFilterBar .subcat-btn').forEach((x) => x.classList.toggle('active', x === b));
+      activeNewsDate = activeDateMode === 'all' ? '' : toIso(new Date());
+      document.getElementById('newsDatePicker').value = activeNewsDate; renderPortal();
+    });
     document.getElementById('newsDatePicker').addEventListener('change', (e) => { activeNewsDate = e.target.value; activeDateMode = activeNewsDate ? 'custom' : 'all'; renderPortal(); });
-    document.getElementById('clearNewsDateBtn').addEventListener('click', () => { activeDateMode = 'all'; activeNewsDate = ''; document.getElementById('newsDatePicker').value = ''; renderPortal(); });
+    document.getElementById('clearNewsDateBtn').addEventListener('click', () => {
+      activeDateMode = 'all'; activeNewsDate = ''; document.getElementById('newsDatePicker').value = '';
+      document.querySelectorAll('#dateFilterBar .subcat-btn').forEach((x) => x.classList.toggle('active', x.dataset.dateMode === 'all')); renderPortal();
+    });
     document.getElementById('labArticleSelect').addEventListener('change', () => renderEnglishLab(false));
-    document.getElementById('labSpeakBtn').addEventListener('click', () => speakEnglish(document.getElementById('labEnglishSummary').textContent));
+    document.getElementById('labSpeakBtn').addEventListener('click', () => speakEnglish(document.getElementById('labEnglishSummary').textContent, 'labPracticeFeedback'));
     document.getElementById('labAiSyncBtn').addEventListener('click', () => renderEnglishLab(true));
     document.getElementById('labTranslateBtn').addEventListener('click', translateLabInput);
-    document.getElementById('labSpeakTranslatedBtn').addEventListener('click', async () => { const cur = document.getElementById('labTranslatedText').textContent.trim(); if (!cur || cur === 'এখানে অনুবাদ দেখাবে।') await translateLabInput(); const t = document.getElementById('labTranslatedText').textContent.trim(); if (t && !t.startsWith('অনুবাদ')) speakEnglish(t); });
-    document.getElementById('labCheckBtn').addEventListener('click', async () => { const box = document.getElementById('labPracticeFeedback'); box.innerHTML = 'যাচাই করা হচ্ছে...'; box.innerHTML = await checkEnglishGrammar(document.getElementById('labPracticeInput').value); });
-    document.getElementById('modalSpeakBtn').addEventListener('click', () => speakEnglish(document.getElementById('modalEnglishText').textContent));
+    document.getElementById('labSpeakTranslatedBtn').addEventListener('click', async () => {
+      const cur = document.getElementById('labTranslatedText').textContent.trim();
+      if (!cur || cur === 'এখানে অনুবাদ দেখাবে।') await translateLabInput();
+      const t = document.getElementById('labTranslatedText').textContent.trim();
+      if (t && !t.startsWith('অনুবাদ')) speakEnglish(t, 'labPracticeFeedback');
+    });
+    document.getElementById('labCheckBtn').addEventListener('click', async () => {
+      const box = document.getElementById('labPracticeFeedback'); box.innerHTML = 'যাচাই করা হচ্ছে...'; box.innerHTML = await checkEnglishGrammar(document.getElementById('labPracticeInput').value);
+    });
+    document.getElementById('modalSpeakBtn').addEventListener('click', () => speakEnglish(document.getElementById('modalEnglishText').textContent, 'modalShareStatus'));
     document.getElementById('modalCopyLinkBtn').addEventListener('click', () => { if (currentModalId) copyArticleLink(currentModalId, 'modalShareStatus'); });
-    document.getElementById('refreshBtn').addEventListener('click', () => { syncFromCloud(); refreshMarketFeed(); });
-    document.getElementById('toggleDashboardBtn').addEventListener('click', () => { if (dashboardUnlocked) { dashboardUnlocked = false; document.getElementById('dashboardPanel').classList.add('hidden'); document.getElementById('adminFilterBar').classList.add('hidden'); renderPortal(); return; } document.getElementById('pinModal').classList.add('open'); });
-    document.getElementById('pinLoginForm').addEventListener('submit', (e) => { e.preventDefault(); if (document.getElementById('pinPasswordInput').value.trim() === DASHBOARD_PIN) { dashboardUnlocked = true; document.getElementById('pinModal').classList.remove('open'); document.getElementById('dashboardPanel').classList.remove('hidden'); document.getElementById('adminFilterBar').classList.remove('hidden'); renderAdminFbGroups(); renderPortal(); } else document.getElementById('pinErrorMsg').textContent = 'ভুল পাসওয়ার্ড'; });
+    document.getElementById('refreshBtn').addEventListener('click', () => { syncFromCloud(); syncLiveScore(); refreshMarketFeed(); });
+    document.getElementById('toggleDashboardBtn').addEventListener('click', () => {
+      if (dashboardUnlocked) { dashboardUnlocked = false; document.getElementById('dashboardPanel').classList.add('hidden'); document.getElementById('adminFilterBar').classList.add('hidden'); renderPortal(); return; }
+      document.getElementById('pinModal').classList.add('open');
+    });
+    document.getElementById('pinLoginForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (document.getElementById('pinPasswordInput').value.trim() === DASHBOARD_PIN) {
+        dashboardUnlocked = true; document.getElementById('pinModal').classList.remove('open');
+        document.getElementById('dashboardPanel').classList.remove('hidden'); document.getElementById('adminFilterBar').classList.remove('hidden');
+        switchDashTab('compose'); renderAdminFbGroups(); renderPortal();
+      } else document.getElementById('pinErrorMsg').textContent = 'ভুল পাসওয়ার্ড';
+    });
     document.getElementById('showApprovedBtn').addEventListener('click', () => { adminViewMode = 'approved'; renderPortal(); });
     document.getElementById('showPendingBtn').addEventListener('click', () => { adminViewMode = 'pending'; renderPortal(); });
-    document.getElementById('articleForm').addEventListener('submit', (e) => { e.preventDefault(); const arr = loadArticles(), now = new Date(); let target = null, act = 'create'; if (editingId) { act = 'update'; saveArticles(arr.map((a) => { if (String(a.id) !== editingId) return a; target = { ...a, title: document.getElementById('titleInput').value.trim(), category: normCat(document.getElementById('categoryInput').value), image: cleanImg(document.getElementById('imageInput').value), summary: document.getElementById('summaryInput').value.trim(), pinned: document.getElementById('pinnedInput').checked, approved: document.getElementById('approvedInput').checked, pendingSync: true }; return target; })); editingId = null; document.getElementById('cancelEditBtn').classList.add('hidden'); } else { target = { id: 'art-' + Date.now(), title: document.getElementById('titleInput').value.trim(), category: normCat(document.getElementById('categoryInput').value), image: cleanImg(document.getElementById('imageInput').value), summary: document.getElementById('summaryInput').value.trim(), pinned: document.getElementById('pinnedInput').checked, approved: document.getElementById('approvedInput').checked, createdAt: toIso(now), ts: now.getTime(), pendingSync: true }; arr.unshift(target); saveArticles(arr); } if (target) pushArticleToCloud(act, target); e.target.reset(); renderPortal(); });
+    document.getElementById('articleForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const arr = loadArticles(); const now = new Date(); let target = null; let act = 'create';
+      if (editingId) {
+        act = 'update';
+        saveArticles(arr.map((a) => {
+          if (String(a.id) !== editingId) return a;
+          target = { ...a, title: document.getElementById('titleInput').value.trim(), category: normCat(document.getElementById('categoryInput').value), image: cleanImg(document.getElementById('imageInput').value), summary: document.getElementById('summaryInput').value.trim(), pinned: document.getElementById('pinnedInput').checked, approved: document.getElementById('approvedInput').checked, pendingSync: true };
+          return target;
+        }));
+        editingId = null; document.getElementById('cancelEditBtn').classList.add('hidden');
+      } else {
+        target = { id: 'art-' + Date.now(), title: document.getElementById('titleInput').value.trim(), category: normCat(document.getElementById('categoryInput').value), image: cleanImg(document.getElementById('imageInput').value), summary: document.getElementById('summaryInput').value.trim(), pinned: document.getElementById('pinnedInput').checked, approved: document.getElementById('approvedInput').checked, createdAt: toIso(now), ts: now.getTime(), pendingSync: true };
+        arr.unshift(target); saveArticles(arr);
+      }
+      if (target) pushArticleToCloud(act, target);
+      e.target.reset(); renderPortal();
+    });
     document.getElementById('cancelEditBtn').addEventListener('click', () => { editingId = null; document.getElementById('articleForm').reset(); document.getElementById('cancelEditBtn').classList.add('hidden'); });
-    document.getElementById('oneClickBellBtn').addEventListener('click', () => { let subs = []; try { subs = JSON.parse(localStorage.getItem(SUBSCRIBERS_KEY) || '[]'); } catch {} subs.unshift({ id: 'BELL-' + Math.random().toString(36).slice(2, 7).toUpperCase(), at: new Date().toLocaleTimeString('bn-BD') }); localStorage.setItem(SUBSCRIBERS_KEY, JSON.stringify(subs)); document.getElementById('subscribeFeedback').textContent = '🔔 বেল সাবস্ক্রাইব চালু হয়েছে!'; renderSubscribers(); });
+    document.getElementById('oneClickBellBtn').addEventListener('click', () => {
+      let subs = []; try { subs = JSON.parse(localStorage.getItem(SUBSCRIBERS_KEY) || '[]'); } catch {}
+      subs.unshift({ id: 'BELL-' + Math.random().toString(36).slice(2, 7).toUpperCase(), at: new Date().toLocaleTimeString('bn-BD') });
+      localStorage.setItem(SUBSCRIBERS_KEY, JSON.stringify(subs));
+      document.getElementById('subscribeFeedback').textContent = '🔔 বেল সাবস্ক্রাইব চালু হয়েছে!'; renderSubscribers();
+    });
     document.getElementById('scrollSubscribeBtn').addEventListener('click', () => document.getElementById('oneClickBellBtn').click());
     document.getElementById('goldKaratSelect').addEventListener('change', updateGoldCalc);
     document.getElementById('goldBhoriQty').addEventListener('input', updateGoldCalc);
     document.getElementById('advancePanchikaDate').addEventListener('change', (e) => { e.target.dataset.userPicked = '1'; updatePanchika(); });
-    document.getElementById('rashiSelector').addEventListener('change', (e) => { const s = e.target.value; document.getElementById('rashiResultBox').innerHTML = `<strong>${esc(s)}:</strong> ${esc(liveRashiMap[s] || RASHI[s] || '')}`; });
+    document.getElementById('rashiSelector').addEventListener('change', (e) => {
+      const s = e.target.value; document.getElementById('rashiResultBox').innerHTML = `<strong>${esc(s)}:</strong> ${esc(liveRashiMap[s] || RASHI[s] || '')}`;
+    });
     document.getElementById('closeModalBtn').addEventListener('click', () => { document.getElementById('detailModal').classList.remove('open'); history.replaceState(null, '', window.location.pathname + window.location.search); });
+    document.getElementById('detailModal').addEventListener('click', (e) => { if (e.target.id === 'detailModal') { e.currentTarget.classList.remove('open'); history.replaceState(null, '', window.location.pathname + window.location.search); } });
     document.getElementById('pinModal').addEventListener('click', (e) => { if (e.target.id === 'pinModal') e.currentTarget.classList.remove('open'); });
-    window.addEventListener('hashchange', handleHashRoute);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) syncFromCloud(); });
+    window.addEventListener('hashchange', openArticleFromHash);
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { syncFromCloud(); syncLiveScore(); } });
 
     setInterval(() => { document.getElementById('liveTimeBadge').textContent = new Date().toLocaleTimeString('bn-BD'); }, 1000);
     setInterval(refreshMarketFeed, 30000);
+    applyBrandLogo();
     applyLiveStreamPlayer(LIVE_YOUTUBE_VIDEO_ID);
-    renderYtStreams();
-    selectYtStream(LIVE_YOUTUBE_VIDEO_ID);
     document.getElementById('rashiSelector').dispatchEvent(new Event('change'));
-    renderGoldRate([]); updatePanchika(); renderMarketGraph(); renderStockList(); renderSubscribers(); renderAdminFbGroups(); renderPortal(); handleHashRoute(); syncFromCloud(); startAutoSyncTimer();
-  </script
+    renderGoldRate([]); updatePanchika(); renderMarketGraph(); renderStockList(); renderSubscribers(); renderAdminFbGroups(); renderPortal(); openArticleFromHash(); syncFromCloud(); syncLiveScore(); startAutoSyncTimer();
+  </script>
+</body>
+</html>
