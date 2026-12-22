@@ -433,9 +433,10 @@
             <label><input id="approvedInput" type="checkbox" checked /> অনুমোদিত</label>
           </div>
         </div>
-        <div class="form-group full" style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div class="form-group full" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <button id="submitArticleBtn" type="submit" class="btn-primary">সংরক্ষণ করুন</button>
           <button id="cancelEditBtn" type="button" class="btn-outline hidden">বাতিল</button>
+          <span id="saveStatusMsg" style="font-size:0.85rem;font-weight:700;color:#0f766e;"></span>
         </div>
       </form>
     </section>
@@ -522,13 +523,14 @@
 
   <script>
     const APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz-DncGDJ9ApGaeatmEUx0secictOYJ6Z1VKz51NzTDNpWmBG2bfzEjhzYL0bU4kzzQ/exec';
+    const LIVE_YOUTUBE_VIDEO_ID = 'U_eIcscq3t4'; // ২৩ ডিসেম্বরের লাইভের ১১ অক্ষরের VIDEO_ID এখানে বসান
     const MARKET_FEED_URL = '';
     const FACEBOOK_PAGE_URL = 'https://www.facebook.com/profile.php?id=61597522931186';
     const STORAGE_KEY = 'dainik_kobla_71_articles_v20';
     const SUBSCRIBERS_KEY = 'dainik_kobla_71_subscribers_v1';
     const FB_GROUPS_KEY = 'dainik_kobla_71_fb_groups_v2';
     const DASHBOARD_PIN = 'Murtoza@1971';
-    const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000; // ৫ মিনিট
+    const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
 
     const DEFAULT_FB_GROUPS = [
       { id: 'grp-1', name: 'দৈনিক কবলা-৭১ পেজ', url: FACEBOOK_PAGE_URL },
@@ -536,19 +538,7 @@
       { id: 'grp-3', name: 'বাংলাদেশ আওয়ামী স্বেচ্ছাসেবক লীগ', url: 'https://www.facebook.com/share/g/1CnwpCU8TD/' }
     ];
 
-    const DEFAULT_GOLD_RATES = {
-      k22: 206803,
-      k21: 197472,
-      k18: 169653,
-      traditional: 138218
-    };
-
-    const KARAT_LABELS = {
-      k22: '২২ ক্যারেট',
-      k21: '২১ ক্যারেট',
-      k18: '১৮ ক্যারেট',
-      traditional: 'সনাতন'
-    };
+    const DEFAULT_GOLD_RATES = { k22: 206803, k21: 197472, k18: 169653, traditional: 138218 };
 
     let liveGoldRates = { ...DEFAULT_GOLD_RATES };
     let livePanchikaRow = null;
@@ -600,16 +590,10 @@
     };
 
     const VOCAB_SETS = {
-      'জাতীয়': [
-        [
-          { word: 'fog', bn: 'কুয়াশা' }, { word: 'severity', bn: 'তীব্রতা' }, { word: 'commuter', bn: 'যাত্রী' },
-          { word: 'administration', bn: 'প্রশাসন' }, { word: 'advisory', bn: 'সতর্কতা' }, { word: 'visibility', bn: 'দৃশ্যমানতা' }
-        ],
-        [
-          { word: 'parliament', bn: 'সংসদ' }, { word: 'cabinet', bn: 'মন্ত্রিসভা' }, { word: 'budget', bn: 'বাজেট' },
-          { word: 'citizen', bn: 'নাগরিক' }, { word: 'policy', bn: 'নীতি' }, { word: 'infrastructure', bn: 'অবকাঠামো' }
-        ]
-      ],
+      'জাতীয়': [[
+        { word: 'fog', bn: 'কুয়াশা' }, { word: 'severity', bn: 'তীব্রতা' }, { word: 'commuter', bn: 'যাত্রী' },
+        { word: 'administration', bn: 'প্রশাসন' }, { word: 'advisory', bn: 'সতর্কতা' }, { word: 'visibility', bn: 'দৃশ্যমানতা' }
+      ]],
       'আন্তর্জাতিক': [[
         { word: 'diplomacy', bn: 'কূটনীতি' }, { word: 'summit', bn: 'শীর্ষ সম্মেলন' }, { word: 'sanction', bn: 'নিষেধাজ্ঞা' },
         { word: 'envoy', bn: 'দূত' }, { word: 'treaty', bn: 'চুক্তি' }, { word: 'global', bn: 'বৈশ্বিক' }
@@ -645,22 +629,25 @@
       return m ? m[1].trim() : s.replace(/\[[^\]]*\]/g, '').trim();
     };
 
+    function applyLiveStreamPlayer(videoId) {
+      const id = String(videoId || '').trim() || 'U_eIcscq3t4';
+      const frame = document.getElementById('liveYoutubeFrame');
+      if (frame) {
+        const expectedSrc = `https://www.youtube.com/embed/${encodeURIComponent(id)}`;
+        if (frame.getAttribute('src') !== expectedSrc) frame.setAttribute('src', expectedSrc);
+      }
+    }
+
     function getArticleLink(id) {
       const base = `${window.location.origin}${window.location.pathname}`;
       return `${base}#news-${encodeURIComponent(String(id))}`;
     }
 
-    function saveFbGroups(list) {
-      try { localStorage.setItem(FB_GROUPS_KEY, JSON.stringify(list)); } catch {}
-    }
-
+    function saveFbGroups(list) { try { localStorage.setItem(FB_GROUPS_KEY, JSON.stringify(list)); } catch {} }
     function loadFbGroups() {
       try {
         const parsed = JSON.parse(localStorage.getItem(FB_GROUPS_KEY) || 'null');
-        if (!Array.isArray(parsed) || !parsed.length) {
-          saveFbGroups([...DEFAULT_FB_GROUPS]);
-          return [...DEFAULT_FB_GROUPS];
-        }
+        if (!Array.isArray(parsed) || !parsed.length) { saveFbGroups([...DEFAULT_FB_GROUPS]); return [...DEFAULT_FB_GROUPS]; }
         const byKey = new Map();
         [...DEFAULT_FB_GROUPS, ...parsed].forEach((g) => {
           if (!g || !g.url) return;
@@ -670,9 +657,7 @@
         const merged = Array.from(byKey.values());
         saveFbGroups(merged);
         return merged;
-      } catch {
-        return [...DEFAULT_FB_GROUPS];
-      }
+      } catch { return [...DEFAULT_FB_GROUPS]; }
     }
 
     function renderAdminFbGroups() {
@@ -694,17 +679,11 @@
     };
 
     async function copyTextToClipboard(text) {
-      try {
-        await navigator.clipboard.writeText(text);
-        return true;
-      } catch {
+      try { await navigator.clipboard.writeText(text); return true; }
+      catch {
         const tmp = document.createElement('input');
-        tmp.value = text;
-        document.body.appendChild(tmp);
-        tmp.select();
-        const ok = document.execCommand('copy');
-        document.body.removeChild(tmp);
-        return ok;
+        tmp.value = text; document.body.appendChild(tmp); tmp.select();
+        const ok = document.execCommand('copy'); document.body.removeChild(tmp); return ok;
       }
     }
 
@@ -724,15 +703,11 @@
       const url = getArticleLink(article.id);
       const caption = `${article.title}\n${url}`;
       const groups = loadFbGroups();
-
       document.getElementById('fbShareArticleTitle').textContent = article.title;
       document.getElementById('fbShareStatusMsg').textContent = `লিংক প্রস্তুত: ${url}`;
       document.getElementById('fbGroupLauncherList').innerHTML = groups.map((g) => `
         <div class="group-launcher-row">
-          <div>
-            <strong>${esc(g.name)}</strong>
-            <div style="font-size:0.78rem;color:#6b7280;">${esc(g.url)}</div>
-          </div>
+          <div><strong>${esc(g.name)}</strong><div style="font-size:0.78rem;color:#6b7280;">${esc(g.url)}</div></div>
           <button type="button" class="btn-fb" data-fb-url="${esc(g.url)}" data-fb-caption="${esc(caption)}">কপি ও খুলুন</button>
         </div>
       `).join('');
@@ -748,12 +723,9 @@
       if (dmy) return new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1]), 12, 0, 0).getTime();
       const nums = norm.match(/\d+/g);
       if (nums && nums.length >= 2) {
-        const day = Number(nums[0]);
-        const year = Number(nums[nums.length - 1]);
+        const day = Number(nums[0]); const year = Number(nums[nums.length - 1]);
         for (const m of BANGLA_MONTHS) {
-          if (norm.includes(m.key) && day >= 1 && day <= 31 && year > 1900) {
-            return new Date(year, m.idx, day, 12, 0, 0).getTime();
-          }
+          if (norm.includes(m.key) && day >= 1 && day <= 31 && year > 1900) return new Date(year, m.idx, day, 12, 0, 0).getTime();
         }
       }
       const t = Date.parse(norm);
@@ -768,11 +740,23 @@
       return '';
     }
 
-    function loadArticles() {
-      try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; }
-    }
-    function saveArticles(arr) {
-      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch {}
+    function loadArticles() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; } }
+    function saveArticles(arr) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch {} }
+
+    async function pushArticleToCloud(action, article) {
+      const statusEl = document.getElementById('saveStatusMsg');
+      if (!APPS_SCRIPT_WEB_APP_URL) return;
+      try {
+        await fetch(APPS_SCRIPT_WEB_APP_URL, {
+          method: 'POST',
+          mode: 'no-cors',
+          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+          body: JSON.stringify({ action, article })
+        });
+        if (statusEl) statusEl.textContent = 'লোকাল ও ক্লাউডে সিঙ্ক পাঠানো হয়েছে।';
+      } catch {
+        if (statusEl) statusEl.textContent = 'লোকালি সংরক্ষিত হয়েছে (ক্লাউড POST ব্যর্থ)।';
+      }
     }
 
     function getVocabForArticle(article, refreshIdx = 0) {
@@ -803,45 +787,31 @@
         const translated = data?.responseData?.translatedText || '';
         if (!translated || /MYMEMORY WARNING/i.test(translated)) return '';
         return translated;
-      } catch {
-        return '';
-      }
+      } catch { return ''; }
     }
 
     function speakEnglish(text, statusElId = '', activeChip = null) {
       const cleanStr = String(text || '').trim();
       if (!cleanStr || cleanStr === 'অনুবাদ লোড হচ্ছে...') return;
-
       document.querySelectorAll('.vocab-chip.speaking').forEach((el) => el.classList.remove('speaking'));
       if (activeChip) activeChip.classList.add('speaking');
-
-      const setStatus = (msg) => {
-        if (!statusElId) return;
-        const el = document.getElementById(statusElId);
-        if (el) el.textContent = msg;
-      };
+      const setStatus = (msg) => { if (!statusElId) return; const el = document.getElementById(statusElId); if (el) el.textContent = msg; };
       const finish = () => { if (activeChip) activeChip.classList.remove('speaking'); };
-
       if (activeAudioEl) { activeAudioEl.pause(); activeAudioEl = null; }
-
       let handled = false;
       const fallbackToAudio = () => {
-        if (handled) return;
-        handled = true;
+        if (handled) return; handled = true;
         const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=${encodeURIComponent(cleanStr)}`;
-        const audio = new Audio(url);
-        activeAudioEl = audio;
+        const audio = new Audio(url); activeAudioEl = audio;
         audio.onended = finish;
         audio.onerror = () => { finish(); setStatus(`উচ্চারণ: "${cleanStr}"`); };
         audio.play().catch(() => { finish(); setStatus(`উচ্চারণ: "${cleanStr}"`); });
       };
-
       if ('speechSynthesis' in window) {
         try {
           window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance(cleanStr);
-          utter.lang = 'en-US';
-          utter.rate = 0.92;
+          utter.lang = 'en-US'; utter.rate = 0.92;
           const voices = window.speechSynthesis.getVoices();
           const enVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
           if (enVoice) utter.voice = enVoice;
@@ -851,30 +821,25 @@
           utter.onerror = () => { clearTimeout(timer); fallbackToAudio(); };
           window.speechSynthesis.speak(utter);
           return;
-        } catch {
-          fallbackToAudio();
-          return;
-        }
+        } catch { fallbackToAudio(); return; }
       }
       fallbackToAudio();
     }
 
     function buildLocalGrammarResult(sentence) {
       const raw = String(sentence || '').trim().replace(/\s+/g, ' ');
-      if (!raw) return { fixed: '', notes: ['অনুগ্রহ করে একটি বাক্য লিখুন।'], apiIssues: [] };
-      let fixed = raw;
-      const notes = [];
+      if (!raw) return { fixed: '', notes: ['অনুগ্রহ করে একটি বাক্য লিখুন।'] };
+      let fixed = raw; const notes = [];
       if (!/^[A-Z]/.test(fixed)) { fixed = fixed.charAt(0).toUpperCase() + fixed.slice(1); notes.push('বাক্যের শুরু বড় হাতের করুন।'); }
       if (/\bi\b/.test(fixed)) { fixed = fixed.replace(/\bi\b/g, 'I'); notes.push('একক "i" এর বদলে "I" লিখুন।'); }
       if (!/[.!?]$/.test(fixed)) { fixed += '.'; notes.push('শেষে যতিচিহ্ন (.) যোগ করা হয়েছে।'); }
-      return { fixed, notes, apiIssues: [] };
+      return { fixed, notes };
     }
 
     async function checkEnglishGrammar(sentence) {
       const raw = String(sentence || '').trim();
       if (!raw) return 'অনুগ্রহ করে একটি বাংলা বা ইংরেজি বাক্য লিখুন।';
-      let targetSentence = raw;
-      let translatedPrefix = '';
+      let targetSentence = raw; let translatedPrefix = '';
       if (hasBangla(raw)) {
         const en = await translateBnToEn(raw);
         if (en) { targetSentence = en; translatedPrefix = `<div><strong>বাংলা থেকে ইংরেজি অনুবাদ:</strong> ${esc(en)}</div>`; }
@@ -902,9 +867,7 @@
       if (approved.length) {
         sel.innerHTML = approved.map((a, i) => `<option value="${esc(a.id)}">${i + 1}. ${esc(a.title)}</option>`).join('');
         if (prevVal && approved.some((a) => String(a.id) === String(prevVal))) sel.value = prevVal;
-      } else {
-        sel.innerHTML = `<option value="">নমুনা সংবাদ</option>`;
-      }
+      } else { sel.innerHTML = `<option value="">নমুনা সংবাদ</option>`; }
       const chosen = approved.find((a) => String(a.id) === String(sel.value)) || approved[0] || { title: 'Daily News', category: 'জাতীয়' };
       if (forceAi) labRefreshCount += 1;
       const vocab = getVocabForArticle(chosen, labRefreshCount);
@@ -923,30 +886,18 @@
     }
 
     function renderGoldRate(rows) {
-      if (!Array.isArray(rows) || !rows.length) {
-        updateGoldCalc();
-        return;
-      }
-
+      if (!Array.isArray(rows) || !rows.length) { updateGoldCalc(); return; }
       const nextRates = { ...DEFAULT_GOLD_RATES };
       rows.forEach((r) => {
         const key = cleanText(r.karat).toLowerCase();
         const priceNum = parsePriceNumber(r.price);
-        if (priceNum !== null && Object.prototype.hasOwnProperty.call(nextRates, key)) {
-          nextRates[key] = priceNum;
-        }
+        if (priceNum !== null && Object.prototype.hasOwnProperty.call(nextRates, key)) nextRates[key] = priceNum;
       });
       liveGoldRates = nextRates;
-
-      const el22 = document.getElementById('gold22Rate');
-      const el21 = document.getElementById('gold21Rate');
-      const el18 = document.getElementById('gold18Rate');
-      const elTrad = document.getElementById('goldTradRate');
-      if (el22) el22.textContent = `৳ ${liveGoldRates.k22.toLocaleString('bn-BD')} / ভরি`;
-      if (el21) el21.textContent = `৳ ${liveGoldRates.k21.toLocaleString('bn-BD')} / ভরি`;
-      if (el18) el18.textContent = `৳ ${liveGoldRates.k18.toLocaleString('bn-BD')} / ভরি`;
-      if (elTrad) elTrad.textContent = `৳ ${liveGoldRates.traditional.toLocaleString('bn-BD')} / ভরি`;
-
+      document.getElementById('gold22Rate').textContent = `৳ ${liveGoldRates.k22.toLocaleString('bn-BD')} / ভরি`;
+      document.getElementById('gold21Rate').textContent = `৳ ${liveGoldRates.k21.toLocaleString('bn-BD')} / ভরি`;
+      document.getElementById('gold18Rate').textContent = `৳ ${liveGoldRates.k18.toLocaleString('bn-BD')} / ভরি`;
+      document.getElementById('goldTradRate').textContent = `৳ ${liveGoldRates.traditional.toLocaleString('bn-BD')} / ভরি`;
       updateGoldCalc();
     }
 
@@ -959,33 +910,19 @@
     }
 
     function renderPanchika(rows) {
-      if (!Array.isArray(rows) || !rows.length) {
-        livePanchikaRow = null;
-        updatePanchika();
-        return;
-      }
+      if (!Array.isArray(rows) || !rows.length) { livePanchikaRow = null; updatePanchika(); return; }
       livePanchikaRow = rows[0];
       const rawDate = cleanText(livePanchikaRow.date);
       const isoMatch = rawDate.match(/^(\d{4}-\d{2}-\d{2})/);
       const inp = document.getElementById('advancePanchikaDate');
-      if (isoMatch && inp && !inp.dataset.userPicked) {
-        inp.value = isoMatch[1];
-      }
+      if (isoMatch && inp && !inp.dataset.userPicked) inp.value = isoMatch[1];
       updatePanchika();
     }
 
     function renderRashi(rows) {
-      if (!Array.isArray(rows) || !rows.length) {
-        liveRashiMap = {};
-        document.getElementById('rashiSelector').dispatchEvent(new Event('change'));
-        return;
-      }
+      if (!Array.isArray(rows) || !rows.length) { liveRashiMap = {}; document.getElementById('rashiSelector').dispatchEvent(new Event('change')); return; }
       const map = {};
-      rows.forEach((r) => {
-        const sign = cleanText(r.sign);
-        const text = cleanText(r.text);
-        if (sign) map[sign] = text;
-      });
+      rows.forEach((r) => { const sign = cleanText(r.sign); const text = cleanText(r.text); if (sign) map[sign] = text; });
       liveRashiMap = map;
       document.getElementById('rashiSelector').dispatchEvent(new Event('change'));
     }
@@ -1012,6 +949,18 @@
       };
     }
 
+    function mergeCloudAndLocal(cloudRows) {
+      const localRows = loadArticles();
+      const byId = new Map();
+      cloudRows.forEach((item) => byId.set(String(item.id), item));
+      localRows.forEach((localItem) => {
+        if (localItem && localItem.pendingSync && !byId.has(String(localItem.id))) {
+          byId.set(String(localItem.id), localItem);
+        }
+      });
+      return Array.from(byId.values());
+    }
+
     async function syncFromCloud() {
       try {
         const res = await fetch(`${APPS_SCRIPT_WEB_APP_URL}?t=${Date.now()}`, { cache: 'no-store' });
@@ -1019,9 +968,10 @@
         const rows = Array.isArray(data.data) ? data.data : Array.isArray(data.articles) ? data.articles : [];
         const normalized = rows.map(normalizeRow).filter(Boolean);
         if (normalized.length) {
-          saveArticles(normalized);
+          const merged = mergeCloudAndLocal(normalized);
+          saveArticles(merged);
           const timeStr = new Date().toLocaleTimeString('bn-BD');
-          document.getElementById('cloudSyncStatusText').textContent = `ক্লাউড সিঙ্ক সক্রিয় (${timeStr}): ${normalized.length}টি সংবাদ লোড হয়েছে।`;
+          document.getElementById('cloudSyncStatusText').textContent = `ক্লাউড সিঙ্ক সক্রিয় (${timeStr}): ${merged.length}টি সংবাদ লোড হয়েছে।`;
           document.getElementById('cloudSyncBadge').textContent = 'LIVE CLOUD';
         }
         renderGoldRate(data.goldRate || []);
@@ -1037,13 +987,11 @@
 
     function startAutoSyncTimer() {
       if (autoSyncTimer) clearInterval(autoSyncTimer);
-
       autoSyncTimer = setInterval(() => {
         if (document.hidden) return;
         if (document.getElementById('detailModal')?.classList.contains('open')) return;
         if (document.getElementById('pinModal')?.classList.contains('open')) return;
         if (document.getElementById('fbGroupModal')?.classList.contains('open')) return;
-
         syncFromCloud();
       }, AUTO_SYNC_INTERVAL_MS);
     }
@@ -1059,18 +1007,11 @@
       const statusBar = document.querySelector('.status-bar');
 
       if (activeCategory === 'ইংরেজি ল্যাব') {
-        labSection.classList.remove('hidden');
-        newsContainer.classList.add('hidden');
-        dateFilterBar.classList.add('hidden');
-        statusBar.classList.add('hidden');
-        renderEnglishLab(false);
-        return;
+        labSection.classList.remove('hidden'); newsContainer.classList.add('hidden'); dateFilterBar.classList.add('hidden'); statusBar.classList.add('hidden');
+        renderEnglishLab(false); return;
       }
 
-      labSection.classList.add('hidden');
-      newsContainer.classList.remove('hidden');
-      dateFilterBar.classList.remove('hidden');
-      statusBar.classList.remove('hidden');
+      labSection.classList.add('hidden'); newsContainer.classList.remove('hidden'); dateFilterBar.classList.remove('hidden'); statusBar.classList.remove('hidden');
 
       const subNav = document.getElementById('entertainmentSubNav');
       if (activeCategory === 'বিনোদন') subNav.classList.remove('hidden');
@@ -1180,8 +1121,24 @@
       document.getElementById('dashboardPanel').scrollIntoView({ behavior: 'smooth' });
     };
 
-    window.toggleApprove = (id) => { saveArticles(loadArticles().map((a) => String(a.id) === String(id) ? { ...a, approved: a.approved === false } : a)); renderPortal(); };
-    window.deleteArticle = (id) => { saveArticles(loadArticles().filter((a) => String(a.id) !== String(id))); renderPortal(); };
+    window.toggleApprove = (id) => {
+      let updated = null;
+      const next = loadArticles().map((a) => {
+        if (String(a.id) !== String(id)) return a;
+        updated = { ...a, approved: a.approved === false, pendingSync: true };
+        return updated;
+      });
+      saveArticles(next);
+      if (updated) pushArticleToCloud('update', updated);
+      renderPortal();
+    };
+
+    window.deleteArticle = (id) => {
+      const target = loadArticles().find((a) => String(a.id) === String(id));
+      saveArticles(loadArticles().filter((a) => String(a.id) !== String(id)));
+      if (target) pushArticleToCloud('delete', target);
+      renderPortal();
+    };
 
     function renderMarketGraph() {
       const canvas = document.getElementById('marketGraph');
@@ -1195,12 +1152,10 @@
       const delta = last - dsexBase;
       const pct = (delta / dsexBase) * 100;
       const isUp = delta >= 0;
-
       document.getElementById('dsexValue').textContent = last.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
       const deltaEl = document.getElementById('dsexDelta');
       deltaEl.className = isUp ? 'market-pos' : 'market-neg';
       deltaEl.textContent = `${isUp ? '+' : ''}${delta.toFixed(2)} (${isUp ? '+' : ''}${pct.toFixed(2)}%)`;
-
       ctx.beginPath();
       dsexPoints.forEach((v, i) => {
         const x = 12 + (i / Math.max(dsexPoints.length - 1, 1)) * (w - 24);
@@ -1218,13 +1173,7 @@
       const rows = stocks.filter((s) => activeStockFilter === 'all' || (activeStockFilter === 'up' ? s.change >= 0 : s.change < 0));
       listEl.innerHTML = rows.map((s) => {
         const up = s.change >= 0;
-        return `
-          <li class="stock-row">
-            <strong>${esc(s.symbol)}</strong>
-            <span>৳ ${s.ltp.toFixed(1)}</span>
-            <span class="${up ? 'stock-up' : 'stock-down'}">${up ? '▲' : '▼'} ${up ? '+' : ''}${s.change.toFixed(1)} (${s.pct.toFixed(2)}%)</span>
-          </li>
-        `;
+        return `<li class="stock-row"><strong>${esc(s.symbol)}</strong><span>৳ ${s.ltp.toFixed(1)}</span><span class="${up ? 'stock-up' : 'stock-down'}">${up ? '▲' : '▼'} ${up ? '+' : ''}${s.change.toFixed(1)} (${s.pct.toFixed(2)}%)</span></li>`;
       }).join('');
     }
 
@@ -1254,14 +1203,9 @@
           const pct = Number(((change / Math.max(ltp - change, 1)) * 100).toFixed(2));
           return { ...s, ltp, change, pct };
         });
-        badge.className = 'sim-badge';
-        badge.textContent = 'সিমুলেটেড লাইভ';
-      } else {
-        badge.className = 'live-badge';
-        badge.textContent = 'LIVE DSE';
-      }
-      renderMarketGraph();
-      renderStockList();
+        badge.className = 'sim-badge'; badge.textContent = 'সিমুলেটেড লাইভ';
+      } else { badge.className = 'live-badge'; badge.textContent = 'LIVE DSE'; }
+      renderMarketGraph(); renderStockList();
     }
 
     function updateGoldCalc() {
@@ -1275,17 +1219,12 @@
       const inp = document.getElementById('advancePanchikaDate');
       const d = inp.value ? new Date(inp.value + 'T12:00:00') : new Date();
       if (!inp.value) inp.value = toIso(d);
-
       const p = livePanchikaRow || {};
       const dateLabel = cleanText(p.date) ? formatPanchikaDate(p.date) : d.toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
-      const shubho = cleanText(p.shubho) || 'সকাল ০৮:২০–১০:১০ ও সন্ধ্যা ০৬:১৫–০৮:০০';
-      const rahukal = cleanText(p.rahukal) || 'বিকাল ০৪:৩০–০৬:০০';
-      const note = cleanText(p.note) || 'রাহুকাল এড়িয়ে শুভ ক্ষণে কাজ শুরু করুন।';
-
       document.getElementById('panchikaEngDate').textContent = dateLabel;
-      document.getElementById('marriageShubhoKhon').textContent = shubho;
-      document.getElementById('todayRahukal').textContent = rahukal;
-      document.getElementById('planetGuidanceBox').textContent = note;
+      document.getElementById('marriageShubhoKhon').textContent = cleanText(p.shubho) || 'সকাল ০৮:২০–১০:১০ ও সন্ধ্যা ০৬:১৫–০৮:০০';
+      document.getElementById('todayRahukal').textContent = cleanText(p.rahukal) || 'বিকাল ০৪:৩০–০৬:০০';
+      document.getElementById('planetGuidanceBox').textContent = cleanText(p.note) || 'রাহুকাল এড়িয়ে শুভ ক্ষণে কাজ শুরু করুন।';
     }
 
     function renderSubscribers() {
@@ -1300,15 +1239,12 @@
       const chip = e.target.closest('[data-speak-word]');
       if (chip) {
         const statusTarget = document.getElementById('detailModal').classList.contains('open') ? 'modalShareStatus' : 'labPracticeFeedback';
-        speakEnglish(chip.dataset.speakWord, statusTarget, chip);
-        return;
+        speakEnglish(chip.dataset.speakWord, statusTarget, chip); return;
       }
       const fbBtn = e.target.closest('[data-fb-url]');
       if (fbBtn) {
         const ok = await copyTextToClipboard(fbBtn.dataset.fbCaption || '');
-        document.getElementById('fbShareStatusMsg').textContent = ok
-          ? 'ক্যাপশন ও লিংক কপি হয়েছে। খোলা গ্রুপে পেস্ট করে পোস্ট করুন।'
-          : 'গ্রুপ খুলছে; লিংক কপি করে পেস্ট করুন।';
+        document.getElementById('fbShareStatusMsg').textContent = ok ? 'ক্যাপশন ও লিংক কপি হয়েছে। খোলা গ্রুপে পেস্ট করে পোস্ট করুন।' : 'গ্রুপ খুলছে; লিংক কপি করে পেস্ট করুন।';
         window.open(fbBtn.dataset.fbUrl, '_blank', 'noopener,noreferrer');
       }
     });
@@ -1327,11 +1263,9 @@
       if (!name || !url) return;
       const list = loadFbGroups();
       if (!list.some((g) => g.name.trim().toLowerCase() === name.toLowerCase())) {
-        list.unshift({ id: 'grp-' + Date.now(), name, url });
-        saveFbGroups(list);
+        list.unshift({ id: 'grp-' + Date.now(), name, url }); saveFbGroups(list);
       }
-      e.target.reset();
-      renderAdminFbGroups();
+      e.target.reset(); renderAdminFbGroups();
     });
 
     document.getElementById('modalFbGroupBtn').addEventListener('click', () => { if (currentModalId) openFbGroupModal(currentModalId); });
@@ -1373,8 +1307,7 @@
     });
     document.getElementById('labCheckBtn').addEventListener('click', async () => {
       const box = document.getElementById('labPracticeFeedback');
-      box.innerHTML = 'যাচাই করা হচ্ছে...';
-      box.innerHTML = await checkEnglishGrammar(document.getElementById('labPracticeInput').value);
+      box.innerHTML = 'যাচাই করা হচ্ছে...'; box.innerHTML = await checkEnglishGrammar(document.getElementById('labPracticeInput').value);
     });
     document.getElementById('modalSpeakBtn').addEventListener('click', () => speakEnglish(document.getElementById('modalEnglishText').textContent, 'modalShareStatus'));
     document.getElementById('modalCopyLinkBtn').addEventListener('click', () => { if (currentModalId) copyArticleLink(currentModalId, 'modalShareStatus'); });
@@ -1393,27 +1326,47 @@
     });
     document.getElementById('showApprovedBtn').addEventListener('click', () => { adminViewMode = 'approved'; renderPortal(); });
     document.getElementById('showPendingBtn').addEventListener('click', () => { adminViewMode = 'pending'; renderPortal(); });
+
     document.getElementById('articleForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const arr = loadArticles(); const now = new Date();
+      let targetArticle = null; let actionType = 'create';
       if (editingId) {
-        saveArticles(arr.map((a) => String(a.id) === editingId ? {
-          ...a, title: document.getElementById('titleInput').value.trim(), category: normCat(document.getElementById('categoryInput').value),
-          image: cleanImg(document.getElementById('imageInput').value), summary: document.getElementById('summaryInput').value.trim(),
-          pinned: document.getElementById('pinnedInput').checked, approved: document.getElementById('approvedInput').checked
-        } : a));
+        actionType = 'update';
+        const next = arr.map((a) => {
+          if (String(a.id) !== editingId) return a;
+          targetArticle = {
+            ...a,
+            title: document.getElementById('titleInput').value.trim(),
+            category: normCat(document.getElementById('categoryInput').value),
+            image: cleanImg(document.getElementById('imageInput').value),
+            summary: document.getElementById('summaryInput').value.trim(),
+            pinned: document.getElementById('pinnedInput').checked,
+            approved: document.getElementById('approvedInput').checked,
+            pendingSync: true
+          };
+          return targetArticle;
+        });
+        saveArticles(next);
         editingId = null; document.getElementById('cancelEditBtn').classList.add('hidden');
       } else {
-        arr.unshift({
-          id: 'art-' + Date.now(), title: document.getElementById('titleInput').value.trim(), category: normCat(document.getElementById('categoryInput').value),
-          image: cleanImg(document.getElementById('imageInput').value), summary: document.getElementById('summaryInput').value.trim(),
-          pinned: document.getElementById('pinnedInput').checked, approved: document.getElementById('approvedInput').checked,
-          createdAt: toIso(now), ts: now.getTime()
-        });
+        targetArticle = {
+          id: 'art-' + Date.now(),
+          title: document.getElementById('titleInput').value.trim(),
+          category: normCat(document.getElementById('categoryInput').value),
+          image: cleanImg(document.getElementById('imageInput').value),
+          summary: document.getElementById('summaryInput').value.trim(),
+          pinned: document.getElementById('pinnedInput').checked,
+          approved: document.getElementById('approvedInput').checked,
+          createdAt: toIso(now), ts: now.getTime(), pendingSync: true
+        };
+        arr.unshift(targetArticle);
         saveArticles(arr);
       }
+      if (targetArticle) pushArticleToCloud(actionType, targetArticle);
       e.target.reset(); renderPortal();
     });
+
     document.getElementById('cancelEditBtn').addEventListener('click', () => { editingId = null; document.getElementById('articleForm').reset(); document.getElementById('cancelEditBtn').classList.add('hidden'); });
     document.getElementById('oneClickBellBtn').addEventListener('click', () => {
       let subs = []; try { subs = JSON.parse(localStorage.getItem(SUBSCRIBERS_KEY) || '[]'); } catch {}
@@ -1424,28 +1377,20 @@
     document.getElementById('scrollSubscribeBtn').addEventListener('click', () => document.getElementById('oneClickBellBtn').click());
     document.getElementById('goldKaratSelect').addEventListener('change', updateGoldCalc);
     document.getElementById('goldBhoriQty').addEventListener('input', updateGoldCalc);
-    document.getElementById('advancePanchikaDate').addEventListener('change', (e) => {
-      e.target.dataset.userPicked = '1';
-      updatePanchika();
-    });
+    document.getElementById('advancePanchikaDate').addEventListener('change', (e) => { e.target.dataset.userPicked = '1'; updatePanchika(); });
     document.getElementById('rashiSelector').addEventListener('change', (e) => {
-      const sign = e.target.value;
-      const text = liveRashiMap[sign] || RASHI[sign] || '';
+      const sign = e.target.value; const text = liveRashiMap[sign] || RASHI[sign] || '';
       document.getElementById('rashiResultBox').innerHTML = `<strong>${esc(sign)}:</strong> ${esc(text)}`;
     });
     document.getElementById('closeModalBtn').addEventListener('click', () => { document.getElementById('detailModal').classList.remove('open'); history.replaceState(null, '', window.location.pathname + window.location.search); });
     document.getElementById('detailModal').addEventListener('click', (e) => { if (e.target.id === 'detailModal') { e.currentTarget.classList.remove('open'); history.replaceState(null, '', window.location.pathname + window.location.search); } });
     document.getElementById('pinModal').addEventListener('click', (e) => { if (e.target.id === 'pinModal') e.currentTarget.classList.remove('open'); });
     window.addEventListener('hashchange', openArticleFromHash);
-
-    document.addEventListener('visibilitychange', () => {
-      if (!document.hidden) {
-        syncFromCloud();
-      }
-    });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) syncFromCloud(); });
 
     setInterval(() => { document.getElementById('liveTimeBadge').textContent = new Date().toLocaleTimeString('bn-BD'); }, 1000);
     setInterval(refreshMarketFeed, 30000);
+    applyLiveStreamPlayer(LIVE_YOUTUBE_VIDEO_ID);
     document.getElementById('rashiSelector').dispatchEvent(new Event('change'));
     updateGoldCalc(); updatePanchika(); renderMarketGraph(); renderStockList(); renderSubscribers(); renderAdminFbGroups(); renderPortal(); openArticleFromHash(); syncFromCloud(); startAutoSyncTimer();
   </script>
