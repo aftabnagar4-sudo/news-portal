@@ -43,7 +43,7 @@
     .topbar {
       max-width: 1160px;
       margin: 0 auto;
-      padding: 12px 16px;
+      padding: 10px 16px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
@@ -51,13 +51,52 @@
       gap: 10px;
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 240px; }
-    .brand-logo {
-      width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); border: 2px solid #e2e8f0; background: #0b2249;
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+      flex: 1 1 320px;
+      background: #ffffff;
+      color: var(--navy-dark);
+      padding: 6px 12px;
+      border-radius: 12px;
+      border: 2px solid #e2e8f0;
+      box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
     }
-    .brand h1 { font-size: 1.38rem; font-weight: 800; line-height: 1.2; }
-    .brand p { font-size: 0.8rem; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-logo-wrap {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      flex-shrink: 0;
+    }
+    .brand-logo-wrap img {
+      height: 46px;
+      width: auto;
+      max-width: 240px;
+      object-fit: contain;
+      display: block;
+    }
+    .brand-meta {
+      border-left: 2px solid var(--navy-dark);
+      padding-left: 10px;
+      min-width: 0;
+    }
+    .brand-meta .tagline {
+      font-size: 0.74rem;
+      font-weight: 800;
+      color: var(--navy-dark);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .brand-meta .sub {
+      font-size: 0.68rem;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
 
     .header-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
@@ -73,10 +112,9 @@
 
     @media (max-width: 640px) {
       .topbar { padding: 8px 12px; gap: 8px; flex-direction: column; align-items: stretch; }
-      .brand { gap: 8px; flex: none; width: 100%; }
-      .brand-logo { width: 38px; height: 38px; }
-      .brand h1 { font-size: 1.08rem; }
-      .brand p { font-size: 0.72rem; }
+      .brand { padding: 6px 10px; gap: 8px; }
+      .brand-logo-wrap img { height: 36px; max-width: 175px; }
+      .brand-meta { display: none; }
       .header-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
       .header-actions button { padding: 6px 6px; font-size: 0.74rem; width: 100%; }
       .nav-btn { padding: 8px 10px; font-size: 0.82rem; }
@@ -195,7 +233,76 @@
     }
     .practice-feedback { background: #fff; border-left: 3px solid var(--green); border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; color: #1f2937; }
 
-    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 24px; }
+    /* Modernized Dashboard */
+    .panel {
+      background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
+      border: 1px solid #cbd5e1;
+      border-radius: 16px;
+      padding: 22px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 25px rgba(7, 23, 51, 0.08);
+    }
+    .dash-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+      padding-bottom: 14px;
+      border-bottom: 1px solid #e2e8f0;
+      margin-bottom: 16px;
+    }
+    .dash-kpis {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+    .dash-kpi {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-left: 4px solid var(--navy);
+      border-radius: 12px;
+      padding: 12px 14px;
+    }
+    .dash-kpi.crimson { border-left-color: var(--crimson); }
+    .dash-kpi.green { border-left-color: var(--green); }
+    .dash-kpi.gold { border-left-color: var(--gold); }
+    .dash-kpi strong { display: block; font-size: 1.3rem; color: var(--navy-dark); }
+    .dash-kpi span { font-size: 0.78rem; color: var(--muted); font-weight: 700; }
+
+    .dash-tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 16px;
+    }
+    .dash-tab {
+      background: #e2e8f0;
+      color: var(--navy-dark);
+      padding: 8px 14px;
+      border-radius: 10px;
+      font-size: 0.85rem;
+    }
+    .dash-tab.active {
+      background: var(--navy-dark);
+      color: #fff;
+    }
+    .dash-card {
+      background: #fff;
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      margin-bottom: 14px;
+    }
+    .dash-search-row {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+    .dash-search-row input { flex: 1 1 240px; }
+
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .form-group { display: flex; flex-direction: column; gap: 6px; }
     .form-group.full { grid-column: 1 / -1; }
@@ -204,8 +311,8 @@
     .checkbox-row { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
     .checkbox-row label { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
     .checkbox-row input[type="checkbox"] { width: auto; }
-    .subscriber-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 220px; overflow-y: auto; }
-    .subscriber-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.85rem; }
+    .subscriber-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 240px; overflow-y: auto; }
+    .subscriber-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 9px 12px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.85rem; }
 
     .group-launcher-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .group-launcher-row {
@@ -226,17 +333,12 @@
   <header>
     <div class="topbar">
       <div class="brand">
-        <div class="brand-logo">
-          <svg viewBox="0 0 120 120" width="100%" height="100%">
-            <circle cx="60" cy="60" r="58" fill="#0b2249" />
-            <circle cx="71" cy="48" r="11" fill="#c81e1e" />
-            <text x="71" y="52" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">৭১</text>
-            <text x="60" y="75" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="800">দৈনিক কবলা-৭১</text>
-          </svg>
+        <div class="brand-logo-wrap">
+          <img id="brandLogoImg" alt="দৈনিক কবলা-৭১ লোগো" />
         </div>
-        <div>
-          <h1>দৈনিক কবলা-৭১</h1>
-          <p>সত্যের সাথে, সময়ের সাথে • সম্পাদকীয় ও সংবাদ পোর্টাল</p>
+        <div class="brand-meta">
+          <div class="tagline">সত্যের সাথে, সাহসের সাথে • Since 1971</div>
+          <div class="sub">সম্পাদকীয় ও অনলাইন নিউজ পোর্টাল</div>
         </div>
       </div>
       <div class="header-actions">
@@ -249,7 +351,7 @@
     <div class="ticker-bar">
       <div class="ticker-label">সর্বশেষ সংবাদ</div>
       <div class="ticker-viewport">
-        <div id="tickerText" class="ticker-text">● দৈনিক কবলা-৭১ — সত্যের সাথে, সময়ের সাথে</div>
+        <div id="tickerText" class="ticker-text">● দৈনিক কবলা-৭১ — সত্যের সাথে, সাহসের সাথে</div>
       </div>
     </div>
 
@@ -399,52 +501,111 @@
       <div id="labPracticeFeedback" class="practice-feedback">এখানে আপনার বাক্যের গ্রামার, উচ্চারণ স্ট্যাটাস ও উন্নতির পরামর্শ দেখাবে।</div>
     </section>
 
+    <!-- Upgraded Dashboard -->
     <section id="dashboardPanel" class="panel hidden">
-      <h2 id="formHeading" style="margin-bottom:12px;">সংবাদ ব্যবস্থাপনা ড্যাশবোর্ড</h2>
-      <div class="panel" style="padding:14px;margin-bottom:14px;background:#f0fdfa;">
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-          <strong>বেল সাবস্ক্রাইবার তালিকা</strong>
-          <span id="adminVisitorSummary"></span>
+      <div class="dash-header">
+        <div>
+          <h2 id="formHeading" style="color:var(--navy-dark);font-size:1.25rem;">সংবাদ ব্যবস্থাপনা ড্যাশবোর্ড</h2>
+          <p style="font-size:0.84rem;color:var(--muted);">সংবাদ প্রকাশ, লোগো কাস্টমাইজেশন, ফেসবুক গ্রুপ ও সাবস্ক্রাইবার নিয়ন্ত্রণ</p>
         </div>
-        <ul id="adminSubscriberList" class="subscriber-list"></ul>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="exportJsonBtn" class="btn-outline">⬇ JSON ব্যাকআপ</button>
+          <button type="button" id="lockDashboardBtn" class="btn-danger">লক করুন</button>
+        </div>
       </div>
 
-      <div class="panel" style="padding:14px;margin-bottom:14px;background:#eff6ff;">
-        <strong style="display:block;margin-bottom:8px;">ফেসবুক গ্রুপ তালিকা ম্যানেজ করুন</strong>
-        <form id="addFbGroupForm" class="form-grid" style="margin-bottom:8px;">
-          <input id="fbGroupNameInput" type="text" placeholder="গ্রুপের নাম (যেমন: অনল দ্রোহী)" required />
-          <input id="fbGroupUrlInput" type="url" placeholder="https://www.facebook.com/share/g/..." required />
-          <button type="submit" class="btn-fb">+ গ্রুপ যুক্ত করুন</button>
+      <div class="dash-kpis">
+        <div class="dash-kpi"><strong id="kpiTotalNews">০</strong><span>মোট সংবাদ</span></div>
+        <div class="dash-kpi green"><strong id="kpiApprovedNews">০</strong><span>অনুমোদিত</span></div>
+        <div class="dash-kpi crimson"><strong id="kpiPendingNews">০</strong><span>অপেক্ষমাণ</span></div>
+        <div class="dash-kpi gold"><strong id="kpiSubscribers">০</strong><span>বেল সাবস্ক্রাইবার</span></div>
+      </div>
+
+      <div class="dash-tabs" id="dashTabs">
+        <button type="button" class="dash-tab active" data-dash-tab="compose">✍️ সংবাদ লিখুন</button>
+        <button type="button" class="dash-tab" data-dash-tab="manage">📰 সংবাদ তালিকা</button>
+        <button type="button" class="dash-tab" data-dash-tab="branding">🎨 লোগো ও ব্র্যান্ডিং</button>
+        <button type="button" class="dash-tab" data-dash-tab="community">👥 FB গ্রুপ ও সাবস্ক্রাইবার</button>
+      </div>
+
+      <div id="dashTab-compose" class="dash-card">
+        <form id="articleForm" class="form-grid">
+          <div class="form-group"><label for="titleInput">শিরোনাম *</label><input id="titleInput" type="text" required /></div>
+          <div class="form-group">
+            <label for="categoryInput">ক্যাটাগরি *</label>
+            <select id="categoryInput">
+              <option value="জাতীয়">জাতীয়</option><option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
+              <option value="বিনোদন">বিনোদন</option><option value="খেলা">খেলা</option>
+              <option value="সম্পাদকীয়">সম্পাদকীয়</option><option value="অনুসন্ধান">অনুসন্ধান</option>
+            </select>
+          </div>
+          <div class="form-group"><label for="imageInput">ছবির URL</label><input id="imageInput" type="url" placeholder="https://..." /></div>
+          <div class="form-group full"><label for="summaryInput">বিবরণ *</label><textarea id="summaryInput" required></textarea></div>
+          <div class="form-group full">
+            <div class="checkbox-row">
+              <label><input id="pinnedInput" type="checkbox" /> পিন সংবাদ</label>
+              <label><input id="approvedInput" type="checkbox" checked /> অনুমোদিত</label>
+            </div>
+          </div>
+          <div class="form-group full" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button id="submitArticleBtn" type="submit" class="btn-primary">সংরক্ষণ করুন</button>
+            <button id="cancelEditBtn" type="button" class="btn-outline hidden">বাতিল</button>
+            <span id="saveStatusMsg" style="font-size:0.85rem;font-weight:700;color:#0f766e;"></span>
+          </div>
         </form>
-        <ul id="adminFbGroupList" class="subscriber-list"></ul>
       </div>
 
-      <div id="fbAutoQueueStatus" style="font-size:0.84rem;color:#1e40af;font-weight:600;margin-bottom:12px;">ফেসবুক কিউ: নিরাপদ ম্যানুয়াল গ্রুপ শেয়ার সক্রিয়</div>
-
-      <form id="articleForm" class="form-grid">
-        <div class="form-group"><label for="titleInput">শিরোনাম *</label><input id="titleInput" type="text" required /></div>
-        <div class="form-group">
-          <label for="categoryInput">ক্যাটাগরি *</label>
-          <select id="categoryInput">
-            <option value="জাতীয়">জাতীয়</option><option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
-            <option value="বিনোদন">বিনোদন</option><option value="খেলা">খেলা</option>
-            <option value="সম্পাদকীয়">সম্পাদকীয়</option><option value="অনুসন্ধান">অনুসন্ধান</option>
+      <div id="dashTab-manage" class="dash-card hidden">
+        <div class="dash-search-row">
+          <input id="dashSearchInput" type="search" placeholder="শিরোনাম বা ক্যাটাগরি দিয়ে খুঁজুন..." />
+          <select id="dashStatusFilter" style="max-width:190px;">
+            <option value="all">সব সংবাদ</option>
+            <option value="approved">শুধু অনুমোদিত</option>
+            <option value="pending">শুধু অপেক্ষমাণ</option>
           </select>
         </div>
-        <div class="form-group"><label for="imageInput">ছবির URL</label><input id="imageInput" type="url" /></div>
-        <div class="form-group full"><label for="summaryInput">বিবরণ *</label><textarea id="summaryInput" required></textarea></div>
-        <div class="form-group full">
-          <div class="checkbox-row">
-            <label><input id="pinnedInput" type="checkbox" /> পিন</label>
-            <label><input id="approvedInput" type="checkbox" checked /> অনুমোদিত</label>
+        <ul id="dashArticleList" class="subscriber-list" style="max-height:360px;"></ul>
+      </div>
+
+      <div id="dashTab-branding" class="dash-card hidden">
+        <strong style="display:block;margin-bottom:10px;color:var(--navy-dark);">দৈনিক কবলা-৭১ লোগো সেটিংস</strong>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="logoUrlInput">লোগো ইমেজ URL (ঐচ্ছিক)</label>
+            <input id="logoUrlInput" type="url" placeholder="https://.../logo.png" />
+          </div>
+          <div class="form-group">
+            <label for="logoFileInput">অথবা ডিভাইস থেকে লোগো ফাইল নির্বাচন</label>
+            <input id="logoFileInput" type="file" accept="image/*" />
           </div>
         </div>
-        <div class="form-group full" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <button id="submitArticleBtn" type="submit" class="btn-primary">সংরক্ষণ করুন</button>
-          <button id="cancelEditBtn" type="button" class="btn-outline hidden">বাতিল</button>
-          <span id="saveStatusMsg" style="font-size:0.85rem;font-weight:700;color:#0f766e;"></span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
+          <button type="button" id="saveLogoBtn" class="btn-primary">লোগো সংরক্ষণ</button>
+          <button type="button" id="resetLogoBtn" class="btn-outline">ডিফল্ট SVG লোগোতে ফিরুন</button>
+          <span id="logoSaveStatus" style="font-size:0.84rem;font-weight:700;color:var(--green);"></span>
         </div>
-      </form>
+      </div>
+
+      <div id="dashTab-community" class="dash-card hidden">
+        <div class="panel" style="padding:14px;margin-bottom:14px;background:#f0fdfa;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <strong>বেল সাবস্ক্রাইবার তালিকা</strong>
+            <span id="adminVisitorSummary"></span>
+          </div>
+          <ul id="adminSubscriberList" class="subscriber-list"></ul>
+        </div>
+
+        <div class="panel" style="padding:14px;margin-bottom:10px;background:#eff6ff;">
+          <strong style="display:block;margin-bottom:8px;">ফেসবুক গ্রুপ তালিকা ম্যানেজ করুন</strong>
+          <form id="addFbGroupForm" class="form-grid" style="margin-bottom:8px;">
+            <input id="fbGroupNameInput" type="text" placeholder="গ্রুপের নাম (যেমন: অনল দ্রোহী)" required />
+            <input id="fbGroupUrlInput" type="url" placeholder="https://www.facebook.com/share/g/..." required />
+            <button type="submit" class="btn-fb">+ গ্রুপ যুক্ত করুন</button>
+          </form>
+          <ul id="adminFbGroupList" class="subscriber-list"></ul>
+        </div>
+        <div id="fbAutoQueueStatus" style="font-size:0.84rem;color:#1e40af;font-weight:600;">ফেসবুক কিউ: নিরাপদ ম্যানুয়াল গ্রুপ শেয়ার সক্রিয়</div>
+      </div>
     </section>
 
     <div class="status-bar">
@@ -536,8 +697,30 @@
     const STORAGE_KEY = 'dainik_kobla_71_articles_v20';
     const SUBSCRIBERS_KEY = 'dainik_kobla_71_subscribers_v1';
     const FB_GROUPS_KEY = 'dainik_kobla_71_fb_groups_v2';
+    const LOGO_KEY = 'dainik_kobla_71_custom_logo_v1';
     const DASHBOARD_PIN = 'Murtoza@1971';
     const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
+
+    // SVG data URI matching uploaded Dainik Kobla-71 masthead logo
+    const DEFAULT_LOGO_DATA_URI = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 86">
+        <rect width="380" height="86" rx="8" fill="#ffffff"/>
+        <g transform="translate(8,8)">
+          <polygon points="0,12 46,0 56,56 12,68" fill="#071733"/>
+          <polygon points="6,16 42,7 50,52 15,61" fill="#ffffff"/>
+          <line x1="14" y1="22" x2="36" y2="17" stroke="#071733" stroke-width="3"/>
+          <line x1="16" y1="30" x2="40" y2="24" stroke="#071733" stroke-width="2.5"/>
+          <line x1="18" y1="38" x2="42" y2="32" stroke="#071733" stroke-width="2.5"/>
+          <line x1="20" y1="46" x2="38" y2="42" stroke="#071733" stroke-width="2.5"/>
+          <circle cx="58" cy="36" r="24" fill="#c81e1e"/>
+          <text x="58" y="45" text-anchor="middle" fill="#ffffff" font-family="system-ui, Noto Sans Bengali, sans-serif" font-size="25" font-weight="900">৭১</text>
+        </g>
+        <line x1="102" y1="10" x2="102" y2="76" stroke="#071733" stroke-width="4"/>
+        <text x="114" y="29" fill="#071733" font-family="system-ui, Noto Sans Bengali, sans-serif" font-size="18" font-weight="800">দৈনিক</text>
+        <text x="114" y="68" fill="#071733" font-family="system-ui, Noto Sans Bengali, sans-serif" font-size="40" font-weight="900">কবলা-</text>
+        <text x="278" y="68" fill="#c81e1e" font-family="system-ui, Noto Sans Bengali, sans-serif" font-size="40" font-weight="900">৭১</text>
+      </svg>
+    `);
 
     const DEFAULT_FB_GROUPS = [
       { id: 'grp-1', name: 'দৈনিক কবলা-৭১ পেজ', url: FACEBOOK_PAGE_URL },
@@ -564,6 +747,7 @@
     let currentFbShareId = '';
     let activeAudioEl = null;
     let activeStockFilter = 'all';
+    let pendingLogoData = '';
     let dsexPoints = [5125, 5131, 5129, 5138, 5136, 5143, 5145, 5148.6];
     let dsexBase = 5126.45;
     let stocks = [
@@ -587,7 +771,6 @@
       { key: 'ডিসেম্বর', idx: 11 }, { key: 'ডিসে', idx: 11 }
     ];
 
-    // ২২ ডিসেম্বর ২০২৬ — মূল বার্তা, কাজ ও অর্থ, সম্পর্ক ও স্বাস্থ্য একত্রে
     const RASHI = {
       'মেষ': 'দ্রুত সিদ্ধান্তের চেয়ে ধৈর্য বেশি ফল দেবে। আটকে থাকা কাজ গুছিয়ে নিন, অপ্রয়োজনীয় খরচ এড়ান। কথা বলার সময় নরম থাকুন; হালকা ক্লান্তি আসতে পারে।',
       'বৃষ': 'স্থিরতা ও বাস্তববাদিতা এগিয়ে রাখবে। আয়-ব্যয়ের হিসাব পরিষ্কার রাখুন, পুরনো চুক্তি যাচাই করুন। পরিবারের পরামর্শ কাজে লাগবে; গলা বা ঘাড়ের যত্ন নিন।',
@@ -642,6 +825,15 @@
       const m = s.match(/\]\((https?:\/\/[^)]+)\)/);
       return m ? m[1].trim() : s.replace(/\[[^\]]*\]/g, '').trim();
     };
+
+    function applyBrandLogo() {
+      let saved = '';
+      try { saved = localStorage.getItem(LOGO_KEY) || ''; } catch {}
+      const img = document.getElementById('brandLogoImg');
+      if (img) img.src = saved || DEFAULT_LOGO_DATA_URI;
+      const urlInput = document.getElementById('logoUrlInput');
+      if (urlInput && saved && saved.startsWith('http')) urlInput.value = saved;
+    }
 
     function applyLiveStreamPlayer(videoId) {
       const id = String(videoId || '').trim() || 'U_eIcscq3t4';
@@ -1041,6 +1233,44 @@
       }, AUTO_SYNC_INTERVAL_MS);
     }
 
+    function renderDashboardStatsAndList() {
+      const all = loadArticles();
+      const approved = all.filter((a) => a.approved !== false);
+      const pending = all.filter((a) => a.approved === false);
+      let subs = []; try { subs = JSON.parse(localStorage.getItem(SUBSCRIBERS_KEY) || '[]'); } catch {}
+
+      document.getElementById('kpiTotalNews').textContent = toBn(all.length);
+      document.getElementById('kpiApprovedNews').textContent = toBn(approved.length);
+      document.getElementById('kpiPendingNews').textContent = toBn(pending.length);
+      document.getElementById('kpiSubscribers').textContent = toBn(subs.length);
+
+      const q = (document.getElementById('dashSearchInput')?.value || '').trim().toLowerCase();
+      const statusFilter = document.getElementById('dashStatusFilter')?.value || 'all';
+      const filtered = all.filter((a) => {
+        const sOk = statusFilter === 'all' || (statusFilter === 'approved' ? a.approved !== false : a.approved === false);
+        const qOk = !q || String(a.title || '').toLowerCase().includes(q) || String(a.category || '').toLowerCase().includes(q);
+        return sOk && qOk;
+      });
+
+      const listEl = document.getElementById('dashArticleList');
+      if (!listEl) return;
+      listEl.innerHTML = filtered.length
+        ? filtered.map((a) => `
+          <li class="subscriber-item">
+            <div style="min-width:0;">
+              <strong>${a.pinned ? '📌 ' : ''}${esc(a.title)}</strong>
+              <div style="font-size:0.78rem;color:var(--muted);">${esc(a.category)} • ${esc(a.createdAt || '')} • ${a.approved === false ? 'অপেক্ষমাণ' : 'অনুমোদিত'}</div>
+            </div>
+            <div style="display:flex;gap:6px;flex-shrink:0;">
+              <button type="button" class="btn-outline" onclick="editArticle('${esc(a.id)}')">এডিট</button>
+              <button type="button" class="btn-outline" onclick="toggleApprove('${esc(a.id)}')">${a.approved === false ? 'অনুমোদন' : 'হোল্ড'}</button>
+              <button type="button" class="btn-danger" onclick="deleteArticle('${esc(a.id)}')">ডিলিট</button>
+            </div>
+          </li>
+        `).join('')
+        : '<li class="subscriber-item">কোনো সংবাদ পাওয়া যায়নি।</li>';
+    }
+
     function renderPortal() {
       const all = loadArticles();
       const approved = all.filter((a) => a.approved !== false);
@@ -1053,7 +1283,9 @@
 
       if (activeCategory === 'ইংরেজি ল্যাব') {
         labSection.classList.remove('hidden'); newsContainer.classList.add('hidden'); dateFilterBar.classList.add('hidden'); statusBar.classList.add('hidden');
-        renderEnglishLab(false); return;
+        renderEnglishLab(false);
+        if (dashboardUnlocked) renderDashboardStatsAndList();
+        return;
       }
 
       labSection.classList.add('hidden'); newsContainer.classList.remove('hidden'); dateFilterBar.classList.remove('hidden'); statusBar.classList.remove('hidden');
@@ -1078,6 +1310,8 @@
       const dateText = activeDateMode === 'all' ? 'সব তারিখ' : `তারিখ: ${targetIso}`;
       document.getElementById('statusText').textContent =
         `ক্যাটাগরি: ${activeCategory} | ${dateText} | দেখাচ্ছে: ${toBn(filtered.length)}টি / মোট অনুমোদিত: ${toBn(approved.length)}টি`;
+
+      if (dashboardUnlocked) renderDashboardStatsAndList();
 
       if (!filtered.length) {
         newsContainer.innerHTML = `<div class="panel" style="grid-column:1/-1;text-align:center;">এই ক্যাটাগরি বা তারিখে বর্তমানে কোনো সংবাদ নেই।</div>`;
@@ -1110,6 +1344,15 @@
           </div>
         </article>
       `).join('');
+    }
+
+    function switchDashTab(tabName) {
+      document.querySelectorAll('#dashTabs .dash-tab').forEach((b) => b.classList.toggle('active', b.dataset.dashTab === tabName));
+      ['compose', 'manage', 'branding', 'community'].forEach((t) => {
+        const box = document.getElementById(`dashTab-${t}`);
+        if (box) box.classList.toggle('hidden', t !== tabName);
+      });
+      renderDashboardStatsAndList();
     }
 
     window.openModal = async (id) => {
@@ -1163,6 +1406,7 @@
       document.getElementById('pinnedInput').checked = Boolean(a.pinned);
       document.getElementById('approvedInput').checked = a.approved !== false;
       document.getElementById('cancelEditBtn').classList.remove('hidden');
+      switchDashTab('compose');
       document.getElementById('dashboardPanel').scrollIntoView({ behavior: 'smooth' });
     };
 
@@ -1278,6 +1522,7 @@
       document.getElementById('adminSubscriberList').innerHTML = subs.length
         ? subs.map((s) => `<li class="subscriber-item"><span>${esc(s.id)}</span><span>${esc(s.at)}</span></li>`).join('')
         : '<li class="subscriber-item">কোনো সাবস্ক্রাইবার নেই</li>';
+      renderDashboardStatsAndList();
     }
 
     document.addEventListener('click', async (e) => {
@@ -1292,6 +1537,53 @@
         document.getElementById('fbShareStatusMsg').textContent = ok ? 'ক্যাপশন ও লিংক কপি হয়েছে। খোলা গ্রুপে পেস্ট করে পোস্ট করুন।' : 'গ্রুপ খুলছে; লিংক কপি করে পেস্ট করুন।';
         window.open(fbBtn.dataset.fbUrl, '_blank', 'noopener,noreferrer');
       }
+    });
+
+    document.getElementById('dashTabs').addEventListener('click', (e) => {
+      const btn = e.target.closest('.dash-tab');
+      if (btn) switchDashTab(btn.dataset.dashTab);
+    });
+    document.getElementById('dashSearchInput').addEventListener('input', renderDashboardStatsAndList);
+    document.getElementById('dashStatusFilter').addEventListener('change', renderDashboardStatsAndList);
+
+    document.getElementById('logoFileInput').addEventListener('change', (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => { pendingLogoData = String(reader.result || ''); document.getElementById('logoSaveStatus').textContent = 'ফাইল প্রস্তুত—সংরক্ষণ চাপুন।'; };
+      reader.readAsDataURL(file);
+    });
+    document.getElementById('saveLogoBtn').addEventListener('click', () => {
+      const urlVal = document.getElementById('logoUrlInput').value.trim();
+      const chosen = pendingLogoData || urlVal;
+      if (!chosen) { document.getElementById('logoSaveStatus').textContent = 'লোগো URL দিন বা ফাইল নির্বাচন করুন।'; return; }
+      try { localStorage.setItem(LOGO_KEY, chosen); } catch {}
+      pendingLogoData = '';
+      applyBrandLogo();
+      document.getElementById('logoSaveStatus').textContent = 'লোগো আপডেট হয়েছে।';
+    });
+    document.getElementById('resetLogoBtn').addEventListener('click', () => {
+      pendingLogoData = '';
+      document.getElementById('logoUrlInput').value = '';
+      document.getElementById('logoFileInput').value = '';
+      try { localStorage.removeItem(LOGO_KEY); } catch {}
+      applyBrandLogo();
+      document.getElementById('logoSaveStatus').textContent = 'ডিফল্ট কবলা-৭১ লোগোতে ফেরা হয়েছে।';
+    });
+
+    document.getElementById('exportJsonBtn').addEventListener('click', () => {
+      const blob = new Blob([JSON.stringify(loadArticles(), null, 2)], { type: 'application/json' });
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = `kobla71-news-${toIso(new Date())}.json`;
+      a.click();
+    });
+
+    document.getElementById('lockDashboardBtn').addEventListener('click', () => {
+      dashboardUnlocked = false;
+      document.getElementById('dashboardPanel').classList.add('hidden');
+      document.getElementById('adminFilterBar').classList.add('hidden');
+      renderPortal();
     });
 
     document.getElementById('stockTabs').addEventListener('click', (e) => {
@@ -1366,6 +1658,7 @@
       if (document.getElementById('pinPasswordInput').value.trim() === DASHBOARD_PIN) {
         dashboardUnlocked = true; document.getElementById('pinModal').classList.remove('open');
         document.getElementById('dashboardPanel').classList.remove('hidden'); document.getElementById('adminFilterBar').classList.remove('hidden');
+        switchDashTab('compose');
         renderAdminFbGroups(); renderPortal();
       } else document.getElementById('pinErrorMsg').textContent = 'ভুল পাসওয়ার্ড';
     });
@@ -1435,6 +1728,7 @@
 
     setInterval(() => { document.getElementById('liveTimeBadge').textContent = new Date().toLocaleTimeString('bn-BD'); }, 1000);
     setInterval(refreshMarketFeed, 30000);
+    applyBrandLogo();
     applyLiveStreamPlayer(LIVE_YOUTUBE_VIDEO_ID);
     document.getElementById('rashiSelector').dispatchEvent(new Event('change'));
     renderGoldRate([]); updatePanchika(); renderMarketGraph(); renderStockList(); renderSubscribers(); renderAdminFbGroups(); renderPortal(); openArticleFromHash(); syncFromCloud(); startAutoSyncTimer();
