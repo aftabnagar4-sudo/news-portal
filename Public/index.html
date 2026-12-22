@@ -131,7 +131,7 @@
 
     .header-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
 
-    button, a.badge-link {
+    button, a.sim-badge {
       cursor: pointer;
       border: none;
       border-radius: 10px;
@@ -179,10 +179,12 @@
     .container { max-width: 1160px; margin: 18px auto; padding: 0 16px; }
     .sync-banner {
       background: #fff; border: 1px solid #cbd5e1; border-left: 4px solid var(--navy); color: var(--navy-dark); border-radius: 14px;
-      padding: 10px 16px; margin-bottom: 18px; font-size: 0.84rem; font-weight: 700;
+      padding: 10px 16px; margin-bottom: 14px; font-size: 0.84rem; font-weight: 700;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
       box-shadow: 0 2px 10px rgba(15, 23, 42, 0.04);
     }
+    .score-banner { border-left-color: var(--crimson); }
+    .score-pill { background: var(--crimson); color: #fff; padding: 2px 9px; border-radius: 999px; font-size: 0.74rem; font-weight: 800; margin-right: 8px; }
     #cloudSyncBadge {
       background: #dcfce7; color: #166534; padding: 3px 10px; border-radius: 999px; font-size: 0.74rem; font-weight: 800;
     }
@@ -243,7 +245,6 @@
     .planet-note { background: #fff7ed; border: 1px solid #fed7aa; border-left: 3px solid #ea580c; border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; color: #431407; }
     .rashi-result { font-size: 0.88rem; color: #374151; background: #f9fafb; padding: 10px; border-radius: 8px; border-left: 3px solid var(--crimson); }
 
-    /* Dedicated Simulated Stock Market Page */
     .market-sim-page {
       background: linear-gradient(145deg, #071733 0%, #0f172a 100%);
       color: #f8fafc;
@@ -277,7 +278,7 @@
     .news-card { background: var(--card); border-radius: 16px; overflow: hidden; border: 1px solid var(--border); display: flex; flex-direction: column; box-shadow: 0 4px 16px rgba(15, 23, 42, 0.04); }
     .news-card.pinned { border: 2px solid var(--crimson); }
     .card-media { width: 100%; aspect-ratio: 16 / 9; max-height: 210px; background: #0f172a; overflow: hidden; }
-    .card-media img, .card-media iframe, .card-media video { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; }
+    .card-media img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .card-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .card-tags { display: flex; justify-content: space-between; gap: 8px; font-size: 0.82rem; color: var(--crimson-dark); font-weight: 700; }
     .card-date { color: var(--muted); font-weight: 500; font-size: 0.8rem; }
@@ -309,7 +310,6 @@
     }
     .practice-feedback { background: #fff; border-left: 3px solid var(--green); border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; color: #1f2937; }
 
-    /* Modern Editorial Dashboard */
     .panel {
       background: linear-gradient(145deg, #0b1c38 0%, #102a54 55%, #0f172a 100%);
       border: 1px solid rgba(148, 163, 184, 0.25);
@@ -444,13 +444,21 @@
       <span id="cloudSyncBadge">SYNC</span>
     </div>
 
-    <!-- Dedicated Simulated Stock Market Page -->
+    <section id="liveScoreBar" class="sync-banner score-banner">
+      <div>
+        <span id="liveScoreStatus" class="score-pill">LIVE</span>
+        <strong id="liveScoreTitle">লাইভ স্কোর লোড হচ্ছে...</strong>
+        <span id="liveScoreValue" style="margin-left:8px;color:var(--green);"></span>
+      </div>
+      <small id="liveScoreNote" style="color:var(--muted);"></small>
+    </section>
+
     <section id="marketSimPage" class="market-sim-page hidden">
       <div class="sim-top">
         <div>
           <span class="sim-badge">📈 সিমুলেটেড পেজ</span>
           <h2 style="margin-top:6px;">শেয়ার বাজার সিমুলেটর (DSEX Demo Trading)</h2>
-          <p style="font-size:0.86rem;color:#cbd5e1;">ভার্চুয়াল ব্যালেন্স দিয়ে শেয়ার কেনাবেচা ও লাইভ সিমুলেটেড মুভমেন্ট অনুশীলন করুন</p>
+          <p style="font-size:0.86rem;color:#cbd5e1;">ভার্চুয়াল ব্যালেন্স দিয়ে শেয়ার কেনাবেচা ও সিমুলেটেড মুভমেন্ট অনুশীলন করুন</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" id="simTickBtn" class="btn-subscribe">⚡ ১ টিক আপডেট</button>
@@ -501,7 +509,7 @@
         <div>
           <span class="dash-badge">● সম্পাদকীয় কন্ট্রোল রুম</span>
           <h2 id="formHeading">দৈনিক কবলা-৭১ ড্যাশবোর্ড</h2>
-          <p>সংবাদ প্রকাশ, ব্র্যান্ড লোগো, ফেসবুক গ্রুপ ও পাঠক সাবস্ক্রিপশন নিয়ন্ত্রণ</p>
+          <p>সংবাদ প্রকাশ, ব্র্যান্ড লোগো, ফেসবুক গ্রুপ ও পাঠক সাবস্ক্রাইবার নিয়ন্ত্রণ</p>
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;">
           <button type="button" id="exportJsonBtn" class="btn-secondary">⬇ JSON ব্যাকআপ</button>
@@ -822,6 +830,7 @@
 
   <script>
     const APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz-DncGDJ9ApGaeatmEUx0secictOYJ6Z1VKz51NzTDNpWmBG2bfzEjhzYL0bU4kzzQ/exec';
+    const SCORE_FEED_URL = '';
     const GOLD_RATE_CSV_URL = '';
     const LIVE_YOUTUBE_VIDEO_ID = 'U_eIcscq3t4';
     const MARKET_FEED_URL = '';
@@ -834,6 +843,7 @@
     const DEFAULT_LOGO_URL = '1000100260.png';
     const DASHBOARD_PIN = 'Murtoza@1971';
     const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
+    const SCORE_SYNC_INTERVAL_MS = 20 * 1000;
 
     const DEFAULT_FB_GROUPS = [
       { id: 'grp-1', name: 'দৈনিক কবলা-৭১ পেজ', url: FACEBOOK_PAGE_URL },
@@ -847,6 +857,7 @@
     let livePanchikaRow = null;
     let liveRashiMap = {};
     let autoSyncTimer = null;
+    let scoreSyncTimer = null;
 
     let activeCategory = 'সব';
     let activeSubCategory = 'সব';
@@ -920,6 +931,45 @@
       const m = s.match(/\]\((https?:\/\/[^)]+)\)/);
       return m ? m[1].trim() : s.replace(/\[[^\]]*\]/g, '').trim();
     };
+
+    function applyLiveScoreData(data) {
+      const statusEl = document.getElementById('liveScoreStatus');
+      const titleEl = document.getElementById('liveScoreTitle');
+      const valEl = document.getElementById('liveScoreValue');
+      const noteEl = document.getElementById('liveScoreNote');
+      if (!data || !titleEl) return;
+      const s = data.liveScore || data.score || null;
+      if (!s || !s.title) {
+        statusEl.textContent = 'IDLE';
+        titleEl.textContent = 'এই মুহূর্তে কোনো লাইভ ম্যাচ নেই';
+        valEl.textContent = '';
+        noteEl.textContent = '';
+        return;
+      }
+      statusEl.textContent = s.status || 'LIVE';
+      titleEl.textContent = s.title;
+      valEl.textContent = s.score || '';
+      noteEl.textContent = s.note || s.updatedAt || '';
+    }
+
+    async function syncLiveScore() {
+      const targetUrl = SCORE_FEED_URL || APPS_SCRIPT_WEB_APP_URL;
+      const titleEl = document.getElementById('liveScoreTitle');
+      const statusEl = document.getElementById('liveScoreStatus');
+      const noteEl = document.getElementById('liveScoreNote');
+      if (!targetUrl) {
+        if (titleEl) titleEl.textContent = 'লাইভ স্কোর ফিড সেট করা নেই';
+        return;
+      }
+      try {
+        const res = await fetch(`${targetUrl}${targetUrl.includes('?') ? '&' : '?'}t=${Date.now()}`, { cache: 'no-store' });
+        const data = await res.json();
+        applyLiveScoreData(data);
+      } catch {
+        if (statusEl) statusEl.textContent = 'OFFLINE';
+        if (noteEl) noteEl.textContent = 'স্কোর ফিড সংযোগ করা যায়নি';
+      }
+    }
 
     function loadWallet() {
       try {
@@ -1354,6 +1404,7 @@
           document.getElementById('cloudSyncStatusText').textContent = `ক্লাউড সিঙ্ক সক্রিয় (${new Date().toLocaleTimeString('bn-BD')}): ${merged.length}টি সংবাদ লোড হয়েছে।`;
           document.getElementById('cloudSyncBadge').textContent = 'LIVE CLOUD';
         }
+        if (!SCORE_FEED_URL && (data.liveScore || data.score)) applyLiveScoreData(data);
         if (Array.isArray(data.goldRate) && data.goldRate.length) renderGoldRate(data.goldRate);
         if (Array.isArray(data.panchika) && data.panchika.length) renderPanchika(data.panchika);
         if (Array.isArray(data.rashi) && data.rashi.length) renderRashi(data.rashi);
@@ -1370,6 +1421,11 @@
       autoSyncTimer = setInterval(() => {
         if (!document.hidden && !document.querySelector('.modal-backdrop.open')) syncFromCloud();
       }, AUTO_SYNC_INTERVAL_MS);
+
+      if (scoreSyncTimer) clearInterval(scoreSyncTimer);
+      scoreSyncTimer = setInterval(() => {
+        if (!document.hidden) syncLiveScore();
+      }, SCORE_SYNC_INTERVAL_MS);
     }
 
     function renderDashboardStatsAndList() {
@@ -1684,8 +1740,8 @@
       const st = stocks.find((x) => x.symbol === sym); if (!st) return;
       const w = loadWallet();
       if ((w.holdings[sym] || 0) < qty) { document.getElementById('simTradeMsg').textContent = 'বিক্রির মতো পর্যাপ্ত শেয়ার নেই।'; return; }
-      w.holdings[sym] -= qty;
       w.cash += st.ltp * qty;
+      w.holdings[sym] -= qty;
       w.history.unshift({ text: `SELL ${qty} ${sym} @ ৳${st.ltp.toFixed(1)}`, time: new Date().toLocaleTimeString('bn-BD') });
       saveWallet(w);
       document.getElementById('simTradeMsg').textContent = `সফলভাবে ${qty}টি ${sym} বিক্রি হয়েছে।`;
@@ -1774,7 +1830,7 @@
     });
     document.getElementById('modalSpeakBtn').addEventListener('click', () => speakEnglish(document.getElementById('modalEnglishText').textContent, 'modalShareStatus'));
     document.getElementById('modalCopyLinkBtn').addEventListener('click', () => { if (currentModalId) copyArticleLink(currentModalId, 'modalShareStatus'); });
-    document.getElementById('refreshBtn').addEventListener('click', () => { syncFromCloud(); refreshMarketFeed(); });
+    document.getElementById('refreshBtn').addEventListener('click', () => { syncFromCloud(); syncLiveScore(); refreshMarketFeed(); });
     document.getElementById('toggleDashboardBtn').addEventListener('click', () => {
       if (dashboardUnlocked) { dashboardUnlocked = false; document.getElementById('dashboardPanel').classList.add('hidden'); document.getElementById('adminFilterBar').classList.add('hidden'); renderPortal(); return; }
       document.getElementById('pinModal').classList.add('open');
@@ -1825,14 +1881,14 @@
     document.getElementById('detailModal').addEventListener('click', (e) => { if (e.target.id === 'detailModal') { e.currentTarget.classList.remove('open'); history.replaceState(null, '', window.location.pathname + window.location.search); } });
     document.getElementById('pinModal').addEventListener('click', (e) => { if (e.target.id === 'pinModal') e.currentTarget.classList.remove('open'); });
     window.addEventListener('hashchange', openArticleFromHash);
-    document.addEventListener('visibilitychange', () => { if (!document.hidden) syncFromCloud(); });
+    document.addEventListener('visibilitychange', () => { if (!document.hidden) { syncFromCloud(); syncLiveScore(); } });
 
     setInterval(() => { document.getElementById('liveTimeBadge').textContent = new Date().toLocaleTimeString('bn-BD'); }, 1000);
     setInterval(refreshMarketFeed, 30000);
     applyBrandLogo();
     applyLiveStreamPlayer(LIVE_YOUTUBE_VIDEO_ID);
     document.getElementById('rashiSelector').dispatchEvent(new Event('change'));
-    renderGoldRate([]); updatePanchika(); renderMarketGraph(); renderStockList(); renderSubscribers(); renderAdminFbGroups(); renderPortal(); openArticleFromHash(); syncFromCloud(); startAutoSyncTimer();
+    renderGoldRate([]); updatePanchika(); renderMarketGraph(); renderStockList(); renderSubscribers(); renderAdminFbGroups(); renderPortal(); openArticleFromHash(); syncFromCloud(); syncLiveScore(); startAutoSyncTimer();
   </script>
 </body>
 </html>
