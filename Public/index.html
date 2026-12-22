@@ -59,7 +59,7 @@
       flex: 1 1 320px;
       background: #ffffff;
       color: var(--navy-dark);
-      padding: 6px 12px;
+      padding: 5px 10px;
       border-radius: 12px;
       border: 2px solid #e2e8f0;
       box-shadow: 0 3px 10px rgba(0, 0, 0, 0.25);
@@ -67,14 +67,15 @@
     .brand-logo-wrap {
       display: flex;
       align-items: center;
-      gap: 10px;
       flex-shrink: 0;
+      overflow: hidden;
+      border-radius: 8px;
     }
     .brand-logo-wrap img {
-      height: 46px;
+      height: 50px;
       width: auto;
-      max-width: 240px;
-      object-fit: contain;
+      max-width: 260px;
+      object-fit: cover;
       display: block;
     }
     .brand-meta {
@@ -112,8 +113,8 @@
 
     @media (max-width: 640px) {
       .topbar { padding: 8px 12px; gap: 8px; flex-direction: column; align-items: stretch; }
-      .brand { padding: 6px 10px; gap: 8px; }
-      .brand-logo-wrap img { height: 36px; max-width: 175px; }
+      .brand { padding: 5px 8px; gap: 8px; }
+      .brand-logo-wrap img { height: 42px; max-width: 210px; }
       .brand-meta { display: none; }
       .header-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
       .header-actions button { padding: 6px 6px; font-size: 0.74rem; width: 100%; }
@@ -233,7 +234,6 @@
     }
     .practice-feedback { background: #fff; border-left: 3px solid var(--green); border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; color: #1f2937; }
 
-    /* Modernized Dashboard */
     .panel {
       background: linear-gradient(180deg, #ffffff 0%, #f8fafc 100%);
       border: 1px solid #cbd5e1;
@@ -334,7 +334,7 @@
     <div class="topbar">
       <div class="brand">
         <div class="brand-logo-wrap">
-          <img id="brandLogoImg" alt="দৈনিক কবলা-৭১ লোগো" />
+          <img id="brandLogoImg" src="1000100260.png" alt="দৈনিক কবলা-৭১ লোগো" />
         </div>
         <div class="brand-meta">
           <div class="tagline">সত্যের সাথে, সাহসের সাথে • Since 1971</div>
@@ -501,7 +501,6 @@
       <div id="labPracticeFeedback" class="practice-feedback">এখানে আপনার বাক্যের গ্রামার, উচ্চারণ স্ট্যাটাস ও উন্নতির পরামর্শ দেখাবে।</div>
     </section>
 
-    <!-- Upgraded Dashboard -->
     <section id="dashboardPanel" class="panel hidden">
       <div class="dash-header">
         <div>
@@ -581,7 +580,7 @@
         </div>
         <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;">
           <button type="button" id="saveLogoBtn" class="btn-primary">লোগো সংরক্ষণ</button>
-          <button type="button" id="resetLogoBtn" class="btn-outline">ডিফল্ট SVG লোগোতে ফিরুন</button>
+          <button type="button" id="resetLogoBtn" class="btn-outline">আপলোডকৃত লোগোতে ফিরুন</button>
           <span id="logoSaveStatus" style="font-size:0.84rem;font-weight:700;color:var(--green);"></span>
         </div>
       </div>
@@ -698,29 +697,9 @@
     const SUBSCRIBERS_KEY = 'dainik_kobla_71_subscribers_v1';
     const FB_GROUPS_KEY = 'dainik_kobla_71_fb_groups_v2';
     const LOGO_KEY = 'dainik_kobla_71_custom_logo_v1';
+    const DEFAULT_LOGO_URL = '1000100260.png';
     const DASHBOARD_PIN = 'Murtoza@1971';
     const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
-
-    // SVG data URI matching uploaded Dainik Kobla-71 masthead logo
-    const DEFAULT_LOGO_DATA_URI = 'data:image/svg+xml;utf8,' + encodeURIComponent(`
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 380 86">
-        <rect width="380" height="86" rx="8" fill="#ffffff"/>
-        <g transform="translate(8,8)">
-          <polygon points="0,12 46,0 56,56 12,68" fill="#071733"/>
-          <polygon points="6,16 42,7 50,52 15,61" fill="#ffffff"/>
-          <line x1="14" y1="22" x2="36" y2="17" stroke="#071733" stroke-width="3"/>
-          <line x1="16" y1="30" x2="40" y2="24" stroke="#071733" stroke-width="2.5"/>
-          <line x1="18" y1="38" x2="42" y2="32" stroke="#071733" stroke-width="2.5"/>
-          <line x1="20" y1="46" x2="38" y2="42" stroke="#071733" stroke-width="2.5"/>
-          <circle cx="58" cy="36" r="24" fill="#c81e1e"/>
-          <text x="58" y="45" text-anchor="middle" fill="#ffffff" font-family="system-ui, Noto Sans Bengali, sans-serif" font-size="25" font-weight="900">৭১</text>
-        </g>
-        <line x1="102" y1="10" x2="102" y2="76" stroke="#071733" stroke-width="4"/>
-        <text x="114" y="29" fill="#071733" font-family="system-ui, Noto Sans Bengali, sans-serif" font-size="18" font-weight="800">দৈনিক</text>
-        <text x="114" y="68" fill="#071733" font-family="system-ui, Noto Sans Bengali, sans-serif" font-size="40" font-weight="900">কবলা-</text>
-        <text x="278" y="68" fill="#c81e1e" font-family="system-ui, Noto Sans Bengali, sans-serif" font-size="40" font-weight="900">৭১</text>
-      </svg>
-    `);
 
     const DEFAULT_FB_GROUPS = [
       { id: 'grp-1', name: 'দৈনিক কবলা-৭১ পেজ', url: FACEBOOK_PAGE_URL },
@@ -830,7 +809,7 @@
       let saved = '';
       try { saved = localStorage.getItem(LOGO_KEY) || ''; } catch {}
       const img = document.getElementById('brandLogoImg');
-      if (img) img.src = saved || DEFAULT_LOGO_DATA_URI;
+      if (img) img.src = saved || DEFAULT_LOGO_URL;
       const urlInput = document.getElementById('logoUrlInput');
       if (urlInput && saved && saved.startsWith('http')) urlInput.value = saved;
     }
@@ -1568,7 +1547,7 @@
       document.getElementById('logoFileInput').value = '';
       try { localStorage.removeItem(LOGO_KEY); } catch {}
       applyBrandLogo();
-      document.getElementById('logoSaveStatus').textContent = 'ডিফল্ট কবলা-৭১ লোগোতে ফেরা হয়েছে।';
+      document.getElementById('logoSaveStatus').textContent = 'আপলোডকৃত কবলা-৭১ লোগোতে ফেরা হয়েছে।';
     });
 
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
