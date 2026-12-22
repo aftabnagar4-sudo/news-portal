@@ -131,7 +131,15 @@
 
     .header-actions { display: flex; gap: 7px; flex-wrap: wrap; align-items: center; }
 
-    button { cursor: pointer; border: none; border-radius: 10px; font-family: inherit; font-weight: 700; transition: 0.18s ease; }
+    button, a.badge-link {
+      cursor: pointer;
+      border: none;
+      border-radius: 10px;
+      font-family: inherit;
+      font-weight: 700;
+      transition: 0.18s ease;
+      text-decoration: none;
+    }
     button:active { transform: scale(0.98); }
     .btn-primary { background: linear-gradient(135deg, #dc2626 0%, #991b1b 100%); color: #fff; padding: 9px 14px; font-size: 0.84rem; white-space: nowrap; box-shadow: 0 4px 12px rgba(153, 27, 27, 0.28); }
     .btn-primary:hover { filter: brightness(1.06); }
@@ -204,7 +212,12 @@
     .widget-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
     .widget-head h2 { font-size: 1rem; font-weight: 800; color: var(--navy-dark); }
     .live-badge { background: #dcfce7; color: #166534; font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
-    .sim-badge { background: #fef3c7; color: #92400e; font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
+    .sim-badge {
+      background: #fef3c7; color: #92400e; font-size: 0.74rem; font-weight: 800;
+      padding: 3px 10px; border-radius: 999px; border: 1px solid #fcd34d;
+      display: inline-flex; align-items: center; gap: 4px;
+    }
+    .sim-badge:hover { background: #fde68a; color: #78350f; }
     .gold-badge { background: #fef3c7; color: #92400e; font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
     .market-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
     .market-val { font-size: 1.2rem; font-weight: 800; color: var(--navy-dark); }
@@ -229,6 +242,29 @@
     .gold-source-note a:hover { text-decoration: underline; }
     .planet-note { background: #fff7ed; border: 1px solid #fed7aa; border-left: 3px solid #ea580c; border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; color: #431407; }
     .rashi-result { font-size: 0.88rem; color: #374151; background: #f9fafb; padding: 10px; border-radius: 8px; border-left: 3px solid var(--crimson); }
+
+    /* Dedicated Simulated Stock Market Page */
+    .market-sim-page {
+      background: linear-gradient(145deg, #071733 0%, #0f172a 100%);
+      color: #f8fafc;
+      border-radius: 22px;
+      padding: 24px;
+      margin-bottom: 24px;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      box-shadow: 0 20px 45px rgba(2, 6, 23, 0.25);
+    }
+    .sim-top { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+    .sim-grid { display: grid; grid-template-columns: 1.5fr 1fr; gap: 18px; }
+    @media (max-width: 860px) { .sim-grid { grid-template-columns: 1fr; } }
+    .sim-card { background: rgba(255, 255, 255, 0.06); border: 1px solid rgba(255, 255, 255, 0.14); border-radius: 16px; padding: 18px; }
+    .sim-kpis { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-bottom: 14px; }
+    .sim-kpi { background: rgba(2, 6, 23, 0.45); border-radius: 12px; padding: 12px; text-align: center; }
+    .sim-kpi strong { display: block; font-size: 1.15rem; color: #fff; }
+    .sim-kpi span { font-size: 0.76rem; color: #cbd5e1; }
+    .trade-form { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 10px; }
+    .trade-form .full { grid-column: 1 / -1; }
+    .trade-log { list-style: none; display: flex; flex-direction: column; gap: 8px; max-height: 220px; overflow-y: auto; margin-top: 12px; }
+    .trade-item { display: flex; justify-content: space-between; gap: 8px; padding: 8px 12px; border-radius: 10px; background: rgba(2, 6, 23, 0.4); font-size: 0.84rem; }
 
     .status-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .status-meta { font-size: 0.95rem; color: #334155; font-weight: 700; }
@@ -284,14 +320,8 @@
       box-shadow: 0 20px 45px rgba(2, 6, 23, 0.28);
     }
     .dash-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      flex-wrap: wrap;
-      gap: 14px;
-      padding-bottom: 16px;
-      border-bottom: 1px solid rgba(148, 163, 184, 0.2);
-      margin-bottom: 18px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+      padding-bottom: 16px; border-bottom: 1px solid rgba(148, 163, 184, 0.2); margin-bottom: 18px;
     }
     .dash-header h2 { color: #fff; font-size: 1.32rem; font-weight: 900; letter-spacing: -0.2px; }
     .dash-header p { color: #94a3b8; font-size: 0.85rem; }
@@ -301,69 +331,27 @@
       border: 1px solid rgba(110, 231, 183, 0.3);
       font-size: 0.74rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; margin-bottom: 6px;
     }
-
-    .dash-kpis {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
-      gap: 12px;
-      margin-bottom: 18px;
-    }
+    .dash-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(175px, 1fr)); gap: 12px; margin-bottom: 18px; }
     .dash-kpi {
-      background: rgba(255, 255, 255, 0.06);
-      backdrop-filter: blur(8px);
-      border: 1px solid rgba(255, 255, 255, 0.12);
-      border-top: 3px solid #60a5fa;
-      border-radius: 16px;
-      padding: 14px 16px;
+      background: rgba(255, 255, 255, 0.06); backdrop-filter: blur(8px);
+      border: 1px solid rgba(255, 255, 255, 0.12); border-top: 3px solid #60a5fa;
+      border-radius: 16px; padding: 14px 16px;
     }
     .dash-kpi.crimson { border-top-color: #f87171; }
     .dash-kpi.green { border-top-color: #34d399; }
     .dash-kpi.gold { border-top-color: #fbbf24; }
     .dash-kpi strong { display: block; font-size: 1.45rem; font-weight: 900; color: #fff; line-height: 1.15; }
     .dash-kpi span { font-size: 0.78rem; color: #cbd5e1; font-weight: 700; margin-top: 4px; display: block; }
-
     .dash-tabs {
-      display: flex;
-      gap: 8px;
-      flex-wrap: wrap;
-      margin-bottom: 18px;
-      background: rgba(2, 6, 23, 0.35);
-      padding: 6px;
-      border-radius: 14px;
-      border: 1px solid rgba(148, 163, 184, 0.16);
+      display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 18px;
+      background: rgba(2, 6, 23, 0.35); padding: 6px; border-radius: 14px; border: 1px solid rgba(148, 163, 184, 0.16);
     }
-    .dash-tab {
-      background: transparent;
-      color: #cbd5e1;
-      padding: 9px 15px;
-      border-radius: 10px;
-      font-size: 0.85rem;
-      flex: 1 1 auto;
-    }
+    .dash-tab { background: transparent; color: #cbd5e1; padding: 9px 15px; border-radius: 10px; font-size: 0.85rem; flex: 1 1 auto; }
     .dash-tab:hover { color: #fff; background: rgba(255, 255, 255, 0.08); }
-    .dash-tab.active {
-      background: #ffffff;
-      color: var(--navy-dark);
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22);
-    }
-
-    .dash-card {
-      background: #ffffff;
-      color: var(--text);
-      border: 1px solid var(--border);
-      border-radius: 18px;
-      padding: 20px;
-      margin-bottom: 12px;
-      box-shadow: 0 10px 25px rgba(2, 6, 23, 0.16);
-    }
-    .dash-search-row {
-      display: flex;
-      gap: 10px;
-      flex-wrap: wrap;
-      margin-bottom: 12px;
-    }
+    .dash-tab.active { background: #ffffff; color: var(--navy-dark); box-shadow: 0 4px 14px rgba(0, 0, 0, 0.22); }
+    .dash-card { background: #ffffff; color: var(--text); border: 1px solid var(--border); border-radius: 18px; padding: 20px; margin-bottom: 12px; box-shadow: 0 10px 25px rgba(2, 6, 23, 0.16); }
+    .dash-search-row { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
     .dash-search-row input { flex: 1 1 240px; }
-
     .logo-preview-stage {
       display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px;
       background: linear-gradient(135deg, #071733 0%, #0b2249 100%);
@@ -445,6 +433,7 @@
         <button class="nav-btn" data-category="সম্পাদকীয়">সম্পাদকীয়</button>
         <button class="nav-btn" data-category="অনুসন্ধান">অনুসন্ধান</button>
         <button class="nav-btn" data-category="ইংরেজি ল্যাব">🎓 ইংরেজি ল্যাব</button>
+        <button class="nav-btn" data-category="শেয়ার বাজার সিমুলেটর">📈 শেয়ার বাজার সিমুলেটর</button>
       </div>
     </nav>
   </header>
@@ -455,130 +444,56 @@
       <span id="cloudSyncBadge">SYNC</span>
     </div>
 
-    <section class="live-community-grid">
-      <div class="live-stream-card">
-        <div class="live-stream-head">
-          <span class="live-pulse-tag"><span class="live-dot"></span> LIVE টকশো</span>
-          <strong id="liveStreamHeading">দৈনিক কবলা-৭১ সরাসরি সম্প্রচার</strong>
+    <!-- Dedicated Simulated Stock Market Page -->
+    <section id="marketSimPage" class="market-sim-page hidden">
+      <div class="sim-top">
+        <div>
+          <span class="sim-badge">📈 সিমুলেটেড পেজ</span>
+          <h2 style="margin-top:6px;">শেয়ার বাজার সিমুলেটর (DSEX Demo Trading)</h2>
+          <p style="font-size:0.86rem;color:#cbd5e1;">ভার্চুয়াল ব্যালেন্স দিয়ে শেয়ার কেনাবেচা ও লাইভ সিমুলেটেড মুভমেন্ট অনুশীলন করুন</p>
         </div>
-        <div class="live-player-wrap">
-          <iframe id="liveYoutubeFrame" src="https://www.youtube.com/embed/U_eIcscq3t4" title="লাইভ টকশো" allowfullscreen></iframe>
-        </div>
-        <div class="live-stream-foot">
-          <span id="liveStreamSubtext">সরাসরি টকশো ও বিশেষ আলোচনা</span>
-          <span>@দৈনিককবলা৭১</span>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="simTickBtn" class="btn-subscribe">⚡ ১ টিক আপডেট</button>
+          <button type="button" id="backToPortalBtn" class="btn-secondary">← মূল পোর্টালে ফিরুন</button>
         </div>
       </div>
 
-      <div id="subscribeBoxSection" class="subscribe-visitor-card">
-        <div class="visitor-stats-row">
-          <div class="stat-pill"><strong id="totalVisitorCount">১</strong><span>মোট ভিজিট</span></div>
-          <div class="stat-pill"><strong id="todayVisitorCount">১</strong><span>আজকের পাঠক</span></div>
-          <div class="stat-pill"><strong id="subscriberCountDisplay">০</strong><span>বেল সাবস্ক্রাইবার</span></div>
-        </div>
-        <div class="subscribe-form-box">
-          <h3>এক ক্লিকে নিউজ অ্যালার্ট</h3>
-          <button type="button" id="oneClickBellBtn" class="btn-subscribe bell-btn">
-            <span id="bellIconSpan">🔔</span>
-            <span id="bellBtnLabel">বেল সাবস্ক্রাইব করুন</span>
-          </button>
-          <div id="subscribeFeedback" class="subscribe-feedback"></div>
-        </div>
-      </div>
-    </section>
-
-    <section class="info-widgets">
-      <div class="widget-box">
-        <div class="widget-head">
-          <h2>শেয়ার বাজার (DSEX)</h2>
-          <span id="marketModeBadge" class="sim-badge">সিমুলেটেড লাইভ</span>
-        </div>
-        <div class="market-row">
-          <span id="dsexValue" class="market-val">5,148.60</span>
-          <span id="dsexDelta" class="market-pos">+22.15 (+0.43%)</span>
-        </div>
-        <div class="chart-holder"><canvas id="marketGraph" width="420" height="105"></canvas></div>
-        <div class="stock-tabs" id="stockTabs">
-          <button type="button" class="stock-tab active" data-filter="all">সব</button>
-          <button type="button" class="stock-tab" data-filter="up">উঠছে ▲</button>
-          <button type="button" class="stock-tab" data-filter="down">নামছে ▼</button>
-        </div>
-        <ul id="stockList" class="stock-list"></ul>
+      <div class="sim-kpis">
+        <div class="sim-kpi"><strong id="simCashDisplay">৳ ১০,০০,০০০</strong><span>নগদ ব্যালেন্স</span></div>
+        <div class="sim-kpi"><strong id="simHoldingsDisplay">৳ ০</strong><span>হোল্ডিং ভ্যালু</span></div>
+        <div class="sim-kpi"><strong id="simPnlDisplay">৳ ০ (0.00%)</strong><span>মোট লাভ/ক্ষতি</span></div>
       </div>
 
-      <div class="widget-box">
-        <div class="widget-head"><h2>স্বর্ণের দাম (প্রতি ভরি)</h2><span class="gold-badge">বাজুস দর</span></div>
-        <ul class="panchika-items" id="goldRateList">
-          <li><span>২২ ক্যারেট</span><strong id="gold22Rate" class="gold-price-val">৳ ২,০০,০৯৬ / ভরি</strong></li>
-          <li><span>২১ ক্যারেট</span><strong id="gold21Rate" class="gold-price-val">৳ ১,৯০,৯৯৮ / ভরি</strong></li>
-          <li><span>১৮ ক্যারেট</span><strong id="gold18Rate" class="gold-price-val">৳ ১,৬৩,৭১৬ / ভরি</strong></li>
-          <li><span>সনাতন</span><strong id="goldTradRate" class="gold-price-val">৳ ১,৩৬,০১৪ / ভরি</strong></li>
-        </ul>
-        <div class="bhori-calc-box">
-          <strong>ভরি হিসাব:</strong>
-          <div class="bhori-calc-controls">
-            <select id="goldKaratSelect">
-              <option value="k22">২২ ক্যারেট</option>
-              <option value="k21">২১ ক্যারেট</option>
-              <option value="k18">১৮ ক্যারেট</option>
-              <option value="traditional">সনাতন</option>
-            </select>
-            <input id="goldBhoriQty" type="number" min="0.01" step="0.01" value="1" />
+      <div class="sim-grid">
+        <div class="sim-card">
+          <div class="market-row" style="margin-bottom:10px;">
+            <strong>DSEX সিমুলেটেড চার্ট</strong>
+            <span id="simDsexReadout" class="market-pos">5,148.60</span>
           </div>
-          <div id="goldCalculatedTotal"><strong>মোট মূল্য:</strong> ৳ ২,০০,০৯৬ (১ ভরি)</div>
+          <div class="chart-holder" style="height:190px;background:#020617;border-color:#1e293b;">
+            <canvas id="simMarketGraph" width="620" height="180"></canvas>
+          </div>
+          <ul id="simMarketTable" class="trade-log"></ul>
         </div>
-        <div class="gold-source-note">
-          সূত্র: বাজুস / <a href="https://elitemart.com.bd" target="_blank" rel="noopener noreferrer">elitemart.com.bd</a> (সংগৃহীত)
+
+        <div class="sim-card">
+          <strong>ট্রেড অর্ডার প্যানেল</strong>
+          <form id="simTradeForm" class="trade-form">
+            <div class="form-group">
+              <label for="simStockSelect" style="color:#e2e8f0;">শেয়ার</label>
+              <select id="simStockSelect"></select>
+            </div>
+            <div class="form-group">
+              <label for="simQtyInput" style="color:#e2e8f0;">পরিমাণ (শেয়ার)</label>
+              <input id="simQtyInput" type="number" min="1" value="10" required />
+            </div>
+            <button type="submit" data-side="buy" class="btn-subscribe">কিনুন (BUY)</button>
+            <button type="button" id="simSellBtn" class="btn-danger">বিক্রি করুন (SELL)</button>
+            <div id="simTradeMsg" class="full" style="font-size:0.84rem;color:#6ee7b7;font-weight:700;"></div>
+          </form>
+          <ul id="simTradeHistory" class="trade-log"></ul>
         </div>
       </div>
-
-      <div class="widget-box">
-        <div class="widget-head"><h2>পঞ্জিকা</h2><span id="liveTimeBadge" class="live-badge">--:--:--</span></div>
-        <input id="advancePanchikaDate" type="date" />
-        <ul class="panchika-items">
-          <li><span>দিন</span><strong id="panchikaEngDate">--</strong></li>
-          <li><span>শুভ ক্ষণ</span><strong id="marriageShubhoKhon">--</strong></li>
-          <li><span>রাহুকাল</span><strong id="todayRahukal">--</strong></li>
-        </ul>
-        <div id="planetGuidanceBox" class="planet-note">পঞ্জিকা লোড হচ্ছে...</div>
-      </div>
-
-      <div class="widget-box">
-        <div class="widget-head"><h2>আজকের রাশিফল (২২ ডিসেম্বর ২০২৬)</h2></div>
-        <select id="rashiSelector">
-          <option value="মেষ">মেষ</option><option value="বৃষ">বৃষ</option><option value="মিথুন">মিথুন</option>
-          <option value="কর্কট">কর্কট</option><option value="সিংহ">সিংহ</option><option value="কন্যা">কন্যা</option>
-          <option value="তুলা">তুলা</option><option value="বৃশ্চিক">বৃশ্চিক</option><option value="ধনু">ধনু</option>
-          <option value="মকর">মকর</option><option value="কুম্ভ">কুম্ভ</option><option value="মীন">মীন</option>
-        </select>
-        <div id="rashiResultBox" class="rashi-result"></div>
-      </div>
-    </section>
-
-    <section id="englishLabSection" class="english-coach-box hidden">
-      <div class="english-coach-head">
-        <h2>🎓 দৈনিক কবলা-৭১ ইংরেজি লার্নিং এআই টুল</h2>
-        <select id="labArticleSelect" style="max-width:340px;"></select>
-      </div>
-      <p id="labEnglishSummary" style="font-size:0.98rem;font-weight:600;color:var(--navy-dark);"></p>
-      <div class="vocab-chips" id="labVocabChips"></div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" id="labSpeakBtn" class="btn-subscribe">🔊 উচ্চারণ শুনুন</button>
-        <button type="button" id="labAiSyncBtn" class="btn-outline">✨ AI অনুবাদ রিফ্রেশ</button>
-      </div>
-      <div class="form-group">
-        <label for="labPracticeInput">বাংলা বা ইংরেজি বাক্য লিখুন (অনুবাদ ও গ্রামার যাচাই):</label>
-        <textarea id="labPracticeInput" placeholder="যেমন: আজ আবহাওয়া খুব ভালো। অথবা: I have nothing to say."></textarea>
-      </div>
-      <div style="display:flex;gap:8px;flex-wrap:wrap;">
-        <button type="button" id="labTranslateBtn" class="btn-subscribe">🌐 ইংরেজিতে ট্রান্সলেট করুন</button>
-        <button type="button" id="labSpeakTranslatedBtn" class="btn-outline">🔊 অনুবাদ শুনুন</button>
-        <button type="button" id="labCheckBtn" class="btn-primary">গ্রামার ও ফিডব্যাক দেখুন</button>
-      </div>
-      <div id="labTranslatedOutput" class="translation-box">
-        <span><strong>ইংরেজি অনুবাদ:</strong> <span id="labTranslatedText">এখানে অনুবাদ দেখাবে।</span></span>
-      </div>
-      <div id="labPracticeFeedback" class="practice-feedback">এখানে আপনার বাক্যের গ্রামার, উচ্চারণ স্ট্যাটাস ও উন্নতির পরামর্শ দেখাবে।</div>
     </section>
 
     <section id="dashboardPanel" class="panel hidden">
@@ -694,27 +609,155 @@
       </div>
     </section>
 
-    <div class="status-bar">
-      <div id="statusText" class="status-meta">লোড হচ্ছে...</div>
-      <div id="adminFilterBar" class="hidden" style="display:flex;gap:8px;">
-        <button id="showApprovedBtn" class="btn-outline">অনুমোদিত</button>
-        <button id="showPendingBtn" class="btn-outline">অপেক্ষমাণ</button>
+    <div id="portalHomeSections">
+      <section class="live-community-grid">
+        <div class="live-stream-card">
+          <div class="live-stream-head">
+            <span class="live-pulse-tag"><span class="live-dot"></span> LIVE টকশো</span>
+            <strong id="liveStreamHeading">দৈনিক কবলা-৭১ সরাসরি সম্প্রচার</strong>
+          </div>
+          <div class="live-player-wrap">
+            <iframe id="liveYoutubeFrame" src="https://www.youtube.com/embed/U_eIcscq3t4" title="লাইভ টকশো" allowfullscreen></iframe>
+          </div>
+          <div class="live-stream-foot">
+            <span id="liveStreamSubtext">সরাসরি টকশো ও বিশেষ আলোচনা</span>
+            <span>@দৈনিককবলা৭১</span>
+          </div>
+        </div>
+
+        <div id="subscribeBoxSection" class="subscribe-visitor-card">
+          <div class="visitor-stats-row">
+            <div class="stat-pill"><strong id="totalVisitorCount">১</strong><span>মোট ভিজিট</span></div>
+            <div class="stat-pill"><strong id="todayVisitorCount">১</strong><span>আজকের পাঠক</span></div>
+            <div class="stat-pill"><strong id="subscriberCountDisplay">০</strong><span>বেল সাবস্ক্রাইবার</span></div>
+          </div>
+          <div class="subscribe-form-box">
+            <h3>এক ক্লিকে নিউজ অ্যালার্ট</h3>
+            <button type="button" id="oneClickBellBtn" class="btn-subscribe bell-btn">
+              <span id="bellIconSpan">🔔</span>
+              <span id="bellBtnLabel">বেল সাবস্ক্রাইব করুন</span>
+            </button>
+            <div id="subscribeFeedback" class="subscribe-feedback"></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="info-widgets">
+        <div class="widget-box">
+          <div class="widget-head">
+            <h2>শেয়ার বাজার (DSEX)</h2>
+            <a id="marketModeBadge" href="#market-sim" class="sim-badge" title="সিমুলেটেড পেজে যান">সিমুলেটেড লাইভ ↗</a>
+          </div>
+          <div class="market-row">
+            <span id="dsexValue" class="market-val">5,148.60</span>
+            <span id="dsexDelta" class="market-pos">+22.15 (+0.43%)</span>
+          </div>
+          <div class="chart-holder"><canvas id="marketGraph" width="420" height="105"></canvas></div>
+          <div class="stock-tabs" id="stockTabs">
+            <button type="button" class="stock-tab active" data-filter="all">সব</button>
+            <button type="button" class="stock-tab" data-filter="up">উঠছে ▲</button>
+            <button type="button" class="stock-tab" data-filter="down">নামছে ▼</button>
+          </div>
+          <ul id="stockList" class="stock-list"></ul>
+        </div>
+
+        <div class="widget-box">
+          <div class="widget-head"><h2>স্বর্ণের দাম (প্রতি ভরি)</h2><span class="gold-badge">বাজুস দর</span></div>
+          <ul class="panchika-items" id="goldRateList">
+            <li><span>২২ ক্যারেট</span><strong id="gold22Rate" class="gold-price-val">৳ ২,০০,০৯৬ / ভরি</strong></li>
+            <li><span>২১ ক্যারেট</span><strong id="gold21Rate" class="gold-price-val">৳ ১,৯০,৯৯৮ / ভরি</strong></li>
+            <li><span>১৮ ক্যারেট</span><strong id="gold18Rate" class="gold-price-val">৳ ১,৬৩,৭১৬ / ভরি</strong></li>
+            <li><span>সনাতন</span><strong id="goldTradRate" class="gold-price-val">৳ ১,৩৬,০১৪ / ভরি</strong></li>
+          </ul>
+          <div class="bhori-calc-box">
+            <strong>ভরি হিসাব:</strong>
+            <div class="bhori-calc-controls">
+              <select id="goldKaratSelect">
+                <option value="k22">২২ ক্যারেট</option>
+                <option value="k21">২১ ক্যারেট</option>
+                <option value="k18">১৮ ক্যারেট</option>
+                <option value="traditional">সনাতন</option>
+              </select>
+              <input id="goldBhoriQty" type="number" min="0.01" step="0.01" value="1" />
+            </div>
+            <div id="goldCalculatedTotal"><strong>মোট মূল্য:</strong> ৳ ২,০০,০৯৬ (১ ভরি)</div>
+          </div>
+          <div class="gold-source-note">
+            সূত্র: বাজুস / <a href="https://elitemart.com.bd" target="_blank" rel="noopener noreferrer">elitemart.com.bd</a> (সংগৃহীত)
+          </div>
+        </div>
+
+        <div class="widget-box">
+          <div class="widget-head"><h2>পঞ্জিকা</h2><span id="liveTimeBadge" class="live-badge">--:--:--</span></div>
+          <input id="advancePanchikaDate" type="date" />
+          <ul class="panchika-items">
+            <li><span>দিন</span><strong id="panchikaEngDate">--</strong></li>
+            <li><span>শুভ ক্ষণ</span><strong id="marriageShubhoKhon">--</strong></li>
+            <li><span>রাহুকাল</span><strong id="todayRahukal">--</strong></li>
+          </ul>
+          <div id="planetGuidanceBox" class="planet-note">পঞ্জিকা লোড হচ্ছে...</div>
+        </div>
+
+        <div class="widget-box">
+          <div class="widget-head"><h2>আজকের রাশিফল</h2></div>
+          <select id="rashiSelector">
+            <option value="মেষ">মেষ</option><option value="বৃষ">বৃষ</option><option value="মিথুন">মিথুন</option>
+            <option value="কর্কট">কর্কট</option><option value="সিংহ">সিংহ</option><option value="কন্যা">কন্যা</option>
+            <option value="তুলা">তুলা</option><option value="বৃশ্চিক">বৃশ্চিক</option><option value="ধনু">ধনু</option>
+            <option value="মকর">মকর</option><option value="কুম্ভ">কুম্ভ</option><option value="মীন">মীন</option>
+          </select>
+          <div id="rashiResultBox" class="rashi-result"></div>
+        </div>
+      </section>
+
+      <section id="englishLabSection" class="english-coach-box hidden">
+        <div class="english-coach-head">
+          <h2>🎓 দৈনিক কবলা-৭১ ইংরেজি লার্নিং এআই টুল</h2>
+          <select id="labArticleSelect" style="max-width:340px;"></select>
+        </div>
+        <p id="labEnglishSummary" style="font-size:0.98rem;font-weight:600;color:var(--navy-dark);"></p>
+        <div class="vocab-chips" id="labVocabChips"></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="labSpeakBtn" class="btn-subscribe">🔊 উচ্চারণ শুনুন</button>
+          <button type="button" id="labAiSyncBtn" class="btn-outline">✨ AI অনুবাদ রিফ্রেশ</button>
+        </div>
+        <div class="form-group">
+          <label for="labPracticeInput">বাংলা বা ইংরেজি বাক্য লিখুন (অনুবাদ ও গ্রামার যাচাই):</label>
+          <textarea id="labPracticeInput" placeholder="যেমন: আজ আবহাওয়া খুব ভালো। অথবা: I have nothing to say."></textarea>
+        </div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <button type="button" id="labTranslateBtn" class="btn-subscribe">🌐 ইংরেজিতে ট্রান্সলেট করুন</button>
+          <button type="button" id="labSpeakTranslatedBtn" class="btn-outline">🔊 অনুবাদ শুনুন</button>
+          <button type="button" id="labCheckBtn" class="btn-primary">গ্রামার ও ফিডব্যাক দেখুন</button>
+        </div>
+        <div id="labTranslatedOutput" class="translation-box">
+          <span><strong>ইংরেজি অনুবাদ:</strong> <span id="labTranslatedText">এখানে অনুবাদ দেখাবে।</span></span>
+        </div>
+        <div id="labPracticeFeedback" class="practice-feedback">এখানে আপনার বাক্যের গ্রামার, উচ্চারণ স্ট্যাটাস ও উন্নতির পরামর্শ দেখাবে।</div>
+      </section>
+
+      <div class="status-bar">
+        <div id="statusText" class="status-meta">লোড হচ্ছে...</div>
+        <div id="adminFilterBar" class="hidden" style="display:flex;gap:8px;">
+          <button id="showApprovedBtn" class="btn-outline">অনুমোদিত</button>
+          <button id="showPendingBtn" class="btn-outline">অপেক্ষমাণ</button>
+        </div>
       </div>
-    </div>
 
-    <div id="entertainmentSubNav" class="subcat-bar hidden">
-      <button type="button" class="subcat-btn active" data-subcat="সব">সব বিনোদন</button>
-      <button type="button" class="subcat-btn" data-subcat="পৃথিবীর অজানা বিস্ময়">পৃথিবীর অজানা বিস্ময়</button>
-    </div>
+      <div id="entertainmentSubNav" class="subcat-bar hidden">
+        <button type="button" class="subcat-btn active" data-subcat="সব">সব বিনোদন</button>
+        <button type="button" class="subcat-btn" data-subcat="পৃথিবীর অজানা বিস্ময়">পৃথিবীর অজানা বিস্ময়</button>
+      </div>
 
-    <div id="dateFilterBar" class="date-filter-bar">
-      <button type="button" class="subcat-btn active" data-date-mode="all">সব তারিখ</button>
-      <button type="button" class="subcat-btn" data-date-mode="today">আজকের সংবাদ</button>
-      <input id="newsDatePicker" type="date" />
-      <button type="button" id="clearNewsDateBtn" class="btn-outline">তারিখ ক্লিয়ার</button>
-    </div>
+      <div id="dateFilterBar" class="date-filter-bar">
+        <button type="button" class="subcat-btn active" data-date-mode="all">সব তারিখ</button>
+        <button type="button" class="subcat-btn" data-date-mode="today">আজকের সংবাদ</button>
+        <input id="newsDatePicker" type="date" />
+        <button type="button" id="clearNewsDateBtn" class="btn-outline">তারিখ ক্লিয়ার</button>
+      </div>
 
-    <section id="newsContainer" class="news-grid"></section>
+      <section id="newsContainer" class="news-grid"></section>
+    </div>
   </main>
 
   <div id="pinModal" class="modal-backdrop">
@@ -770,7 +813,10 @@
   <footer>
     <div class="footer-inner">
       <div><strong>দৈনিক কবলা-৭১</strong> • aftabnagar4@gmail.com</div>
-      <div><a id="facebookAutoLink" href="https://www.facebook.com/profile.php?id=61597522931186" target="_blank" style="color:#93c5fd;">Facebook</a></div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="#market-sim" id="footerSimLink" style="color:#fbbf24;font-weight:700;text-decoration:none;">📈 শেয়ার বাজার সিমুলেটর</a>
+        <a id="facebookAutoLink" href="https://www.facebook.com/profile.php?id=61597522931186" target="_blank" rel="noopener noreferrer" style="color:#93c5fd;">Facebook</a>
+      </div>
     </div>
   </footer>
 
@@ -784,6 +830,7 @@
     const SUBSCRIBERS_KEY = 'dainik_kobla_71_subscribers_v1';
     const FB_GROUPS_KEY = 'dainik_kobla_71_fb_groups_v2';
     const LOGO_KEY = 'dainik_kobla_71_custom_logo_v1';
+    const SIM_WALLET_KEY = 'dainik_kobla_71_sim_wallet_v1';
     const DEFAULT_LOGO_URL = '1000100260.png';
     const DASHBOARD_PIN = 'Murtoza@1971';
     const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
@@ -838,45 +885,27 @@
     ];
 
     const RASHI = {
-      'মেষ': 'দ্রুত সিদ্ধান্তের চেয়ে ধৈর্য বেশি ফল দেবে। আটকে থাকা কাজ গুছিয়ে নিন, অপ্রয়োজনীয় খরচ এড়ান। কথা বলার সময় নরম থাকুন; হালকা ক্লান্তি আসতে পারে।',
-      'বৃষ': 'স্থিরতা ও বাস্তববাদিতা এগিয়ে রাখবে। আয়-ব্যয়ের হিসাব পরিষ্কার রাখুন, পুরনো চুক্তি যাচাই করুন। পরিবারের পরামর্শ কাজে লাগবে; গলা বা ঘাড়ের যত্ন নিন।',
-      'মিথুন': 'যোগাযোগ ও আলোচনায় নতুন সূত্র মিলতে পারে। একাধিক কাজ না নিয়ে অগ্রাধিকার ঠিক করুন। পুরনো পরিচিতের সাথে কথা হতে পারে; ঘুমের রুটিন মানুন।',
-      'কর্কট': 'নিজের সীমা বুঝে কাজ করলে মানসিক চাপ কমবে। দলগত কাজে সমন্বয় জরুরি, বড় বিনিয়োগে তাড়াহুড়ো নয়। আবেগের বশে প্রতিক্রিয়া এড়ান; পেটের যত্ন নিন।',
-      'সিংহ': 'নেতৃত্বের সুযোগ এলেও অন্যের মত শুনুন। সৃজনশীল বা উপস্থাপনার কাজে প্রশংসা মিলতে পারে। সঙ্গীর সাথে সময় কাটান; অতিরিক্ত চাপ থেকে বিরতি নিন।',
-      'কন্যা': 'খুঁটিনাটি যাচাই করলে বড় ভুল এড়ানো যাবে। নথিপত্র, বিল বা সময়সূচি গুছিয়ে রাখুন। ছোটখাটো বিষয়ে খুঁতখুঁতে ভাব কমান; বিশ্রাম নিন।',
-      'তুলা': 'ভারসাম্য বজায় রাখাই প্রধান চাবিকাঠি। অংশীদারিত্বের কাজে স্বচ্ছতা রাখুন, ব্যয়ে সংযমী হন। মতবিরোধ মিটিয়ে নেওয়ার অনুকূল সময়; পানি পানে মন দিন।',
-      'বৃশ্চিক': 'অন্তর্দৃষ্টি কাজ করবে, তবে গোপনীয়তা বজায় রাখুন। গবেষণা বা বিশ্লেষণে গতি আসবে, ঋণ এড়িয়ে চলুন। বিশ্বাসের জায়গা যাচাই করুন; মানসিক প্রশান্তির চর্চা করুন।',
-      'ধনু': 'নতুন পরিকল্পনা বা শেখার আগ্রহ বাড়তে পারে। ভ্রমণ বা দূরবর্তী যোগাযোগে অগ্রগতি হতে পারে। খোলামেলা আলোচনায় ভুল বোঝাবুঝি কাটবে; হাঁটাচলা রাখুন।',
-      'মকর': 'দায়িত্বশীলতা ও শৃঙ্খলায় দিনটি সামলে নিতে পারবেন। ক্যারিয়ারে দীর্ঘমেয়াদী লক্ষ্যে নজর দিন। কাজের চাপে পরিবারকে অবহেলা করবেন না; কোমরের যত্ন নিন।',
-      'কুম্ভ': 'ভিন্নধর্মী সমাধান পুরনো জট খুলতে পারে। নেটওয়ার্কিং ও প্রযুক্তিভিত্তিক কাজে সুবিধা মিলতে পারে। বন্ধুদের সাথে মতবিনিময় ভালো লাগবে; স্ক্রিন টাইম কমান।',
-      'মীন': 'কল্পনার সাথে বাস্তব সময়সূচি মিলিয়ে চলুন। বকেয়া কাজ শেষ করুন, অস্পষ্ট প্রতিশ্রুতি নয়। সহানুভূতিশীল থাকুন, তবে নিজের কাজ পিছিয়ে দেবেন না।'
+      'মেষ': 'দ্রুত সিদ্ধান্তের চেয়ে ধৈর্য বেশি ফল দেবে। আটকে থাকা কাজ গুছিয়ে নিন, অপ্রয়োজনীয় খরচ এড়ান।',
+      'বৃষ': 'স্থিরতা ও বাস্তববাদিতা এগিয়ে রাখবে। আয়-ব্যয়ের হিসাব পরিষ্কার রাখুন, পুরনো চুক্তি যাচাই করুন।',
+      'মিথুন': 'যোগাযোগ ও আলোচনায় নতুন সূত্র মিলতে পারে। একাধিক কাজ না নিয়ে অগ্রাধিকার ঠিক করুন।',
+      'কর্কট': 'নিজের সীমা বুঝে কাজ করলে মানসিক চাপ কমবে। দলগত কাজে সমন্বয় জরুরি।',
+      'সিংহ': 'নেতৃত্বের সুযোগ এলেও অন্যের মত শুনুন। সৃজনশীল বা উপস্থাপনার কাজে প্রশংসা মিলতে পারে।',
+      'কন্যা': 'খুঁটিনাটি যাচাই করলে বড় ভুল এড়ানো যাবে। নথিপত্র, বিল বা সময়সূচি গুছিয়ে রাখুন।',
+      'তুলা': 'ভারসাম্য বজায় রাখাই প্রধান চাবিকাঠি। অংশীদারিত্বের কাজে স্বচ্ছতা রাখুন।',
+      'বৃশ্চিক': 'অন্তর্দৃষ্টি কাজ করবে, তবে গোপনীয়তা বজায় রাখুন। গবেষণা বা বিশ্লেষণে গতি আসবে।',
+      'ধনু': 'নতুন পরিকল্পনা বা শেখার আগ্রহ বাড়তে পারে। ভ্রমণ বা দূরবর্তী যোগাযোগে অগ্রগতি হতে পারে।',
+      'মকর': 'দায়িত্বশীলতা ও শৃঙ্খলায় দিনটি সামলে নিতে পারবেন। ক্যারিয়ারে দীর্ঘমেয়াদী লক্ষ্যে নজর দিন।',
+      'কুম্ভ': 'ভিন্নধর্মী সমাধান পুরনো জট খুলতে পারে। নেটওয়ার্কিং ও প্রযুক্তিভিত্তিক কাজে সুবিধা মিলতে পারে।',
+      'মীন': 'কল্পনার সাথে বাস্তব সময়সূচি মিলিয়ে চলুন। বকেয়া কাজ শেষ করুন।'
     };
 
     const VOCAB_SETS = {
-      'জাতীয়': [[
-        { word: 'fog', bn: 'কুয়াশা' }, { word: 'severity', bn: 'তীব্রতা' }, { word: 'commuter', bn: 'যাত্রী' },
-        { word: 'administration', bn: 'প্রশাসন' }, { word: 'advisory', bn: 'সতর্কতা' }, { word: 'visibility', bn: 'দৃশ্যমানতা' }
-      ]],
-      'আন্তর্জাতিক': [[
-        { word: 'diplomacy', bn: 'কূটনীতি' }, { word: 'summit', bn: 'শীর্ষ সম্মেলন' }, { word: 'sanction', bn: 'নিষেধাজ্ঞা' },
-        { word: 'envoy', bn: 'দূত' }, { word: 'treaty', bn: 'চুক্তি' }, { word: 'global', bn: 'বৈশ্বিক' }
-      ]],
-      'খেলা': [[
-        { word: 'fixture', bn: 'খেলার সূচি' }, { word: 'squad', bn: 'দল' }, { word: 'wicket', bn: 'উইকেট' },
-        { word: 'qualifier', bn: 'বাছাইপর্ব' }, { word: 'trophy', bn: 'ট্রফি' }, { word: 'captaincy', bn: 'অধিনায়কত্ব' }
-      ]],
-      'বিনোদন': [[
-        { word: 'premiere', bn: 'প্রথম প্রদর্শনী' }, { word: 'mystery', bn: 'রহস্য' }, { word: 'wonder', bn: 'বিস্ময়' },
-        { word: 'script', bn: 'চিত্রনাট্য' }, { word: 'audience', bn: 'দর্শক' }, { word: 'critique', bn: 'সমালোচনা' }
-      ]],
-      'সম্পাদকীয়': [[
-        { word: 'editorial', bn: 'সম্পাদকীয়' }, { word: 'perspective', bn: 'দৃষ্টিভঙ্গি' }, { word: 'accountability', bn: 'জবাবদিহি' },
-        { word: 'consensus', bn: 'ঐকমত্য' }, { word: 'reform', bn: 'সংস্কার' }, { word: 'ethics', bn: 'নৈতিকতা' }
-      ]],
-      'অনুসন্ধান': [[
-        { word: 'investigation', bn: 'অনুসন্ধান' }, { word: 'evidence', bn: 'প্রমাণ' }, { word: 'disclosure', bn: 'প্রকাশ' },
-        { word: 'audit', bn: 'নিরীক্ষা' }, { word: 'whistleblower', bn: 'তথ্যফাঁসকারী' }, { word: 'probe', bn: 'তদন্ত' }
-      ]]
+      'জাতীয়': [[{ word: 'fog', bn: 'কুয়াশা' }, { word: 'commuter', bn: 'যাত্রী' }, { word: 'administration', bn: 'প্রশাসন' }, { word: 'visibility', bn: 'দৃশ্যমানতা' }]],
+      'আন্তর্জাতিক': [[{ word: 'diplomacy', bn: 'কূটনীতি' }, { word: 'summit', bn: 'শীর্ষ সম্মেলন' }, { word: 'envoy', bn: 'দূত' }, { word: 'global', bn: 'বৈশ্বিক' }]],
+      'খেলা': [[{ word: 'fixture', bn: 'খেলার সূচি' }, { word: 'squad', bn: 'দল' }, { word: 'wicket', bn: 'উইকেট' }, { word: 'trophy', bn: 'ট্রফি' }]],
+      'বিনোদন': [[{ word: 'premiere', bn: 'প্রদর্শনী' }, { word: 'mystery', bn: 'রহস্য' }, { word: 'wonder', bn: 'বিস্ময়' }, { word: 'audience', bn: 'দর্শক' }]],
+      'সম্পাদকীয়': [[{ word: 'editorial', bn: 'সম্পাদকীয়' }, { word: 'accountability', bn: 'জবাবদিহি' }, { word: 'reform', bn: 'সংস্কার' }, { word: 'ethics', bn: 'নৈতিকতা' }]],
+      'অনুসন্ধান': [[{ word: 'investigation', bn: 'অনুসন্ধান' }, { word: 'evidence', bn: 'প্রমাণ' }, { word: 'audit', bn: 'নিরীক্ষা' }, { word: 'probe', bn: 'তদন্ত' }]]
     };
 
     const fromBn = (s) => String(s).replace(/[০-৯]/g, (d) => '০১২৩৪৫৬৭৮৯'.indexOf(d));
@@ -891,6 +920,81 @@
       const m = s.match(/\]\((https?:\/\/[^)]+)\)/);
       return m ? m[1].trim() : s.replace(/\[[^\]]*\]/g, '').trim();
     };
+
+    function loadWallet() {
+      try {
+        const w = JSON.parse(localStorage.getItem(SIM_WALLET_KEY) || 'null');
+        if (w && typeof w.cash === 'number') return w;
+      } catch {}
+      return { cash: 1000000, holdings: {}, history: [] };
+    }
+    function saveWallet(w) { try { localStorage.setItem(SIM_WALLET_KEY, JSON.stringify(w)); } catch {} }
+
+    function openMarketSimPage(updateHash = true) {
+      document.getElementById('portalHomeSections').classList.add('hidden');
+      document.getElementById('marketSimPage').classList.remove('hidden');
+      document.querySelectorAll('#categoryNav .nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.category === 'শেয়ার বাজার সিমুলেটর'));
+      if (updateHash && window.location.hash !== '#market-sim') history.replaceState(null, '', '#market-sim');
+      renderMarketSimPage();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function closeMarketSimPage(updateHash = true) {
+      document.getElementById('marketSimPage').classList.add('hidden');
+      document.getElementById('portalHomeSections').classList.remove('hidden');
+      if (updateHash && window.location.hash === '#market-sim') history.replaceState(null, '', window.location.pathname + window.location.search);
+    }
+
+    function renderMarketSimPage() {
+      const wallet = loadWallet();
+      const sel = document.getElementById('simStockSelect');
+      const prev = sel.value;
+      sel.innerHTML = stocks.map((s) => `<option value="${esc(s.symbol)}">${esc(s.symbol)} (৳ ${s.ltp.toFixed(1)})</option>`).join('');
+      if (prev && stocks.some((s) => s.symbol === prev)) sel.value = prev;
+
+      let holdingsVal = 0;
+      Object.entries(wallet.holdings || {}).forEach(([sym, qty]) => {
+        const st = stocks.find((x) => x.symbol === sym);
+        if (st && qty > 0) holdingsVal += st.ltp * qty;
+      });
+      const totalEquity = wallet.cash + holdingsVal;
+      const pnl = totalEquity - 1000000;
+      const pnlPct = (pnl / 1000000) * 100;
+
+      document.getElementById('simCashDisplay').textContent = `৳ ${Math.round(wallet.cash).toLocaleString('bn-BD')}`;
+      document.getElementById('simHoldingsDisplay').textContent = `৳ ${Math.round(holdingsVal).toLocaleString('bn-BD')}`;
+      const pnlEl = document.getElementById('simPnlDisplay');
+      pnlEl.textContent = `${pnl >= 0 ? '+' : ''}৳ ${Math.round(pnl).toLocaleString('bn-BD')} (${pnlPct.toFixed(2)}%)`;
+      pnlEl.style.color = pnl >= 0 ? '#34d399' : '#f87171';
+
+      const last = dsexPoints[dsexPoints.length - 1];
+      document.getElementById('simDsexReadout').textContent = `DSEX: ${last.toFixed(2)}`;
+
+      const canvas = document.getElementById('simMarketGraph');
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      const minV = Math.min(...dsexPoints) - 3;
+      const maxV = Math.max(...dsexPoints) + 3;
+      ctx.beginPath();
+      dsexPoints.forEach((v, i) => {
+        const x = 16 + (i / Math.max(dsexPoints.length - 1, 1)) * (canvas.width - 32);
+        const y = canvas.height - 18 - ((v - minV) / Math.max(maxV - minV, 1)) * (canvas.height - 36);
+        i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
+      });
+      ctx.strokeStyle = '#34d399';
+      ctx.lineWidth = 3;
+      ctx.stroke();
+
+      document.getElementById('simMarketTable').innerHTML = stocks.map((s) => {
+        const qty = wallet.holdings?.[s.symbol] || 0;
+        const up = s.change >= 0;
+        return `<li class="trade-item"><span><strong>${esc(s.symbol)}</strong> • হোল্ডিং: ${qty}</span><span class="${up ? 'stock-up' : 'stock-down'}">৳ ${s.ltp.toFixed(1)} (${up ? '+' : ''}${s.pct.toFixed(2)}%)</span></li>`;
+      }).join('');
+
+      document.getElementById('simTradeHistory').innerHTML = (wallet.history || []).length
+        ? wallet.history.map((h) => `<li class="trade-item"><span>${esc(h.text)}</span><small>${esc(h.time)}</small></li>`).join('')
+        : '<li class="trade-item">এখনো কোনো ট্রেড হয়নি।</li>';
+    }
 
     function syncLogoPreview() {
       const slot = document.getElementById('dashLogoPreviewSlot');
@@ -912,35 +1016,26 @@
       const brandBox = document.getElementById('brandBox');
       const img = document.getElementById('brandLogoImg');
       if (!img || !brandBox) return;
-
       const targetSrc = saved || DEFAULT_LOGO_URL;
       brandBox.classList.remove('logo-missing');
       img.onload = () => { brandBox.classList.remove('logo-missing'); syncLogoPreview(); };
       img.onerror = () => { brandBox.classList.add('logo-missing'); syncLogoPreview(); };
       img.src = targetSrc;
-      if (img.complete && img.naturalWidth === 0) {
-        brandBox.classList.add('logo-missing');
-      }
+      if (img.complete && img.naturalWidth === 0) brandBox.classList.add('logo-missing');
       syncLogoPreview();
-
       const urlInput = document.getElementById('logoUrlInput');
       if (urlInput && saved && saved.startsWith('http')) urlInput.value = saved;
     }
 
     function applyLiveStreamPlayer(videoId) {
-      const id = String(videoId || '').trim() || 'U_eIcscq3t4';
       const frame = document.getElementById('liveYoutubeFrame');
       if (frame) {
-        const expectedSrc = `https://www.youtube.com/embed/${encodeURIComponent(id)}`;
+        const expectedSrc = `https://www.youtube.com/embed/${encodeURIComponent(videoId || 'U_eIcscq3t4')}`;
         if (frame.getAttribute('src') !== expectedSrc) frame.setAttribute('src', expectedSrc);
       }
     }
 
-    function getArticleLink(id) {
-      const base = `${window.location.origin}${window.location.pathname}`;
-      return `${base}#news-${encodeURIComponent(String(id))}`;
-    }
-
+    function getArticleLink(id) { return `${window.location.origin}${window.location.pathname}#news-${encodeURIComponent(String(id))}`; }
     function saveFbGroups(list) { try { localStorage.setItem(FB_GROUPS_KEY, JSON.stringify(list)); } catch {} }
     function loadFbGroups() {
       try {
@@ -948,9 +1043,10 @@
         if (!Array.isArray(parsed) || !parsed.length) { saveFbGroups([...DEFAULT_FB_GROUPS]); return [...DEFAULT_FB_GROUPS]; }
         const byKey = new Map();
         [...DEFAULT_FB_GROUPS, ...parsed].forEach((g) => {
-          if (!g || !g.url) return;
-          const key = String(g.name || g.url).trim().toLowerCase();
-          if (!byKey.has(key)) byKey.set(key, g);
+          if (g && g.url) {
+            const key = String(g.name || g.url).trim().toLowerCase();
+            if (!byKey.has(key)) byKey.set(key, g);
+          }
         });
         const merged = Array.from(byKey.values());
         saveFbGroups(merged);
@@ -969,7 +1065,6 @@
         </li>
       `).join('');
     }
-
     window.removeFbGroup = (id) => {
       const next = loadFbGroups().filter((g) => String(g.id) !== String(id));
       saveFbGroups(next.length ? next : DEFAULT_FB_GROUPS);
@@ -1000,10 +1095,9 @@
       currentFbShareId = String(article.id);
       const url = getArticleLink(article.id);
       const caption = `${article.title}\n${url}`;
-      const groups = loadFbGroups();
       document.getElementById('fbShareArticleTitle').textContent = article.title;
       document.getElementById('fbShareStatusMsg').textContent = `লিংক প্রস্তুত: ${url}`;
-      document.getElementById('fbGroupLauncherList').innerHTML = groups.map((g) => `
+      document.getElementById('fbGroupLauncherList').innerHTML = loadFbGroups().map((g) => `
         <div class="group-launcher-row">
           <div><strong>${esc(g.name)}</strong><div style="font-size:0.78rem;color:#6b7280;">${esc(g.url)}</div></div>
           <button type="button" class="btn-fb" data-fb-url="${esc(g.url)}" data-fb-caption="${esc(caption)}">কপি ও খুলুন</button>
@@ -1046,22 +1140,20 @@
       if (!APPS_SCRIPT_WEB_APP_URL) return;
       try {
         await fetch(APPS_SCRIPT_WEB_APP_URL, {
-          method: 'POST',
-          mode: 'no-cors',
+          method: 'POST', mode: 'no-cors',
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action, article })
         });
         if (statusEl) statusEl.textContent = 'লোকাল ও ক্লাউডে সিঙ্ক পাঠানো হয়েছে।';
       } catch {
-        if (statusEl) statusEl.textContent = 'লোকালি সংরক্ষিত হয়েছে (ক্লাউড POST ব্যর্থ)।';
+        if (statusEl) statusEl.textContent = 'লোকালি সংরক্ষিত হয়েছে।';
       }
     }
 
     function getVocabForArticle(article, refreshIdx = 0) {
       const cat = normCat(article?.category || 'জাতীয়');
       const pools = VOCAB_SETS[cat] || VOCAB_SETS['জাতীয়'];
-      const allSets = Object.values(VOCAB_SETS).flat();
-      const combined = [...pools, ...allSets];
+      const combined = [...pools, ...Object.values(VOCAB_SETS).flat()];
       return combined[refreshIdx % combined.length];
     }
 
@@ -1069,8 +1161,8 @@
       const cat = normCat(article?.category || 'জাতীয়');
       const styles = [
         `[${cat}] Coverage from Dainik Kobla-71: ${article?.title || 'Daily News'}`,
-        `Simple English: Read the latest report on "${article?.title || 'Daily News'}" in clear terms.`,
-        `Headline Brief: Key developments around ${article?.title || 'today’s story'}.`
+        `Simple English: ${article?.title || 'Daily News'}`,
+        `Headline Brief: ${article?.title || 'Today’s story'}`
       ];
       return styles[refreshIdx % styles.length];
     }
@@ -1083,8 +1175,7 @@
         if (!res.ok) return '';
         const data = await res.json();
         const translated = data?.responseData?.translatedText || '';
-        if (!translated || /MYMEMORY WARNING/i.test(translated)) return '';
-        return translated;
+        return (!translated || /MYMEMORY WARNING/i.test(translated)) ? '' : translated;
       } catch { return ''; }
     }
 
@@ -1093,35 +1184,22 @@
       if (!cleanStr || cleanStr === 'অনুবাদ লোড হচ্ছে...') return;
       document.querySelectorAll('.vocab-chip.speaking').forEach((el) => el.classList.remove('speaking'));
       if (activeChip) activeChip.classList.add('speaking');
-      const setStatus = (msg) => { if (!statusElId) return; const el = document.getElementById(statusElId); if (el) el.textContent = msg; };
       const finish = () => { if (activeChip) activeChip.classList.remove('speaking'); };
       if (activeAudioEl) { activeAudioEl.pause(); activeAudioEl = null; }
-      let handled = false;
-      const fallbackToAudio = () => {
-        if (handled) return; handled = true;
-        const url = `https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=${encodeURIComponent(cleanStr)}`;
-        const audio = new Audio(url); activeAudioEl = audio;
-        audio.onended = finish;
-        audio.onerror = () => { finish(); setStatus(`উচ্চারণ: "${cleanStr}"`); };
-        audio.play().catch(() => { finish(); setStatus(`উচ্চারণ: "${cleanStr}"`); });
-      };
       if ('speechSynthesis' in window) {
         try {
           window.speechSynthesis.cancel();
           const utter = new SpeechSynthesisUtterance(cleanStr);
           utter.lang = 'en-US'; utter.rate = 0.92;
-          const voices = window.speechSynthesis.getVoices();
-          const enVoice = voices.find((v) => v.lang && v.lang.toLowerCase().startsWith('en'));
-          if (enVoice) utter.voice = enVoice;
-          const timer = setTimeout(fallbackToAudio, 1200);
-          utter.onstart = () => { handled = true; clearTimeout(timer); setStatus(`🔊 উচ্চারণ চলছে: "${cleanStr}"`); };
-          utter.onend = () => { clearTimeout(timer); finish(); };
-          utter.onerror = () => { clearTimeout(timer); fallbackToAudio(); };
+          utter.onend = finish; utter.onerror = finish;
           window.speechSynthesis.speak(utter);
+          if (statusElId) { const el = document.getElementById(statusElId); if (el) el.textContent = `🔊 উচ্চারণ চলছে: "${cleanStr}"`; }
           return;
-        } catch { fallbackToAudio(); return; }
+        } catch {}
       }
-      fallbackToAudio();
+      const audio = new Audio(`https://translate.google.com/translate_tts?ie=UTF-8&client=tw-ob&tl=en&q=${encodeURIComponent(cleanStr)}`);
+      activeAudioEl = audio; audio.onended = finish; audio.onerror = finish;
+      audio.play().catch(finish);
     }
 
     function buildLocalGrammarResult(sentence) {
@@ -1148,34 +1226,29 @@
     }
 
     async function translateLabInput() {
-      const inputEl = document.getElementById('labPracticeInput');
+      const raw = document.getElementById('labPracticeInput').value.trim();
       const outEl = document.getElementById('labTranslatedText');
-      const raw = inputEl.value.trim();
       if (!raw) { outEl.textContent = 'আগে বাংলা বা ইংরেজি বাক্য লিখুন।'; return; }
       if (!hasBangla(raw)) { outEl.textContent = raw; return; }
       outEl.textContent = 'অনুবাদ হচ্ছে...';
-      const translated = await translateBnToEn(raw);
-      outEl.textContent = translated || 'অনুবাদ করা যায়নি, আবার চেষ্টা করুন।';
+      outEl.textContent = (await translateBnToEn(raw)) || 'অনুবাদ করা যায়নি।';
     }
 
     async function renderEnglishLab(forceAi = false) {
       const approved = loadArticles().filter((a) => a.approved !== false);
       const sel = document.getElementById('labArticleSelect');
       const prevVal = sel.value;
-      if (approved.length) {
-        sel.innerHTML = approved.map((a, i) => `<option value="${esc(a.id)}">${i + 1}. ${esc(a.title)}</option>`).join('');
-        if (prevVal && approved.some((a) => String(a.id) === String(prevVal))) sel.value = prevVal;
-      } else { sel.innerHTML = `<option value="">নমুনা সংবাদ</option>`; }
+      sel.innerHTML = approved.length
+        ? approved.map((a, i) => `<option value="${esc(a.id)}">${i + 1}. ${esc(a.title)}</option>`).join('')
+        : `<option value="">নমুনা সংবাদ</option>`;
+      if (prevVal && approved.some((a) => String(a.id) === String(prevVal))) sel.value = prevVal;
       const chosen = approved.find((a) => String(a.id) === String(sel.value)) || approved[0] || { title: 'Daily News', category: 'জাতীয়' };
       if (forceAi) labRefreshCount += 1;
-      const vocab = getVocabForArticle(chosen, labRefreshCount);
-      document.getElementById('labVocabChips').innerHTML = vocab
-        .map((v) => `<button type="button" class="vocab-chip" data-speak-word="${esc(v.word)}">🔊 <strong>${esc(v.word)}</strong> — ${esc(v.bn)}</button>`)
-        .join('');
+      document.getElementById('labVocabChips').innerHTML = getVocabForArticle(chosen, labRefreshCount)
+        .map((v) => `<button type="button" class="vocab-chip" data-speak-word="${esc(v.word)}">🔊 <strong>${esc(v.word)}</strong> — ${esc(v.bn)}</button>`).join('');
       const summaryEl = document.getElementById('labEnglishSummary');
       summaryEl.textContent = 'অনুবাদ লোড হচ্ছে...';
-      const translated = await translateBnToEn(chosen.title);
-      summaryEl.textContent = translated || buildFallbackEnglishSummary(chosen, labRefreshCount);
+      summaryEl.textContent = (await translateBnToEn(chosen.title)) || buildFallbackEnglishSummary(chosen, labRefreshCount);
     }
 
     function parsePriceNumber(val) {
@@ -1185,22 +1258,16 @@
 
     function normalizeKaratKey(raw) {
       const k = cleanText(raw).toLowerCase();
-      if (k === 'k22' || k === '22k' || k === '22') return 'k22';
-      if (k === 'k21' || k === '21k' || k === '21') return 'k21';
-      if (k === 'k18' || k === '18k' || k === '18') return 'k18';
-      if (k === 'traditional' || k === 'trad') return 'traditional';
+      if (['k22', '22k', '22'].includes(k)) return 'k22';
+      if (['k21', '21k', '21'].includes(k)) return 'k21';
+      if (['k18', '18k', '18'].includes(k)) return 'k18';
+      if (['traditional', 'trad'].includes(k)) return 'traditional';
       return '';
     }
 
     function renderGoldRate(rows) {
       const nextRates = { ...DEFAULT_GOLD_RATES };
-      if (Array.isArray(rows) && rows.length) {
-        rows.forEach((r) => {
-          const key = normalizeKaratKey(r.karat);
-          const priceNum = parsePriceNumber(r.price);
-          if (key && priceNum !== null) nextRates[key] = priceNum;
-        });
-      }
+      if (Array.isArray(rows)) rows.forEach((r) => { const k = normalizeKaratKey(r.karat); const p = parsePriceNumber(r.price); if (k && p !== null) nextRates[k] = p; });
       liveGoldRates = nextRates;
       document.getElementById('gold22Rate').textContent = `৳ ${liveGoldRates.k22.toLocaleString('bn-BD')} / ভরি`;
       document.getElementById('gold21Rate').textContent = `৳ ${liveGoldRates.k21.toLocaleString('bn-BD')} / ভরি`;
@@ -1212,16 +1279,14 @@
     async function syncGoldRateFromCsv() {
       if (!GOLD_RATE_CSV_URL) return;
       try {
-        const res = await fetch(`${GOLD_RATE_CSV_URL}${GOLD_RATE_CSV_URL.includes('?') ? '&' : '?'}t=${Date.now()}`, { cache: 'no-store' });
+        const res = await fetch(`${GOLD_RATE_CSV_URL}?t=${Date.now()}`, { cache: 'no-store' });
         if (!res.ok) return;
-        const csvText = await res.text();
-        const lines = csvText.split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
+        const lines = (await res.text()).split(/\r?\n/).map((l) => l.trim()).filter(Boolean);
         if (lines.length < 2) return;
-        const rows = lines.slice(1).map((line) => {
+        renderGoldRate(lines.slice(1).map((line) => {
           const parts = line.split(',').map((p) => p.replace(/^"|"$/g, '').trim());
           return { karat: parts[0] || '', price: parts[1] || '' };
-        });
-        renderGoldRate(rows);
+        }));
       } catch {}
     }
 
@@ -1229,28 +1294,20 @@
       const str = cleanText(val);
       if (!str) return '';
       const d = new Date(str);
-      if (Number.isNaN(d.getTime())) return str;
-      return d.toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
+      return Number.isNaN(d.getTime()) ? str : d.toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
     }
 
     function renderPanchika(rows) {
-      if (!Array.isArray(rows) || !rows.length) { livePanchikaRow = null; updatePanchika(); return; }
-      livePanchikaRow = rows[0];
-      const rawDate = cleanText(livePanchikaRow.date);
-      const isoMatch = rawDate.match(/^(\d{4}-\d{2}-\d{2})/);
+      livePanchikaRow = Array.isArray(rows) && rows.length ? rows[0] : null;
       const inp = document.getElementById('advancePanchikaDate');
-      if (isoMatch && inp && !inp.dataset.userPicked) inp.value = isoMatch[1];
+      const m = cleanText(livePanchikaRow?.date).match(/^(\d{4}-\d{2}-\d{2})/);
+      if (m && inp && !inp.dataset.userPicked) inp.value = m[1];
       updatePanchika();
     }
 
     function renderRashi(rows) {
-      if (!Array.isArray(rows) || !rows.length) {
-        liveRashiMap = {};
-        document.getElementById('rashiSelector').dispatchEvent(new Event('change'));
-        return;
-      }
       const map = {};
-      rows.forEach((r) => { const sign = cleanText(r.sign); const text = cleanText(r.text); if (sign && text) map[sign] = text; });
+      if (Array.isArray(rows)) rows.forEach((r) => { const s = cleanText(r.sign); const t = cleanText(r.text); if (s && t) map[s] = t; });
       liveRashiMap = map;
       document.getElementById('rashiSelector').dispatchEvent(new Event('change'));
     }
@@ -1267,24 +1324,19 @@
         subCategory: normCat(row.subCategory || row.subcategory || ''),
         summary,
         image: cleanImg(row.image || ''),
-        videoUrl: String(row.videoUrl || row.video || '').trim(),
         pinned: Boolean(row.pinned),
         approved: row.approved !== false,
         createdAt: dateStr || '২০ ডিসেম্বর ২০২৬',
         ts: parseDateMs(dateStr),
-        order: idx,
-        fromSheet: true
+        order: idx
       };
     }
 
     function mergeCloudAndLocal(cloudRows) {
-      const localRows = loadArticles();
       const byId = new Map();
       cloudRows.forEach((item) => byId.set(String(item.id), item));
-      localRows.forEach((localItem) => {
-        if (localItem && localItem.pendingSync && !byId.has(String(localItem.id))) {
-          byId.set(String(localItem.id), localItem);
-        }
+      loadArticles().forEach((localItem) => {
+        if (localItem && localItem.pendingSync && !byId.has(String(localItem.id))) byId.set(String(localItem.id), localItem);
       });
       return Array.from(byId.values());
     }
@@ -1299,8 +1351,7 @@
         if (normalized.length) {
           const merged = mergeCloudAndLocal(normalized);
           saveArticles(merged);
-          const timeStr = new Date().toLocaleTimeString('bn-BD');
-          document.getElementById('cloudSyncStatusText').textContent = `ক্লাউড সিঙ্ক সক্রিয় (${timeStr}): ${merged.length}টি সংবাদ লোড হয়েছে।`;
+          document.getElementById('cloudSyncStatusText').textContent = `ক্লাউড সিঙ্ক সক্রিয় (${new Date().toLocaleTimeString('bn-BD')}): ${merged.length}টি সংবাদ লোড হয়েছে।`;
           document.getElementById('cloudSyncBadge').textContent = 'LIVE CLOUD';
         }
         if (Array.isArray(data.goldRate) && data.goldRate.length) renderGoldRate(data.goldRate);
@@ -1317,11 +1368,7 @@
     function startAutoSyncTimer() {
       if (autoSyncTimer) clearInterval(autoSyncTimer);
       autoSyncTimer = setInterval(() => {
-        if (document.hidden) return;
-        if (document.getElementById('detailModal')?.classList.contains('open')) return;
-        if (document.getElementById('pinModal')?.classList.contains('open')) return;
-        if (document.getElementById('fbGroupModal')?.classList.contains('open')) return;
-        syncFromCloud();
+        if (!document.hidden && !document.querySelector('.modal-backdrop.open')) syncFromCloud();
       }, AUTO_SYNC_INTERVAL_MS);
     }
 
@@ -1330,7 +1377,6 @@
       const approved = all.filter((a) => a.approved !== false);
       const pending = all.filter((a) => a.approved === false);
       let subs = []; try { subs = JSON.parse(localStorage.getItem(SUBSCRIBERS_KEY) || '[]'); } catch {}
-
       document.getElementById('kpiTotalNews').textContent = toBn(all.length);
       document.getElementById('kpiApprovedNews').textContent = toBn(approved.length);
       document.getElementById('kpiPendingNews').textContent = toBn(pending.length);
@@ -1343,10 +1389,7 @@
         const qOk = !q || String(a.title || '').toLowerCase().includes(q) || String(a.category || '').toLowerCase().includes(q);
         return sOk && qOk;
       });
-
-      const listEl = document.getElementById('dashArticleList');
-      if (!listEl) return;
-      listEl.innerHTML = filtered.length
+      document.getElementById('dashArticleList').innerHTML = filtered.length
         ? filtered.map((a) => `
           <li class="subscriber-item">
             <div style="min-width:0;">
@@ -1381,14 +1424,11 @@
       }
 
       labSection.classList.add('hidden'); newsContainer.classList.remove('hidden'); dateFilterBar.classList.remove('hidden'); statusBar.classList.remove('hidden');
-
       const subNav = document.getElementById('entertainmentSubNav');
       if (activeCategory === 'বিনোদন') subNav.classList.remove('hidden');
       else { subNav.classList.add('hidden'); activeSubCategory = 'সব'; }
 
-      const todayIso = toIso(new Date());
-      const targetIso = activeDateMode === 'today' ? todayIso : activeNewsDate;
-
+      const targetIso = activeDateMode === 'today' ? toIso(new Date()) : activeNewsDate;
       const filtered = all.filter((item) => {
         const catOk = activeCategory === 'সব' || normCat(item.category) === activeCategory;
         const subOk = activeCategory !== 'বিনোদন' || activeSubCategory === 'সব' || normCat(item.subCategory) === activeSubCategory;
@@ -1396,13 +1436,10 @@
         const statusOk = dashboardUnlocked ? (adminViewMode === 'pending' ? item.approved === false : item.approved !== false) : item.approved !== false;
         return catOk && subOk && dateOk && statusOk;
       });
-
       filtered.sort((a, b) => (b.ts || parseDateMs(b.createdAt)) - (a.ts || parseDateMs(a.createdAt)) || (a.order ?? 999) - (b.order ?? 999));
 
-      const dateText = activeDateMode === 'all' ? 'সব তারিখ' : `তারিখ: ${targetIso}`;
       document.getElementById('statusText').textContent =
-        `ক্যাটাগরি: ${activeCategory} | ${dateText} | দেখাচ্ছে: ${toBn(filtered.length)}টি / মোট অনুমোদিত: ${toBn(approved.length)}টি`;
-
+        `ক্যাটাগরি: ${activeCategory} | ${activeDateMode === 'all' ? 'সব তারিখ' : `তারিখ: ${targetIso}`} | দেখাচ্ছে: ${toBn(filtered.length)}টি / মোট অনুমোদিত: ${toBn(approved.length)}টি`;
       if (dashboardUnlocked) renderDashboardStatsAndList();
 
       if (!filtered.length) {
@@ -1415,7 +1452,7 @@
           ${a.image ? `<div class="card-media"><img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy" onerror="this.parentElement.style.display='none'" /></div>` : ''}
           <div class="card-body">
             <div class="card-tags">
-              <span>${a.pinned ? '📌 পিন • ' : ''}${esc(a.category)}${a.image ? ' • 🖼️ ছবি' : ''}</span>
+              <span>${a.pinned ? '📌 পিন • ' : ''}${esc(a.category)}</span>
               <span class="card-date">${esc(a.createdAt || '')}</span>
             </div>
             <h3 class="card-title">${esc(a.title)}</h3>
@@ -1440,10 +1477,7 @@
 
     function switchDashTab(tabName) {
       document.querySelectorAll('#dashTabs .dash-tab').forEach((b) => b.classList.toggle('active', b.dataset.dashTab === tabName));
-      ['compose', 'manage', 'branding', 'community'].forEach((t) => {
-        const box = document.getElementById(`dashTab-${t}`);
-        if (box) box.classList.toggle('hidden', t !== tabName);
-      });
+      ['compose', 'manage', 'branding', 'community'].forEach((t) => document.getElementById(`dashTab-${t}`)?.classList.toggle('hidden', t !== tabName));
       if (tabName === 'branding') syncLogoPreview();
       renderDashboardStatsAndList();
     }
@@ -1459,27 +1493,24 @@
       document.getElementById('modalShareStatus').textContent = `লিংক: ${getArticleLink(a.id)}`;
       document.getElementById('modalMedia').innerHTML = a.image ? `<div class="card-media"><img src="${esc(a.image)}" alt="" onerror="this.parentElement.style.display='none'" /></div>` : '';
       document.getElementById('modalBody').textContent = a.summary;
-
       const englishEl = document.getElementById('modalEnglishText');
       englishEl.textContent = 'অনুবাদ লোড হচ্ছে...';
-      const translated = await translateBnToEn(a.title);
-      englishEl.textContent = translated || buildFallbackEnglishSummary(a, 0);
-
-      const vocab = getVocabForArticle(a, 0).slice(0, 4);
-      document.getElementById('modalVocabList').innerHTML = vocab
-        .map((v) => `<button type="button" class="vocab-chip" data-speak-word="${esc(v.word)}">🔊 <strong>${esc(v.word)}</strong> — ${esc(v.bn)}</button>`)
-        .join('');
+      englishEl.textContent = (await translateBnToEn(a.title)) || buildFallbackEnglishSummary(a, 0);
+      document.getElementById('modalVocabList').innerHTML = getVocabForArticle(a, 0).slice(0, 4)
+        .map((v) => `<button type="button" class="vocab-chip" data-speak-word="${esc(v.word)}">🔊 <strong>${esc(v.word)}</strong> — ${esc(v.bn)}</button>`).join('');
       document.getElementById('detailModal').classList.add('open');
     };
 
     function openArticleFromHash() {
       const h = window.location.hash || '';
+      if (h === '#market-sim') { openMarketSimPage(false); return; }
       if (!h.startsWith('#news-')) return;
       const id = decodeURIComponent(h.slice(6));
       if (id && loadArticles().some((a) => String(a.id) === id)) openModal(id);
     }
 
     window.openEnglishCoachFor = (id) => {
+      closeMarketSimPage(true);
       activeCategory = 'ইংরেজি ল্যাব';
       document.querySelectorAll('#categoryNav .nav-btn').forEach((b) => b.classList.toggle('active', b.dataset.category === 'ইংরেজি ল্যাব'));
       renderPortal();
@@ -1505,12 +1536,11 @@
 
     window.toggleApprove = (id) => {
       let updated = null;
-      const next = loadArticles().map((a) => {
+      saveArticles(loadArticles().map((a) => {
         if (String(a.id) !== String(id)) return a;
         updated = { ...a, approved: a.approved === false, pendingSync: true };
         return updated;
-      });
-      saveArticles(next);
+      }));
       if (updated) pushArticleToCloud('update', updated);
       renderPortal();
     };
@@ -1564,8 +1594,7 @@
       let liveLoaded = false;
       if (MARKET_FEED_URL) {
         try {
-          const res = await fetch(MARKET_FEED_URL, { cache: 'no-store' });
-          const data = await res.json();
+          const data = await (await fetch(MARKET_FEED_URL, { cache: 'no-store' })).json();
           if (data && typeof data.dsex === 'number') {
             dsexPoints = [...dsexPoints.slice(-14), data.dsex];
             if (typeof data.base === 'number') dsexBase = data.base;
@@ -1576,25 +1605,23 @@
       }
       if (!liveLoaded) {
         const prev = dsexPoints[dsexPoints.length - 1];
-        const nextVal = Math.max(4500, Number((prev + (Math.random() - 0.48) * 9.5).toFixed(2)));
-        dsexPoints = [...dsexPoints.slice(-14), nextVal];
+        dsexPoints = [...dsexPoints.slice(-14), Math.max(4500, Number((prev + (Math.random() - 0.48) * 9.5).toFixed(2)))];
         stocks = stocks.map((s) => {
           const d = (Math.random() - 0.48) * 2.4;
           const ltp = Math.max(5, Number((s.ltp + d).toFixed(1)));
           const change = Number((s.change + d * 0.4).toFixed(1));
-          const pct = Number(((change / Math.max(ltp - change, 1)) * 100).toFixed(2));
-          return { ...s, ltp, change, pct };
+          return { ...s, ltp, change, pct: Number(((change / Math.max(ltp - change, 1)) * 100).toFixed(2)) };
         });
-        badge.className = 'sim-badge'; badge.textContent = 'সিমুলেটেড লাইভ';
+        badge.className = 'sim-badge'; badge.innerHTML = 'সিমুলেটেড লাইভ ↗';
       } else { badge.className = 'live-badge'; badge.textContent = 'LIVE DSE'; }
       renderMarketGraph(); renderStockList();
+      if (!document.getElementById('marketSimPage').classList.contains('hidden')) renderMarketSimPage();
     }
 
     function updateGoldCalc() {
       const k = document.getElementById('goldKaratSelect').value;
       const q = Math.max(0.01, parseFloat(document.getElementById('goldBhoriQty').value) || 1);
-      const unitRate = liveGoldRates[k] || DEFAULT_GOLD_RATES.k22;
-      document.getElementById('goldCalculatedTotal').innerHTML = `<strong>মোট মূল্য:</strong> ৳ ${Math.round(unitRate * q).toLocaleString('bn-BD')} (${q} ভরি)`;
+      document.getElementById('goldCalculatedTotal').innerHTML = `<strong>মোট মূল্য:</strong> ৳ ${Math.round((liveGoldRates[k] || DEFAULT_GOLD_RATES.k22) * q).toLocaleString('bn-BD')} (${q} ভরি)`;
     }
 
     function updatePanchika() {
@@ -1602,8 +1629,7 @@
       const d = inp.value ? new Date(inp.value + 'T12:00:00') : new Date();
       if (!inp.value) inp.value = toIso(d);
       const p = livePanchikaRow || {};
-      const dateLabel = cleanText(p.date) ? formatPanchikaDate(p.date) : d.toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
-      document.getElementById('panchikaEngDate').textContent = dateLabel;
+      document.getElementById('panchikaEngDate').textContent = cleanText(p.date) ? formatPanchikaDate(p.date) : d.toLocaleDateString('bn-BD', { day: 'numeric', month: 'long', year: 'numeric' });
       document.getElementById('marriageShubhoKhon').textContent = cleanText(p.shubho) || 'সকাল ০৮:২০–১০:১০ ও সন্ধ্যা ০৬:১৫–০৮:০০';
       document.getElementById('todayRahukal').textContent = cleanText(p.rahukal) || 'বিকাল ০৪:৩০–০৬:০০';
       document.getElementById('planetGuidanceBox').textContent = cleanText(p.note) || 'রাহুকাল এড়িয়ে শুভ ক্ষণে কাজ শুরু করুন।';
@@ -1621,123 +1647,130 @@
     document.addEventListener('click', async (e) => {
       const chip = e.target.closest('[data-speak-word]');
       if (chip) {
-        const statusTarget = document.getElementById('detailModal').classList.contains('open') ? 'modalShareStatus' : 'labPracticeFeedback';
-        speakEnglish(chip.dataset.speakWord, statusTarget, chip); return;
+        speakEnglish(chip.dataset.speakWord, document.getElementById('detailModal').classList.contains('open') ? 'modalShareStatus' : 'labPracticeFeedback', chip);
+        return;
       }
       const fbBtn = e.target.closest('[data-fb-url]');
       if (fbBtn) {
         const ok = await copyTextToClipboard(fbBtn.dataset.fbCaption || '');
-        document.getElementById('fbShareStatusMsg').textContent = ok ? 'ক্যাপশন ও লিংক কপি হয়েছে। খোলা গ্রুপে পেস্ট করে পোস্ট করুন।' : 'গ্রুপ খুলছে; লিংক কপি করে পেস্ট করুন।';
+        document.getElementById('fbShareStatusMsg').textContent = ok ? 'ক্যাপশন ও লিংক কপি হয়েছে। খোলা গ্রুপে পেস্ট করে পোস্ট করুন।' : 'গ্রুপ খুলছে।';
         window.open(fbBtn.dataset.fbUrl, '_blank', 'noopener,noreferrer');
       }
     });
 
-    document.getElementById('dashTabs').addEventListener('click', (e) => {
-      const btn = e.target.closest('.dash-tab');
-      if (btn) switchDashTab(btn.dataset.dashTab);
+    document.getElementById('marketModeBadge').addEventListener('click', (e) => { e.preventDefault(); openMarketSimPage(true); });
+    document.getElementById('footerSimLink').addEventListener('click', (e) => { e.preventDefault(); openMarketSimPage(true); });
+    document.getElementById('backToPortalBtn').addEventListener('click', () => { closeMarketSimPage(true); activeCategory = 'সব'; renderPortal(); });
+    document.getElementById('simTickBtn').addEventListener('click', refreshMarketFeed);
+
+    document.getElementById('simTradeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const sym = document.getElementById('simStockSelect').value;
+      const qty = Math.max(1, parseInt(document.getElementById('simQtyInput').value, 10) || 1);
+      const st = stocks.find((x) => x.symbol === sym); if (!st) return;
+      const w = loadWallet();
+      if (w.cash < st.ltp * qty) { document.getElementById('simTradeMsg').textContent = 'পর্যাপ্ত নগদ ব্যালেন্স নেই।'; return; }
+      w.cash -= st.ltp * qty;
+      w.holdings[sym] = (w.holdings[sym] || 0) + qty;
+      w.history.unshift({ text: `BUY ${qty} ${sym} @ ৳${st.ltp.toFixed(1)}`, time: new Date().toLocaleTimeString('bn-BD') });
+      saveWallet(w);
+      document.getElementById('simTradeMsg').textContent = `সফলভাবে ${qty}টি ${sym} কেনা হয়েছে।`;
+      renderMarketSimPage();
     });
+
+    document.getElementById('simSellBtn').addEventListener('click', () => {
+      const sym = document.getElementById('simStockSelect').value;
+      const qty = Math.max(1, parseInt(document.getElementById('simQtyInput').value, 10) || 1);
+      const st = stocks.find((x) => x.symbol === sym); if (!st) return;
+      const w = loadWallet();
+      if ((w.holdings[sym] || 0) < qty) { document.getElementById('simTradeMsg').textContent = 'বিক্রির মতো পর্যাপ্ত শেয়ার নেই।'; return; }
+      w.holdings[sym] -= qty;
+      w.cash += st.ltp * qty;
+      w.history.unshift({ text: `SELL ${qty} ${sym} @ ৳${st.ltp.toFixed(1)}`, time: new Date().toLocaleTimeString('bn-BD') });
+      saveWallet(w);
+      document.getElementById('simTradeMsg').textContent = `সফলভাবে ${qty}টি ${sym} বিক্রি হয়েছে।`;
+      renderMarketSimPage();
+    });
+
+    document.getElementById('dashTabs').addEventListener('click', (e) => { const b = e.target.closest('.dash-tab'); if (b) switchDashTab(b.dataset.dashTab); });
     document.getElementById('dashSearchInput').addEventListener('input', renderDashboardStatsAndList);
     document.getElementById('dashStatusFilter').addEventListener('change', renderDashboardStatsAndList);
-
     document.getElementById('logoFileInput').addEventListener('change', (e) => {
-      const file = e.target.files?.[0];
-      if (!file) return;
-      const reader = new FileReader();
-      reader.onload = () => { pendingLogoData = String(reader.result || ''); document.getElementById('logoSaveStatus').textContent = 'ফাইল প্রস্তুত—সংরক্ষণ চাপুন।'; };
-      reader.readAsDataURL(file);
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader(); r.onload = () => { pendingLogoData = String(r.result || ''); document.getElementById('logoSaveStatus').textContent = 'ফাইল প্রস্তুত—সংরক্ষণ চাপুন।'; }; r.readAsDataURL(f);
     });
     document.getElementById('saveLogoBtn').addEventListener('click', () => {
-      const urlVal = document.getElementById('logoUrlInput').value.trim();
-      const chosen = pendingLogoData || urlVal;
-      if (!chosen) { document.getElementById('logoSaveStatus').textContent = 'লোগো URL দিন বা ফাইল নির্বাচন করুন।'; return; }
+      const chosen = pendingLogoData || document.getElementById('logoUrlInput').value.trim();
+      if (!chosen) return;
       try { localStorage.setItem(LOGO_KEY, chosen); } catch {}
-      pendingLogoData = '';
-      applyBrandLogo();
-      document.getElementById('logoSaveStatus').textContent = 'লোগো আপডেট হয়েছে।';
+      pendingLogoData = ''; applyBrandLogo(); document.getElementById('logoSaveStatus').textContent = 'লোগো আপডেট হয়েছে।';
     });
     document.getElementById('resetLogoBtn').addEventListener('click', () => {
-      pendingLogoData = '';
-      document.getElementById('logoUrlInput').value = '';
-      document.getElementById('logoFileInput').value = '';
+      pendingLogoData = ''; document.getElementById('logoUrlInput').value = ''; document.getElementById('logoFileInput').value = '';
       try { localStorage.removeItem(LOGO_KEY); } catch {}
-      applyBrandLogo();
-      document.getElementById('logoSaveStatus').textContent = 'ডিফল্ট লোগোতে ফেরা হয়েছে।';
+      applyBrandLogo(); document.getElementById('logoSaveStatus').textContent = 'ডিফল্ট লোগোতে ফেরা হয়েছে।';
     });
-
     document.getElementById('exportJsonBtn').addEventListener('click', () => {
-      const blob = new Blob([JSON.stringify(loadArticles(), null, 2)], { type: 'application/json' });
       const a = document.createElement('a');
-      a.href = URL.createObjectURL(blob);
-      a.download = `kobla71-news-${toIso(new Date())}.json`;
-      a.click();
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(loadArticles(), null, 2)], { type: 'application/json' }));
+      a.download = `kobla71-news-${toIso(new Date())}.json`; a.click();
     });
-
     document.getElementById('lockDashboardBtn').addEventListener('click', () => {
-      dashboardUnlocked = false;
-      document.getElementById('dashboardPanel').classList.add('hidden');
-      document.getElementById('adminFilterBar').classList.add('hidden');
-      renderPortal();
+      dashboardUnlocked = false; document.getElementById('dashboardPanel').classList.add('hidden'); document.getElementById('adminFilterBar').classList.add('hidden'); renderPortal();
     });
-
     document.getElementById('stockTabs').addEventListener('click', (e) => {
-      const btn = e.target.closest('.stock-tab'); if (!btn) return;
-      activeStockFilter = btn.dataset.filter;
-      document.querySelectorAll('#stockTabs .stock-tab').forEach((b) => b.classList.toggle('active', b === btn));
-      renderStockList();
+      const b = e.target.closest('.stock-tab'); if (!b) return;
+      activeStockFilter = b.dataset.filter;
+      document.querySelectorAll('#stockTabs .stock-tab').forEach((x) => x.classList.toggle('active', x === b)); renderStockList();
     });
-
     document.getElementById('addFbGroupForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('fbGroupNameInput').value.trim();
       const url = document.getElementById('fbGroupUrlInput').value.trim();
-      if (!name || !url) return;
       const list = loadFbGroups();
-      if (!list.some((g) => g.name.trim().toLowerCase() === name.toLowerCase())) {
-        list.unshift({ id: 'grp-' + Date.now(), name, url }); saveFbGroups(list);
-      }
+      if (!list.some((g) => g.name.trim().toLowerCase() === name.toLowerCase())) { list.unshift({ id: 'grp-' + Date.now(), name, url }); saveFbGroups(list); }
       e.target.reset(); renderAdminFbGroups();
     });
-
     document.getElementById('modalFbGroupBtn').addEventListener('click', () => { if (currentModalId) openFbGroupModal(currentModalId); });
     document.getElementById('closeFbGroupModalBtn').addEventListener('click', () => document.getElementById('fbGroupModal').classList.remove('open'));
     document.getElementById('fbGroupModal').addEventListener('click', (e) => { if (e.target.id === 'fbGroupModal') e.currentTarget.classList.remove('open'); });
-
     document.getElementById('categoryNav').addEventListener('click', (e) => {
-      const btn = e.target.closest('.nav-btn'); if (!btn) return;
-      document.querySelectorAll('#categoryNav .nav-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active'); activeCategory = normCat(btn.dataset.category); renderPortal();
+      const b = e.target.closest('.nav-btn'); if (!b) return;
+      const cat = normCat(b.dataset.category);
+      if (cat === 'শেয়ার বাজার সিমুলেটর') { openMarketSimPage(true); return; }
+      closeMarketSimPage(true);
+      document.querySelectorAll('#categoryNav .nav-btn').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active'); activeCategory = cat; renderPortal();
     });
     document.getElementById('entertainmentSubNav').addEventListener('click', (e) => {
-      const btn = e.target.closest('.subcat-btn'); if (!btn) return;
-      document.querySelectorAll('#entertainmentSubNav .subcat-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active'); activeSubCategory = btn.dataset.subcat; renderPortal();
+      const b = e.target.closest('.subcat-btn'); if (!b) return;
+      document.querySelectorAll('#entertainmentSubNav .subcat-btn').forEach((x) => x.classList.remove('active'));
+      b.classList.add('active'); activeSubCategory = b.dataset.subcat; renderPortal();
     });
     document.getElementById('dateFilterBar').addEventListener('click', (e) => {
-      const btn = e.target.closest('.subcat-btn'); if (!btn) return;
-      activeDateMode = btn.dataset.dateMode;
-      document.querySelectorAll('#dateFilterBar .subcat-btn').forEach((b) => b.classList.toggle('active', b === btn));
-      if (activeDateMode === 'all') { activeNewsDate = ''; document.getElementById('newsDatePicker').value = ''; }
-      else { activeNewsDate = toIso(new Date()); document.getElementById('newsDatePicker').value = activeNewsDate; }
-      renderPortal();
+      const b = e.target.closest('.subcat-btn'); if (!b) return;
+      activeDateMode = b.dataset.dateMode;
+      document.querySelectorAll('#dateFilterBar .subcat-btn').forEach((x) => x.classList.toggle('active', x === b));
+      activeNewsDate = activeDateMode === 'all' ? '' : toIso(new Date());
+      document.getElementById('newsDatePicker').value = activeNewsDate; renderPortal();
     });
     document.getElementById('newsDatePicker').addEventListener('change', (e) => { activeNewsDate = e.target.value; activeDateMode = activeNewsDate ? 'custom' : 'all'; renderPortal(); });
     document.getElementById('clearNewsDateBtn').addEventListener('click', () => {
       activeDateMode = 'all'; activeNewsDate = ''; document.getElementById('newsDatePicker').value = '';
-      document.querySelectorAll('#dateFilterBar .subcat-btn').forEach((b) => b.classList.toggle('active', b.dataset.dateMode === 'all')); renderPortal();
+      document.querySelectorAll('#dateFilterBar .subcat-btn').forEach((x) => x.classList.toggle('active', x.dataset.dateMode === 'all')); renderPortal();
     });
     document.getElementById('labArticleSelect').addEventListener('change', () => renderEnglishLab(false));
     document.getElementById('labSpeakBtn').addEventListener('click', () => speakEnglish(document.getElementById('labEnglishSummary').textContent, 'labPracticeFeedback'));
     document.getElementById('labAiSyncBtn').addEventListener('click', () => renderEnglishLab(true));
     document.getElementById('labTranslateBtn').addEventListener('click', translateLabInput);
     document.getElementById('labSpeakTranslatedBtn').addEventListener('click', async () => {
-      const current = document.getElementById('labTranslatedText').textContent.trim();
-      if (!current || current === 'এখানে অনুবাদ দেখাবে।') await translateLabInput();
-      const textToSpeak = document.getElementById('labTranslatedText').textContent.trim();
-      if (textToSpeak && !textToSpeak.startsWith('অনুবাদ')) speakEnglish(textToSpeak, 'labPracticeFeedback');
+      const cur = document.getElementById('labTranslatedText').textContent.trim();
+      if (!cur || cur === 'এখানে অনুবাদ দেখাবে।') await translateLabInput();
+      const t = document.getElementById('labTranslatedText').textContent.trim();
+      if (t && !t.startsWith('অনুবাদ')) speakEnglish(t, 'labPracticeFeedback');
     });
     document.getElementById('labCheckBtn').addEventListener('click', async () => {
-      const box = document.getElementById('labPracticeFeedback');
-      box.innerHTML = 'যাচাই করা হচ্ছে...'; box.innerHTML = await checkEnglishGrammar(document.getElementById('labPracticeInput').value);
+      const box = document.getElementById('labPracticeFeedback'); box.innerHTML = 'যাচাই করা হচ্ছে...'; box.innerHTML = await checkEnglishGrammar(document.getElementById('labPracticeInput').value);
     });
     document.getElementById('modalSpeakBtn').addEventListener('click', () => speakEnglish(document.getElementById('modalEnglishText').textContent, 'modalShareStatus'));
     document.getElementById('modalCopyLinkBtn').addEventListener('click', () => { if (currentModalId) copyArticleLink(currentModalId, 'modalShareStatus'); });
@@ -1751,53 +1784,29 @@
       if (document.getElementById('pinPasswordInput').value.trim() === DASHBOARD_PIN) {
         dashboardUnlocked = true; document.getElementById('pinModal').classList.remove('open');
         document.getElementById('dashboardPanel').classList.remove('hidden'); document.getElementById('adminFilterBar').classList.remove('hidden');
-        switchDashTab('compose');
-        renderAdminFbGroups(); renderPortal();
+        switchDashTab('compose'); renderAdminFbGroups(); renderPortal();
       } else document.getElementById('pinErrorMsg').textContent = 'ভুল পাসওয়ার্ড';
     });
     document.getElementById('showApprovedBtn').addEventListener('click', () => { adminViewMode = 'approved'; renderPortal(); });
     document.getElementById('showPendingBtn').addEventListener('click', () => { adminViewMode = 'pending'; renderPortal(); });
-
     document.getElementById('articleForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const arr = loadArticles(); const now = new Date();
-      let targetArticle = null; let actionType = 'create';
+      const arr = loadArticles(); const now = new Date(); let target = null; let act = 'create';
       if (editingId) {
-        actionType = 'update';
-        const next = arr.map((a) => {
+        act = 'update';
+        saveArticles(arr.map((a) => {
           if (String(a.id) !== editingId) return a;
-          targetArticle = {
-            ...a,
-            title: document.getElementById('titleInput').value.trim(),
-            category: normCat(document.getElementById('categoryInput').value),
-            image: cleanImg(document.getElementById('imageInput').value),
-            summary: document.getElementById('summaryInput').value.trim(),
-            pinned: document.getElementById('pinnedInput').checked,
-            approved: document.getElementById('approvedInput').checked,
-            pendingSync: true
-          };
-          return targetArticle;
-        });
-        saveArticles(next);
+          target = { ...a, title: document.getElementById('titleInput').value.trim(), category: normCat(document.getElementById('categoryInput').value), image: cleanImg(document.getElementById('imageInput').value), summary: document.getElementById('summaryInput').value.trim(), pinned: document.getElementById('pinnedInput').checked, approved: document.getElementById('approvedInput').checked, pendingSync: true };
+          return target;
+        }));
         editingId = null; document.getElementById('cancelEditBtn').classList.add('hidden');
       } else {
-        targetArticle = {
-          id: 'art-' + Date.now(),
-          title: document.getElementById('titleInput').value.trim(),
-          category: normCat(document.getElementById('categoryInput').value),
-          image: cleanImg(document.getElementById('imageInput').value),
-          summary: document.getElementById('summaryInput').value.trim(),
-          pinned: document.getElementById('pinnedInput').checked,
-          approved: document.getElementById('approvedInput').checked,
-          createdAt: toIso(now), ts: now.getTime(), pendingSync: true
-        };
-        arr.unshift(targetArticle);
-        saveArticles(arr);
+        target = { id: 'art-' + Date.now(), title: document.getElementById('titleInput').value.trim(), category: normCat(document.getElementById('categoryInput').value), image: cleanImg(document.getElementById('imageInput').value), summary: document.getElementById('summaryInput').value.trim(), pinned: document.getElementById('pinnedInput').checked, approved: document.getElementById('approvedInput').checked, createdAt: toIso(now), ts: now.getTime(), pendingSync: true };
+        arr.unshift(target); saveArticles(arr);
       }
-      if (targetArticle) pushArticleToCloud(actionType, targetArticle);
+      if (target) pushArticleToCloud(act, target);
       e.target.reset(); renderPortal();
     });
-
     document.getElementById('cancelEditBtn').addEventListener('click', () => { editingId = null; document.getElementById('articleForm').reset(); document.getElementById('cancelEditBtn').classList.add('hidden'); });
     document.getElementById('oneClickBellBtn').addEventListener('click', () => {
       let subs = []; try { subs = JSON.parse(localStorage.getItem(SUBSCRIBERS_KEY) || '[]'); } catch {}
@@ -1810,8 +1819,7 @@
     document.getElementById('goldBhoriQty').addEventListener('input', updateGoldCalc);
     document.getElementById('advancePanchikaDate').addEventListener('change', (e) => { e.target.dataset.userPicked = '1'; updatePanchika(); });
     document.getElementById('rashiSelector').addEventListener('change', (e) => {
-      const sign = e.target.value; const text = liveRashiMap[sign] || RASHI[sign] || '';
-      document.getElementById('rashiResultBox').innerHTML = `<strong>${esc(sign)}:</strong> ${esc(text)}`;
+      const s = e.target.value; document.getElementById('rashiResultBox').innerHTML = `<strong>${esc(s)}:</strong> ${esc(liveRashiMap[s] || RASHI[s] || '')}`;
     });
     document.getElementById('closeModalBtn').addEventListener('click', () => { document.getElementById('detailModal').classList.remove('open'); history.replaceState(null, '', window.location.pathname + window.location.search); });
     document.getElementById('detailModal').addEventListener('click', (e) => { if (e.target.id === 'detailModal') { e.currentTarget.classList.remove('open'); history.replaceState(null, '', window.location.pathname + window.location.search); } });
