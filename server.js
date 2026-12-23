@@ -5,16 +5,12 @@ const fs = require('fs');
 const path = require('path');
 const sqlite3 = require('sqlite3').verbose();
 
-let runScraper = async () => {};
 let scraperDb = null;
 let scraperHashCode = (code) =>
   crypto.createHash('sha256').update(String(code || '').trim()).digest('hex');
 
 try {
   const scraper = require('./scraper');
-  if (typeof scraper.runScraper === 'function') {
-    runScraper = scraper.runScraper;
-  }
   if (scraper.db) {
     scraperDb = scraper.db;
   }
@@ -37,7 +33,6 @@ let gasCache = { items: [], expiresAt: 0 };
 app.use(cors());
 app.use(express.json({ limit: '25mb' }));
 
-// HTML ও API-তে পুরোনো ক্যাশ আটকাতে নো-ক্যাশ হেডার
 function setNoCache(res) {
   res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
   res.setHeader('Pragma', 'no-cache');
@@ -229,27 +224,23 @@ function requireAdmin(req, res, next) {
   next();
 }
 
-// --- SSR পার্মানেন্ট নিউজ পেজ (ফেসবুক ও ইন-অ্যাপ ব্রাউজারের জন্য) ---
-async function renderArticlePage(req, res, rawId) {
-  setNoCache(res);
-  const baseUrl = getBaseUrl(req);
+async function resolveArticleById(rawId) {
   const cleanId = String(rawId || '').replace(/^news-/, '').trim();
   const numericOnly = cleanId.replace(/\D+/g, '');
   const numericId = Number(cleanId);
 
   let article = null;
 
-  // ১. SQLite articles টেবিল থেকে সরাসরি ID দিয়ে খোঁজা
   if (Number.isInteger(numericId) && numericId > 0) {
     article = await getAsync(`SELECT * FROM articles WHERE id = ?`, [numericId]);
     if (article) article._source = 'sqlite';
   }
 
-  // ২. articles টেবিল থেকে link বা art-... এর ভেতরের সংখ্যা দিয়ে খোঁজা
   if (!article && cleanId) {
     article = await getAsync(`SELECT * FROM articles WHERE link LIKE ?`, [`%${cleanId}%`]);
     if (article) article._source = 'sqlite';
   }
+
   if (!article && numericOnly && Number(numericOnly) > 0 && numericOnly !== cleanId) {
     article = await getAsync(`SELECT * FROM articles WHERE id = ? OR link LIKE ?`, [
       Number(numericOnly),
@@ -258,7 +249,6 @@ async function renderArticlePage(req, res, rawId) {
     if (article) article._source = 'sqlite';
   }
 
-  // ৩. না পেলে reporter_submissions-এ approved কোনো পোস্ট আছে কি না দেখা
   if (!article && (cleanId || numericOnly)) {
     const sub = await getAsync(
       `SELECT * FROM reporter_submissions
@@ -291,12 +281,18 @@ async function renderArticlePage(req, res, rawId) {
     }
   }
 
-  // ৪. SQLite-এ না পেলে Google Apps Script ফিড থেকে খোঁজা
   if (!article && cleanId) {
     article = await findArticleInAppsScript(cleanId);
   }
 
-  // ৫. কোথাও না পেলে হোমপেজ না পাঠিয়ে পরিষ্কার 404 পেজ দেখানো
+  return { article, cleanId };
+}
+
+async function renderArticlePage(req, res, rawId) {
+  setNoCache(res);
+  const baseUrl = getBaseUrl(req);
+  const { article, cleanId } = await resolveArticleById(rawId);
+
   if (!article) {
     res.set('X-Article-Source', 'not-found');
     return res.status(404).send(`<!doctype html>
@@ -329,11 +325,18 @@ async function renderArticlePage(req, res, rawId) {
   const description = escapeHtml(summaryText.slice(0, 220));
   const canonicalUrl = `${baseUrl}/news/${articleSlug}`;
   const rawImage = String(article.image || '').trim();
-  const ogImage = rawImage.startsWith('http')
+  const ogImage = rawImage.startsWith('data:')
+    ? `${baseUrl}/logo.png`
+    : rawImage.startsWith('http')
+      ? rawImage
+      : rawImage
+        ? `${baseUrl}${rawImage.startsWith('/') ? '' : '/'}${rawImage}`
+        : `${baseUrl}/logo.png`;
+  const imgSrc = rawImage.startsWith('data:') || rawImage.startsWith('http')
     ? rawImage
     : rawImage
       ? `${baseUrl}${rawImage.startsWith('/') ? '' : '/'}${rawImage}`
-      : `${baseUrl}/logo.png`;
+      : '';
 
   const html = `<!doctype html>
 <html lang="bn">
@@ -369,7 +372,7 @@ async function renderArticlePage(req, res, rawId) {
   <main class="container">
     <h1>${title}</h1>
     <div class="meta">${escapeHtml(article.category || 'সংবাদ')} • ${escapeHtml(article.source || 'দৈনিক কবলা-৭১')}</div>
-    ${rawImage ? `<img class="lead-img" src="${escapeHtml(ogImage)}" alt="${title}" />` : ''}
+    ${imgSrc ? `<img class="lead-img" src="${escapeHtml(imgSrc)}" alt="${title}" />` : ''}
     <div class="summary">${escapeHtml(article.summary || '')}</div>
     <div class="actions">
       <a class="btn" href="/">হোমপেজে যান</a>
@@ -391,7 +394,6 @@ app.get('/news/:id', async (req, res) => {
   }
 });
 
-// --- বিদ্যমান নিউজ API ---
 app.get('/api/news', async (req, res) => {
   try {
     setNoCache(res);
@@ -414,15 +416,11 @@ app.get('/api/news', async (req, res) => {
 app.get('/api/news/:id', async (req, res) => {
   try {
     setNoCache(res);
-    const id = Number(req.params.id);
-    if (!Number.isInteger(id) || id <= 0) {
-      return res.status(400).json({ error: 'অবৈধ সংবাদ ID' });
-    }
-    const row = await getAsync(`SELECT * FROM articles WHERE id = ?`, [id]);
-    if (!row) {
+    const { article } = await resolveArticleById(req.params.id);
+    if (!article) {
       return res.status(404).json({ error: 'সংবাদ পাওয়া যায়নি' });
     }
-    res.json(row);
+    res.json(article);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -435,11 +433,12 @@ app.post('/api/news', async (req, res) => {
       return res.status(400).json({ error: 'শিরোনাম আবশ্যক' });
     }
 
-    const result = await runAsync(
+    const cleanTitle = String(title).trim();
+    const insertRes = await runAsync(
       `INSERT OR IGNORE INTO articles (title, link, source, category, pubDate, isBreaking, image, summary)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
       [
-        String(title).trim(),
+        cleanTitle,
         link || '#',
         source || 'দৈনিক কবলা-৭১',
         category || 'জাতীয়',
@@ -449,7 +448,17 @@ app.post('/api/news', async (req, res) => {
         summary || ''
       ]
     );
-    res.json({ success: true, id: result.lastID });
+
+    let articleId = insertRes.lastID || null;
+    if (!articleId) {
+      const existing = await getAsync(`SELECT id FROM articles WHERE title = ?`, [cleanTitle]);
+      articleId = existing ? existing.id : null;
+    }
+
+    if (articleId && (!link || link === '#')) {
+      await runAsync(`UPDATE articles SET link = ? WHERE id = ?`, [`/news/${articleId}`, articleId]);
+    }
+    res.json({ success: true, id: articleId });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -457,7 +466,10 @@ app.post('/api/news', async (req, res) => {
 
 app.put('/api/news/:id', requireAdmin, async (req, res) => {
   try {
-    const { id } = req.params;
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) {
+      return res.status(400).json({ error: 'অবৈধ সংবাদ ID' });
+    }
     const { title, link, source, category, isBreaking, image, summary } = req.body || {};
     if (!title || !String(title).trim()) {
       return res.status(400).json({ error: 'শিরোনাম আবশ্যক' });
@@ -469,7 +481,7 @@ app.put('/api/news/:id', requireAdmin, async (req, res) => {
        WHERE id = ?`,
       [
         String(title).trim(),
-        link || '#',
+        link || `/news/${id}`,
         source || 'দৈনিক কবলা-৭১',
         category || 'জাতীয়',
         isBreaking ? 1 : 0,
@@ -478,6 +490,9 @@ app.put('/api/news/:id', requireAdmin, async (req, res) => {
         id
       ]
     );
+    if (result.changes === 0) {
+      return res.status(404).json({ error: 'সংবাদ পাওয়া যায়নি' });
+    }
     res.json({ success: true, changes: result.changes });
   } catch (err) {
     res.status(500).json({ error: err.message });
@@ -486,15 +501,19 @@ app.put('/api/news/:id', requireAdmin, async (req, res) => {
 
 app.delete('/api/news/:id', requireAdmin, async (req, res) => {
   try {
-    const { id } = req.params;
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) {
+      return res.status(400).json({ error: 'অবৈধ সংবাদ ID' });
+    }
     const result = await runAsync(`DELETE FROM articles WHERE id = ?`, [id]);
+    if (result.changes === 0) {
+      return res.status(404).json({ error: 'সংবাদ পাওয়া যায়নি' });
+    }
     res.json({ success: true, changes: result.changes });
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
 });
-
-// --- প্রতিনিধি ড্রপ বক্স API ---
 
 app.post('/api/reporter/auth', async (req, res) => {
   try {
@@ -655,24 +674,27 @@ app.post('/api/reporter/decision', requireAdmin, async (req, res) => {
       ]
     );
 
-    const insertedArticle =
-      insertRes.lastID
-        ? await getAsync(`SELECT id FROM articles WHERE id = ?`, [insertRes.lastID])
-        : await getAsync(`SELECT id FROM articles WHERE title = ?`, [sub.title]);
+    let articleId = insertRes.lastID || null;
+    if (!articleId) {
+      const existing = await getAsync(`SELECT id FROM articles WHERE title = ?`, [sub.title]);
+      articleId = existing ? existing.id : null;
+    }
 
-    if (insertedArticle && insertedArticle.id) {
-      await runAsync(`UPDATE articles SET link = ? WHERE id = ?`, [
-        `/news/${insertedArticle.id}`,
-        insertedArticle.id
-      ]);
+    if (articleId) {
+      await runAsync(
+        `UPDATE articles
+         SET link = CASE WHEN link IS NULL OR link = '' OR link = '#' THEN ? ELSE link END
+         WHERE id = ?`,
+        [`/news/${articleId}`, articleId]
+      );
     }
 
     await runAsync(`UPDATE reporter_submissions SET status = 'approved' WHERE id = ?`, [subId]);
     res.json({
       ok: true,
       id: subId,
-      articleId: insertedArticle ? insertedArticle.id : null,
-      url: insertedArticle ? `/news/${insertedArticle.id}` : null,
+      articleId,
+      url: articleId ? `/news/${articleId}` : null,
       status: 'approved',
       published: true
     });
@@ -723,7 +745,6 @@ app.post('/api/reporter/codes', requireAdmin, async (req, res) => {
   }
 });
 
-// --- উইজেট ও মার্কেট API ---
 app.get('/api/market', async (req, res) => {
   try {
     setNoCache(res);
