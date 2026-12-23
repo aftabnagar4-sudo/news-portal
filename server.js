@@ -229,67 +229,98 @@ function requireAdmin(req, res, next) {
   next();
 }
 
-// --- অস্থায়ী GAS ডায়াগনস্টিক রাউট ---
-app.get('/debug/gas-check', async (req, res) => {
-  setNoCache(res);
-  try {
-    const r = await fetch(`${APPS_SCRIPT_WEB_APP_URL}?t=${Date.now()}`, {
-      headers: { Accept: 'application/json' }
-    });
-    const data = await r.json();
-    const rows = Array.isArray(data)
-      ? data
-      : Array.isArray(data?.data)
-      ? data.data
-      : Array.isArray(data?.articles)
-      ? data.articles
-      : [];
-    const sampleIds = rows.slice(0, 5).map((x, i) => x?.id ?? x?.artId ?? `sheet-${i + 1}`);
-    const found = rows.some(
-      (x, i) =>
-        JSON.stringify(x).includes('1798014222937') || `sheet-${i + 1}` === 'art-1798014222937'
-    );
-    res.json({
-      ok: r.ok,
-      totalRows: rows.length,
-      found,
-      sampleIds,
-      keys: Object.keys(rows[0] || {})
-    });
-  } catch (err) {
-    res.status(500).json({ ok: false, error: err.message });
-  }
-});
-
 // --- SSR পার্মানেন্ট নিউজ পেজ (ফেসবুক ও ইন-অ্যাপ ব্রাউজারের জন্য) ---
 async function renderArticlePage(req, res, rawId) {
   setNoCache(res);
   const baseUrl = getBaseUrl(req);
   const cleanId = String(rawId || '').replace(/^news-/, '').trim();
+  const numericOnly = cleanId.replace(/\D+/g, '');
   const numericId = Number(cleanId);
 
   let article = null;
+
+  // ১. SQLite articles টেবিল থেকে সরাসরি ID দিয়ে খোঁজা
   if (Number.isInteger(numericId) && numericId > 0) {
     article = await getAsync(`SELECT * FROM articles WHERE id = ?`, [numericId]);
     if (article) article._source = 'sqlite';
   }
+
+  // ২. articles টেবিল থেকে link বা art-... এর ভেতরের সংখ্যা দিয়ে খোঁজা
   if (!article && cleanId) {
     article = await getAsync(`SELECT * FROM articles WHERE link LIKE ?`, [`%${cleanId}%`]);
     if (article) article._source = 'sqlite';
   }
+  if (!article && numericOnly && Number(numericOnly) > 0 && numericOnly !== cleanId) {
+    article = await getAsync(`SELECT * FROM articles WHERE id = ? OR link LIKE ?`, [
+      Number(numericOnly),
+      `%${numericOnly}%`
+    ]);
+    if (article) article._source = 'sqlite';
+  }
+
+  // ৩. না পেলে reporter_submissions-এ approved কোনো পোস্ট আছে কি না দেখা
+  if (!article && (cleanId || numericOnly)) {
+    const sub = await getAsync(
+      `SELECT * FROM reporter_submissions
+       WHERE (id = ? OR CAST(id AS TEXT) = ? OR CAST(id AS TEXT) = ?)
+       AND status = 'approved'`,
+      [Number(cleanId) || -1, cleanId, numericOnly || '__none__']
+    );
+    if (sub) {
+      let images = [];
+      try {
+        images = sub.images_json ? JSON.parse(sub.images_json) : [];
+      } catch (_) {
+        images = [];
+      }
+      const leadImage = Array.isArray(images) && images.length > 0 ? images[0] : '';
+      const sourceLabel = sub.district
+        ? `প্রতিনিধি: ${sub.reporter_name || 'সংবাদদাতা'} (${sub.district})`
+        : `প্রতিনিধি: ${sub.reporter_name || 'সংবাদদাতা'}`;
+
+      article = {
+        id: sub.id,
+        title: sub.title,
+        category: sub.category || 'জাতীয়',
+        source: sourceLabel,
+        summary: sub.summary || '',
+        image: leadImage,
+        canonicalId: String(sub.id),
+        _source: 'reporter_submissions'
+      };
+    }
+  }
+
+  // ৪. SQLite-এ না পেলে Google Apps Script ফিড থেকে খোঁজা
   if (!article && cleanId) {
     article = await findArticleInAppsScript(cleanId);
   }
 
-  const indexPath = path.join(publicDir, 'index.html');
-  const hasIndex = fs.existsSync(indexPath);
-
+  // ৫. কোথাও না পেলে হোমপেজ না পাঠিয়ে পরিষ্কার 404 পেজ দেখানো
   if (!article) {
-    res.set('X-Article-Source', 'fallback');
-    if (hasIndex) {
-      return res.sendFile(indexPath);
-    }
-    return res.status(404).send('সংবাদ পাওয়া যায়নি');
+    res.set('X-Article-Source', 'not-found');
+    return res.status(404).send(`<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>সংবাদ পাওয়া যায়নি — দৈনিক কবলা-৭১</title>
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f4f6f9; color: #111827; display: flex; align-items: center; justify-content: center; min-height: 100vh; padding: 16px; }
+    .box { max-width: 480px; width: 100%; background: #fff; padding: 28px; border-radius: 12px; box-shadow: 0 2px 12px rgba(0,0,0,0.08); text-align: center; }
+    h1 { margin: 0 0 10px; font-size: 22px; color: #0f2942; }
+    p { margin: 0 0 20px; color: #4b5563; line-height: 1.6; }
+    a { display: inline-block; padding: 10px 18px; border-radius: 8px; background: #0f2942; color: #fff; text-decoration: none; font-weight: 600; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h1>সংবাদ পাওয়া যায়নি</h1>
+    <p>অনুরোধ করা খবরের লিংকটি (${escapeHtml(cleanId)}) ডাটাবেসে পাওয়া যায়নি বা মুছে ফেলা হয়েছে।</p>
+    <a href="/">হোমপেজে ফিরে যান</a>
+  </div>
+</body>
+</html>`);
   }
 
   const articleSlug = encodeURIComponent(String(article.canonicalId || article.id || cleanId));
@@ -326,7 +357,7 @@ async function renderArticlePage(req, res, rawId) {
     .lead-img { width: 100%; max-height: 440px; object-fit: cover; border-radius: 8px; margin-bottom: 16px; }
     .summary { font-size: 18px; line-height: 1.75; white-space: pre-line; }
     .actions { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
-    .btn { display: inline-block; padding: 10px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; background: #0f2942; color: #fff; }
+    .btn { display: inline-block; padding: 10px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; background: #0f2942; color: #fff; border: none; cursor: pointer; font-size: 15px; }
     .btn.secondary { background: #e5e7eb; color: #111827; }
   </style>
 </head>
