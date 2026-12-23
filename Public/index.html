@@ -686,13 +686,14 @@
   </footer>
 
   <script>
+    const API_BASE = window.location.origin;
     const APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz-DncGDJ9ApGaeatmEUx0secictOYJ6Z1VKz51NzTDNpWmBG2bfzEjhzYL0bU4kzzQ/exec';
-    const REPORTER_API_URL = '';
+    const REPORTER_API_BASE = `${API_BASE}/api/reporter`;
     const GOLD_RATE_CSV_URL = '';
     const LIVE_YOUTUBE_VIDEO_ID = 'U_eIcscq3t4';
-    const MARKET_FEED_URL = '';
+    const MARKET_FEED_URL = `${API_BASE}/api/market`;
     const FACEBOOK_PAGE_URL = 'https://www.facebook.com/profile.php?id=61597522931186';
-    const STORAGE_KEY = 'dainik_kobla_71_articles_v20';
+    const STORAGE_KEY = 'dainik_kobla_71_articles_v21';
     const SUBSCRIBERS_KEY = 'dainik_kobla_71_subscribers_v1';
     const FB_GROUPS_KEY = 'dainik_kobla_71_fb_groups_v2';
     const REP_QUEUE_KEY = 'dainik_kobla_71_reporter_queue_v1';
@@ -783,11 +784,19 @@
     const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const hasBangla = (s) => /[\u0980-\u09FF]/.test(String(s || ''));
     const cleanText = (v) => String(v ?? '').trim();
+    const isNumericId = (v) => /^\d+$/.test(String(v ?? '').trim());
     const cleanImg = (u) => {
       const s = String(u || '').trim();
       const m = s.match(/\]\((https?:\/\/[^)]+)\)/);
       return m ? m[1].trim() : s.replace(/\[[^\]]*\]/g, '').trim();
     };
+
+    function getAdminHeaders() {
+      return {
+        'Content-Type': 'application/json',
+        'x-admin-pin': DASHBOARD_PIN
+      };
+    }
 
     function loadRepQueue() { try { const a = JSON.parse(localStorage.getItem(REP_QUEUE_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; } }
     function saveRepQueue(a) { try { localStorage.setItem(REP_QUEUE_KEY, JSON.stringify(a)); } catch {} }
@@ -834,19 +843,42 @@
       renderReporterCodes();
     };
 
-    function renderReporterQueue() {
+    async function renderReporterQueue() {
       updateRepQueueBadge();
       const listEl = document.getElementById('reporterQueueList');
       const statusEl = document.getElementById('reporterQueueStatus');
       if (!listEl) return;
-      const queue = loadRepQueue();
-      if (statusEl) {
-        statusEl.textContent = REPORTER_API_URL
-          ? `সার্ভার Endpoint সংযুক্ত: ${REPORTER_API_URL}`
-          : 'সার্ভার Endpoint সেট করা নেই—শুধু এই ব্রাউজারের লোকাল কিউ দেখানো হচ্ছে।';
+
+      let queue = loadRepQueue();
+      try {
+        const res = await fetch(`${REPORTER_API_BASE}/queue?status=pending`, {
+          headers: { 'x-admin-pin': DASHBOARD_PIN },
+          cache: 'no-store'
+        });
+        if (res.ok) {
+          const data = await res.json();
+          if (Array.isArray(data.items)) {
+            queue = data.items.map((r) => ({
+              id: r.id,
+              reporter: r.reporter_name || 'সংবাদদাতা',
+              district: r.district || '',
+              category: r.category || 'জাতীয়',
+              title: r.title,
+              summary: r.summary,
+              images: Array.isArray(r.images) ? r.images.map((src) => ({ dataUrl: src })) : [],
+              status: r.status || 'pending'
+            }));
+            saveRepQueue(queue);
+            updateRepQueueBadge();
+            if (statusEl) statusEl.textContent = `সার্ভার SQLite কিউ সিঙ্ক হয়েছে (${queue.length}টি পেন্ডিং)।`;
+          }
+        }
+      } catch {
+        if (statusEl) statusEl.textContent = 'সার্ভার কিউ লোড করা যায়নি; লোকাল কিউ দেখানো হচ্ছে।';
       }
+
       listEl.innerHTML = queue.length ? queue.map((item) => {
-        const firstImg = item.images?.[0]?.dataUrl || '';
+        const firstImg = item.images?.[0]?.dataUrl || item.images?.[0] || '';
         return `
           <li class="subscriber-item" style="align-items:flex-start;">
             <div style="display:flex;gap:10px;align-items:flex-start;flex:1;min-width:220px;">
@@ -866,33 +898,38 @@
       }).join('') : '<li class="subscriber-item">কিউতে কোনো প্রতিনিধি সংবাদ নেই।</li>';
     }
 
-    window.approveReporterItem = (id) => {
+    window.approveReporterItem = async (id) => {
       const queue = loadRepQueue();
       const target = queue.find((r) => String(r.id) === String(id));
       if (!target) return;
-      const now = new Date();
-      const art = {
-        id: 'art-' + Date.now(),
-        title: target.title,
-        category: normCat(target.category || 'জাতীয়'),
-        summary: `${target.summary}\n\n[প্রতিনিধি: ${target.reporter}, ${target.district}]`,
-        image: target.images?.[0]?.dataUrl || '',
-        pinned: false,
-        approved: true,
-        createdAt: toIso(now),
-        ts: now.getTime(),
-        pendingSync: true
-      };
-      const articles = loadArticles();
-      articles.unshift(art);
-      saveArticles(articles);
-      pushArticleToCloud('create', art);
-      saveRepQueue(queue.map((r) => String(r.id) === String(id) ? { ...r, status: 'approved' } : r));
-      renderReporterQueue();
-      renderPortal();
+
+      try {
+        const res = await fetch(`${REPORTER_API_BASE}/decision`, {
+          method: 'POST',
+          headers: getAdminHeaders(),
+          body: JSON.stringify({ id: Number(id), decision: 'approve' })
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          saveRepQueue(queue.filter((r) => String(r.id) !== String(id)));
+          await syncFromCloud();
+          renderReporterQueue();
+          return;
+        }
+      } catch {}
+
+      const statusEl = document.getElementById('reporterQueueStatus');
+      if (statusEl) statusEl.textContent = 'সার্ভারে অনুমোদন ব্যর্থ হয়েছে; অনুগ্রহ করে আবার চেষ্টা করুন।';
     };
 
-    window.deleteReporterItem = (id) => {
+    window.deleteReporterItem = async (id) => {
+      try {
+        await fetch(`${REPORTER_API_BASE}/decision`, {
+          method: 'POST',
+          headers: getAdminHeaders(),
+          body: JSON.stringify({ id: Number(id), decision: 'reject' })
+        });
+      } catch {}
       saveRepQueue(loadRepQueue().filter((r) => String(r.id) !== String(id)));
       renderReporterQueue();
     };
@@ -907,7 +944,7 @@
     }
 
     function buildSimulatedLiveUrl() {
-      const u = new URL(`${window.location.origin}/market`);
+      const u = new URL(`${API_BASE}/market`);
       u.searchParams.set('sim', 'live');
       u.searchParams.set('feed', 'dsex-sim');
       return u.toString();
@@ -943,8 +980,8 @@
     }
 
     function getArticleLink(id) {
-      const cleanId = encodeURIComponent(String(id || '').trim());
-      return `${window.location.origin}/news/${cleanId}`;
+      if (!isNumericId(id)) return `${API_BASE}/`;
+      return `${API_BASE}/news/${String(id).trim()}`;
     }
 
     function saveFbGroups(list) { try { localStorage.setItem(FB_GROUPS_KEY, JSON.stringify(list)); } catch {} }
@@ -1046,21 +1083,6 @@
 
     function loadArticles() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; } }
     function saveArticles(arr) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch {} }
-
-    async function pushArticleToCloud(action, article) {
-      const statusEl = document.getElementById('saveStatusMsg');
-      if (!APPS_SCRIPT_WEB_APP_URL) return;
-      try {
-        await fetch(APPS_SCRIPT_WEB_APP_URL, {
-          method: 'POST', mode: 'no-cors',
-          headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-          body: JSON.stringify({ action, article })
-        });
-        if (statusEl) statusEl.textContent = 'লোকাল ও ক্লাউডে সিঙ্ক পাঠানো হয়েছে।';
-      } catch {
-        if (statusEl) statusEl.textContent = 'লোকালি সংরক্ষিত হয়েছে (ক্লাউড POST ব্যর্থ)।';
-      }
-    }
 
     function getVocabForArticle(article, refreshIdx = 0) {
       const cat = normCat(article?.category || 'জাতীয়');
@@ -1263,51 +1285,37 @@
       const title = String(row.title || '').trim();
       const summary = String(row.content || row.summary || '').trim();
       if (!title && !summary) return null;
-      const dateStr = String(row.date || row.createdAt || row.publishedAt || row.f || '').trim();
+      const dateStr = String(row.pubDate || row.date || row.createdAt || row.publishedAt || '').trim();
+      const rawId = row.id ?? row.articleId ?? '';
       return {
-        id: String(row.id ?? `sheet-${idx + 1}`),
+        id: isNumericId(rawId) ? Number(rawId) : String(rawId || ''),
         title: title || 'শিরোনামহীন সংবাদ',
         category: normCat(row.category || 'জাতীয়') || 'জাতীয়',
         subCategory: normCat(row.subCategory || row.subcategory || ''),
         summary,
         image: cleanImg(row.image || ''),
         videoUrl: String(row.videoUrl || row.video || '').trim(),
-        pinned: Boolean(row.pinned),
+        pinned: Boolean(row.pinned || row.isBreaking),
         approved: row.approved !== false,
-        createdAt: dateStr || '২০ ডিসেম্বর ২০২৬',
+        createdAt: dateStr || toIso(new Date()),
         ts: parseDateMs(dateStr),
         order: idx,
-        fromSheet: true
+        fromServer: true
       };
-    }
-
-    function mergeCloudAndLocal(cloudRows) {
-      const localRows = loadArticles();
-      const byId = new Map();
-      cloudRows.forEach((item) => byId.set(String(item.id), item));
-      localRows.forEach((localItem) => {
-        if (localItem && localItem.pendingSync && !byId.has(String(localItem.id))) byId.set(String(localItem.id), localItem);
-      });
-      return Array.from(byId.values());
     }
 
     async function syncFromCloud() {
       syncGoldRateFromCsv();
       try {
-        const res = await fetch(`${APPS_SCRIPT_WEB_APP_URL}?t=${Date.now()}`, { cache: 'no-store' });
-        const data = await res.json();
-        const rows = Array.isArray(data.data) ? data.data : Array.isArray(data.articles) ? data.articles : [];
-        const normalized = rows.map(normalizeRow).filter(Boolean);
-        if (normalized.length) {
-          const merged = mergeCloudAndLocal(normalized);
-          saveArticles(merged);
-          const timeStr = new Date().toLocaleTimeString('bn-BD');
-          document.getElementById('cloudSyncStatusText').textContent = `ক্লাউড সিঙ্ক সক্রিয় (${timeStr}): ${merged.length}টি সংবাদ লোড হয়েছে।`;
-          document.getElementById('cloudSyncBadge').textContent = 'LIVE CLOUD';
-        }
-        if (Array.isArray(data.goldRate) && data.goldRate.length) renderGoldRate(data.goldRate);
-        if (Array.isArray(data.panchika) && data.panchika.length) renderPanchika(data.panchika);
-        if (Array.isArray(data.rashi) && data.rashi.length) renderRashi(data.rashi);
+        const res = await fetch(`${API_BASE}/api/news?t=${Date.now()}`, { cache: 'no-store' });
+        if (!res.ok) throw new Error('API error');
+        const rows = await res.json();
+        const list = Array.isArray(rows) ? rows : [];
+        const normalized = list.map(normalizeRow).filter(Boolean);
+        saveArticles(normalized);
+        const timeStr = new Date().toLocaleTimeString('bn-BD');
+        document.getElementById('cloudSyncStatusText').textContent = `SQLite সিঙ্ক সক্রিয় (${timeStr}): ${normalized.length}টি সংবাদ লোড হয়েছে।`;
+        document.getElementById('cloudSyncBadge').textContent = 'LIVE SQLITE';
       } catch {
         document.getElementById('cloudSyncStatusText').textContent = 'লোকাল ক্যাশ থেকে সংবাদ দেখানো হচ্ছে।';
         document.getElementById('cloudSyncBadge').textContent = 'OFFLINE';
@@ -1361,7 +1369,7 @@
         return catOk && subOk && dateOk && statusOk;
       });
 
-      filtered.sort((a, b) => (b.ts || parseDateMs(b.createdAt)) - (a.ts || parseDateMs(a.createdAt)) || (a.order ?? 999) - (b.order ?? 999));
+      filtered.sort((a, b) => (Number(b.id) || 0) - (Number(a.id) || 0) || (b.ts || 0) - (a.ts || 0));
 
       const dateText = activeDateMode === 'all' ? 'সব তারিখ' : `তারিখ: ${targetIso}`;
       document.getElementById('statusText').textContent =
@@ -1404,7 +1412,9 @@
       const a = loadArticles().find((x) => String(x.id) === String(id));
       if (!a) return;
       currentModalId = String(a.id);
-      history.replaceState(null, '', `/news/${encodeURIComponent(currentModalId)}`);
+      if (isNumericId(currentModalId)) {
+        history.replaceState(null, '', `/news/${currentModalId}`);
+      }
       document.getElementById('modalCategory').textContent = a.category;
       document.getElementById('modalTitle').textContent = a.title;
       document.getElementById('modalDate').textContent = a.createdAt || '';
@@ -1428,18 +1438,13 @@
       const h = window.location.hash || '';
       if (h === '#reporter-drop') { openReporterDrop(false); return; }
 
-      const pathMatch = window.location.pathname.match(/^\/news\/([^/]+)$/);
+      const pathMatch = window.location.pathname.match(/^\/news\/(\d+)$/);
       if (pathMatch) {
-        const pathId = decodeURIComponent(pathMatch[1]);
-        if (pathId && loadArticles().some((a) => String(a.id) === pathId)) {
+        const pathId = pathMatch[1];
+        if (loadArticles().some((a) => String(a.id) === pathId)) {
           openModal(pathId);
-          return;
         }
       }
-
-      if (!h.startsWith('#news-')) return;
-      const id = decodeURIComponent(h.slice(6));
-      if (id && loadArticles().some((a) => String(a.id) === id)) openModal(id);
     }
 
     window.openEnglishCoachFor = (id) => {
@@ -1466,23 +1471,36 @@
       document.getElementById('dashboardPanel').scrollIntoView({ behavior: 'smooth' });
     };
 
-    window.toggleApprove = (id) => {
-      let updated = null;
-      const next = loadArticles().map((a) => {
-        if (String(a.id) !== String(id)) return a;
-        updated = { ...a, approved: a.approved === false, pendingSync: true };
-        return updated;
-      });
-      saveArticles(next);
-      if (updated) pushArticleToCloud('update', updated);
-      renderPortal();
+    window.toggleApprove = async (id) => {
+      const a = loadArticles().find((x) => String(x.id) === String(id));
+      if (!a || !isNumericId(a.id)) return;
+      try {
+        await fetch(`${API_BASE}/api/news/${a.id}`, {
+          method: 'PUT',
+          headers: getAdminHeaders(),
+          body: JSON.stringify({
+            title: a.title,
+            category: a.category,
+            summary: a.summary,
+            image: a.image,
+            isBreaking: a.pinned ? 1 : 0
+          })
+        });
+        await syncFromCloud();
+      } catch {}
     };
 
-    window.deleteArticle = (id) => {
-      const target = loadArticles().find((a) => String(a.id) === String(id));
-      saveArticles(loadArticles().filter((a) => String(a.id) !== String(id)));
-      if (target) pushArticleToCloud('delete', target);
-      renderPortal();
+    window.deleteArticle = async (id) => {
+      if (!isNumericId(id)) return;
+      try {
+        const res = await fetch(`${API_BASE}/api/news/${id}`, {
+          method: 'DELETE',
+          headers: { 'x-admin-pin': DASHBOARD_PIN }
+        });
+        if (res.ok) {
+          await syncFromCloud();
+        }
+      } catch {}
     };
 
     function renderMarketGraph() {
@@ -1605,27 +1623,32 @@
       const msg = document.getElementById('repAuthMsg');
       if (!code) { msg.textContent = 'পাসওয়ার্ড/কোড দিন।'; return; }
 
-      if (REPORTER_API_URL) {
-        msg.textContent = 'যাচাই হচ্ছে...';
-        try {
-          const res = await fetch(`${REPORTER_API_URL}/auth`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ code })
-          });
-          if (!res.ok) { msg.textContent = 'অবৈধ বা নিষ্ক্রিয় প্রতিনিধি কোড।'; return; }
-          verifiedReporterCode = code;
-          msg.textContent = '';
-          document.getElementById('reporterAuthBox').classList.add('hidden');
-          document.getElementById('reporterDropForm').classList.remove('hidden');
-        } catch { msg.textContent = 'সার্ভারে সংযোগ করা যায়নি।'; }
-        return;
+      msg.textContent = 'যাচাই হচ্ছে...';
+      try {
+        const res = await fetch(`${REPORTER_API_BASE}/auth`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ code })
+        });
+        const data = await res.json();
+        if (!res.ok || !data.ok) {
+          msg.textContent = data.error || 'অবৈধ বা নিষ্ক্রিয় প্রতিনিধি কোড।';
+          return;
+        }
+        verifiedReporterCode = code;
+        msg.textContent = '';
+        if (data.reporter?.name && !document.getElementById('repName').value) {
+          document.getElementById('repName').value = data.reporter.name;
+        }
+        if (data.reporter?.district && !document.getElementById('repDistrict').value) {
+          document.getElementById('repDistrict').value = data.reporter.district;
+        }
+        document.getElementById('repDropStatus').textContent = 'সার্ভার প্রতিনিধি কোড যাচাই হয়েছে।';
+        document.getElementById('reporterAuthBox').classList.add('hidden');
+        document.getElementById('reporterDropForm').classList.remove('hidden');
+      } catch {
+        msg.textContent = 'সার্ভারে সংযোগ করা যায়নি।';
       }
-
-      verifiedReporterCode = code;
-      msg.textContent = '';
-      document.getElementById('repDropStatus').textContent = 'ডেমো মোড: সার্ভার URL না থাকায় লোকাল কিউতে জমা হবে।';
-      document.getElementById('reporterAuthBox').classList.add('hidden');
-      document.getElementById('reporterDropForm').classList.remove('hidden');
     });
 
     document.getElementById('repPhotos').addEventListener('change', async (e) => {
@@ -1638,7 +1661,7 @@
         const dataUrl = await new Promise((resolve) => {
           const r = new FileReader(); r.onload = () => resolve(String(r.result || '')); r.readAsDataURL(f);
         });
-        repEncodedImages.push({ name: f.name, dataUrl });
+        repEncodedImages.push(dataUrl);
         const img = document.createElement('img');
         img.src = dataUrl; img.alt = f.name;
         preview.appendChild(img);
@@ -1648,34 +1671,35 @@
     document.getElementById('reporterDropForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const st = document.getElementById('repDropStatus');
-      const entry = {
-        id: 'rep-' + Date.now(),
-        reporter: document.getElementById('repName').value.trim(),
+      const payload = {
+        code: verifiedReporterCode,
+        reporter_name: document.getElementById('repName').value.trim(),
         district: document.getElementById('repDistrict').value.trim(),
         category: document.getElementById('repCategory').value,
         title: document.getElementById('repTitle').value.trim(),
         summary: document.getElementById('repBody').value.trim(),
-        images: repEncodedImages,
-        status: 'pending',
-        submittedAt: new Date().toISOString()
+        images: repEncodedImages
       };
-      const queue = loadRepQueue(); queue.unshift(entry); saveRepQueue(queue);
-      updateRepQueueBadge();
 
-      if (REPORTER_API_URL) {
-        try {
-          const fd = new FormData();
-          fd.append('code', verifiedReporterCode);
-          Object.entries(entry).forEach(([k, v]) => fd.append(k, typeof v === 'string' ? v : JSON.stringify(v)));
-          const res = await fetch(`${REPORTER_API_URL}/submit`, { method: 'POST', body: fd });
-          st.textContent = res.ok ? '✅ সংবাদ ও ছবি সার্ভারে জমা হয়েছে।' : '⚠️ সার্ভারে ত্রুটি, লোকাল কিউতে রাখা হয়েছে।';
-        } catch { st.textContent = '⚠️ নেটওয়ার্ক সমস্যা, লোকাল কিউতে সংরক্ষিত হয়েছে।'; }
-      } else {
-        st.textContent = '✅ লোকাল কিউতে জমা হয়েছে (ক্রস-ব্রাউজারের জন্য REPORTER_API_URL দিন)।';
+      try {
+        const res = await fetch(`${REPORTER_API_BASE}/submit`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(payload)
+        });
+        const data = await res.json();
+        if (res.ok && data.ok) {
+          st.textContent = `✅ সংবাদ সার্ভারে জমা হয়েছে (কিউ ID: ${data.id})।`;
+          e.target.reset();
+          document.getElementById('repPhotoPreview').innerHTML = '';
+          repEncodedImages = [];
+          updateRepQueueBadge();
+          return;
+        }
+        st.textContent = `⚠️ ${data.error || 'সার্ভারে জমা দেওয়া যায়নি।'}`;
+      } catch {
+        st.textContent = '⚠️ নেটওয়ার্ক সমস্যা, আবার চেষ্টা করুন।';
       }
-      e.target.reset();
-      document.getElementById('repPhotoPreview').innerHTML = '';
-      repEncodedImages = [];
     });
 
     document.getElementById('adminDashTabs').addEventListener('click', (e) => {
@@ -1683,11 +1707,18 @@
       if (b) switchAdminTab(b.dataset.adminTab);
     });
     document.getElementById('syncReporterQueueBtn').addEventListener('click', renderReporterQueue);
-    document.getElementById('generateRepCodeForm').addEventListener('submit', (e) => {
+    document.getElementById('generateRepCodeForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const name = document.getElementById('repCodeNameInput').value.trim();
       const district = document.getElementById('repCodeDistrictInput').value.trim();
       const plainCode = 'REP-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+      try {
+        await fetch(`${REPORTER_API_BASE}/codes`, {
+          method: 'POST',
+          headers: getAdminHeaders(),
+          body: JSON.stringify({ code: plainCode, reporter_name: name, district, is_active: 1 })
+        });
+      } catch {}
       const codes = loadRepCodes();
       codes.unshift({
         id: 'rc-' + Date.now(),
@@ -1762,7 +1793,7 @@
     document.getElementById('entertainmentSubNav').addEventListener('click', (e) => {
       const btn = e.target.closest('.subcat-btn'); if (!btn) return;
       document.querySelectorAll('#entertainmentSubNav .subcat-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active'); activeSubCategory = b.dataset.subcat; renderPortal();
+      btn.classList.add('active'); activeSubCategory = btn.dataset.subcat; renderPortal();
     });
     document.getElementById('dateFilterBar').addEventListener('click', (e) => {
       const btn = e.target.closest('.subcat-btn'); if (!btn) return;
@@ -1809,44 +1840,41 @@
     document.getElementById('showApprovedBtn').addEventListener('click', () => { adminViewMode = 'approved'; renderPortal(); });
     document.getElementById('showPendingBtn').addEventListener('click', () => { adminViewMode = 'pending'; renderPortal(); });
 
-    document.getElementById('articleForm').addEventListener('submit', (e) => {
+    document.getElementById('articleForm').addEventListener('submit', async (e) => {
       e.preventDefault();
-      const arr = loadArticles(); const now = new Date();
-      let targetArticle = null; let actionType = 'create';
-      if (editingId) {
-        actionType = 'update';
-        const next = arr.map((a) => {
-          if (String(a.id) !== editingId) return a;
-          targetArticle = {
-            ...a,
-            title: document.getElementById('titleInput').value.trim(),
-            category: normCat(document.getElementById('categoryInput').value),
-            image: cleanImg(document.getElementById('imageInput').value),
-            summary: document.getElementById('summaryInput').value.trim(),
-            pinned: document.getElementById('pinnedInput').checked,
-            approved: document.getElementById('approvedInput').checked,
-            pendingSync: true
-          };
-          return targetArticle;
-        });
-        saveArticles(next);
-        editingId = null; document.getElementById('cancelEditBtn').classList.add('hidden');
-      } else {
-        targetArticle = {
-          id: 'art-' + Date.now(),
-          title: document.getElementById('titleInput').value.trim(),
-          category: normCat(document.getElementById('categoryInput').value),
-          image: cleanImg(document.getElementById('imageInput').value),
-          summary: document.getElementById('summaryInput').value.trim(),
-          pinned: document.getElementById('pinnedInput').checked,
-          approved: document.getElementById('approvedInput').checked,
-          createdAt: toIso(now), ts: now.getTime(), pendingSync: true
-        };
-        arr.unshift(targetArticle);
-        saveArticles(arr);
+      const statusEl = document.getElementById('saveStatusMsg');
+      const title = document.getElementById('titleInput').value.trim();
+      const category = normCat(document.getElementById('categoryInput').value);
+      const image = cleanImg(document.getElementById('imageInput').value);
+      const summary = document.getElementById('summaryInput').value.trim();
+      const isBreaking = document.getElementById('pinnedInput').checked ? 1 : 0;
+
+      try {
+        if (editingId && isNumericId(editingId)) {
+          const res = await fetch(`${API_BASE}/api/news/${editingId}`, {
+            method: 'PUT',
+            headers: getAdminHeaders(),
+            body: JSON.stringify({ title, category, image, summary, isBreaking })
+          });
+          if (res.ok) statusEl.textContent = '✅ সংবাদ আপডেট হয়েছে।';
+          editingId = null;
+          document.getElementById('cancelEditBtn').classList.add('hidden');
+        } else {
+          const res = await fetch(`${API_BASE}/api/news`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ title, category, image, summary, isBreaking })
+          });
+          const data = await res.json();
+          if (res.ok && data.success) {
+            statusEl.textContent = `✅ SQLite-এ সংরক্ষিত হয়েছে (ID: ${data.id})।`;
+          }
+        }
+        await syncFromCloud();
+        e.target.reset();
+      } catch {
+        statusEl.textContent = '⚠️ সার্ভারে সংরক্ষণ করা যায়নি।';
       }
-      if (targetArticle) pushArticleToCloud(actionType, targetArticle);
-      e.target.reset(); renderPortal();
     });
 
     document.getElementById('cancelEditBtn').addEventListener('click', () => { editingId = null; document.getElementById('articleForm').reset(); document.getElementById('cancelEditBtn').classList.add('hidden'); });
