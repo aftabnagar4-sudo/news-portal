@@ -1,6 +1,8 @@
 const express = require('express');
 const cors = require('cors');
 const crypto = require('crypto');
+const fs = require('fs');
+const path = require('path');
 const sqlite3 = require('sqlite3').verbose();
 
 let runScraper = async () => {};
@@ -29,7 +31,27 @@ const ADMIN_PIN = process.env.ADMIN_PIN || 'Murtoza@1971';
 
 app.use(cors());
 app.use(express.json({ limit: '25mb' }));
-app.use(express.static('Public'));
+
+// HTML ও API-তে পুরোনো ক্যাশ আটকাতে নো-ক্যাশ হেডার
+function setNoCache(res) {
+  res.setHeader('Cache-Control', 'no-store, no-cache, must-revalidate, proxy-revalidate');
+  res.setHeader('Pragma', 'no-cache');
+  res.setHeader('Expires', '0');
+}
+
+const publicDir = fs.existsSync(path.join(__dirname, 'Public'))
+  ? path.join(__dirname, 'Public')
+  : path.join(__dirname, 'public');
+
+app.use(
+  express.static(publicDir, {
+    setHeaders: (res, filePath) => {
+      if (filePath.endsWith('.html')) {
+        setNoCache(res);
+      }
+    }
+  })
+);
 
 const dbPath = process.env.SQLITE_PATH || './news.db';
 const db =
@@ -63,6 +85,23 @@ function allAsync(sql, params = []) {
       resolve(rows || []);
     });
   });
+}
+
+function escapeHtml(str = '') {
+  return String(str)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+
+function getBaseUrl(req) {
+  const proto = (req.headers['x-forwarded-proto'] || req.protocol || 'https')
+    .split(',')[0]
+    .trim();
+  const host = req.headers['x-forwarded-host'] || req.headers.host;
+  return `${proto}://${host}`;
 }
 
 db.serialize(() => {
@@ -126,9 +165,101 @@ function requireAdmin(req, res, next) {
   next();
 }
 
+// --- SSR পার্মানেন্ট নিউজ পেজ (ফেসবুক ও ইন-অ্যাপ ব্রাউজারের জন্য) ---
+async function renderArticlePage(req, res, rawId) {
+  setNoCache(res);
+  const baseUrl = getBaseUrl(req);
+  const cleanId = String(rawId || '').replace(/^news-/, '').trim();
+  const numericId = Number(cleanId);
+
+  let article = null;
+  if (Number.isInteger(numericId) && numericId > 0) {
+    article = await getAsync(`SELECT * FROM articles WHERE id = ?`, [numericId]);
+  }
+  if (!article && cleanId) {
+    article = await getAsync(`SELECT * FROM articles WHERE link LIKE ?`, [`%${cleanId}%`]);
+  }
+
+  const indexPath = path.join(publicDir, 'index.html');
+  const hasIndex = fs.existsSync(indexPath);
+
+  if (!article) {
+    if (hasIndex) {
+      return res.sendFile(indexPath);
+    }
+    return res.status(404).send('সংবাদ পাওয়া যায়নি');
+  }
+
+  const title = escapeHtml(article.title || 'দৈনিক কবলা-৭১');
+  const summaryText = (article.summary || article.title || '').replace(/\s+/g, ' ').trim();
+  const description = escapeHtml(summaryText.slice(0, 220));
+  const canonicalUrl = `${baseUrl}/news/${article.id}`;
+  const rawImage = String(article.image || '').trim();
+  const ogImage = rawImage.startsWith('http')
+    ? rawImage
+    : rawImage
+      ? `${baseUrl}${rawImage.startsWith('/') ? '' : '/'}${rawImage}`
+      : `${baseUrl}/logo.png`;
+
+  const html = `<!doctype html>
+<html lang="bn">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>${title} — দৈনিক কবলা-৭১</title>
+  <meta name="description" content="${description}" />
+  <meta property="og:type" content="article" />
+  <meta property="og:site_name" content="দৈনিক কবলা-৭১" />
+  <meta property="og:title" content="${title}" />
+  <meta property="og:description" content="${description}" />
+  <meta property="og:url" content="${escapeHtml(canonicalUrl)}" />
+  <meta property="og:image" content="${escapeHtml(ogImage)}" />
+  <style>
+    body { font-family: system-ui, -apple-system, sans-serif; margin: 0; background: #f4f6f9; color: #111827; }
+    .topbar { background: #0f2942; color: #fff; padding: 14px 16px; display: flex; justify-content: space-between; align-items: center; }
+    .topbar a { color: #fff; text-decoration: none; font-weight: 600; }
+    .container { max-width: 780px; margin: 18px auto; background: #fff; padding: 18px; border-radius: 10px; box-shadow: 0 2px 10px rgba(0,0,0,0.06); }
+    .meta { color: #4b5563; font-size: 14px; margin-bottom: 12px; }
+    .lead-img { width: 100%; max-height: 440px; object-fit: cover; border-radius: 8px; margin-bottom: 16px; }
+    .summary { font-size: 18px; line-height: 1.75; white-space: pre-line; }
+    .actions { margin-top: 20px; display: flex; gap: 10px; flex-wrap: wrap; }
+    .btn { display: inline-block; padding: 10px 14px; border-radius: 8px; text-decoration: none; font-weight: 600; background: #0f2942; color: #fff; }
+    .btn.secondary { background: #e5e7eb; color: #111827; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <a href="/">দৈনিক কবলা-৭১</a>
+    <a href="/">সব সংবাদ</a>
+  </header>
+  <main class="container">
+    <h1>${title}</h1>
+    <div class="meta">${escapeHtml(article.category || 'সংবাদ')} • ${escapeHtml(article.source || 'দৈনিক কবলা-৭১')}</div>
+    ${rawImage ? `<img class="lead-img" src="${escapeHtml(ogImage)}" alt="${title}" />` : ''}
+    <div class="summary">${escapeHtml(article.summary || '')}</div>
+    <div class="actions">
+      <a class="btn" href="/">হোমপেজে যান</a>
+      <button class="btn secondary" type="button" onclick="location.reload()">↻ রিফ্রেশ</button>
+    </div>
+  </main>
+</body>
+</html>`;
+
+  res.status(200).send(html);
+}
+
+app.get('/news/:id', async (req, res) => {
+  try {
+    await renderArticlePage(req, res, req.params.id);
+  } catch (err) {
+    res.status(500).send(err.message);
+  }
+});
+
 // --- বিদ্যমান নিউজ API ---
 app.get('/api/news', async (req, res) => {
   try {
+    setNoCache(res);
     const category = req.query.category;
     let query = 'SELECT * FROM articles ORDER BY id DESC LIMIT 60';
     let params = [];
@@ -140,6 +271,23 @@ app.get('/api/news', async (req, res) => {
 
     const rows = await allAsync(query, params);
     res.json(rows);
+  } catch (err) {
+    res.status(500).json({ error: err.message });
+  }
+});
+
+app.get('/api/news/:id', async (req, res) => {
+  try {
+    setNoCache(res);
+    const id = Number(req.params.id);
+    if (!Number.isInteger(id) || id <= 0) {
+      return res.status(400).json({ error: 'অবৈধ সংবাদ ID' });
+    }
+    const row = await getAsync(`SELECT * FROM articles WHERE id = ?`, [id]);
+    if (!row) {
+      return res.status(404).json({ error: 'সংবাদ পাওয়া যায়নি' });
+    }
+    res.json(row);
   } catch (err) {
     res.status(500).json({ error: err.message });
   }
@@ -213,7 +361,6 @@ app.delete('/api/news/:id', requireAdmin, async (req, res) => {
 
 // --- প্রতিনিধি ড্রপ বক্স API ---
 
-// 1. প্রতিনিধি কোড যাচাই
 app.post('/api/reporter/auth', async (req, res) => {
   try {
     const code = String((req.body && req.body.code) || '').trim();
@@ -244,7 +391,6 @@ app.post('/api/reporter/auth', async (req, res) => {
   }
 });
 
-// 2. প্রতিনিধি সংবাদ ও ছবি জমা
 app.post('/api/reporter/submit', async (req, res) => {
   try {
     const body = req.body || {};
@@ -293,7 +439,6 @@ app.post('/api/reporter/submit', async (req, res) => {
   }
 });
 
-// 3. অ্যাডমিন কিউ দেখা
 app.get('/api/reporter/queue', requireAdmin, async (req, res) => {
   try {
     const status = String(req.query.status || 'pending').trim();
@@ -332,7 +477,6 @@ app.get('/api/reporter/queue', requireAdmin, async (req, res) => {
   }
 });
 
-// 4. অ্যাডমিন অনুমোদন / বাতিল সিদ্ধান্ত
 app.post('/api/reporter/decision', requireAdmin, async (req, res) => {
   try {
     const { id, decision } = req.body || {};
@@ -362,7 +506,7 @@ app.post('/api/reporter/decision', requireAdmin, async (req, res) => {
       ? `প্রতিনিধি: ${sub.reporter_name || 'সংবাদদাতা'} (${sub.district})`
       : `প্রতিনিধি: ${sub.reporter_name || 'সংবাদদাতা'}`;
 
-    await runAsync(
+    const insertRes = await runAsync(
       `INSERT OR IGNORE INTO articles (title, link, source, category, pubDate, isBreaking, image, summary)
        VALUES (?, ?, ?, ?, ?, 0, ?, ?)`,
       [
@@ -376,14 +520,32 @@ app.post('/api/reporter/decision', requireAdmin, async (req, res) => {
       ]
     );
 
+    const insertedArticle =
+      insertRes.lastID
+        ? await getAsync(`SELECT id FROM articles WHERE id = ?`, [insertRes.lastID])
+        : await getAsync(`SELECT id FROM articles WHERE title = ?`, [sub.title]);
+
+    if (insertedArticle && insertedArticle.id) {
+      await runAsync(`UPDATE articles SET link = ? WHERE id = ?`, [
+        `/news/${insertedArticle.id}`,
+        insertedArticle.id
+      ]);
+    }
+
     await runAsync(`UPDATE reporter_submissions SET status = 'approved' WHERE id = ?`, [subId]);
-    res.json({ ok: true, id: subId, status: 'approved', published: true });
+    res.json({
+      ok: true,
+      id: subId,
+      articleId: insertedArticle ? insertedArticle.id : null,
+      url: insertedArticle ? `/news/${insertedArticle.id}` : null,
+      status: 'approved',
+      published: true
+    });
   } catch (err) {
     res.status(500).json({ ok: false, error: err.message });
   }
 });
 
-// 5. অ্যাডমিনের জন্য প্রতিনিধি কোড তালিকা ও নতুন কোড যুক্ত করা
 app.get('/api/reporter/codes', requireAdmin, async (req, res) => {
   try {
     const rows = await allAsync(
@@ -429,6 +591,7 @@ app.post('/api/reporter/codes', requireAdmin, async (req, res) => {
 // --- উইজেট ও মার্কেট API ---
 app.get('/api/market', async (req, res) => {
   try {
+    setNoCache(res);
     const response = await fetch('https://stockchartbd.com/api/v1.php?endpoint=market', {
       headers: { 'User-Agent': 'Mozilla/5.0' }
     });
@@ -463,6 +626,7 @@ app.get('/api/market', async (req, res) => {
 });
 
 app.get('/api/widgets', (req, res) => {
+  setNoCache(res);
   res.json({
     panjika: 'অগ্রহায়ণ ২৬, ১৪৩৩ বঙ্গাব্দ | সূর্যোদয়: ভোর ৬:৩১, সূর্যাস্ত: সন্ধ্যা ৫:১২',
     stock: [
