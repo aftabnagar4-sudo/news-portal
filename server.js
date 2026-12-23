@@ -140,7 +140,6 @@ async function findArticleInAppsScript(targetId) {
   const matched = rows.find((row, idx) => {
     const candidates = [
       row?.id,
-      row?.artId,
       row?.articleId,
       row?.slug,
       `sheet-${idx + 1}`
@@ -152,13 +151,13 @@ async function findArticleInAppsScript(targetId) {
   if (!matched) return null;
 
   return {
-    id: String(matched.id ?? matched.artId ?? cleanTarget),
+    id: String(matched.id ?? cleanTarget),
     title: String(matched.title || 'শিরোনামহীন সংবাদ').trim(),
     category: String(matched.category || 'জাতীয়').trim(),
     source: String(matched.source || 'দৈনিক কবলা-৭১').trim(),
     summary: String(matched.content || matched.summary || '').trim(),
     image: String(matched.image || '').trim(),
-    canonicalId: String(matched.id ?? matched.artId ?? cleanTarget),
+    canonicalId: String(matched.id ?? cleanTarget),
     _source: 'gas'
   };
 }
@@ -226,7 +225,6 @@ function requireAdmin(req, res, next) {
 
 async function resolveArticleById(rawId) {
   const cleanId = String(rawId || '').replace(/^news-/, '').trim();
-  const numericOnly = cleanId.replace(/\D+/g, '');
   const numericId = Number(cleanId);
 
   let article = null;
@@ -241,20 +239,10 @@ async function resolveArticleById(rawId) {
     if (article) article._source = 'sqlite';
   }
 
-  if (!article && numericOnly && Number(numericOnly) > 0 && numericOnly !== cleanId) {
-    article = await getAsync(`SELECT * FROM articles WHERE id = ? OR link LIKE ?`, [
-      Number(numericOnly),
-      `%${numericOnly}%`
-    ]);
-    if (article) article._source = 'sqlite';
-  }
-
-  if (!article && (cleanId || numericOnly)) {
+  if (!article && Number.isInteger(numericId) && numericId > 0) {
     const sub = await getAsync(
-      `SELECT * FROM reporter_submissions
-       WHERE (id = ? OR CAST(id AS TEXT) = ? OR CAST(id AS TEXT) = ?)
-       AND status = 'approved'`,
-      [Number(cleanId) || -1, cleanId, numericOnly || '__none__']
+      `SELECT * FROM reporter_submissions WHERE id = ? AND status = 'approved'`,
+      [numericId]
     );
     if (sub) {
       let images = [];
