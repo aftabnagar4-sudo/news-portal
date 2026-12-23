@@ -1361,7 +1361,8 @@
         return catOk && subOk && dateOk && statusOk;
       });
 
-      filtered.sort((a, b) => (b.ts || parseDateMs(b.createdAt)) - (a.ts || parseDateMs(a.createdAt)) || (a.order ?? 999) - (b.order ?? 999));
+      // ২ নম্বর জায়গা: পিন উপরে
+      filtered.sort((a, b) => (Number(Boolean(b.pinned)) - Number(Boolean(a.pinned))) || (b.ts || parseDateMs(b.createdAt)) - (a.ts || parseDateMs(a.createdAt)) || (a.order ?? 999) - (b.order ?? 999));
 
       const dateText = activeDateMode === 'all' ? 'সব তারিখ' : `তারিখ: ${targetIso}`;
       document.getElementById('statusText').textContent =
@@ -1621,6 +1622,10 @@
         return;
       }
 
+      // ৪ নম্বর জায়গা: কোড যাচাই
+      const valid = loadRepCodes().some((c) => c.active && c.code === code);
+      if (!valid) { msg.textContent = 'অবৈধ বা নিষ্ক্রিয় প্রতিনিধি কোড।'; return; }
+
       verifiedReporterCode = code;
       msg.textContent = '';
       document.getElementById('repDropStatus').textContent = 'ডেমো মোড: সার্ভার URL না থাকায় লোকাল কিউতে জমা হবে।';
@@ -1689,9 +1694,10 @@
       const district = document.getElementById('repCodeDistrictInput').value.trim();
       const plainCode = 'REP-' + Math.random().toString(36).slice(2, 8).toUpperCase();
       const codes = loadRepCodes();
+      // ৩ নম্বর জায়গা: কোড সেভ
       codes.unshift({
         id: 'rc-' + Date.now(),
-        name, district, active: true,
+        name, district, code: plainCode, active: true,
         createdAt: new Date().toLocaleDateString('bn-BD')
       });
       saveRepCodes(codes);
@@ -1762,7 +1768,8 @@
     document.getElementById('entertainmentSubNav').addEventListener('click', (e) => {
       const btn = e.target.closest('.subcat-btn'); if (!btn) return;
       document.querySelectorAll('#entertainmentSubNav .subcat-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active'); activeSubCategory = b.dataset.subcat; renderPortal();
+      // ১ নম্বর জায়গা: বিনোদন বাটন
+      btn.classList.add('active'); activeSubCategory = btn.dataset.subcat; renderPortal();
     });
     document.getElementById('dateFilterBar').addEventListener('click', (e) => {
       const btn = e.target.closest('.subcat-btn'); if (!btn) return;
@@ -1872,6 +1879,26 @@
 
     setInterval(() => { document.getElementById('liveTimeBadge').textContent = new Date().toLocaleTimeString('bn-BD'); }, 1000);
     setInterval(() => { if (simRunning) refreshMarketFeed(); }, 5000);
+
+    // ৫ নম্বর জায়গা: সম্পাদকীয় পিন
+    (function ensureEditorial() {
+      const arr = loadArticles();
+      if (arr.some((a) => a.id === 'editorial-fera-2026')) return;
+      arr.unshift({
+        id: 'editorial-fera-2026',
+        title: 'ফেরা: একদিকে ফাঁসির দড়ি, অন্যদিকে ফুল হাতে লক্ষ মানুষ',
+        category: 'সম্পাদকীয়',
+        summary: 'ইতিহাস সাধারণত পালানোর গল্প লেখে। ফেরার গল্প লেখে কবিতা।\n\nক্ষমতা হারালে মানুষ বাঁচতে চায়। মোশাররফ সেই নিয়ম মেনেছিলেন, ফাঁসির রায় শুনে তিনি আর দেশের মাটি ছোঁননি। শেখ হাসিনা সেই নিয়মটা ভাঙতে চাইছেন।\n\nতিনি জানেন ওপারে কী অপেক্ষা করছে। হাতকড়া। কারাগার। মৃত্যুর রায়। তবু তিনি ফিরতে চান সেই মানুষগুলোর পাশে দাঁড়াতে, যারা ফুল হাতে অপেক্ষা করছে, যারা প্রয়োজনে বুক পেতে দিতেও প্রস্তুত।\n\nকারণ সবাই বাঁচতে চায়। কেউ কেউ ফিরে এসে মরতে চায় নিজের মানুষের পাশে। সেই ফেরার নামই শেখ হাসিনা।\n\nসম্পাদকীয়, দৈনিক কবলা-৭১।',
+        image: '',
+        pinned: true,
+        approved: true,
+        createdAt: '2026-12-23',
+        ts: Date.now(),
+        pendingSync: true
+      });
+      saveArticles(arr);
+    })();
+
     applyLiveStreamPlayer(LIVE_YOUTUBE_VIDEO_ID);
     renderSimLink();
     updateRepQueueBadge();
@@ -1880,4 +1907,3 @@
   </script>
 </body>
 </html>
-এটাও ঠিক করে পুরো কোত একসাথে দাও
