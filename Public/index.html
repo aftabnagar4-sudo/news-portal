@@ -302,7 +302,6 @@
       <span id="cloudSyncBadge">SYNC</span>
     </div>
 
-    <!-- প্রতিনিধি ড্রপ বক্স (#reporter-drop) — অ্যাডমিন-প্রদত্ত পাসওয়ার্ড/কোড দিয়ে খুলবে -->
     <section id="reporterDropSection" class="panel hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
         <div>
@@ -605,7 +604,6 @@
     <section id="newsContainer" class="news-grid"></section>
   </main>
 
-  <!-- এক ক্লিকে শেয়ার বাজারের লাইভ স্কোর মডাল -->
   <div id="scoreModal" class="modal-backdrop">
     <div class="modal-box" style="max-width:480px;">
       <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;">
@@ -689,7 +687,7 @@
 
   <script>
     const APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz-DncGDJ9ApGaeatmEUx0secictOYJ6Z1VKz51NzTDNpWmBG2bfzEjhzYL0bU4kzzQ/exec';
-    const REPORTER_API_URL = ''; // Google Apps Script ছাড়া সার্ভার-সাইড auth/submit/queue endpoint দিন
+    const REPORTER_API_URL = '';
     const GOLD_RATE_CSV_URL = '';
     const LIVE_YOUTUBE_VIDEO_ID = 'U_eIcscq3t4';
     const MARKET_FEED_URL = '';
@@ -791,7 +789,6 @@
       return m ? m[1].trim() : s.replace(/\[[^\]]*\]/g, '').trim();
     };
 
-    /* --- প্রতিনিধি ড্রপ বক্স, কিউ ও কোড ম্যানেজার (১ নং ফ্রন্টএন্ড) --- */
     function loadRepQueue() { try { const a = JSON.parse(localStorage.getItem(REP_QUEUE_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; } }
     function saveRepQueue(a) { try { localStorage.setItem(REP_QUEUE_KEY, JSON.stringify(a)); } catch {} }
     function loadRepCodes() { try { const a = JSON.parse(localStorage.getItem(REP_CODES_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; } }
@@ -909,9 +906,8 @@
       if (tabName === 'reporterCodes') renderReporterCodes();
     }
 
-    /* --- মূল পোর্টাল ফাংশনসমূহ --- */
     function buildSimulatedLiveUrl() {
-      const u = new URL(window.location.href);
+      const u = new URL(`${window.location.origin}/market`);
       u.searchParams.set('sim', 'live');
       u.searchParams.set('feed', 'dsex-sim');
       return u.toString();
@@ -947,8 +943,8 @@
     }
 
     function getArticleLink(id) {
-      const base = `${window.location.origin}${window.location.pathname}`;
-      return `${base}#news-${encodeURIComponent(String(id))}`;
+      const cleanId = encodeURIComponent(String(id || '').trim());
+      return `${window.location.origin}/news/${cleanId}`;
     }
 
     function saveFbGroups(list) { try { localStorage.setItem(FB_GROUPS_KEY, JSON.stringify(list)); } catch {} }
@@ -1408,7 +1404,7 @@
       const a = loadArticles().find((x) => String(x.id) === String(id));
       if (!a) return;
       currentModalId = String(a.id);
-      history.replaceState(null, '', `#news-${encodeURIComponent(currentModalId)}`);
+      history.replaceState(null, '', `/news/${encodeURIComponent(currentModalId)}`);
       document.getElementById('modalCategory').textContent = a.category;
       document.getElementById('modalTitle').textContent = a.title;
       document.getElementById('modalDate').textContent = a.createdAt || '';
@@ -1431,6 +1427,16 @@
     function openArticleFromHash() {
       const h = window.location.hash || '';
       if (h === '#reporter-drop') { openReporterDrop(false); return; }
+
+      const pathMatch = window.location.pathname.match(/^\/news\/([^/]+)$/);
+      if (pathMatch) {
+        const pathId = decodeURIComponent(pathMatch[1]);
+        if (pathId && loadArticles().some((a) => String(a.id) === pathId)) {
+          openModal(pathId);
+          return;
+        }
+      }
+
       if (!h.startsWith('#news-')) return;
       const id = decodeURIComponent(h.slice(6));
       if (id && loadArticles().some((a) => String(a.id) === id)) openModal(id);
@@ -1582,7 +1588,6 @@
         : '<li class="subscriber-item">কোনো সাবস্ক্রাইবার নেই</li>';
     }
 
-    /* --- ইভেন্ট লিসেনারসমূহ --- */
     document.getElementById('footerReporterDropLink').addEventListener('click', (e) => { e.preventDefault(); openReporterDrop(true); });
     document.getElementById('closeReporterDropBtn').addEventListener('click', () => {
       document.getElementById('reporterDropSection').classList.add('hidden');
@@ -1616,7 +1621,6 @@
         return;
       }
 
-      // লোকাল ডেমো মোড (সার্ভার endpoint না থাকলে শুধু স্থানীয় কিউ পরীক্ষার জন্য)
       verifiedReporterCode = code;
       msg.textContent = '';
       document.getElementById('repDropStatus').textContent = 'ডেমো মোড: সার্ভার URL না থাকায় লোকাল কিউতে জমা হবে।';
