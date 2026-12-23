@@ -128,9 +128,11 @@ async function findArticleInAppsScript(targetId) {
 
       if (res.ok) {
         const data = await res.json();
-        rows = Array.isArray(data.data)
+        rows = Array.isArray(data)
+          ? data
+          : Array.isArray(data?.data)
           ? data.data
-          : Array.isArray(data.articles)
+          : Array.isArray(data?.articles)
           ? data.articles
           : [];
         gasCache = { items: rows, expiresAt: now + 60 * 1000 };
@@ -141,21 +143,28 @@ async function findArticleInAppsScript(targetId) {
   }
 
   const matched = rows.find((row, idx) => {
-    const rowId = String(row?.id ?? `sheet-${idx + 1}`).trim();
+    const candidates = [
+      row?.id,
+      row?.artId,
+      row?.articleId,
+      row?.slug,
+      `sheet-${idx + 1}`
+    ].map((v) => String(v || '').trim());
     const rowLink = String(row?.link || row?.url || '').trim();
-    return rowId === cleanTarget || rowLink.includes(cleanTarget);
+    return candidates.includes(cleanTarget) || rowLink.includes(cleanTarget);
   });
 
   if (!matched) return null;
 
   return {
-    id: String(matched.id ?? cleanTarget),
+    id: String(matched.id ?? matched.artId ?? cleanTarget),
     title: String(matched.title || 'শিরোনামহীন সংবাদ').trim(),
     category: String(matched.category || 'জাতীয়').trim(),
     source: String(matched.source || 'দৈনিক কবলা-৭১').trim(),
     summary: String(matched.content || matched.summary || '').trim(),
     image: String(matched.image || '').trim(),
-    canonicalId: String(matched.id ?? cleanTarget)
+    canonicalId: String(matched.id ?? matched.artId ?? cleanTarget),
+    _source: 'gas'
   };
 }
 
@@ -220,6 +229,38 @@ function requireAdmin(req, res, next) {
   next();
 }
 
+// --- অস্থায়ী GAS ডায়াগনস্টিক রাউট ---
+app.get('/debug/gas-check', async (req, res) => {
+  setNoCache(res);
+  try {
+    const r = await fetch(`${APPS_SCRIPT_WEB_APP_URL}?t=${Date.now()}`, {
+      headers: { Accept: 'application/json' }
+    });
+    const data = await r.json();
+    const rows = Array.isArray(data)
+      ? data
+      : Array.isArray(data?.data)
+      ? data.data
+      : Array.isArray(data?.articles)
+      ? data.articles
+      : [];
+    const sampleIds = rows.slice(0, 5).map((x, i) => x?.id ?? x?.artId ?? `sheet-${i + 1}`);
+    const found = rows.some(
+      (x, i) =>
+        JSON.stringify(x).includes('1798014222937') || `sheet-${i + 1}` === 'art-1798014222937'
+    );
+    res.json({
+      ok: r.ok,
+      totalRows: rows.length,
+      found,
+      sampleIds,
+      keys: Object.keys(rows[0] || {})
+    });
+  } catch (err) {
+    res.status(500).json({ ok: false, error: err.message });
+  }
+});
+
 // --- SSR পার্মানেন্ট নিউজ পেজ (ফেসবুক ও ইন-অ্যাপ ব্রাউজারের জন্য) ---
 async function renderArticlePage(req, res, rawId) {
   setNoCache(res);
@@ -230,9 +271,11 @@ async function renderArticlePage(req, res, rawId) {
   let article = null;
   if (Number.isInteger(numericId) && numericId > 0) {
     article = await getAsync(`SELECT * FROM articles WHERE id = ?`, [numericId]);
+    if (article) article._source = 'sqlite';
   }
   if (!article && cleanId) {
     article = await getAsync(`SELECT * FROM articles WHERE link LIKE ?`, [`%${cleanId}%`]);
+    if (article) article._source = 'sqlite';
   }
   if (!article && cleanId) {
     article = await findArticleInAppsScript(cleanId);
@@ -242,6 +285,7 @@ async function renderArticlePage(req, res, rawId) {
   const hasIndex = fs.existsSync(indexPath);
 
   if (!article) {
+    res.set('X-Article-Source', 'fallback');
     if (hasIndex) {
       return res.sendFile(indexPath);
     }
@@ -304,6 +348,7 @@ async function renderArticlePage(req, res, rawId) {
 </body>
 </html>`;
 
+  res.set('X-Article-Source', article._source || 'sqlite');
   res.status(200).send(html);
 }
 
