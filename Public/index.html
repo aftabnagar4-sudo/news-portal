@@ -145,14 +145,9 @@
     .market-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
     .market-actions button { padding: 5px 9px; font-size: 0.76rem; }
     .sim-link-mini {
-      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-      font-size: 0.72rem;
-      background: #eff6ff;
-      border: 1px solid #bfdbfe;
-      color: var(--navy-dark);
-      padding: 5px 8px;
-      border-radius: 6px;
-      word-break: break-all;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem;
+      background: #eff6ff; border: 1px solid #bfdbfe; color: var(--navy-dark);
+      padding: 5px 8px; border-radius: 6px; word-break: break-all;
     }
     .stock-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
     .stock-tab { padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; background: #f1f5f9; color: var(--navy-dark); }
@@ -217,6 +212,9 @@
     .practice-feedback { background: #fff; border-left: 3px solid var(--green); border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; color: #1f2937; }
 
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 24px; }
+    .dash-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
+    .dash-tab { background: #f1f5f9; color: var(--navy-dark); padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; }
+    .dash-tab.active { background: var(--navy); color: #fff; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .form-group { display: flex; flex-direction: column; gap: 6px; }
     .form-group.full { grid-column: 1 / -1; }
@@ -225,8 +223,10 @@
     .checkbox-row { display: flex; gap: 18px; flex-wrap: wrap; align-items: center; margin-top: 6px; }
     .checkbox-row label { display: inline-flex; align-items: center; gap: 6px; font-weight: 600; }
     .checkbox-row input[type="checkbox"] { width: auto; }
-    .subscriber-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 220px; overflow-y: auto; }
-    .subscriber-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; padding: 8px 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.85rem; }
+    .subscriber-list { list-style: none; display: flex; flex-direction: column; gap: 8px; margin-top: 10px; max-height: 280px; overflow-y: auto; }
+    .subscriber-item { display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; padding: 8px 12px; background: #fff; border: 1px solid #e2e8f0; border-radius: 8px; font-size: 0.85rem; }
+    .photo-preview-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .photo-preview-row img { width: 96px; height: 64px; object-fit: cover; border-radius: 8px; border: 1px solid #cbd5e1; }
 
     .group-launcher-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .group-launcher-row {
@@ -235,14 +235,8 @@
     }
 
     .score-box {
-      background: #0f172a;
-      color: #f8fafc;
-      border-radius: 12px;
-      padding: 14px;
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-      margin: 10px 0;
+      background: #0f172a; color: #f8fafc; border-radius: 12px; padding: 14px;
+      display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0;
     }
     .score-box small { color: #94a3b8; display: block; font-size: 0.78rem; }
     .score-box strong { font-size: 1.2rem; }
@@ -307,6 +301,67 @@
       <span id="cloudSyncStatusText">ক্লাউড সিঙ্ক লোড হচ্ছে...</span>
       <span id="cloudSyncBadge">SYNC</span>
     </div>
+
+    <!-- প্রতিনিধি ড্রপ বক্স (#reporter-drop) — অ্যাডমিন-প্রদত্ত পাসওয়ার্ড/কোড দিয়ে খুলবে -->
+    <section id="reporterDropSection" class="panel hidden">
+      <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
+        <div>
+          <h2 style="font-size:1.15rem;color:var(--navy-dark);">🔐 প্রতিনিধি ড্রপ বক্স</h2>
+          <p style="font-size:0.84rem;color:var(--muted);">শুধুমাত্র অনুমোদিত প্রতিনিধি অ্যাডমিন-প্রদত্ত কোড দিয়ে ছবি-সহ সংবাদ পাঠাতে পারবেন</p>
+        </div>
+        <button type="button" id="closeReporterDropBtn" class="btn-outline">বন্ধ করুন ✕</button>
+      </div>
+
+      <div id="reporterAuthBox" class="form-grid" style="margin-bottom:12px;">
+        <div class="form-group">
+          <label for="repCodeInput">প্রতিনিধি কোড / পাসওয়ার্ড *</label>
+          <input id="repCodeInput" type="password" placeholder="অ্যাডমিনের দেওয়া কোড দিন" />
+        </div>
+        <div class="form-group" style="justify-content:flex-end;">
+          <button type="button" id="repUnlockBtn" class="btn-primary">ড্রপ বক্স খুলুন</button>
+        </div>
+        <div id="repAuthMsg" class="form-group full" style="font-size:0.84rem;font-weight:700;color:var(--red);"></div>
+      </div>
+
+      <form id="reporterDropForm" class="form-grid hidden">
+        <div class="form-group">
+          <label for="repName">প্রতিনিধির নাম *</label>
+          <input id="repName" type="text" required placeholder="যেমন: রফিকুল ইসলাম" />
+        </div>
+        <div class="form-group">
+          <label for="repDistrict">জেলা / উপজেলা *</label>
+          <input id="repDistrict" type="text" required placeholder="যেমন: রাজশাহী, পবা" />
+        </div>
+        <div class="form-group">
+          <label for="repCategory">ক্যাটাগরি</label>
+          <select id="repCategory">
+            <option value="জাতীয়">জাতীয়</option>
+            <option value="অনুসন্ধান">অনুসন্ধান</option>
+            <option value="খেলা">খেলা</option>
+            <option value="বিনোদন">বিনোদন</option>
+            <option value="প্রবাসী জীবন">প্রবাসী জীবন</option>
+          </select>
+        </div>
+        <div class="form-group full">
+          <label for="repTitle">সংবাদের শিরোনাম *</label>
+          <input id="repTitle" type="text" required />
+        </div>
+        <div class="form-group full">
+          <label for="repBody">বিস্তারিত বিবরণ *</label>
+          <textarea id="repBody" required></textarea>
+        </div>
+        <div class="form-group full">
+          <label for="repPhotos">ছবি যুক্ত করুন (সর্বোচ্চ ৩টি, প্রতিটি সর্বোচ্চ ৩ MB)</label>
+          <input id="repPhotos" type="file" accept="image/jpeg,image/png,image/webp" multiple />
+          <div id="repPhotoPreview" class="photo-preview-row"></div>
+        </div>
+        <div class="form-group full" style="display:flex;gap:10px;align-items:center;flex-wrap:wrap;">
+          <button type="submit" class="btn-primary">📤 সংবাদ জমা দিন</button>
+          <button type="button" id="repLockBtn" class="btn-outline">লক করুন</button>
+          <span id="repDropStatus" style="font-size:0.85rem;font-weight:700;color:var(--green);"></span>
+        </div>
+      </form>
+    </section>
 
     <section class="live-community-grid">
       <div class="live-stream-card">
@@ -444,51 +499,87 @@
 
     <section id="dashboardPanel" class="panel hidden">
       <h2 id="formHeading" style="margin-bottom:12px;">সংবাদ ব্যবস্থাপনা ড্যাশবোর্ড</h2>
-      <div class="panel" style="padding:14px;margin-bottom:14px;background:#f0fdfa;">
-        <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
-          <strong>বেল সাবস্ক্রাইবার তালিকা</strong>
-          <span id="adminVisitorSummary"></span>
-        </div>
-        <ul id="adminSubscriberList" class="subscriber-list"></ul>
+
+      <div class="dash-tabs" id="adminDashTabs">
+        <button type="button" class="dash-tab active" data-admin-tab="compose">✍️ সংবাদ লিখুন</button>
+        <button type="button" class="dash-tab" data-admin-tab="reporterQueue">📥 প্রতিনিধি কিউ (<span id="repQueueCount">0</span>)</button>
+        <button type="button" class="dash-tab" data-admin-tab="reporterCodes">🔑 প্রতিনিধি কোড</button>
+        <button type="button" class="dash-tab" data-admin-tab="community">👥 সাবস্ক্রাইবার ও FB গ্রুপ</button>
       </div>
 
-      <div class="panel" style="padding:14px;margin-bottom:14px;background:#eff6ff;">
-        <strong style="display:block;margin-bottom:8px;">ফেসবুক গ্রুপ তালিকা ম্যানেজ করুন</strong>
-        <form id="addFbGroupForm" class="form-grid" style="margin-bottom:8px;">
-          <input id="fbGroupNameInput" type="text" placeholder="গ্রুপের নাম (যেমন: অনল দ্রোহী)" required />
-          <input id="fbGroupUrlInput" type="url" placeholder="https://www.facebook.com/share/g/..." required />
-          <button type="submit" class="btn-fb">+ গ্রুপ যুক্ত করুন</button>
-        </form>
-        <ul id="adminFbGroupList" class="subscriber-list"></ul>
-      </div>
-
-      <div id="fbAutoQueueStatus" style="font-size:0.84rem;color:#1e40af;font-weight:600;margin-bottom:12px;">ফেসবুক কিউ: নিরাপদ ম্যানুয়াল গ্রুপ শেয়ার সক্রিয়</div>
-
-      <form id="articleForm" class="form-grid">
-        <div class="form-group"><label for="titleInput">শিরোনাম *</label><input id="titleInput" type="text" required /></div>
-        <div class="form-group">
-          <label for="categoryInput">ক্যাটাগরি *</label>
-          <select id="categoryInput">
-            <option value="জাতীয়">জাতীয়</option><option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
-            <option value="প্রবাসী জীবন">প্রবাসী জীবন</option>
-            <option value="বিনোদন">বিনোদন</option><option value="খেলা">খেলা</option>
-            <option value="সম্পাদকীয়">সম্পাদকীয়</option><option value="অনুসন্ধান">অনুসন্ধান</option>
-          </select>
-        </div>
-        <div class="form-group"><label for="imageInput">ছবির URL</label><input id="imageInput" type="url" /></div>
-        <div class="form-group full"><label for="summaryInput">বিবরণ *</label><textarea id="summaryInput" required></textarea></div>
-        <div class="form-group full">
-          <div class="checkbox-row">
-            <label><input id="pinnedInput" type="checkbox" /> পিন</label>
-            <label><input id="approvedInput" type="checkbox" checked /> অনুমোদিত</label>
+      <div id="adminTab-compose">
+        <form id="articleForm" class="form-grid">
+          <div class="form-group"><label for="titleInput">শিরোনাম *</label><input id="titleInput" type="text" required /></div>
+          <div class="form-group">
+            <label for="categoryInput">ক্যাটাগরি *</label>
+            <select id="categoryInput">
+              <option value="জাতীয়">জাতীয়</option><option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
+              <option value="প্রবাসী জীবন">প্রবাসী জীবন</option>
+              <option value="বিনোদন">বিনোদন</option><option value="খেলা">খেলা</option>
+              <option value="সম্পাদকীয়">সম্পাদকীয়</option><option value="অনুসন্ধান">অনুসন্ধান</option>
+            </select>
           </div>
+          <div class="form-group"><label for="imageInput">ছবির URL</label><input id="imageInput" type="url" /></div>
+          <div class="form-group full"><label for="summaryInput">বিবরণ *</label><textarea id="summaryInput" required></textarea></div>
+          <div class="form-group full">
+            <div class="checkbox-row">
+              <label><input id="pinnedInput" type="checkbox" /> পিন</label>
+              <label><input id="approvedInput" type="checkbox" checked /> অনুমোদিত</label>
+            </div>
+          </div>
+          <div class="form-group full" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+            <button id="submitArticleBtn" type="submit" class="btn-primary">সংরক্ষণ করুন</button>
+            <button id="cancelEditBtn" type="button" class="btn-outline hidden">বাতিল</button>
+            <span id="saveStatusMsg" style="font-size:0.85rem;font-weight:700;color:#0f766e;"></span>
+          </div>
+        </form>
+      </div>
+
+      <div id="adminTab-reporterQueue" class="hidden">
+        <div class="panel" style="padding:14px;background:#f8fafc;">
+          <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;">
+            <strong>প্রতিনিধিদের পাঠানো সংবাদ ও ছবি কিউ</strong>
+            <button type="button" id="syncReporterQueueBtn" class="btn-outline">↻ কিউ রিফ্রেশ</button>
+          </div>
+          <div id="reporterQueueStatus" style="font-size:0.82rem;color:var(--muted);margin-top:6px;"></div>
+          <ul id="reporterQueueList" class="subscriber-list"></ul>
         </div>
-        <div class="form-group full" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
-          <button id="submitArticleBtn" type="submit" class="btn-primary">সংরক্ষণ করুন</button>
-          <button id="cancelEditBtn" type="button" class="btn-outline hidden">বাতিল</button>
-          <span id="saveStatusMsg" style="font-size:0.85rem;font-weight:700;color:#0f766e;"></span>
+      </div>
+
+      <div id="adminTab-reporterCodes" class="hidden">
+        <div class="panel" style="padding:14px;background:#fffbeb;">
+          <strong style="display:block;margin-bottom:8px;">প্রতিনিধি কোড জেনারেটর ও ম্যানেজার</strong>
+          <form id="generateRepCodeForm" class="form-grid" style="margin-bottom:10px;">
+            <input id="repCodeNameInput" type="text" placeholder="প্রতিনিধির নাম" required />
+            <input id="repCodeDistrictInput" type="text" placeholder="জেলা / উপজেলা" required />
+            <button type="submit" class="btn-primary">+ কোড তৈরি করুন</button>
+          </form>
+          <div id="generatedCodeBanner" style="font-size:0.86rem;font-weight:700;color:var(--green);margin-bottom:8px;"></div>
+          <ul id="reporterCodeList" class="subscriber-list"></ul>
         </div>
-      </form>
+      </div>
+
+      <div id="adminTab-community" class="hidden">
+        <div class="panel" style="padding:14px;margin-bottom:14px;background:#f0fdfa;">
+          <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+            <strong>বেল সাবস্ক্রাইবার তালিকা</strong>
+            <span id="adminVisitorSummary"></span>
+          </div>
+          <ul id="adminSubscriberList" class="subscriber-list"></ul>
+        </div>
+
+        <div class="panel" style="padding:14px;margin-bottom:14px;background:#eff6ff;">
+          <strong style="display:block;margin-bottom:8px;">ফেসবুক গ্রুপ তালিকা ম্যানেজ করুন</strong>
+          <form id="addFbGroupForm" class="form-grid" style="margin-bottom:8px;">
+            <input id="fbGroupNameInput" type="text" placeholder="গ্রুপের নাম (যেমন: অনল দ্রোহী)" required />
+            <input id="fbGroupUrlInput" type="url" placeholder="https://www.facebook.com/share/g/..." required />
+            <button type="submit" class="btn-fb">+ গ্রুপ যুক্ত করুন</button>
+          </form>
+          <ul id="adminFbGroupList" class="subscriber-list"></ul>
+        </div>
+
+        <div id="fbAutoQueueStatus" style="font-size:0.84rem;color:#1e40af;font-weight:600;">ফেসবুক কিউ: নিরাপদ ম্যানুয়াল গ্রুপ শেয়ার সক্রিয়</div>
+      </div>
     </section>
 
     <div class="status-bar">
@@ -589,12 +680,16 @@
   <footer>
     <div class="footer-inner">
       <div><strong>দৈনিক কবলা-৭১</strong> • aftabnagar4@gmail.com</div>
-      <div><a id="facebookAutoLink" href="https://www.facebook.com/profile.php?id=61597522931186" target="_blank" style="color:#93c5fd;">Facebook</a></div>
+      <div style="display:flex;gap:14px;flex-wrap:wrap;">
+        <a href="#reporter-drop" id="footerReporterDropLink" style="color:#6ee7b7;font-weight:700;text-decoration:none;">🔐 প্রতিনিধি ড্রপ বক্স</a>
+        <a id="facebookAutoLink" href="https://www.facebook.com/profile.php?id=61597522931186" target="_blank" style="color:#93c5fd;">Facebook</a>
+      </div>
     </div>
   </footer>
 
   <script>
     const APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz-DncGDJ9ApGaeatmEUx0secictOYJ6Z1VKz51NzTDNpWmBG2bfzEjhzYL0bU4kzzQ/exec';
+    const REPORTER_API_URL = ''; // Google Apps Script ছাড়া সার্ভার-সাইড auth/submit/queue endpoint দিন
     const GOLD_RATE_CSV_URL = '';
     const LIVE_YOUTUBE_VIDEO_ID = 'U_eIcscq3t4';
     const MARKET_FEED_URL = '';
@@ -602,6 +697,8 @@
     const STORAGE_KEY = 'dainik_kobla_71_articles_v20';
     const SUBSCRIBERS_KEY = 'dainik_kobla_71_subscribers_v1';
     const FB_GROUPS_KEY = 'dainik_kobla_71_fb_groups_v2';
+    const REP_QUEUE_KEY = 'dainik_kobla_71_reporter_queue_v1';
+    const REP_CODES_KEY = 'dainik_kobla_71_reporter_codes_v1';
     const DASHBOARD_PIN = 'Murtoza@1971';
     const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
 
@@ -630,6 +727,8 @@
     let currentFbShareId = '';
     let activeAudioEl = null;
     let activeStockFilter = 'all';
+    let verifiedReporterCode = '';
+    let repEncodedImages = [];
 
     const urlParams = new URLSearchParams(window.location.search);
     let simRunning = urlParams.get('sim') !== 'paused';
@@ -692,6 +791,125 @@
       return m ? m[1].trim() : s.replace(/\[[^\]]*\]/g, '').trim();
     };
 
+    /* --- প্রতিনিধি ড্রপ বক্স, কিউ ও কোড ম্যানেজার (১ নং ফ্রন্টএন্ড) --- */
+    function loadRepQueue() { try { const a = JSON.parse(localStorage.getItem(REP_QUEUE_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; } }
+    function saveRepQueue(a) { try { localStorage.setItem(REP_QUEUE_KEY, JSON.stringify(a)); } catch {} }
+    function loadRepCodes() { try { const a = JSON.parse(localStorage.getItem(REP_CODES_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; } }
+    function saveRepCodes(a) { try { localStorage.setItem(REP_CODES_KEY, JSON.stringify(a)); } catch {} }
+
+    function updateRepQueueBadge() {
+      const pendingCount = loadRepQueue().filter((r) => r.status !== 'approved').length;
+      const el = document.getElementById('repQueueCount');
+      if (el) el.textContent = toBn(pendingCount);
+    }
+
+    function openReporterDrop(updateHash = true) {
+      const sec = document.getElementById('reporterDropSection');
+      sec.classList.remove('hidden');
+      if (updateHash) history.replaceState(null, '', '#reporter-drop');
+      sec.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function renderReporterCodes() {
+      const listEl = document.getElementById('reporterCodeList');
+      if (!listEl) return;
+      const codes = loadRepCodes();
+      listEl.innerHTML = codes.length ? codes.map((c) => `
+        <li class="subscriber-item">
+          <div>
+            <strong>${esc(c.name)}</strong> (${esc(c.district)}) — <span style="color:${c.active ? 'var(--green)' : 'var(--red)'};font-weight:700;">${c.active ? 'সক্রিয়' : 'নিষ্ক্রিয়'}</span>
+            <div style="font-size:0.76rem;color:var(--muted);">আইডি: ${esc(c.id)} • তৈরি: ${esc(c.createdAt)}</div>
+          </div>
+          <div style="display:flex;gap:6px;">
+            <button type="button" class="btn-outline" onclick="toggleRepCode('${esc(c.id)}')">${c.active ? 'বন্ধ করুন' : 'চালু করুন'}</button>
+            <button type="button" class="btn-danger" onclick="deleteRepCode('${esc(c.id)}')">মুছুন</button>
+          </div>
+        </li>
+      `).join('') : '<li class="subscriber-item">এখনো কোনো প্রতিনিধি কোড তৈরি হয়নি।</li>';
+    }
+
+    window.toggleRepCode = (id) => {
+      saveRepCodes(loadRepCodes().map((c) => c.id === id ? { ...c, active: !c.active } : c));
+      renderReporterCodes();
+    };
+    window.deleteRepCode = (id) => {
+      saveRepCodes(loadRepCodes().filter((c) => c.id !== id));
+      renderReporterCodes();
+    };
+
+    function renderReporterQueue() {
+      updateRepQueueBadge();
+      const listEl = document.getElementById('reporterQueueList');
+      const statusEl = document.getElementById('reporterQueueStatus');
+      if (!listEl) return;
+      const queue = loadRepQueue();
+      if (statusEl) {
+        statusEl.textContent = REPORTER_API_URL
+          ? `সার্ভার Endpoint সংযুক্ত: ${REPORTER_API_URL}`
+          : 'সার্ভার Endpoint সেট করা নেই—শুধু এই ব্রাউজারের লোকাল কিউ দেখানো হচ্ছে।';
+      }
+      listEl.innerHTML = queue.length ? queue.map((item) => {
+        const firstImg = item.images?.[0]?.dataUrl || '';
+        return `
+          <li class="subscriber-item" style="align-items:flex-start;">
+            <div style="display:flex;gap:10px;align-items:flex-start;flex:1;min-width:220px;">
+              ${firstImg ? `<img src="${esc(firstImg)}" alt="" style="width:76px;height:54px;object-fit:cover;border-radius:6px;flex-shrink:0;" />` : ''}
+              <div>
+                <strong>${esc(item.title)}</strong>
+                <div style="font-size:0.78rem;color:var(--muted);">প্রতিনিধি: ${esc(item.reporter)} • ${esc(item.district)} • স্ট্যাটাস: ${esc(item.status || 'pending')}</div>
+                <div style="font-size:0.82rem;margin-top:4px;">${esc(item.summary)}</div>
+              </div>
+            </div>
+            <div style="display:flex;gap:6px;flex-wrap:wrap;">
+              <button type="button" class="btn-subscribe" onclick="approveReporterItem('${esc(item.id)}')">অনুমোদন</button>
+              <button type="button" class="btn-danger" onclick="deleteReporterItem('${esc(item.id)}')">বাতিল</button>
+            </div>
+          </li>
+        `;
+      }).join('') : '<li class="subscriber-item">কিউতে কোনো প্রতিনিধি সংবাদ নেই।</li>';
+    }
+
+    window.approveReporterItem = (id) => {
+      const queue = loadRepQueue();
+      const target = queue.find((r) => String(r.id) === String(id));
+      if (!target) return;
+      const now = new Date();
+      const art = {
+        id: 'art-' + Date.now(),
+        title: target.title,
+        category: normCat(target.category || 'জাতীয়'),
+        summary: `${target.summary}\n\n[প্রতিনিধি: ${target.reporter}, ${target.district}]`,
+        image: target.images?.[0]?.dataUrl || '',
+        pinned: false,
+        approved: true,
+        createdAt: toIso(now),
+        ts: now.getTime(),
+        pendingSync: true
+      };
+      const articles = loadArticles();
+      articles.unshift(art);
+      saveArticles(articles);
+      pushArticleToCloud('create', art);
+      saveRepQueue(queue.map((r) => String(r.id) === String(id) ? { ...r, status: 'approved' } : r));
+      renderReporterQueue();
+      renderPortal();
+    };
+
+    window.deleteReporterItem = (id) => {
+      saveRepQueue(loadRepQueue().filter((r) => String(r.id) !== String(id)));
+      renderReporterQueue();
+    };
+
+    function switchAdminTab(tabName) {
+      document.querySelectorAll('#adminDashTabs .dash-tab').forEach((b) => b.classList.toggle('active', b.dataset.adminTab === tabName));
+      ['compose', 'reporterQueue', 'reporterCodes', 'community'].forEach((t) => {
+        document.getElementById(`adminTab-${t}`)?.classList.toggle('hidden', t !== tabName);
+      });
+      if (tabName === 'reporterQueue') renderReporterQueue();
+      if (tabName === 'reporterCodes') renderReporterCodes();
+    }
+
+    /* --- মূল পোর্টাল ফাংশনসমূহ --- */
     function buildSimulatedLiveUrl() {
       const u = new URL(window.location.href);
       u.searchParams.set('sim', 'live');
@@ -1212,6 +1430,7 @@
 
     function openArticleFromHash() {
       const h = window.location.hash || '';
+      if (h === '#reporter-drop') { openReporterDrop(false); return; }
       if (!h.startsWith('#news-')) return;
       const id = decodeURIComponent(h.slice(6));
       if (id && loadArticles().some((a) => String(a.id) === id)) openModal(id);
@@ -1230,6 +1449,7 @@
       const a = loadArticles().find((x) => String(x.id) === String(id));
       if (!a) return;
       editingId = String(a.id);
+      switchAdminTab('compose');
       document.getElementById('titleInput').value = a.title || '';
       document.getElementById('categoryInput').value = normCat(a.category) || 'জাতীয়';
       document.getElementById('imageInput').value = a.image || '';
@@ -1362,6 +1582,120 @@
         : '<li class="subscriber-item">কোনো সাবস্ক্রাইবার নেই</li>';
     }
 
+    /* --- ইভেন্ট লিসেনারসমূহ --- */
+    document.getElementById('footerReporterDropLink').addEventListener('click', (e) => { e.preventDefault(); openReporterDrop(true); });
+    document.getElementById('closeReporterDropBtn').addEventListener('click', () => {
+      document.getElementById('reporterDropSection').classList.add('hidden');
+      if (window.location.hash === '#reporter-drop') history.replaceState(null, '', window.location.pathname + window.location.search);
+    });
+    document.getElementById('repLockBtn').addEventListener('click', () => {
+      verifiedReporterCode = '';
+      document.getElementById('repCodeInput').value = '';
+      document.getElementById('reporterDropForm').classList.add('hidden');
+      document.getElementById('reporterAuthBox').classList.remove('hidden');
+    });
+
+    document.getElementById('repUnlockBtn').addEventListener('click', async () => {
+      const code = document.getElementById('repCodeInput').value.trim();
+      const msg = document.getElementById('repAuthMsg');
+      if (!code) { msg.textContent = 'পাসওয়ার্ড/কোড দিন।'; return; }
+
+      if (REPORTER_API_URL) {
+        msg.textContent = 'যাচাই হচ্ছে...';
+        try {
+          const res = await fetch(`${REPORTER_API_URL}/auth`, {
+            method: 'POST', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ code })
+          });
+          if (!res.ok) { msg.textContent = 'অবৈধ বা নিষ্ক্রিয় প্রতিনিধি কোড।'; return; }
+          verifiedReporterCode = code;
+          msg.textContent = '';
+          document.getElementById('reporterAuthBox').classList.add('hidden');
+          document.getElementById('reporterDropForm').classList.remove('hidden');
+        } catch { msg.textContent = 'সার্ভারে সংযোগ করা যায়নি।'; }
+        return;
+      }
+
+      // লোকাল ডেমো মোড (সার্ভার endpoint না থাকলে শুধু স্থানীয় কিউ পরীক্ষার জন্য)
+      verifiedReporterCode = code;
+      msg.textContent = '';
+      document.getElementById('repDropStatus').textContent = 'ডেমো মোড: সার্ভার URL না থাকায় লোকাল কিউতে জমা হবে।';
+      document.getElementById('reporterAuthBox').classList.add('hidden');
+      document.getElementById('reporterDropForm').classList.remove('hidden');
+    });
+
+    document.getElementById('repPhotos').addEventListener('change', async (e) => {
+      const files = Array.from(e.target.files || []).slice(0, 3);
+      const preview = document.getElementById('repPhotoPreview');
+      preview.innerHTML = '';
+      repEncodedImages = [];
+      for (const f of files) {
+        if (f.size > 3 * 1024 * 1024) continue;
+        const dataUrl = await new Promise((resolve) => {
+          const r = new FileReader(); r.onload = () => resolve(String(r.result || '')); r.readAsDataURL(f);
+        });
+        repEncodedImages.push({ name: f.name, dataUrl });
+        const img = document.createElement('img');
+        img.src = dataUrl; img.alt = f.name;
+        preview.appendChild(img);
+      }
+    });
+
+    document.getElementById('reporterDropForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const st = document.getElementById('repDropStatus');
+      const entry = {
+        id: 'rep-' + Date.now(),
+        reporter: document.getElementById('repName').value.trim(),
+        district: document.getElementById('repDistrict').value.trim(),
+        category: document.getElementById('repCategory').value,
+        title: document.getElementById('repTitle').value.trim(),
+        summary: document.getElementById('repBody').value.trim(),
+        images: repEncodedImages,
+        status: 'pending',
+        submittedAt: new Date().toISOString()
+      };
+      const queue = loadRepQueue(); queue.unshift(entry); saveRepQueue(queue);
+      updateRepQueueBadge();
+
+      if (REPORTER_API_URL) {
+        try {
+          const fd = new FormData();
+          fd.append('code', verifiedReporterCode);
+          Object.entries(entry).forEach(([k, v]) => fd.append(k, typeof v === 'string' ? v : JSON.stringify(v)));
+          const res = await fetch(`${REPORTER_API_URL}/submit`, { method: 'POST', body: fd });
+          st.textContent = res.ok ? '✅ সংবাদ ও ছবি সার্ভারে জমা হয়েছে।' : '⚠️ সার্ভারে ত্রুটি, লোকাল কিউতে রাখা হয়েছে।';
+        } catch { st.textContent = '⚠️ নেটওয়ার্ক সমস্যা, লোকাল কিউতে সংরক্ষিত হয়েছে।'; }
+      } else {
+        st.textContent = '✅ লোকাল কিউতে জমা হয়েছে (ক্রস-ব্রাউজারের জন্য REPORTER_API_URL দিন)।';
+      }
+      e.target.reset();
+      document.getElementById('repPhotoPreview').innerHTML = '';
+      repEncodedImages = [];
+    });
+
+    document.getElementById('adminDashTabs').addEventListener('click', (e) => {
+      const b = e.target.closest('.dash-tab');
+      if (b) switchAdminTab(b.dataset.adminTab);
+    });
+    document.getElementById('syncReporterQueueBtn').addEventListener('click', renderReporterQueue);
+    document.getElementById('generateRepCodeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('repCodeNameInput').value.trim();
+      const district = document.getElementById('repCodeDistrictInput').value.trim();
+      const plainCode = 'REP-' + Math.random().toString(36).slice(2, 8).toUpperCase();
+      const codes = loadRepCodes();
+      codes.unshift({
+        id: 'rc-' + Date.now(),
+        name, district, active: true,
+        createdAt: new Date().toLocaleDateString('bn-BD')
+      });
+      saveRepCodes(codes);
+      document.getElementById('generatedCodeBanner').textContent = `নতুন কোড (শুধু একবার দেখানো হচ্ছে—কপি করে পাঠান): ${plainCode}`;
+      e.target.reset();
+      renderReporterCodes();
+    });
+
     document.addEventListener('click', async (e) => {
       const chip = e.target.closest('[data-speak-word]');
       if (chip) {
@@ -1376,22 +1710,10 @@
       }
     });
 
-    // এক ক্লিকে লাইভ স্কোর ও সিমুলেটেড লিংক কন্ট্রোল
-    document.getElementById('openLiveScoreBtn').addEventListener('click', () => {
-      syncScoreModal();
-      document.getElementById('scoreModal').classList.add('open');
-    });
-    document.getElementById('closeScoreModalBtn').addEventListener('click', () => {
-      document.getElementById('scoreModal').classList.remove('open');
-    });
-    document.getElementById('scoreModal').addEventListener('click', (e) => {
-      if (e.target.id === 'scoreModal') e.currentTarget.classList.remove('open');
-    });
-    document.getElementById('toggleSimBtn').addEventListener('click', (e) => {
-      simRunning = !simRunning;
-      e.currentTarget.textContent = simRunning ? '⏸ বিরতি' : '▶ চালু';
-      refreshMarketFeed();
-    });
+    document.getElementById('openLiveScoreBtn').addEventListener('click', () => { syncScoreModal(); document.getElementById('scoreModal').classList.add('open'); });
+    document.getElementById('closeScoreModalBtn').addEventListener('click', () => document.getElementById('scoreModal').classList.remove('open'));
+    document.getElementById('scoreModal').addEventListener('click', (e) => { if (e.target.id === 'scoreModal') e.currentTarget.classList.remove('open'); });
+    document.getElementById('toggleSimBtn').addEventListener('click', (e) => { simRunning = !simRunning; e.currentTarget.textContent = simRunning ? '⏸ বিরতি' : '▶ চালু'; refreshMarketFeed(); });
     document.getElementById('pulseMarketBtn').addEventListener('click', refreshMarketFeed);
     document.getElementById('modalRefreshScoreBtn').addEventListener('click', refreshMarketFeed);
     document.getElementById('copySimLinkBtn').addEventListener('click', async () => {
@@ -1436,7 +1758,7 @@
     document.getElementById('entertainmentSubNav').addEventListener('click', (e) => {
       const btn = e.target.closest('.subcat-btn'); if (!btn) return;
       document.querySelectorAll('#entertainmentSubNav .subcat-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active'); activeSubCategory = btn.dataset.subcat; renderPortal();
+      btn.classList.add('active'); activeSubCategory = b.dataset.subcat; renderPortal();
     });
     document.getElementById('dateFilterBar').addEventListener('click', (e) => {
       const btn = e.target.closest('.subcat-btn'); if (!btn) return;
@@ -1477,7 +1799,7 @@
       if (document.getElementById('pinPasswordInput').value.trim() === DASHBOARD_PIN) {
         dashboardUnlocked = true; document.getElementById('pinModal').classList.remove('open');
         document.getElementById('dashboardPanel').classList.remove('hidden'); document.getElementById('adminFilterBar').classList.remove('hidden');
-        renderAdminFbGroups(); renderPortal();
+        switchAdminTab('compose'); renderAdminFbGroups(); renderReporterQueue(); renderReporterCodes(); renderPortal();
       } else document.getElementById('pinErrorMsg').textContent = 'ভুল পাসওয়ার্ড';
     });
     document.getElementById('showApprovedBtn').addEventListener('click', () => { adminViewMode = 'approved'; renderPortal(); });
@@ -1548,6 +1870,7 @@
     setInterval(() => { if (simRunning) refreshMarketFeed(); }, 5000);
     applyLiveStreamPlayer(LIVE_YOUTUBE_VIDEO_ID);
     renderSimLink();
+    updateRepQueueBadge();
     document.getElementById('rashiSelector').dispatchEvent(new Event('change'));
     renderGoldRate([]); updatePanchika(); renderMarketGraph(); renderStockList(); syncScoreModal(); renderSubscribers(); renderAdminFbGroups(); renderPortal(); openArticleFromHash(); syncFromCloud(); startAutoSyncTimer();
   </script>
