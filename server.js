@@ -376,9 +376,20 @@ async function renderArticlePage(req, res, rawId) {
     <div class="summary">${escapeHtml(article.summary || '')}</div>
     <div class="actions">
       <a class="btn" href="/">হোমপেজে যান</a>
+      <button class="btn secondary" type="button" onclick="copyArticleLink(this)">লিংক কপি করুন</button>
       <button class="btn secondary" type="button" onclick="location.reload()">↻ রিফ্রেশ</button>
     </div>
   </main>
+  <script>
+    function copyArticleLink(btn) {
+      const url = ${JSON.stringify(canonicalUrl)};
+      navigator.clipboard.writeText(url).then(() => {
+        const old = btn.textContent;
+        btn.textContent = 'কপি হয়েছে ✓';
+        setTimeout(() => btn.textContent = old, 2000);
+      }).catch(() => prompt('লিংকটি কপি করুন:', url));
+    }
+  </script>
 </body>
 </html>`;
 
