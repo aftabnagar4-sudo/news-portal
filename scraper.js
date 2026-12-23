@@ -1,6 +1,7 @@
 const Parser = require('rss-parser');
 const cron = require('node-cron');
 const sqlite3 = require('sqlite3').verbose();
+const crypto = require('crypto');
 
 const parser = new Parser({
   timeout: 15000,
@@ -24,6 +25,13 @@ const db = new sqlite3.Database(dbPath, (err) => {
     console.log('Connected to SQLite database at:', dbPath);
   }
 });
+
+function hashCode(code) {
+  return crypto
+    .createHash('sha256')
+    .update(String(code || '').trim())
+    .digest('hex');
+}
 
 function extractImage(item) {
   if (!item) return '';
@@ -69,6 +77,42 @@ db.serialize(() => {
         console.error('Error creating articles table:', err.message);
       } else {
         db.run(`ALTER TABLE articles ADD COLUMN image TEXT`, () => {});
+      }
+    }
+  );
+
+  db.run(
+    `CREATE TABLE IF NOT EXISTS reporter_codes (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      code_hash TEXT UNIQUE,
+      reporter_name TEXT,
+      district TEXT,
+      is_active INTEGER DEFAULT 1,
+      created_at TEXT
+    )`,
+    (err) => {
+      if (err) {
+        console.error('Error creating reporter_codes table:', err.message);
+      }
+    }
+  );
+
+  db.run(
+    `CREATE TABLE IF NOT EXISTS reporter_submissions (
+      id INTEGER PRIMARY KEY AUTOINCREMENT,
+      code_id INTEGER,
+      reporter_name TEXT,
+      district TEXT,
+      title TEXT,
+      category TEXT,
+      summary TEXT,
+      images_json TEXT,
+      status TEXT DEFAULT 'pending',
+      created_at TEXT
+    )`,
+    (err) => {
+      if (err) {
+        console.error('Error creating reporter_submissions table:', err.message);
       }
     }
   );
@@ -160,4 +204,9 @@ function shutdown(signal) {
 process.on('SIGINT', () => shutdown('SIGINT'));
 process.on('SIGTERM', () => shutdown('SIGTERM'));
 
-module.exports = { runScraper: scrapeFeeds };
+module.exports = {
+  db,
+  hashCode,
+  insertArticle,
+  runScraper: scrapeFeeds
+};
