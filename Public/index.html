@@ -693,6 +693,7 @@
     const MARKET_FEED_URL = '';
     const FACEBOOK_PAGE_URL = 'https://www.facebook.com/profile.php?id=61597522931186';
     const STORAGE_KEY = 'dainik_kobla_71_articles_v20';
+    const DELETED_IDS_KEY = 'dainik_kobla_71_deleted_ids_v1';
     const SUBSCRIBERS_KEY = 'dainik_kobla_71_subscribers_v1';
     const FB_GROUPS_KEY = 'dainik_kobla_71_fb_groups_v2';
     const REP_QUEUE_KEY = 'dainik_kobla_71_reporter_queue_v1';
@@ -788,6 +789,19 @@
       const m = s.match(/\]\((https?:\/\/[^)]+)\)/);
       return m ? m[1].trim() : s.replace(/\[[^\]]*\]/g, '').trim();
     };
+
+    function loadDeletedIds() {
+      try {
+        const arr = JSON.parse(localStorage.getItem(DELETED_IDS_KEY) || '[]');
+        return new Set(Array.isArray(arr) ? arr.map(String) : []);
+      } catch { return new Set(); }
+    }
+
+    function saveDeletedId(id) {
+      const set = loadDeletedIds();
+      set.add(String(id));
+      try { localStorage.setItem(DELETED_IDS_KEY, JSON.stringify([...set])); } catch {}
+    }
 
     function loadRepQueue() { try { const a = JSON.parse(localStorage.getItem(REP_QUEUE_KEY) || '[]'); return Array.isArray(a) ? a : []; } catch { return []; } }
     function saveRepQueue(a) { try { localStorage.setItem(REP_QUEUE_KEY, JSON.stringify(a)); } catch {} }
@@ -1044,7 +1058,13 @@
       return '';
     }
 
-    function loadArticles() { try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]'); } catch { return []; } }
+    function loadArticles() {
+      try {
+        const deleted = loadDeletedIds();
+        const arr = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]');
+        return Array.isArray(arr) ? arr.filter((a) => a && !deleted.has(String(a.id))) : [];
+      } catch { return []; }
+    }
     function saveArticles(arr) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch {} }
 
     async function pushArticleToCloud(action, article) {
@@ -1282,11 +1302,16 @@
     }
 
     function mergeCloudAndLocal(cloudRows) {
+      const deleted = loadDeletedIds();
       const localRows = loadArticles();
       const byId = new Map();
-      cloudRows.forEach((item) => byId.set(String(item.id), item));
+      cloudRows.forEach((item) => {
+        if (item && !deleted.has(String(item.id))) byId.set(String(item.id), item);
+      });
       localRows.forEach((localItem) => {
-        if (localItem && localItem.pendingSync && !byId.has(String(localItem.id))) byId.set(String(localItem.id), localItem);
+        if (localItem && localItem.pendingSync && !deleted.has(String(localItem.id)) && !byId.has(String(localItem.id))) {
+          byId.set(String(localItem.id), localItem);
+        }
       });
       return Array.from(byId.values());
     }
@@ -1297,7 +1322,7 @@
         const res = await fetch(`${APPS_SCRIPT_WEB_APP_URL}?t=${Date.now()}`, { cache: 'no-store' });
         const data = await res.json();
         const rows = Array.isArray(data.data) ? data.data : Array.isArray(data.articles) ? data.articles : [];
-        const normalized = rows.map(normalizeRow).filter(Boolean);
+        const normalized = rows.map(normalizeRow).filter((item) => item && !loadDeletedIds().has(String(item.id)));
         if (normalized.length) {
           const merged = mergeCloudAndLocal(normalized);
           saveArticles(merged);
@@ -1479,9 +1504,17 @@
     };
 
     window.deleteArticle = (id) => {
-      const target = loadArticles().find((a) => String(a.id) === String(id));
-      saveArticles(loadArticles().filter((a) => String(a.id) !== String(id)));
+      const key = String(id ?? '').trim();
+      if (!key) return;
+      const target = loadArticles().find((a) => String(a.id) === key);
+      saveDeletedId(key);
+      saveArticles(loadArticles().filter((a) => String(a.id) !== key));
       if (target) pushArticleToCloud('delete', target);
+      else pushArticleToCloud('delete', { id: key });
+      if (currentModalId === key) {
+        document.getElementById('detailModal').classList.remove('open');
+        currentModalId = '';
+      }
       renderPortal();
     };
 
@@ -1762,7 +1795,7 @@
     document.getElementById('entertainmentSubNav').addEventListener('click', (e) => {
       const btn = e.target.closest('.subcat-btn'); if (!btn) return;
       document.querySelectorAll('#entertainmentSubNav .subcat-btn').forEach((b) => b.classList.remove('active'));
-      btn.classList.add('active'); activeSubCategory = b.dataset.subcat; renderPortal();
+      btn.classList.add('active'); activeSubCategory = btn.dataset.subcat; renderPortal();
     });
     document.getElementById('dateFilterBar').addEventListener('click', (e) => {
       const btn = e.target.closest('.subcat-btn'); if (!btn) return;
@@ -1880,4 +1913,3 @@
   </script>
 </body>
 </html>
-এটাও ঠিক করে পুরো কোত একসাথে দাও
