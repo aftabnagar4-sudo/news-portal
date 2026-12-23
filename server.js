@@ -28,6 +28,11 @@ try {
 const app = express();
 const PORT = process.env.PORT || 3000;
 const ADMIN_PIN = process.env.ADMIN_PIN || 'Murtoza@1971';
+const APPS_SCRIPT_WEB_APP_URL =
+  process.env.APPS_SCRIPT_WEB_APP_URL ||
+  'https://script.google.com/macros/s/AKfycbz-DncGDJ9ApGaeatmEUx0secictOYJ6Z1VKz51NzTDNpWmBG2bfzEjhzYL0bU4kzzQ/exec';
+
+let gasCache = { items: [], expiresAt: 0 };
 
 app.use(cors());
 app.use(express.json({ limit: '25mb' }));
@@ -102,6 +107,56 @@ function getBaseUrl(req) {
     .trim();
   const host = req.headers['x-forwarded-host'] || req.headers.host;
   return `${proto}://${host}`;
+}
+
+async function findArticleInAppsScript(targetId) {
+  const cleanTarget = decodeURIComponent(String(targetId || '').replace(/^news-/, '').trim());
+  if (!cleanTarget || !APPS_SCRIPT_WEB_APP_URL) return null;
+
+  const now = Date.now();
+  let rows = gasCache.expiresAt > now ? gasCache.items : [];
+
+  if (!rows.length) {
+    try {
+      const controller = new AbortController();
+      const timeout = setTimeout(() => controller.abort(), 5000);
+      const res = await fetch(`${APPS_SCRIPT_WEB_APP_URL}?t=${now}`, {
+        signal: controller.signal,
+        headers: { Accept: 'application/json' }
+      });
+      clearTimeout(timeout);
+
+      if (res.ok) {
+        const data = await res.json();
+        rows = Array.isArray(data.data)
+          ? data.data
+          : Array.isArray(data.articles)
+          ? data.articles
+          : [];
+        gasCache = { items: rows, expiresAt: now + 60 * 1000 };
+      }
+    } catch (_) {
+      return null;
+    }
+  }
+
+  const matched = rows.find((row, idx) => {
+    const rowId = String(row?.id ?? `sheet-${idx + 1}`).trim();
+    const rowLink = String(row?.link || row?.url || '').trim();
+    return rowId === cleanTarget || rowLink.includes(cleanTarget);
+  });
+
+  if (!matched) return null;
+
+  return {
+    id: String(matched.id ?? cleanTarget),
+    title: String(matched.title || 'শিরোনামহীন সংবাদ').trim(),
+    category: String(matched.category || 'জাতীয়').trim(),
+    source: String(matched.source || 'দৈনিক কবলা-৭১').trim(),
+    summary: String(matched.content || matched.summary || '').trim(),
+    image: String(matched.image || '').trim(),
+    canonicalId: String(matched.id ?? cleanTarget)
+  };
 }
 
 db.serialize(() => {
@@ -179,6 +234,9 @@ async function renderArticlePage(req, res, rawId) {
   if (!article && cleanId) {
     article = await getAsync(`SELECT * FROM articles WHERE link LIKE ?`, [`%${cleanId}%`]);
   }
+  if (!article && cleanId) {
+    article = await findArticleInAppsScript(cleanId);
+  }
 
   const indexPath = path.join(publicDir, 'index.html');
   const hasIndex = fs.existsSync(indexPath);
@@ -190,10 +248,11 @@ async function renderArticlePage(req, res, rawId) {
     return res.status(404).send('সংবাদ পাওয়া যায়নি');
   }
 
+  const articleSlug = encodeURIComponent(String(article.canonicalId || article.id || cleanId));
   const title = escapeHtml(article.title || 'দৈনিক কবলা-৭১');
   const summaryText = (article.summary || article.title || '').replace(/\s+/g, ' ').trim();
   const description = escapeHtml(summaryText.slice(0, 220));
-  const canonicalUrl = `${baseUrl}/news/${article.id}`;
+  const canonicalUrl = `${baseUrl}/news/${articleSlug}`;
   const rawImage = String(article.image || '').trim();
   const ogImage = rawImage.startsWith('http')
     ? rawImage
