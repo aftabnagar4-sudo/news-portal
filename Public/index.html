@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="bn">
 <head>
@@ -51,10 +52,15 @@
       gap: 10px;
     }
 
-    .brand { display: flex; align-items: center; gap: 10px; min-width: 0; flex: 1 1 240px; }
+    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 260px; }
     .brand-logo {
-      width: 52px; height: 52px; flex-shrink: 0; border-radius: 50%; overflow: hidden;
-      box-shadow: 0 2px 8px rgba(0, 0, 0, 0.35); border: 2px solid #e2e8f0; background: #0b2249;
+      width: 64px; height: 64px; flex-shrink: 0; border-radius: 50%; overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); border: 2px solid #e2e8f0; background: #ffffff;
+      display: flex; align-items: center; justify-content: center;
+    }
+    .brand-logo svg,
+    .brand-logo img {
+      width: 100%; height: 100%; object-fit: contain; display: block;
     }
     .brand h1 { font-size: 1.38rem; font-weight: 800; line-height: 1.2; }
     .brand p { font-size: 0.8rem; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
@@ -75,7 +81,7 @@
     @media (max-width: 640px) {
       .topbar { padding: 8px 12px; gap: 8px; flex-direction: column; align-items: stretch; }
       .brand { gap: 8px; flex: none; width: 100%; }
-      .brand-logo { width: 38px; height: 38px; }
+      .brand-logo { width: 46px; height: 46px; }
       .brand h1 { font-size: 1.08rem; }
       .brand p { font-size: 0.72rem; }
       .header-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
@@ -254,12 +260,30 @@
   <header>
     <div class="topbar">
       <div class="brand">
-        <div class="brand-logo">
-          <svg viewBox="0 0 120 120" width="100%" height="100%">
-            <circle cx="60" cy="60" r="58" fill="#0b2249" />
-            <circle cx="71" cy="48" r="11" fill="#c81e1e" />
-            <text x="71" y="52" text-anchor="middle" fill="#fff" font-size="11" font-weight="800">৭১</text>
-            <text x="60" y="75" text-anchor="middle" fill="#fff" font-size="12.5" font-weight="800">দৈনিক কবলা-৭১</text>
+        <div class="brand-logo" id="brandLogoContainer">
+          <!-- দৈনিক কবলা-৭১ লোগো (মানচিত্র + সূর্যের রশ্মি + লাল 'কবলা' + সবুজ '-৭১') -->
+          <svg id="brandLogoSvg" viewBox="0 0 220 220" width="100%" height="100%" aria-label="দৈনিক কবলা-৭১ লোগো">
+            <circle cx="110" cy="110" r="108" fill="#ffffff" />
+            <text x="26" y="72" fill="#050505" font-size="25" font-weight="900">দৈনিক</text>
+            <!-- সূর্যের রশ্মি -->
+            <g stroke="#c81e1e" stroke-width="2.5" stroke-linecap="round">
+              <line x1="126" y1="62" x2="108" y2="28" />
+              <line x1="130" y1="62" x2="120" y2="25" />
+              <line x1="134" y1="62" x2="132" y2="24" />
+              <line x1="138" y1="63" x2="145" y2="26" />
+              <line x1="142" y1="65" x2="157" y2="31" />
+              <line x1="145" y1="68" x2="169" y2="39" />
+              <line x1="148" y1="71" x2="179" y2="49" />
+              <line x1="150" y1="75" x2="187" y2="61" />
+              <line x1="151" y1="79" x2="192" y2="74" />
+              <line x1="122" y1="64" x2="96" y2="34" />
+            </g>
+            <!-- সবুজ মানচিত্র ও লাল সূর্য -->
+            <path d="M84,56 L98,54 L103,60 L114,61 L122,68 L138,71 L156,74 L164,79 L161,88 L128,90 L96,89 L88,82 L86,70 Z" fill="#136f38" />
+            <circle cx="132" cy="77" r="11" fill="#c81e1e" />
+            <!-- লাল 'কবলা' ও সবুজ '-৭১' -->
+            <text x="16" y="138" fill="#a60f16" font-size="54" font-weight="900" letter-spacing="-1">কবলা</text>
+            <text x="132" y="140" fill="#136f38" font-size="56" font-weight="900">-৭১</text>
           </svg>
         </div>
         <div>
@@ -424,7 +448,7 @@
       <div class="widget-box">
         <div class="widget-head"><h2>স্বর্ণের দাম (প্রতি ভরি)</h2><span class="gold-badge">বাজুস দর</span></div>
         <ul class="panchika-items" id="goldRateList">
-          <li><span>২২ ক্যারেট</span><strong id="gold22Rate" class="gold-price-val">৳ ২,০০,০৯৬ / ভরি</strong></li>
+          <li><span>২২ ক্যারেট</span><strong id="gold22Rate" class="gold-price-val">৳ ২,০২,০৭৯ / ভরি</strong></li>
           <li><span>২১ ক্যারেট</span><strong id="gold21Rate" class="gold-price-val">৳ ১,৯০,৯৯৮ / ভরি</strong></li>
           <li><span>১৮ ক্যারেট</span><strong id="gold18Rate" class="gold-price-val">৳ ১,৬৩,৭১৬ / ভরি</strong></li>
           <li><span>সনাতন</span><strong id="goldTradRate" class="gold-price-val">৳ ১,৩৬,০১৪ / ভরি</strong></li>
@@ -440,10 +464,10 @@
             </select>
             <input id="goldBhoriQty" type="number" min="0.01" step="0.01" value="1" />
           </div>
-          <div id="goldCalculatedTotal"><strong>মোট মূল্য:</strong> ৳ ২,০০,০৯৬ (১ ভরি)</div>
+          <div id="goldCalculatedTotal"><strong>মোট মূল্য:</strong> ৳ ২,০২,০৭৯ (১ ভরি)</div>
         </div>
         <div class="gold-source-note">
-          সূত্র: বাজুস / <a href="https://elitemart.com.bd" target="_blank" rel="noopener noreferrer">elitemart.com.bd</a> (সংগৃহীত)
+          সূত্র: বাজুস (২৪ ডিসেম্বর ২০২৬ • ভরিতে +১,৫৭৫ টাকা) / <a href="https://elitemart.com.bd" target="_blank" rel="noopener noreferrer">elitemart.com.bd</a>
         </div>
       </div>
 
@@ -459,7 +483,7 @@
       </div>
 
       <div class="widget-box">
-        <div class="widget-head"><h2>আজকের রাশিফল (২২ ডিসেম্বর ২০২৬)</h2></div>
+        <div class="widget-head"><h2>আজকের রাশিফল (২৪ ডিসেম্বর ২০২৬)</h2></div>
         <select id="rashiSelector">
           <option value="মেষ">মেষ</option><option value="বৃষ">বৃষ</option><option value="মিথুন">মিথুন</option>
           <option value="কর্কট">কর্কট</option><option value="সিংহ">সিংহ</option><option value="কন্যা">কন্যা</option>
@@ -559,6 +583,16 @@
       </div>
 
       <div id="adminTab-community" class="hidden">
+        <div class="panel" style="padding:14px;margin-bottom:14px;background:#f8fafc;">
+          <strong style="display:block;margin-bottom:8px;">হেডার / ড্যাশবোর্ড লোগো পরিবর্তন (ঐচ্ছিক URL)</strong>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="customLogoUrlInput" type="url" placeholder="নতুন লোগো PNG/SVG URL (খালি রাখলে ডিফল্ট কবলা-৭১ লোগো থাকবে)" style="flex:1;min-width:220px;" />
+            <button type="button" id="saveCustomLogoBtn" class="btn-primary">লোগো সেভ</button>
+            <button type="button" id="resetCustomLogoBtn" class="btn-outline">ডিফল্ট লোগো</button>
+          </div>
+          <div id="customLogoStatus" style="font-size:0.82rem;color:var(--green);font-weight:700;margin-top:6px;"></div>
+        </div>
+
         <div class="panel" style="padding:14px;margin-bottom:14px;background:#f0fdfa;">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
             <strong>বেল সাবস্ক্রাইবার তালিকা</strong>
@@ -698,6 +732,7 @@
     const FB_GROUPS_KEY = 'dainik_kobla_71_fb_groups_v2';
     const REP_QUEUE_KEY = 'dainik_kobla_71_reporter_queue_v1';
     const REP_CODES_KEY = 'dainik_kobla_71_reporter_codes_v1';
+    const CUSTOM_LOGO_KEY = 'dainik_kobla_71_custom_logo_v1';
     const DASHBOARD_PIN = 'Murtoza@1971';
     const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
 
@@ -707,7 +742,8 @@
       { id: 'grp-3', name: 'বাংলাদেশ আওয়ামী স্বেচ্ছাসেবক লীগ', url: 'https://www.facebook.com/share/g/1CnwpCU8TD/' }
     ];
 
-    const DEFAULT_GOLD_RATES = { k22: 200096, k21: 190998, k18: 163716, traditional: 136014 };
+    const DEFAULT_GOLD_RATES = { k22: 202079, k21: 190998, k18: 163716, traditional: 136014 };
+    const DEFAULT_LOGO_SVG = document.getElementById('brandLogoSvg').outerHTML;
 
     let liveGoldRates = { ...DEFAULT_GOLD_RATES };
     let livePanchikaRow = null;
@@ -789,6 +825,20 @@
       const m = s.match(/\]\((https?:\/\/[^)]+)\)/);
       return m ? m[1].trim() : s.replace(/\[[^\]]*\]/g, '').trim();
     };
+
+    function applyBrandLogo() {
+      const container = document.getElementById('brandLogoContainer');
+      const input = document.getElementById('customLogoUrlInput');
+      if (!container) return;
+      let savedUrl = '';
+      try { savedUrl = (localStorage.getItem(CUSTOM_LOGO_KEY) || '').trim(); } catch {}
+      if (input) input.value = savedUrl;
+      if (savedUrl && /^https?:\/\//i.test(savedUrl)) {
+        container.innerHTML = `<img src="${esc(savedUrl)}" alt="দৈনিক কবলা-৭১ লোগো" />`;
+      } else {
+        container.innerHTML = DEFAULT_LOGO_SVG;
+      }
+    }
 
     function loadDeletedIds() {
       try {
@@ -1294,7 +1344,7 @@
         videoUrl: String(row.videoUrl || row.video || '').trim(),
         pinned: Boolean(row.pinned),
         approved: row.approved !== false,
-        createdAt: dateStr || '২০ ডিসেম্বর ২০২৬',
+        createdAt: dateStr || '২৪ ডিসেম্বর ২০২৬',
         ts: parseDateMs(dateStr),
         order: idx,
         fromSheet: true
@@ -1621,6 +1671,24 @@
         : '<li class="subscriber-item">কোনো সাবস্ক্রাইবার নেই</li>';
     }
 
+    document.getElementById('saveCustomLogoBtn').addEventListener('click', () => {
+      const url = document.getElementById('customLogoUrlInput').value.trim();
+      const status = document.getElementById('customLogoStatus');
+      if (url && !/^https?:\/\//i.test(url)) {
+        status.textContent = 'সঠিক http/https লোগো URL দিন।';
+        return;
+      }
+      try { localStorage.setItem(CUSTOM_LOGO_KEY, url); } catch {}
+      applyBrandLogo();
+      status.textContent = url ? 'কাস্টম লোগো সংরক্ষিত হয়েছে।' : 'ডিফল্ট কবলা-৭১ লোগো সেট হয়েছে।';
+    });
+
+    document.getElementById('resetCustomLogoBtn').addEventListener('click', () => {
+      try { localStorage.removeItem(CUSTOM_LOGO_KEY); } catch {}
+      applyBrandLogo();
+      document.getElementById('customLogoStatus').textContent = 'ডিফল্ট কবলা-৭১ লোগো রিসেট হয়েছে।';
+    });
+
     document.getElementById('footerReporterDropLink').addEventListener('click', (e) => { e.preventDefault(); openReporterDrop(true); });
     document.getElementById('closeReporterDropBtn').addEventListener('click', () => {
       document.getElementById('reporterDropSection').classList.add('hidden');
@@ -1836,7 +1904,7 @@
       if (document.getElementById('pinPasswordInput').value.trim() === DASHBOARD_PIN) {
         dashboardUnlocked = true; document.getElementById('pinModal').classList.remove('open');
         document.getElementById('dashboardPanel').classList.remove('hidden'); document.getElementById('adminFilterBar').classList.remove('hidden');
-        switchAdminTab('compose'); renderAdminFbGroups(); renderReporterQueue(); renderReporterCodes(); renderPortal();
+        switchAdminTab('compose'); applyBrandLogo(); renderAdminFbGroups(); renderReporterQueue(); renderReporterCodes(); renderPortal();
       } else document.getElementById('pinErrorMsg').textContent = 'ভুল পাসওয়ার্ড';
     });
     document.getElementById('showApprovedBtn').addEventListener('click', () => { adminViewMode = 'approved'; renderPortal(); });
@@ -1905,6 +1973,7 @@
 
     setInterval(() => { document.getElementById('liveTimeBadge').textContent = new Date().toLocaleTimeString('bn-BD'); }, 1000);
     setInterval(() => { if (simRunning) refreshMarketFeed(); }, 5000);
+    applyBrandLogo();
     applyLiveStreamPlayer(LIVE_YOUTUBE_VIDEO_ID);
     renderSimLink();
     updateRepQueueBadge();
