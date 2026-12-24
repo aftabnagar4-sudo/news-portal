@@ -48,21 +48,33 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 12px;
     }
 
-    .brand { display: flex; align-items: center; gap: 12px; min-width: 0; flex: 1 1 260px; }
+    .brand { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1 1 320px; }
     .brand-logo {
-      width: 64px; height: 64px; flex-shrink: 0; border-radius: 50%; overflow: hidden;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.35); border: 2px solid #e2e8f0; background: #ffffff;
-      display: flex; align-items: center; justify-content: center;
+      height: 58px;
+      width: auto;
+      max-width: 240px;
+      flex-shrink: 0;
+      border-radius: 0;
+      overflow: visible;
+      box-shadow: none;
+      border: none;
+      background: transparent;
+      display: flex;
+      align-items: center;
     }
     .brand-logo svg,
     .brand-logo img {
-      width: 100%; height: 100%; object-fit: contain; display: block;
+      height: 100%;
+      width: auto;
+      max-width: 100%;
+      object-fit: contain;
+      display: block;
     }
-    .brand h1 { font-size: 1.38rem; font-weight: 800; line-height: 1.2; }
-    .brand p { font-size: 0.8rem; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand-meta { min-width: 0; }
+    .brand p { font-size: 0.82rem; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .header-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
@@ -79,9 +91,8 @@
 
     @media (max-width: 640px) {
       .topbar { padding: 8px 12px; gap: 8px; flex-direction: column; align-items: stretch; }
-      .brand { gap: 8px; flex: none; width: 100%; }
-      .brand-logo { width: 46px; height: 46px; }
-      .brand h1 { font-size: 1.08rem; }
+      .brand { gap: 10px; flex: none; width: 100%; align-items: center; }
+      .brand-logo { height: 46px; max-width: 190px; }
       .brand p { font-size: 0.72rem; }
       .header-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
       .header-actions button { padding: 6px 6px; font-size: 0.74rem; width: 100%; }
@@ -260,33 +271,30 @@
     <div class="topbar">
       <div class="brand">
         <div class="brand-logo" id="brandLogoContainer">
-          <!-- দৈনিক কবলা-৭১ লোগো (মানচিত্র + সূর্যের রশ্মি + লাল 'কবলা' + সবুজ '-৭১') -->
-          <svg id="brandLogoSvg" viewBox="0 0 220 220" width="100%" height="100%" aria-label="দৈনিক কবলা-৭১ লোগো">
-            <circle cx="110" cy="110" r="108" fill="#ffffff" />
-            <text x="26" y="72" fill="#050505" font-size="25" font-weight="900">দৈনিক</text>
+          <!-- দৈনিক কবলা-৭১ হরাইজন্টাল লোগো (গোল বৃত্ত ছাড়া) -->
+          <svg id="brandLogoSvg" viewBox="0 0 560 155" width="100%" height="100%" aria-label="দৈনিক কবলা-৭১">
+            <text x="16" y="42" fill="#f8fafc" font-size="34" font-weight="900">দৈনিক</text>
             <!-- সূর্যের রশ্মি -->
-            <g stroke="#c81e1e" stroke-width="2.5" stroke-linecap="round">
-              <line x1="126" y1="62" x2="108" y2="28" />
-              <line x1="130" y1="62" x2="120" y2="25" />
-              <line x1="134" y1="62" x2="132" y2="24" />
-              <line x1="138" y1="63" x2="145" y2="26" />
-              <line x1="142" y1="65" x2="157" y2="31" />
-              <line x1="145" y1="68" x2="169" y2="39" />
-              <line x1="148" y1="71" x2="179" y2="49" />
-              <line x1="150" y1="75" x2="187" y2="61" />
-              <line x1="151" y1="79" x2="192" y2="74" />
-              <line x1="122" y1="64" x2="96" y2="34" />
+            <g stroke="#ef4444" stroke-width="3.2" stroke-linecap="round">
+              <line x1="166" y1="36" x2="144" y2="5" />
+              <line x1="173" y1="36" x2="160" y2="3" />
+              <line x1="180" y1="36" x2="177" y2="2" />
+              <line x1="187" y1="37" x2="195" y2="4" />
+              <line x1="193" y1="39" x2="212" y2="9" />
+              <line x1="198" y1="43" x2="228" y2="17" />
+              <line x1="202" y1="48" x2="241" y2="29" />
+              <line x1="205" y1="53" x2="251" y2="43" />
+              <line x1="207" y1="59" x2="257" y2="59" />
             </g>
             <!-- সবুজ মানচিত্র ও লাল সূর্য -->
-            <path d="M84,56 L98,54 L103,60 L114,61 L122,68 L138,71 L156,74 L164,79 L161,88 L128,90 L96,89 L88,82 L86,70 Z" fill="#136f38" />
-            <circle cx="132" cy="77" r="11" fill="#c81e1e" />
-            <!-- লাল 'কবলা' ও সবুজ '-৭১' -->
-            <text x="16" y="138" fill="#a60f16" font-size="54" font-weight="900" letter-spacing="-1">কবলা</text>
-            <text x="132" y="140" fill="#136f38" font-size="56" font-weight="900">-৭১</text>
+            <path d="M116,32 L134,30 L141,37 L157,38 L167,46 L188,49 L212,53 L222,60 L218,71 L176,73 L132,72 L121,63 L118,48 Z" fill="#16a34a" />
+            <circle cx="179" cy="56" r="14" fill="#dc2626" />
+            <!-- কবলা-৭১ -->
+            <text x="10" y="138" fill="#ef4444" font-size="108" font-weight="900" letter-spacing="-2">কবলা</text>
+            <text x="292" y="140" fill="#22c55e" font-size="112" font-weight="900">-৭১</text>
           </svg>
         </div>
-        <div>
-          <h1>দৈনিক কবলা-৭১</h1>
+        <div class="brand-meta">
           <p>সত্যের সাথে, সময়ের সাথে • সম্পাদকীয় ও সংবাদ পোর্টাল</p>
         </div>
       </div>
