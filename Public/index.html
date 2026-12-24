@@ -308,7 +308,7 @@
     </div>
 
     <div class="ticker-bar">
-      <div class="ticker-label">সর্বশেষ সংবাদ</div>
+      <div class="ticker-label">আজকের সংবাদ</div>
       <div class="ticker-viewport">
         <div id="tickerText" class="ticker-text">● দৈনিক কবলা-৭১ — সত্যের সাথে, সময়ের সাথে</div>
       </div>
@@ -1418,7 +1418,17 @@
     function renderPortal() {
       const all = loadArticles();
       const approved = all.filter((a) => a.approved !== false);
-      document.getElementById('tickerText').textContent = approved.length ? approved.map((a) => `● ${a.title}`).join('   |   ') : '● দৈনিক কবলা-৭১';
+      const todayIso = toIso(new Date());
+
+      // টিকারে শুধু আজকের আপলোড করা অনুমোদিত নিউজ হেডলাইন; আজকের কিছু না থাকলে সর্বশেষ ৫টি ফলব্যাক
+      const sortedApproved = [...approved].sort(
+        (a, b) => (b.ts || parseDateMs(b.createdAt)) - (a.ts || parseDateMs(a.createdAt)) || (a.order ?? 999) - (b.order ?? 999)
+      );
+      const todayTickerItems = sortedApproved.filter((a) => getArticleIso(a) === todayIso);
+      const tickerItems = todayTickerItems.length ? todayTickerItems : sortedApproved.slice(0, 5);
+      document.getElementById('tickerText').textContent = tickerItems.length
+        ? tickerItems.map((a) => `● ${a.title}`).join('   |   ')
+        : '● দৈনিক কবলা-৭১';
 
       const labSection = document.getElementById('englishLabSection');
       const newsContainer = document.getElementById('newsContainer');
@@ -1438,7 +1448,6 @@
       if (activeCategory === 'বিনোদন') subNav.classList.remove('hidden');
       else { subNav.classList.add('hidden'); activeSubCategory = 'সব'; }
 
-      const todayIso = toIso(new Date());
       const targetIso = activeDateMode === 'today' ? todayIso : activeNewsDate;
 
       const filtered = all.filter((item) => {
