@@ -96,6 +96,16 @@ function escapeHtml(str = '') {
     .replace(/'/g, '&#39;');
 }
 
+function sanitizeSlugId(raw = '') {
+  const s = decodeURIComponent(String(raw || '')).trim();
+  const mdMatch = s.match(/\]\((https?:\/\/[^\s)]+)\)/i);
+  const base = mdMatch ? mdMatch[1] : s;
+  return base
+    .replace(/^news-/i, '')
+    .replace(/[\[\]()\s]/g, '')
+    .trim();
+}
+
 function getBaseUrl(req) {
   const proto = (req.headers['x-forwarded-proto'] || req.protocol || 'https')
     .split(',')[0]
@@ -105,7 +115,7 @@ function getBaseUrl(req) {
 }
 
 async function findArticleInAppsScript(targetId) {
-  const cleanTarget = decodeURIComponent(String(targetId || '').replace(/^news-/, '').trim());
+  const cleanTarget = sanitizeSlugId(targetId);
   if (!cleanTarget || !APPS_SCRIPT_WEB_APP_URL) return null;
 
   const now = Date.now();
@@ -143,9 +153,9 @@ async function findArticleInAppsScript(targetId) {
       row?.articleId,
       row?.slug,
       `sheet-${idx + 1}`
-    ].map((v) => String(v || '').trim());
+    ].map((v) => sanitizeSlugId(v || ''));
     const rowLink = String(row?.link || row?.url || '').trim();
-    return candidates.includes(cleanTarget) || rowLink.includes(cleanTarget);
+    return candidates.includes(cleanTarget) || (rowLink && rowLink.includes(cleanTarget));
   });
 
   if (!matched) return null;
@@ -157,7 +167,7 @@ async function findArticleInAppsScript(targetId) {
     source: String(matched.source || 'দৈনিক কবলা-৭১').trim(),
     summary: String(matched.content || matched.summary || '').trim(),
     image: String(matched.image || '').trim(),
-    canonicalId: String(matched.id ?? cleanTarget),
+    canonicalId: sanitizeSlugId(matched.id ?? cleanTarget) || cleanTarget,
     _source: 'gas'
   };
 }
@@ -224,7 +234,7 @@ function requireAdmin(req, res, next) {
 }
 
 async function resolveArticleById(rawId) {
-  const cleanId = String(rawId || '').replace(/^news-/, '').trim();
+  const cleanId = sanitizeSlugId(rawId);
   const numericId = Number(cleanId);
 
   let article = null;
@@ -307,7 +317,7 @@ async function renderArticlePage(req, res, rawId) {
 </html>`);
   }
 
-  const articleSlug = encodeURIComponent(String(article.canonicalId || article.id || cleanId));
+  const articleSlug = encodeURIComponent(sanitizeSlugId(article.canonicalId || article.id || cleanId) || cleanId);
   const title = escapeHtml(article.title || 'দৈনিক কবলা-৭১');
   const summaryText = (article.summary || article.title || '').replace(/\s+/g, ' ').trim();
   const description = escapeHtml(summaryText.slice(0, 220));
@@ -791,6 +801,15 @@ app.get('/api/widgets', (req, res) => {
     ],
     horoscope: 'মেষ: কর্মক্ষেত্রে নতুন সুযোগ। বৃষ: আর্থিক বিষয়ে সতর্ক থাকুন। মিথুন: পুরনো বন্ধুর সাথে দেখা হতে পারে।'
   });
+});
+
+app.get('*', (req, res) => {
+  setNoCache(res);
+  const indexPath = path.join(publicDir, 'index.html');
+  if (fs.existsSync(indexPath)) {
+    return res.sendFile(indexPath);
+  }
+  return res.status(404).send('index.html পাওয়া যায়নি');
 });
 
 app.listen(PORT, () => {
