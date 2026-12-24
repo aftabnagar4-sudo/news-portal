@@ -140,38 +140,44 @@ function getBaseUrl(req) {
   return `${proto}://${host}`;
 }
 
+async function fetchAppsScriptRows(forceRefresh = false) {
+  if (!APPS_SCRIPT_WEB_APP_URL) return [];
+  const now = Date.now();
+  if (!forceRefresh && gasCache.expiresAt > now && gasCache.items.length) {
+    return gasCache.items;
+  }
+
+  try {
+    const controller = new AbortController();
+    const timeout = setTimeout(() => controller.abort(), 5000);
+    const res = await fetch(`${APPS_SCRIPT_WEB_APP_URL}?t=${now}`, {
+      signal: controller.signal,
+      headers: { Accept: 'application/json' }
+    });
+    clearTimeout(timeout);
+
+    if (!res.ok) return gasCache.items || [];
+    const data = await res.json();
+    const rows = Array.isArray(data)
+      ? data
+      : Array.isArray(data?.data)
+      ? data.data
+      : Array.isArray(data?.articles)
+      ? data.articles
+      : [];
+    gasCache = { items: rows, expiresAt: now + 60 * 1000 };
+    return rows;
+  } catch (_) {
+    return gasCache.items || [];
+  }
+}
+
 async function findArticleInAppsScript(targetId) {
   const cleanTarget = sanitizeSlugId(targetId);
-  if (!cleanTarget || !APPS_SCRIPT_WEB_APP_URL) return null;
+  if (!cleanTarget) return null;
 
-  const now = Date.now();
-  let rows = gasCache.expiresAt > now ? gasCache.items : [];
-
-  if (!rows.length) {
-    try {
-      const controller = new AbortController();
-      const timeout = setTimeout(() => controller.abort(), 5000);
-      const res = await fetch(`${APPS_SCRIPT_WEB_APP_URL}?t=${now}`, {
-        signal: controller.signal,
-        headers: { Accept: 'application/json' }
-      });
-      clearTimeout(timeout);
-
-      if (res.ok) {
-        const data = await res.json();
-        rows = Array.isArray(data)
-          ? data
-          : Array.isArray(data?.data)
-          ? data.data
-          : Array.isArray(data?.articles)
-          ? data.articles
-          : [];
-        gasCache = { items: rows, expiresAt: now + 60 * 1000 };
-      }
-    } catch (_) {
-      return null;
-    }
-  }
+  const rows = await fetchAppsScriptRows(false);
+  if (!rows.length) return null;
 
   const matched = rows.find((row, idx) => {
     const candidates = [
@@ -189,14 +195,17 @@ async function findArticleInAppsScript(targetId) {
 
   if (!matched) return null;
 
+  const resolvedId = sanitizeSlugId(matched.id ?? cleanTarget) || cleanTarget;
   return {
-    id: String(matched.id ?? cleanTarget),
+    id: resolvedId,
     title: String(matched.title || 'শিরোনামহীন সংবাদ').trim(),
     category: String(matched.category || 'জাতীয়').trim(),
     source: String(matched.source || 'দৈনিক কবলা-৭১').trim(),
     summary: String(matched.content || matched.summary || '').trim(),
     image: sanitizeImageUrl(matched.image || ''),
-    canonicalId: sanitizeSlugId(matched.id ?? cleanTarget) || cleanTarget,
+    pubDate: String(matched.pubDate || matched.date || '').trim(),
+    link: `/news/${resolvedId}`,
+    canonicalId: resolvedId,
     _source: 'gas'
   };
 }
@@ -266,19 +275,17 @@ async function resolveArticleById(rawId) {
   const cleanId = sanitizeSlugId(rawId);
   const numericId = Number(cleanId);
 
+  // ১. সবার আগে Google Sheet / Apps Script থেকে খুঁজুন
+  if (cleanId) {
+    const gasArticle = await findArticleInAppsScript(cleanId);
+    if (gasArticle) {
+      return { article: gasArticle, cleanId };
+    }
+  }
+
+  // ২. এরপর অনুমোদিত প্রতিনিধি সাবমিশন থেকে খুঁজুন
   let article = null;
-
   if (Number.isInteger(numericId) && numericId > 0) {
-    article = await getAsync(`SELECT * FROM articles WHERE id = ?`, [numericId]);
-    if (article) article._source = 'sqlite';
-  }
-
-  if (!article && cleanId) {
-    article = await getAsync(`SELECT * FROM articles WHERE link LIKE ?`, [`%/news/${cleanId}`]);
-    if (article) article._source = 'sqlite';
-  }
-
-  if (!article && Number.isInteger(numericId) && numericId > 0) {
     const sub = await getAsync(
       `SELECT * FROM reporter_submissions WHERE id = ? AND status = 'approved'`,
       [numericId]
@@ -308,8 +315,21 @@ async function resolveArticleById(rawId) {
     }
   }
 
+  // ৩. সর্বশেষে SQLite (শুধু প্রথম আলোর পুরনো এন্ট্রি বাদ দিয়ে)
+  if (!article && Number.isInteger(numericId) && numericId > 0) {
+    article = await getAsync(
+      `SELECT * FROM articles WHERE id = ? AND (source IS NULL OR source NOT LIKE '%প্রথম আলো%')`,
+      [numericId]
+    );
+    if (article) article._source = 'sqlite';
+  }
+
   if (!article && cleanId) {
-    article = await findArticleInAppsScript(cleanId);
+    article = await getAsync(
+      `SELECT * FROM articles WHERE link LIKE ? AND (source IS NULL OR source NOT LIKE '%প্রথম আলো%')`,
+      [`%/news/${cleanId}`]
+    );
+    if (article) article._source = 'sqlite';
   }
 
   return { article, cleanId };
@@ -346,7 +366,9 @@ async function renderArticlePage(req, res, rawId) {
 </html>`);
   }
 
-  const articleSlug = encodeURIComponent(sanitizeSlugId(article.canonicalId || article.id || cleanId) || cleanId);
+  const articleSlug = encodeURIComponent(
+    sanitizeSlugId(article.canonicalId || article.id || cleanId) || cleanId
+  );
   const title = escapeHtml(article.title || 'দৈনিক কবলা-৭১');
   const summaryText = (article.summary || article.title || '').replace(/\s+/g, ' ').trim();
   const description = escapeHtml(summaryText.slice(0, 220));
@@ -420,7 +442,7 @@ async function renderArticlePage(req, res, rawId) {
 </body>
 </html>`;
 
-  res.set('X-Article-Source', article._source || 'sqlite');
+  res.set('X-Article-Source', article._source || 'gas');
   res.status(200).send(html);
 }
 
@@ -436,11 +458,36 @@ app.get('/api/news', async (req, res) => {
   try {
     setNoCache(res);
     const category = req.query.category;
-    let query = 'SELECT * FROM articles ORDER BY id DESC LIMIT 60';
+    const gasRows = await fetchAppsScriptRows(false);
+
+    if (gasRows.length) {
+      const normalized = gasRows
+        .map((row, idx) => {
+          const id = sanitizeSlugId(row?.id ?? `sheet-${idx + 1}`) || String(idx + 1);
+          return {
+            id,
+            title: String(row?.title || 'শিরোনামহীন সংবাদ').trim(),
+            link: `/news/${id}`,
+            source: String(row?.source || 'দৈনিক কবলা-৭১').trim(),
+            category: String(row?.category || 'জাতীয়').trim(),
+            pubDate: String(row?.pubDate || row?.date || '').trim(),
+            isBreaking: 0,
+            image: sanitizeImageUrl(row?.image || ''),
+            summary: String(row?.content || row?.summary || '').trim()
+          };
+        })
+        .filter((item) => item.title && (!category || category === 'সব' || item.category === category));
+
+      return res.json(normalized.slice(0, 60));
+    }
+
+    let query =
+      "SELECT * FROM articles WHERE (source IS NULL OR source NOT LIKE '%প্রথম আলো%') ORDER BY id DESC LIMIT 60";
     let params = [];
 
     if (category && category !== 'সব') {
-      query = 'SELECT * FROM articles WHERE category = ? ORDER BY id DESC LIMIT 40';
+      query =
+        "SELECT * FROM articles WHERE category = ? AND (source IS NULL OR source NOT LIKE '%প্রথম আলো%') ORDER BY id DESC LIMIT 40";
       params = [category];
     }
 
