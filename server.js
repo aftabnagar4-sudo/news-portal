@@ -96,14 +96,40 @@ function escapeHtml(str = '') {
     .replace(/'/g, '&#39;');
 }
 
-function sanitizeSlugId(raw = '') {
-  const s = decodeURIComponent(String(raw || '')).trim();
+function sanitizeImageUrl(raw = '') {
+  const s = String(raw || '').trim();
   const mdMatch = s.match(/\]\((https?:\/\/[^\s)]+)\)/i);
-  const base = mdMatch ? mdMatch[1] : s;
-  return base
-    .replace(/^news-/i, '')
-    .replace(/[\[\]()\s]/g, '')
-    .trim();
+  const clean = mdMatch ? mdMatch[1] : s.replace(/[\[\]()]/g, '').trim();
+  return clean;
+}
+
+function sanitizeSlugId(raw = '') {
+  const decoded = decodeURIComponent(String(raw || '')).trim();
+  if (!decoded) return '';
+
+  const mdMatch = decoded.match(/\]\((https?:\/\/[^\s)]+)\)/i);
+  const target = mdMatch ? mdMatch[1] : decoded;
+
+  const newsMatch = target.match(/\/news\/([^/?#]+)/i);
+  if (newsMatch) {
+    return newsMatch[1].replace(/^news-/i, '').replace(/[\[\]()\s]/g, '').trim();
+  }
+
+  if (/^https?:\/\//i.test(target)) {
+    return '';
+  }
+
+  return target.replace(/^news-/i, '').replace(/[\[\]()\s]/g, '').trim();
+}
+
+function extractLinkId(link = '') {
+  const s = String(link || '').trim();
+  if (!s) return '';
+  const newsMatch = s.match(/\/news\/([^/?#]+)/i);
+  if (newsMatch) return sanitizeSlugId(newsMatch[1]);
+  const idParam = s.match(/[?&](?:id|articleId|slug)=([^&#]+)/i);
+  if (idParam) return sanitizeSlugId(idParam[1]);
+  return '';
 }
 
 function getBaseUrl(req) {
@@ -152,10 +178,13 @@ async function findArticleInAppsScript(targetId) {
       row?.id,
       row?.articleId,
       row?.slug,
+      extractLinkId(row?.link || row?.url || ''),
       `sheet-${idx + 1}`
-    ].map((v) => sanitizeSlugId(v || ''));
-    const rowLink = String(row?.link || row?.url || '').trim();
-    return candidates.includes(cleanTarget) || (rowLink && rowLink.includes(cleanTarget));
+    ]
+      .map((v) => sanitizeSlugId(v || ''))
+      .filter(Boolean);
+
+    return candidates.includes(cleanTarget);
   });
 
   if (!matched) return null;
@@ -166,7 +195,7 @@ async function findArticleInAppsScript(targetId) {
     category: String(matched.category || 'জাতীয়').trim(),
     source: String(matched.source || 'দৈনিক কবলা-৭১').trim(),
     summary: String(matched.content || matched.summary || '').trim(),
-    image: String(matched.image || '').trim(),
+    image: sanitizeImageUrl(matched.image || ''),
     canonicalId: sanitizeSlugId(matched.id ?? cleanTarget) || cleanTarget,
     _source: 'gas'
   };
@@ -245,7 +274,7 @@ async function resolveArticleById(rawId) {
   }
 
   if (!article && cleanId) {
-    article = await getAsync(`SELECT * FROM articles WHERE link LIKE ?`, [`%${cleanId}%`]);
+    article = await getAsync(`SELECT * FROM articles WHERE link LIKE ?`, [`%/news/${cleanId}`]);
     if (article) article._source = 'sqlite';
   }
 
@@ -272,7 +301,7 @@ async function resolveArticleById(rawId) {
         category: sub.category || 'জাতীয়',
         source: sourceLabel,
         summary: sub.summary || '',
-        image: leadImage,
+        image: sanitizeImageUrl(leadImage),
         canonicalId: String(sub.id),
         _source: 'reporter_submissions'
       };
@@ -322,7 +351,7 @@ async function renderArticlePage(req, res, rawId) {
   const summaryText = (article.summary || article.title || '').replace(/\s+/g, ' ').trim();
   const description = escapeHtml(summaryText.slice(0, 220));
   const canonicalUrl = `${baseUrl}/news/${articleSlug}`;
-  const rawImage = String(article.image || '').trim();
+  const rawImage = sanitizeImageUrl(article.image || '');
   const ogImage = rawImage.startsWith('data:')
     ? `${baseUrl}/logo.png`
     : rawImage.startsWith('http')
@@ -443,6 +472,7 @@ app.post('/api/news', async (req, res) => {
     }
 
     const cleanTitle = String(title).trim();
+    const cleanImage = sanitizeImageUrl(image || '');
     const insertRes = await runAsync(
       `INSERT OR IGNORE INTO articles (title, link, source, category, pubDate, isBreaking, image, summary)
        VALUES (?, ?, ?, ?, ?, ?, ?, ?)`,
@@ -453,7 +483,7 @@ app.post('/api/news', async (req, res) => {
         category || 'জাতীয়',
         new Date().toISOString(),
         isBreaking ? 1 : 0,
-        image || '',
+        cleanImage,
         summary || ''
       ]
     );
@@ -494,7 +524,7 @@ app.put('/api/news/:id', requireAdmin, async (req, res) => {
         source || 'দৈনিক কবলা-৭১',
         category || 'জাতীয়',
         isBreaking ? 1 : 0,
-        image || '',
+        sanitizeImageUrl(image || ''),
         summary || '',
         id
       ]
@@ -664,7 +694,7 @@ app.post('/api/reporter/decision', requireAdmin, async (req, res) => {
     } catch (_) {
       images = [];
     }
-    const leadImage = Array.isArray(images) && images.length > 0 ? images[0] : '';
+    const leadImage = Array.isArray(images) && images.length > 0 ? sanitizeImageUrl(images[0]) : '';
     const sourceLabel = sub.district
       ? `প্রতিনিধি: ${sub.reporter_name || 'সংবাদদাতা'} (${sub.district})`
       : `প্রতিনিধি: ${sub.reporter_name || 'সংবাদদাতা'}`;
