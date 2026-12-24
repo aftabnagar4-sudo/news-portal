@@ -6,17 +6,17 @@
   <title>দৈনিক কবলা-৭১ | অনলাইন নিউজ পোর্টাল ও লাইভ শেয়ার বাজার</title>
   <style>
     :root {
-      --navy: #0b2249;
-      --navy-dark: #071733;
-      --crimson: #c81e1e;
-      --crimson-dark: #991b1b;
+      --navy: #111827;
+      --navy-dark: #ffffff;
+      --crimson: #b91c1c;
+      --crimson-dark: #7f1d1d;
       --bg: #f4f6f9;
       --card: #ffffff;
       --text: #111827;
       --muted: #6b7280;
       --border: #e5e7eb;
-      --green: #0f766e;
-      --red: #b91c1c;
+      --green: #14532d;
+      --red: #991b1b;
       --gold: #b45309;
       --fb: #1877f2;
     }
@@ -32,12 +32,13 @@
     }
 
     header {
-      background: var(--navy-dark);
-      color: #fff;
+      background: #ffffff;
+      color: #111827;
       position: sticky;
       top: 0;
       z-index: 50;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.15);
+      border-bottom: 2px solid #e5e7eb;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
     }
 
     .topbar {
@@ -49,19 +50,20 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
+      background: #ffffff;
     }
 
     .brand { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1 1 320px; }
     .brand-logo {
-      height: 58px;
+      height: 64px;
       width: auto;
-      max-width: 240px;
+      max-width: 280px;
       flex-shrink: 0;
       border-radius: 0;
       overflow: visible;
       box-shadow: none;
       border: none;
-      background: transparent;
+      background: #ffffff;
       display: flex;
       align-items: center;
     }
@@ -74,17 +76,17 @@
       display: block;
     }
     .brand-meta { min-width: 0; }
-    .brand p { font-size: 0.82rem; color: #cbd5e1; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand p { font-size: 0.84rem; color: #374151; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .header-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
     button { cursor: pointer; border: none; border-radius: 8px; font-family: inherit; font-weight: 600; transition: 0.18s ease; }
     .btn-primary { background: var(--crimson); color: #fff; padding: 8px 12px; font-size: 0.85rem; white-space: nowrap; }
     .btn-primary:hover { background: var(--crimson-dark); }
-    .btn-secondary { background: #1e293b; color: #fff; padding: 8px 12px; font-size: 0.85rem; white-space: nowrap; }
-    .btn-subscribe { background: #0f766e; color: #fff; padding: 8px 12px; font-size: 0.85rem; white-space: nowrap; }
+    .btn-secondary { background: #111827; color: #fff; padding: 8px 12px; font-size: 0.85rem; white-space: nowrap; }
+    .btn-subscribe { background: #14532d; color: #fff; padding: 8px 12px; font-size: 0.85rem; white-space: nowrap; }
     .btn-subscribe.subscribed { background: #b45309; }
-    .btn-link { background: #1d4ed8; color: #fff; padding: 7px 11px; font-size: 0.82rem; white-space: nowrap; }
+    .btn-link { background: #111827; color: #fff; padding: 7px 11px; font-size: 0.82rem; white-space: nowrap; }
     .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); padding: 6px 11px; font-size: 0.82rem; }
     .btn-danger { background: #fee2e2; color: #991b1b; padding: 6px 11px; font-size: 0.82rem; }
     .btn-fb { background: var(--fb); color: #fff; padding: 6px 10px; font-size: 0.82rem; }
@@ -92,7 +94,7 @@
     @media (max-width: 640px) {
       .topbar { padding: 8px 12px; gap: 8px; flex-direction: column; align-items: stretch; }
       .brand { gap: 10px; flex: none; width: 100%; align-items: center; }
-      .brand-logo { height: 46px; max-width: 190px; }
+      .brand-logo { height: 50px; max-width: 220px; }
       .brand p { font-size: 0.72rem; }
       .header-actions { display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; width: 100%; }
       .header-actions button { padding: 6px 6px; font-size: 0.74rem; width: 100%; }
@@ -106,21 +108,21 @@
     .ticker-bar:hover .ticker-text, .ticker-text.paused { animation-play-state: paused; }
     @keyframes tickerSlowMove { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
-    nav { background: var(--navy); border-top: 1px solid rgba(255, 255, 255, 0.1); }
+    nav { background: #ffffff; border-top: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; }
     .nav-list {
       max-width: 1160px; margin: 0 auto; padding: 0 16px; display: flex; gap: 6px;
       overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
     }
     .nav-list::-webkit-scrollbar { display: none; }
     .nav-btn {
-      flex-shrink: 0; background: transparent; color: #e2e8f0; padding: 11px 14px;
-      font-size: 0.92rem; border-radius: 0; border-bottom: 3px solid transparent; white-space: nowrap;
+      flex-shrink: 0; background: transparent; color: #111827; padding: 11px 14px;
+      font-size: 0.92rem; font-weight: 700; border-radius: 0; border-bottom: 3px solid transparent; white-space: nowrap;
     }
-    .nav-btn.active { color: #fff; border-bottom-color: #ef4444; background: rgba(255, 255, 255, 0.06); }
+    .nav-btn.active { color: var(--crimson); border-bottom-color: var(--crimson); background: #fef2f2; }
 
     .container { max-width: 1160px; margin: 18px auto; padding: 0 16px; }
     .sync-banner {
-      background: #eff6ff; border: 1px solid #bfdbfe; color: #1e3a8a; border-radius: 12px;
+      background: #f8fafc; border: 1px solid #cbd5e1; color: #111827; border-radius: 12px;
       padding: 9px 14px; margin-bottom: 16px; font-size: 0.84rem; font-weight: 600;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
     }
@@ -129,7 +131,7 @@
     @media (max-width: 860px) { .live-community-grid { grid-template-columns: 1fr; } }
 
     .live-stream-card { background: #0f172a; color: #f8fafc; border-radius: 14px; overflow: hidden; border: 1px solid #1e293b; }
-    .live-stream-head { padding: 12px 16px; background: #071733; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .live-stream-head { padding: 12px 16px; background: #111827; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .live-pulse-tag { display: inline-flex; align-items: center; gap: 6px; background: #dc2626; color: #fff; font-size: 0.78rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; }
     .live-player-wrap { width: 100%; aspect-ratio: 16 / 9; max-height: 260px; background: #020617; }
@@ -139,21 +141,21 @@
     .subscribe-visitor-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
     .visitor-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
     .stat-pill { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 8px; text-align: center; }
-    .stat-pill strong { display: block; font-size: 1.15rem; font-weight: 800; color: var(--navy-dark); }
+    .stat-pill strong { display: block; font-size: 1.15rem; font-weight: 800; color: #111827; }
     .stat-pill span { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
-    .subscribe-form-box { background: #f0fdfa; border: 1px solid #ccfbf1; border-radius: 12px; padding: 16px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
+    .subscribe-form-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
     .bell-btn { width: 100%; padding: 12px 16px; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
-    .subscribe-feedback { font-size: 0.84rem; font-weight: 700; color: #0f766e; min-height: 20px; }
+    .subscribe-feedback { font-size: 0.84rem; font-weight: 700; color: #14532d; min-height: 20px; }
 
     .info-widgets { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 18px; margin-bottom: 22px; }
     .widget-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
     .widget-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .widget-head h2 { font-size: 1rem; font-weight: 800; color: var(--navy-dark); }
+    .widget-head h2 { font-size: 1rem; font-weight: 800; color: #111827; }
     .live-badge { background: #dcfce7; color: #166534; font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
     .sim-badge { background: #fef3c7; color: #92400e; font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
     .gold-badge { background: #fef3c7; color: #92400e; font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
     .market-row { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; flex-wrap: wrap; }
-    .market-val { font-size: 1.2rem; font-weight: 800; color: var(--navy-dark); }
+    .market-val { font-size: 1.2rem; font-weight: 800; color: #111827; }
     .market-pos { color: var(--green); font-weight: 700; font-size: 0.85rem; }
     .market-neg { color: var(--red); font-weight: 700; font-size: 0.85rem; }
     .chart-holder { width: 100%; height: 110px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px; }
@@ -162,12 +164,12 @@
     .market-actions button { padding: 5px 9px; font-size: 0.76rem; }
     .sim-link-mini {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem;
-      background: #eff6ff; border: 1px solid #bfdbfe; color: var(--navy-dark);
+      background: #f8fafc; border: 1px solid #cbd5e1; color: #111827;
       padding: 5px 8px; border-radius: 6px; word-break: break-all;
     }
     .stock-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
-    .stock-tab { padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; background: #f1f5f9; color: var(--navy-dark); }
-    .stock-tab.active { background: var(--navy); color: #fff; }
+    .stock-tab { padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; background: #f1f5f9; color: #111827; }
+    .stock-tab.active { background: #111827; color: #fff; }
     .stock-list { list-style: none; display: flex; flex-direction: column; gap: 6px; max-height: 195px; overflow-y: auto; }
     .stock-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 8px; background: #f8fafc; border: 1px solid #e5e7eb; font-size: 0.8rem; }
     .stock-up { color: var(--green); font-weight: 800; }
@@ -179,7 +181,7 @@
     .bhori-calc-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; color: #78350f; display: flex; flex-direction: column; gap: 6px; }
     .bhori-calc-controls { display: flex; gap: 6px; align-items: center; }
     .gold-source-note { font-size: 0.76rem; color: var(--muted); }
-    .gold-source-note a { color: var(--navy); font-weight: 700; text-decoration: none; }
+    .gold-source-note a { color: #111827; font-weight: 700; text-decoration: none; }
     .gold-source-note a:hover { text-decoration: underline; }
     .planet-note { background: #fff7ed; border: 1px solid #fed7aa; border-left: 3px solid #ea580c; border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; color: #431407; }
     .rashi-result { font-size: 0.88rem; color: #374151; background: #f9fafb; padding: 10px; border-radius: 8px; border-left: 3px solid var(--crimson); }
@@ -187,8 +189,8 @@
     .status-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
     .status-meta { font-size: 0.95rem; color: #374151; font-weight: 600; }
     .subcat-bar, .date-filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
-    .subcat-btn { background: #fff; color: var(--navy-dark); border: 1px solid var(--border); padding: 6px 13px; font-size: 0.85rem; border-radius: 999px; }
-    .subcat-btn.active { background: var(--navy); color: #fff; border-color: var(--navy); }
+    .subcat-btn { background: #fff; color: #111827; border: 1px solid var(--border); padding: 6px 13px; font-size: 0.85rem; border-radius: 999px; }
+    .subcat-btn.active { background: #111827; color: #fff; border-color: #111827; }
     .date-filter-bar input[type="date"] { width: auto; min-width: 155px; padding: 6px 10px; font-size: 0.85rem; border-radius: 999px; border: 1px solid #d1d5db; }
 
     .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
@@ -203,34 +205,34 @@
     .card-summary { font-size: 0.94rem; color: #374151; }
     .card-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .read-link { color: var(--crimson); font-weight: 700; font-size: 0.88rem; background: transparent; padding: 0; }
-    .learn-link { color: var(--green); font-weight: 700; font-size: 0.82rem; background: #f0fdfa; border: 1px solid #99f6e4; padding: 4px 8px; border-radius: 999px; }
-    .share-link-btn { color: var(--navy-dark); font-weight: 700; font-size: 0.82rem; background: #eff6ff; border: 1px solid #bfdbfe; padding: 4px 8px; border-radius: 999px; }
+    .learn-link { color: var(--green); font-weight: 700; font-size: 0.82rem; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 8px; border-radius: 999px; }
+    .share-link-btn { color: #111827; font-weight: 700; font-size: 0.82rem; background: #f8fafc; border: 1px solid #cbd5e1; padding: 4px 8px; border-radius: 999px; }
     .fb-group-btn { color: #fff; font-weight: 700; font-size: 0.8rem; background: var(--fb); padding: 4px 9px; border-radius: 999px; }
     .admin-controls { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 
     .english-coach-box {
-      background: #f0fdfa; border: 1px solid #99f6e4; border-radius: 14px;
+      background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 14px;
       padding: 18px; margin-top: 18px; display: flex; flex-direction: column; gap: 12px;
     }
     .english-coach-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
     .vocab-chips { display: flex; flex-wrap: wrap; gap: 8px; }
     .vocab-chip {
       background: #fff; border: 1px solid #cbd5e1; border-radius: 10px;
-      padding: 6px 12px; font-size: 0.86rem; color: var(--navy-dark);
+      padding: 6px 12px; font-size: 0.86rem; color: #111827;
       display: inline-flex; align-items: center; gap: 6px; cursor: pointer;
     }
-    .vocab-chip:hover, .vocab-chip.speaking { background: #ccfbf1; border-color: #0f766e; }
+    .vocab-chip:hover, .vocab-chip.speaking { background: #dcfce7; border-color: #14532d; }
     .translation-box {
       background: #ffffff; border: 1px solid #cbd5e1; border-radius: 10px;
-      padding: 10px 12px; font-size: 0.92rem; color: var(--navy-dark);
+      padding: 10px 12px; font-size: 0.92rem; color: #111827;
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
     }
     .practice-feedback { background: #fff; border-left: 3px solid var(--green); border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; color: #1f2937; }
 
     .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 24px; }
     .dash-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
-    .dash-tab { background: #f1f5f9; color: var(--navy-dark); padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; }
-    .dash-tab.active { background: var(--navy); color: #fff; }
+    .dash-tab { background: #f1f5f9; color: #111827; padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; }
+    .dash-tab.active { background: #111827; color: #fff; }
     .form-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
     .form-group { display: flex; flex-direction: column; gap: 6px; }
     .form-group.full { grid-column: 1 / -1; }
@@ -247,21 +249,21 @@
     .group-launcher-list { display: flex; flex-direction: column; gap: 8px; margin-top: 10px; }
     .group-launcher-row {
       display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;
-      padding: 10px 12px; border: 1px solid #dbeafe; background: #f8fafc; border-radius: 10px;
+      padding: 10px 12px; border: 1px solid #e5e7eb; background: #f8fafc; border-radius: 10px;
     }
 
     .score-box {
-      background: #0f172a; color: #f8fafc; border-radius: 12px; padding: 14px;
+      background: #111827; color: #f8fafc; border-radius: 12px; padding: 14px;
       display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 10px 0;
     }
-    .score-box small { color: #94a3b8; display: block; font-size: 0.78rem; }
+    .score-box small { color: #9ca3af; display: block; font-size: 0.78rem; }
     .score-box strong { font-size: 1.2rem; }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(15, 23, 42, 0.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(17, 24, 39, 0.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
     .modal-box { background: #fff; max-width: 720px; width: 100%; max-height: 88vh; overflow-y: auto; border-radius: 14px; padding: 22px; }
 
-    footer { background: var(--navy-dark); color: #e2e8f0; margin-top: 40px; padding: 24px 16px; }
+    footer { background: #ffffff; color: #111827; border-top: 2px solid #e5e7eb; margin-top: 40px; padding: 24px 16px; }
     .footer-inner { max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
     .hidden { display: none !important; }
   </style>
@@ -271,27 +273,27 @@
     <div class="topbar">
       <div class="brand">
         <div class="brand-logo" id="brandLogoContainer">
-          <!-- দৈনিক কবলা-৭১ হরাইজন্টাল লোগো (গোল বৃত্ত ছাড়া) -->
-          <svg id="brandLogoSvg" viewBox="0 0 560 155" width="100%" height="100%" aria-label="দৈনিক কবলা-৭১">
-            <text x="16" y="42" fill="#f8fafc" font-size="34" font-weight="900">দৈনিক</text>
+          <!-- সাদা ব্যানারের উপরে দৈনিক কবলা-৭১ লোগো -->
+          <svg id="brandLogoSvg" viewBox="0 0 640 190" width="100%" height="100%" aria-label="দৈনিক কবলা-৭১">
+            <text x="12" y="54" fill="#000000" font-size="44" font-weight="900">দৈনিক</text>
             <!-- সূর্যের রশ্মি -->
-            <g stroke="#ef4444" stroke-width="3.2" stroke-linecap="round">
-              <line x1="166" y1="36" x2="144" y2="5" />
-              <line x1="173" y1="36" x2="160" y2="3" />
-              <line x1="180" y1="36" x2="177" y2="2" />
-              <line x1="187" y1="37" x2="195" y2="4" />
-              <line x1="193" y1="39" x2="212" y2="9" />
-              <line x1="198" y1="43" x2="228" y2="17" />
-              <line x1="202" y1="48" x2="241" y2="29" />
-              <line x1="205" y1="53" x2="251" y2="43" />
-              <line x1="207" y1="59" x2="257" y2="59" />
+            <g stroke="#b91c1c" stroke-width="3.6" stroke-linecap="round">
+              <line x1="205" y1="48" x2="178" y2="8" />
+              <line x1="214" y1="48" x2="198" y2="5" />
+              <line x1="223" y1="48" x2="220" y2="4" />
+              <line x1="232" y1="49" x2="243" y2="7" />
+              <line x1="240" y1="52" x2="265" y2="14" />
+              <line x1="247" y1="57" x2="285" y2="25" />
+              <line x1="252" y1="63" x2="302" y2="40" />
+              <line x1="256" y1="70" x2="314" y2="58" />
+              <line x1="258" y1="77" x2="322" y2="78" />
             </g>
             <!-- সবুজ মানচিত্র ও লাল সূর্য -->
-            <path d="M116,32 L134,30 L141,37 L157,38 L167,46 L188,49 L212,53 L222,60 L218,71 L176,73 L132,72 L121,63 L118,48 Z" fill="#16a34a" />
-            <circle cx="179" cy="56" r="14" fill="#dc2626" />
+            <path d="M138,44 L162,41 L171,50 L192,52 L205,62 L233,66 L264,71 L277,80 L272,95 L216,98 L159,96 L145,84 L141,65 Z" fill="#15803d" />
+            <circle cx="221" cy="74" r="18" fill="#b91c1c" />
             <!-- কবলা-৭১ -->
-            <text x="10" y="138" fill="#ef4444" font-size="108" font-weight="900" letter-spacing="-2">কবলা</text>
-            <text x="292" y="140" fill="#22c55e" font-size="112" font-weight="900">-৭১</text>
+            <text x="6" y="172" fill="#991b1b" font-size="136" font-weight="900" letter-spacing="-3">কবলা</text>
+            <text x="346" y="174" fill="#14532d" font-size="140" font-weight="900">-৭১</text>
           </svg>
         </div>
         <div class="brand-meta">
@@ -336,7 +338,7 @@
     <section id="reporterDropSection" class="panel hidden">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:12px;">
         <div>
-          <h2 style="font-size:1.15rem;color:var(--navy-dark);">🔐 প্রতিনিধি ড্রপ বক্স</h2>
+          <h2 style="font-size:1.15rem;color:#111827;">🔐 প্রতিনিধি ড্রপ বক্স</h2>
           <p style="font-size:0.84rem;color:var(--muted);">শুধুমাত্র অনুমোদিত প্রতিনিধি অ্যাডমিন-প্রদত্ত কোড দিয়ে ছবি-সহ সংবাদ পাঠাতে পারবেন</p>
         </div>
         <button type="button" id="closeReporterDropBtn" class="btn-outline">বন্ধ করুন ✕</button>
@@ -443,7 +445,7 @@
           <button type="button" id="copySimLinkBtn" class="btn-link">🔗 লাইভ লিংক</button>
         </div>
         <div id="simLinkDisplay" class="sim-link-mini"></div>
-        <div id="simLinkStatus" style="font-size:0.76rem;color:#0f766e;font-weight:700;"></div>
+        <div id="simLinkStatus" style="font-size:0.76rem;color:#14532d;font-weight:700;"></div>
         <div class="stock-tabs" id="stockTabs">
           <button type="button" class="stock-tab active" data-filter="all">সব</button>
           <button type="button" class="stock-tab" data-filter="up">উঠছে ▲</button>
@@ -506,7 +508,7 @@
         <h2>🎓 দৈনিক কবলা-৭১ ইংরেজি লার্নিং এআই টুল</h2>
         <select id="labArticleSelect" style="max-width:340px;"></select>
       </div>
-      <p id="labEnglishSummary" style="font-size:0.98rem;font-weight:600;color:var(--navy-dark);"></p>
+      <p id="labEnglishSummary" style="font-size:0.98rem;font-weight:600;color:#111827;"></p>
       <div class="vocab-chips" id="labVocabChips"></div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;">
         <button type="button" id="labSpeakBtn" class="btn-subscribe">🔊 উচ্চারণ শুনুন</button>
@@ -560,7 +562,7 @@
           <div class="form-group full" style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
             <button id="submitArticleBtn" type="submit" class="btn-primary">সংরক্ষণ করুন</button>
             <button id="cancelEditBtn" type="button" class="btn-outline hidden">বাতিল</button>
-            <span id="saveStatusMsg" style="font-size:0.85rem;font-weight:700;color:#0f766e;"></span>
+            <span id="saveStatusMsg" style="font-size:0.85rem;font-weight:700;color:#14532d;"></span>
           </div>
         </form>
       </div>
@@ -600,7 +602,7 @@
           <div id="customLogoStatus" style="font-size:0.82rem;color:var(--green);font-weight:700;margin-top:6px;"></div>
         </div>
 
-        <div class="panel" style="padding:14px;margin-bottom:14px;background:#f0fdfa;">
+        <div class="panel" style="padding:14px;margin-bottom:14px;background:#f0fdf4;">
           <div style="display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
             <strong>বেল সাবস্ক্রাইবার তালিকা</strong>
             <span id="adminVisitorSummary"></span>
@@ -608,7 +610,7 @@
           <ul id="adminSubscriberList" class="subscriber-list"></ul>
         </div>
 
-        <div class="panel" style="padding:14px;margin-bottom:14px;background:#eff6ff;">
+        <div class="panel" style="padding:14px;margin-bottom:14px;background:#f8fafc;">
           <strong style="display:block;margin-bottom:8px;">ফেসবুক গ্রুপ তালিকা ম্যানেজ করুন</strong>
           <form id="addFbGroupForm" class="form-grid" style="margin-bottom:8px;">
             <input id="fbGroupNameInput" type="text" placeholder="গ্রুপের নাম (যেমন: অনল দ্রোহী)" required />
@@ -618,7 +620,7 @@
           <ul id="adminFbGroupList" class="subscriber-list"></ul>
         </div>
 
-        <div id="fbAutoQueueStatus" style="font-size:0.84rem;color:#1e40af;font-weight:600;">ফেসবুক কিউ: নিরাপদ ম্যানুয়াল গ্রুপ শেয়ার সক্রিয়</div>
+        <div id="fbAutoQueueStatus" style="font-size:0.84rem;color:#111827;font-weight:600;">ফেসবুক কিউ: নিরাপদ ম্যানুয়াল গ্রুপ শেয়ার সক্রিয়</div>
       </div>
     </section>
 
@@ -662,7 +664,7 @@
         <button id="modalRefreshScoreBtn" class="btn-subscribe">↻ নতুন স্কোর</button>
         <button id="modalCopyScoreBtn" class="btn-link">📋 স্কোর কপি</button>
       </div>
-      <div id="modalCopyScoreMsg" style="font-size:0.82rem;font-weight:700;color:#0f766e;margin-top:8px;"></div>
+      <div id="modalCopyScoreMsg" style="font-size:0.82rem;font-weight:700;color:#14532d;margin-top:8px;"></div>
     </div>
   </div>
 
@@ -671,7 +673,7 @@
       <h3 style="margin-bottom:10px;">পাসওয়ার্ড দিন</h3>
       <form id="pinLoginForm" style="display:flex;flex-direction:column;gap:10px;">
         <input id="pinPasswordInput" type="password" required placeholder="পাসওয়ার্ড" />
-        <div id="pinErrorMsg" style="color:#c81e1e;font-weight:700;"></div>
+        <div id="pinErrorMsg" style="color:#b91c1c;font-weight:700;"></div>
         <button type="submit" class="btn-primary">প্রবেশ করুন</button>
       </form>
     </div>
@@ -683,8 +685,8 @@
         <strong>ফেসবুক গ্রুপে শেয়ার করুন</strong>
         <button id="closeFbGroupModalBtn" class="btn-outline">বন্ধ করুন ✕</button>
       </div>
-      <p id="fbShareArticleTitle" style="font-weight:800;color:var(--navy-dark);margin-bottom:6px;"></p>
-      <p id="fbShareStatusMsg" style="font-size:0.84rem;color:#0f766e;font-weight:700;margin-bottom:10px;"></p>
+      <p id="fbShareArticleTitle" style="font-weight:800;color:#111827;margin-bottom:6px;"></p>
+      <p id="fbShareStatusMsg" style="font-size:0.84rem;color:#14532d;font-weight:700;margin-bottom:10px;"></p>
       <div id="fbGroupLauncherList" class="group-launcher-list"></div>
     </div>
   </div>
@@ -692,7 +694,7 @@
   <div id="detailModal" class="modal-backdrop">
     <div class="modal-box">
       <div style="display:flex;justify-content:space-between;gap:8px;margin-bottom:10px;flex-wrap:wrap;">
-        <strong id="modalCategory" style="color:#c81e1e;"></strong>
+        <strong id="modalCategory" style="color:#b91c1c;"></strong>
         <div style="display:flex;gap:6px;align-items:center;flex-wrap:wrap;">
           <button id="modalFbGroupBtn" class="fb-group-btn">👥 FB গ্রুপ</button>
           <button id="modalCopyLinkBtn" class="share-link-btn">🔗 লিংক কপি</button>
@@ -701,7 +703,7 @@
       </div>
       <h2 id="modalTitle" style="margin-bottom:6px;"></h2>
       <p id="modalDate" style="color:#6b7280;font-size:0.85rem;margin-bottom:8px;"></p>
-      <p id="modalShareStatus" style="color:#0f766e;font-size:0.82rem;font-weight:700;margin-bottom:10px;"></p>
+      <p id="modalShareStatus" style="color:#14532d;font-size:0.82rem;font-weight:700;margin-bottom:10px;"></p>
       <div id="modalMedia" style="margin-bottom:12px;"></div>
       <p id="modalBody" style="white-space:pre-line;"></p>
 
@@ -710,7 +712,7 @@
           <strong>🎓 এই সংবাদের ইংরেজি লার্নিং কার্ড</strong>
           <button type="button" id="modalSpeakBtn" class="btn-subscribe">🔊 শুনুন</button>
         </div>
-        <p id="modalEnglishText" style="font-weight:700;color:var(--navy-dark);"></p>
+        <p id="modalEnglishText" style="font-weight:700;color:#111827;"></p>
         <div id="modalVocabList" class="vocab-chips"></div>
       </div>
     </div>
@@ -720,8 +722,8 @@
     <div class="footer-inner">
       <div><strong>দৈনিক কবলা-৭১</strong> • aftabnagar4@gmail.com</div>
       <div style="display:flex;gap:14px;flex-wrap:wrap;">
-        <a href="#reporter-drop" id="footerReporterDropLink" style="color:#6ee7b7;font-weight:700;text-decoration:none;">🔐 প্রতিনিধি ড্রপ বক্স</a>
-        <a id="facebookAutoLink" href="https://www.facebook.com/profile.php?id=61597522931186" target="_blank" style="color:#93c5fd;">Facebook</a>
+        <a href="#reporter-drop" id="footerReporterDropLink" style="color:#14532d;font-weight:700;text-decoration:none;">🔐 প্রতিনিধি ড্রপ বক্স</a>
+        <a id="facebookAutoLink" href="https://www.facebook.com/profile.php?id=61597522931186" target="_blank" style="color:#111827;font-weight:700;">Facebook</a>
       </div>
     </div>
   </footer>
@@ -1597,7 +1599,7 @@
         const y = h - 14 - ((v - minV) / Math.max(maxV - minV, 1)) * (h - 28);
         i === 0 ? ctx.moveTo(x, y) : ctx.lineTo(x, y);
       });
-      ctx.strokeStyle = isUp ? '#0f766e' : '#b91c1c';
+      ctx.strokeStyle = isUp ? '#14532d' : '#991b1b';
       ctx.lineWidth = 2.5;
       ctx.stroke();
     }
