@@ -160,6 +160,7 @@ function insertArticle(article, itemIndex = 0) {
     const pubMs = parsePubTimestamp(article.pubDate || article.isoDate, nowMs);
     const pubDateIso = new Date(pubMs).toISOString();
     const nowIso = new Date(nowMs).toISOString();
+    const bumpUpdatedTs = article.forceTop === true ? nowMs : pubMs;
 
     db.run(
       `INSERT INTO articles (
@@ -174,24 +175,45 @@ function insertArticle(article, itemIndex = 0) {
         pub_ts = CASE WHEN excluded.pub_ts > articles.pub_ts THEN excluded.pub_ts ELSE articles.pub_ts END,
         image = CASE WHEN excluded.image != '' THEN excluded.image ELSE articles.image END,
         updated_ts = CASE
-          WHEN excluded.pub_ts > articles.pub_ts
+          WHEN excluded.updated_ts > articles.updated_ts
+            OR excluded.pub_ts > articles.pub_ts
             OR (excluded.image != '' AND excluded.image != COALESCE(articles.image, ''))
-          THEN excluded.updated_ts
+          THEN MAX(excluded.updated_ts, articles.updated_ts + 1)
           ELSE articles.updated_ts
         END,
         updated_at = CASE
-          WHEN excluded.pub_ts > articles.pub_ts
+          WHEN excluded.updated_ts > articles.updated_ts
+            OR excluded.pub_ts > articles.pub_ts
             OR (excluded.image != '' AND excluded.image != COALESCE(articles.image, ''))
           THEN excluded.updated_at
           ELSE articles.updated_at
         END`,
-      [title, link, article.source, article.category, pubDateIso, pubMs, pubMs, isBreaking, image, nowIso, nowIso],
+      [title, link, article.source, article.category, pubDateIso, pubMs, bumpUpdatedTs, isBreaking, image, nowIso, nowIso],
       function (err) {
         if (err) {
           console.error(`Insert/update error (${article.source}):`, err.message);
           return resolve({ inserted: false, updated: false });
         }
         resolve({ inserted: this.changes > 0, updated: this.changes > 0 });
+      }
+    );
+  });
+}
+
+function touchArticleToTop(title) {
+  const cleanTitle = String(title || '').replace(/\s+/g, ' ').trim();
+  if (!cleanTitle) return Promise.resolve(false);
+  const nowMs = Date.now();
+  const nowIso = new Date(nowMs).toISOString();
+  return new Promise((resolve) => {
+    db.run(
+      `UPDATE articles
+       SET updated_ts = ?, updated_at = ?
+       WHERE title = ?`,
+      [nowMs, nowIso, cleanTitle],
+      function (err) {
+        if (err) return resolve(false);
+        resolve(this.changes > 0);
       }
     );
   });
@@ -274,6 +296,7 @@ module.exports = {
   db,
   hashCode,
   insertArticle,
+  touchArticleToTop,
   getLatestArticles,
   runScraper: scrapeFeeds
 };
