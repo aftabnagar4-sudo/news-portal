@@ -134,18 +134,9 @@
     .live-stream-head { padding: 12px 16px; background: #111827; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .live-pulse-tag { display: inline-flex; align-items: center; gap: 6px; background: #dc2626; color: #fff; font-size: 0.78rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; }
-    .live-player-wrap {
-      width: 100%;
-      max-width: 420px;
-      margin: 0 auto;
-      aspect-ratio: 9 / 16;
-      max-height: 460px;
-      background: #020617;
-    }
+    .live-player-wrap { width: 100%; aspect-ratio: 16 / 9; max-height: 260px; background: #020617; }
     .live-player-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
-    .live-stream-foot { padding: 10px 16px; font-size: 0.85rem; color: #cbd5e1; display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap; }
-    .live-backup-link { color: #fca5a5; font-weight: 700; text-decoration: none; }
-    .live-backup-link:hover { text-decoration: underline; }
+    .live-stream-foot { padding: 10px 16px; font-size: 0.85rem; color: #cbd5e1; display: flex; justify-content: space-between; flex-wrap: wrap; }
 
     .subscribe-visitor-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
     .visitor-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
@@ -205,13 +196,13 @@
     .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
     .news-card { background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid var(--border); display: flex; flex-direction: column; }
     .news-card.pinned { border: 2px solid var(--crimson); }
-    .card-media { width: 100%; aspect-ratio: 16 / 9; max-height: 220px; background: #f8fafc; overflow: hidden; flex-shrink: 0; }
+    .card-media { width: 100%; aspect-ratio: 16 / 9; max-height: 210px; background: #0f172a; overflow: hidden; }
     .card-media img, .card-media iframe, .card-media video { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; }
-    .card-body { padding: 14px 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; min-width: 0; }
+    .card-body { padding: 16px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
     .card-tags { display: flex; justify-content: space-between; gap: 8px; font-size: 0.82rem; color: var(--crimson-dark); font-weight: 700; }
     .card-date { color: var(--muted); font-weight: 500; font-size: 0.8rem; }
-    .card-title { font-size: 1.15rem; font-weight: 800; line-height: 1.45; overflow-wrap: anywhere; }
-    .card-summary { font-size: 0.94rem; color: #374151; overflow-wrap: anywhere; }
+    .card-title { font-size: 1.15rem; font-weight: 800; line-height: 1.45; }
+    .card-summary { font-size: 0.94rem; color: #374151; }
     .card-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .read-link { color: var(--crimson); font-weight: 700; font-size: 0.88rem; background: transparent; padding: 0; }
     .learn-link { color: var(--green); font-weight: 700; font-size: 0.82rem; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 8px; border-radius: 999px; }
@@ -282,10 +273,8 @@
     <div class="topbar">
       <div class="brand">
         <div class="brand-logo" id="brandLogoContainer">
-          <!-- সাদা ব্যানারের উপরে দৈনিক কবলা-৭১ লোগো -->
           <svg id="brandLogoSvg" viewBox="0 0 640 190" width="100%" height="100%" aria-label="দৈনিক কবলা-৭১">
             <text x="12" y="54" fill="#000000" font-size="44" font-weight="900">দৈনিক</text>
-            <!-- সূর্যের রশ্মি -->
             <g stroke="#b91c1c" stroke-width="3.6" stroke-linecap="round">
               <line x1="205" y1="48" x2="178" y2="8" />
               <line x1="214" y1="48" x2="198" y2="5" />
@@ -297,10 +286,8 @@
               <line x1="256" y1="70" x2="314" y2="58" />
               <line x1="258" y1="77" x2="322" y2="78" />
             </g>
-            <!-- সবুজ মানচিত্র ও লাল সূর্য -->
             <path d="M138,44 L162,41 L171,50 L192,52 L205,62 L233,66 L264,71 L277,80 L272,95 L216,98 L159,96 L145,84 L141,65 Z" fill="#15803d" />
             <circle cx="221" cy="74" r="18" fill="#b91c1c" />
-            <!-- কবলা-৭১ -->
             <text x="6" y="172" fill="#991b1b" font-size="136" font-weight="900" letter-spacing="-3">কবলা</text>
             <text x="346" y="174" fill="#14532d" font-size="140" font-weight="900">-৭১</text>
           </svg>
@@ -317,7 +304,7 @@
     </div>
 
     <div class="ticker-bar">
-      <div class="ticker-label">সর্বশেষ সংবাদ</div>
+      <div class="ticker-label">আজকের সংবাদ</div>
       <div class="ticker-viewport">
         <div id="tickerText" class="ticker-text">● দৈনিক কবলা-৭১ — সত্যের সাথে, সময়ের সাথে</div>
       </div>
@@ -331,6 +318,7 @@
         <button class="nav-btn" data-category="প্রবাসী জীবন">🌍 প্রবাসী জীবন</button>
         <button class="nav-btn" data-category="বিনোদন">বিনোদন</button>
         <button class="nav-btn" data-category="খেলা">খেলা</button>
+        <button class="nav-btn" data-category="মুক্তমত">মুক্তমত</button>
         <button class="nav-btn" data-category="সম্পাদকীয়">সম্পাদকীয়</button>
         <button class="nav-btn" data-category="অনুসন্ধান">অনুসন্ধান</button>
         <button class="nav-btn" data-category="ইংরেজি ল্যাব">🎓 ইংরেজি ল্যাব</button>
@@ -379,6 +367,7 @@
             <option value="জাতীয়">জাতীয়</option>
             <option value="অনুসন্ধান">অনুসন্ধান</option>
             <option value="খেলা">খেলা</option>
+            <option value="মুক্তমত">মুক্তমত</option>
             <option value="বিনোদন">বিনোদন</option>
             <option value="প্রবাসী জীবন">প্রবাসী জীবন</option>
           </select>
@@ -411,24 +400,11 @@
           <strong id="liveStreamHeading">দৈনিক কবলা-৭১ সরাসরি সম্প্রচার</strong>
         </div>
         <div class="live-player-wrap">
-          <iframe
-            id="liveYoutubeFrame"
-            src="https://www.youtube.com/embed/IKEHqQdUw0Y"
-            title="লাইভ টকশো"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
+          <iframe id="liveYoutubeFrame" src="https://www.youtube.com/embed/U_eIcscq3t4" title="লাইভ টকশো" allowfullscreen></iframe>
         </div>
         <div class="live-stream-foot">
           <span id="liveStreamSubtext">সরাসরি টকশো ও বিশেষ আলোচনা</span>
-          <a
-            class="live-backup-link"
-            href="https://youtube.com/shorts/IKEHqQdUw0Y"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            YouTube Shorts-এ দেখুন ↗
-          </a>
+          <span>@দৈনিককবলা৭১</span>
         </div>
       </div>
 
@@ -498,7 +474,7 @@
           <div id="goldCalculatedTotal"><strong>মোট মূল্য:</strong> ৳ ২,০২,০৭৯ (১ ভরি)</div>
         </div>
         <div class="gold-source-note">
-          সূত্র: বাজুস (২৪ ডিসেম্বর ২০২৬ • ভরিতে +১,৫৭৫ টাকা) / <a href="https://elitemart.com.bd" target="_blank" rel="noopener noreferrer">elitemart.com.bd</a>
+          সূত্র: বাজুস (২৫ ডিসেম্বর ২০২৬ • ভরিতে +১,৫৭৫ টাকা) / <a href="https://elitemart.com.bd" target="_blank" rel="noopener noreferrer">elitemart.com.bd</a>
         </div>
       </div>
 
@@ -514,7 +490,7 @@
       </div>
 
       <div class="widget-box">
-        <div class="widget-head"><h2>আজকের রাশিফল (২৪ ডিসেম্বর ২০২৬)</h2></div>
+        <div class="widget-head"><h2>আজকের রাশিফল (২৫ ডিসেম্বর ২০২৬)</h2></div>
         <select id="rashiSelector">
           <option value="মেষ">মেষ</option><option value="বৃষ">বৃষ</option><option value="মিথুন">মিথুন</option>
           <option value="কর্কট">কর্কট</option><option value="সিংহ">সিংহ</option><option value="কন্যা">কন্যা</option>
@@ -570,6 +546,7 @@
               <option value="জাতীয়">জাতীয়</option><option value="আন্তর্জাতিক">আন্তর্জাতিক</option>
               <option value="প্রবাসী জীবন">প্রবাসী জীবন</option>
               <option value="বিনোদন">বিনোদন</option><option value="খেলা">খেলা</option>
+              <option value="মুক্তমত">মুক্তমত</option>
               <option value="সম্পাদকীয়">সম্পাদকীয়</option><option value="অনুসন্ধান">অনুসন্ধান</option>
             </select>
           </div>
@@ -617,7 +594,7 @@
         <div class="panel" style="padding:14px;margin-bottom:14px;background:#f8fafc;">
           <strong style="display:block;margin-bottom:8px;">হেডার / ড্যাশবোর্ড লোগো পরিবর্তন (ঐচ্ছিক URL)</strong>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input id="customLogoUrlInput" type="url" placeholder="নতুন লোগো PNG/SVG URL (খালি রাখলে ডিফল্ট কবলা-৭১ লোগো থাকবে)" style="flex:1;min-width:220px;" />
+            <input id="customLogoUrlInput" type="url" placeholder="নতুন লোগো PNG/SVG URL" style="flex:1;min-width:220px;" />
             <button type="button" id="saveCustomLogoBtn" class="btn-primary">লোগো সেভ</button>
             <button type="button" id="resetCustomLogoBtn" class="btn-outline">ডিফল্ট লোগো</button>
           </div>
@@ -635,7 +612,7 @@
         <div class="panel" style="padding:14px;margin-bottom:14px;background:#f8fafc;">
           <strong style="display:block;margin-bottom:8px;">ফেসবুক গ্রুপ তালিকা ম্যানেজ করুন</strong>
           <form id="addFbGroupForm" class="form-grid" style="margin-bottom:8px;">
-            <input id="fbGroupNameInput" type="text" placeholder="গ্রুপের নাম (যেমন: অনল দ্রোহী)" required />
+            <input id="fbGroupNameInput" type="text" placeholder="গ্রুপের নাম" required />
             <input id="fbGroupUrlInput" type="url" placeholder="https://www.facebook.com/share/g/..." required />
             <button type="submit" class="btn-fb">+ গ্রুপ যুক্ত করুন</button>
           </form>
@@ -752,9 +729,10 @@
 
   <script>
     const APPS_SCRIPT_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbz-DncGDJ9ApGaeatmEUx0secictOYJ6Z1VKz51NzTDNpWmBG2bfzEjhzYL0bU4kzzQ/exec';
+    const API_ARTICLES_URL = '/api/articles';
     const REPORTER_API_URL = '';
     const GOLD_RATE_CSV_URL = '';
-    const LIVE_YOUTUBE_VIDEO_ID = 'IKEHqQdUw0Y';
+    const LIVE_YOUTUBE_VIDEO_ID = 'U_eIcscq3t4';
     const MARKET_FEED_URL = '';
     const FACEBOOK_PAGE_URL = 'https://www.facebook.com/profile.php?id=61597522931186';
     const STORAGE_KEY = 'dainik_kobla_71_articles_v20';
@@ -820,18 +798,18 @@
     ];
 
     const RASHI = {
-      'মেষ': 'দ্রুত সিদ্ধান্তের চেয়ে ধৈর্য বেশি ফল দেবে। আটকে থাকা কাজ গুছিয়ে নিন, অপ্রয়োজনীয় খরচ এড়ান। কথা বলার সময় নরম থাকুন; হালকা ক্লান্তি আসতে পারে।',
-      'বৃষ': 'স্থিরতা ও বাস্তববাদিতা এগিয়ে রাখবে। আয়-ব্যয়ের হিসাব পরিষ্কার রাখুন, পুরনো চুক্তি যাচাই করুন। পরিবারের পরামর্শ কাজে লাগবে; গলা বা ঘাড়ের যত্ন নিন।',
-      'মিথুন': 'যোগাযোগ ও আলোচনায় নতুন সূত্র মিলতে পারে। একাধিক কাজ না নিয়ে অগ্রাধিকার ঠিক করুন। পুরনো পরিচিতের সাথে কথা হতে পারে; ঘুমের রুটিন মানুন।',
-      'কর্কট': 'নিজের সীমা বুঝে কাজ করলে মানসিক চাপ কমবে। দলগত কাজে সমন্বয় জরুরি, বড় বিনিয়োগে তাড়াহুড়ো নয়। আবেগের বশে প্রতিক্রিয়া এড়ান; পেটের যত্ন নিন।',
-      'সিংহ': 'নেতৃত্বের সুযোগ এলেও অন্যের মত শুনুন। সৃজনশীল বা উপস্থাপনার কাজে প্রশংসা মিলতে পারে। সঙ্গীর সাথে সময় কাটান; অতিরিক্ত চাপ থেকে বিরতি নিন।',
-      'কন্যা': 'খুঁটিনাটি যাচাই করলে বড় ভুল এড়ানো যাবে। নথিপত্র, বিল বা সময়সূচি গুছিয়ে রাখুন। ছোটখাটো বিষয়ে খুঁতখুঁতে ভাব কমান; বিশ্রাম নিন।',
-      'তুলা': 'ভারসাম্য বজায় রাখাই প্রধান চাবিকাঠি। অংশীদারিত্বের কাজে স্বচ্ছতা রাখুন, ব্যয়ে সংযমী হন। মতবিরোধ মিটিয়ে নেওয়ার অনুকূল সময়; পানি পানে মন দিন।',
-      'বৃশ্চিক': 'অন্তর্দৃষ্টি কাজ করবে, তবে গোপনীয়তা বজায় রাখুন। গবেষণা বা বিশ্লেষণে গতি আসবে, ঋণ এড়িয়ে চলুন। বিশ্বাসের জায়গা যাচাই করুন; মানসিক প্রশান্তির চর্চা করুন।',
-      'ধনু': 'নতুন পরিকল্পনা বা শেখার আগ্রহ বাড়তে পারে। ভ্রমণ বা দূরবর্তী যোগাযোগে অগ্রগতি হতে পারে। খোলামেলা আলোচনায় ভুল বোঝাবুঝি কাটবে; হাঁটাচলা রাখুন।',
-      'মকর': 'দায়িত্বশীলতা ও শৃঙ্খলায় দিনটি সামলে নিতে পারবেন। ক্যারিয়ারে দীর্ঘমেয়াদী লক্ষ্যে নজর দিন। কাজের চাপে পরিবারকে অবহেলা করবেন না; কোমরের যত্ন নিন।',
-      'কুম্ভ': 'ভিন্নধর্মী সমাধান পুরনো জট খুলতে পারে। নেটওয়ার্কিং ও প্রযুক্তিভিত্তিক কাজে সুবিধা মিলতে পারে। বন্ধুদের সাথে মতবিনিময় ভালো লাগবে; স্ক্রিন টাইম কমান।',
-      'মীন': 'কল্পনার সাথে বাস্তব সময়সূচি মিলিয়ে চলুন। বকেয়া কাজ শেষ করুন, অস্পষ্ট প্রতিশ্রুতি নয়। সহানুভূতিশীল থাকুন, তবে নিজের কাজ পিছিয়ে দেবেন না।'
+      'মেষ': 'দ্রুত সিদ্ধান্তের চেয়ে ধৈর্য বেশি ফল দেবে। আটকে থাকা কাজ গুছিয়ে নিন, অপ্রয়োজনীয় খরচ এড়ান।',
+      'বৃষ': 'স্থিরতা ও বাস্তববাদিতা এগিয়ে রাখবে। আয়-ব্যয়ের হিসাব পরিষ্কার রাখুন, পুরনো চুক্তি যাচাই করুন।',
+      'মিথুন': 'যোগাযোগ ও আলোচনায় নতুন সূত্র মিলতে পারে। একাধিক কাজ না নিয়ে অগ্রাধিকার ঠিক করুন।',
+      'কর্কট': 'নিজের সীমা বুঝে কাজ করলে মানসিক চাপ কমবে। দলগত কাজে সমন্বয় জরুরি।',
+      'সিংহ': 'নেতৃত্বের সুযোগ এলেও অন্যের মত শুনুন। সৃজনশীল কাজে প্রশংসা মিলতে পারে।',
+      'কন্যা': 'খুঁটিনাটি যাচাই করলে বড় ভুল এড়ানো যাবে। নথিপত্র ও সময়সূচি গুছিয়ে রাখুন।',
+      'তুলা': 'ভারসাম্য বজায় রাখাই প্রধান চাবিকাঠি। অংশীদারিত্বের কাজে স্বচ্ছতা রাখুন।',
+      'বৃশ্চিক': 'অন্তর্দৃষ্টি কাজ করবে, তবে গোপনীয়তা বজায় রাখুন। ঋণ এড়িয়ে চলুন।',
+      'ধনু': 'নতুন পরিকল্পনা বা শেখার আগ্রহ বাড়তে পারে। ভ্রমণ বা যোগাযোগে অগ্রগতি হতে পারে।',
+      'মকর': 'দায়িত্বশীলতা ও শৃঙ্খলায় দিনটি সামলে নিতে পারবেন। ক্যারিয়ারে নজর দিন।',
+      'কুম্ভ': 'ভিন্নধর্মী সমাধান পুরনো জট খুলতে পারে। প্রযুক্তিভিত্তিক কাজে সুবিধা মিলতে পারে।',
+      'মীন': 'কল্পনার সাথে বাস্তব সময়সূচি মিলিয়ে চলুন। বকেয়া কাজ শেষ করুন।'
     };
 
     const VOCAB_SETS = {
@@ -839,6 +817,7 @@
       'আন্তর্জাতিক': [[ { word: 'diplomacy', bn: 'কূটনীতি' }, { word: 'summit', bn: 'শীর্ষ সম্মেলন' }, { word: 'sanction', bn: 'নিষেধাজ্ঞা' }, { word: 'envoy', bn: 'দূত' }, { word: 'treaty', bn: 'চুক্তি' }, { word: 'global', bn: 'বৈশ্বিক' } ]],
       'প্রবাসী জীবন': [[ { word: 'remittance', bn: 'রেমিট্যান্স' }, { word: 'expatriate', bn: 'প্রবাসী' }, { word: 'permit', bn: 'অনুমতিপত্র' }, { word: 'welfare', bn: 'কল্যাণ' }, { word: 'consulate', bn: 'কনস্যুলেট' }, { word: 'integration', bn: 'অন্তর্ভুক্তি' } ]],
       'খেলা': [[ { word: 'fixture', bn: 'খেলার সূচি' }, { word: 'squad', bn: 'দল' }, { word: 'wicket', bn: 'উইকেট' }, { word: 'qualifier', bn: 'বাছাইপর্ব' }, { word: 'trophy', bn: 'ট্রফি' }, { word: 'captaincy', bn: 'অধিনায়কত্ব' } ]],
+      'মুক্তমত': [[ { word: 'opinion', bn: 'মতামত' }, { word: 'debate', bn: 'বিতর্ক' }, { word: 'column', bn: 'নিবন্ধ' }, { word: 'discourse', bn: 'আলোচনা' }, { word: 'insight', bn: 'অন্তর্দৃষ্টি' }, { word: 'viewpoint', bn: 'দৃষ্টিভঙ্গি' } ]],
       'বিনোদন': [[ { word: 'premiere', bn: 'প্রথম প্রদর্শনী' }, { word: 'mystery', bn: 'রহস্য' }, { word: 'wonder', bn: 'বিস্ময়' }, { word: 'script', bn: 'চিত্রনাট্য' }, { word: 'audience', bn: 'দর্শক' }, { word: 'critique', bn: 'সমালোচনা' } ]],
       'সম্পাদকীয়': [[ { word: 'editorial', bn: 'সম্পাদকীয়' }, { word: 'perspective', bn: 'দৃষ্টিভঙ্গি' }, { word: 'accountability', bn: 'জবাবদিহি' }, { word: 'consensus', bn: 'ঐকমত্য' }, { word: 'reform', bn: 'সংস্কার' }, { word: 'ethics', bn: 'নৈতিকতা' } ]],
       'অনুসন্ধান': [[ { word: 'investigation', bn: 'অনুসন্ধান' }, { word: 'evidence', bn: 'প্রমাণ' }, { word: 'disclosure', bn: 'প্রকাশ' }, { word: 'audit', bn: 'নিরীক্ষা' }, { word: 'whistleblower', bn: 'তথ্যফাঁসকারী' }, { word: 'probe', bn: 'তদন্ত' } ]]
@@ -856,6 +835,47 @@
       const m = s.match(/\]\((https?:\/\/[^)]+)\)/);
       return m ? m[1].trim() : s.replace(/\[[^\]]*\]/g, '').trim();
     };
+
+    function parseDateMs(raw = '') {
+      if (typeof raw === 'number' && Number.isFinite(raw)) return raw;
+      const norm = fromBn(String(raw || '')).replace(/,/g, ' ').replace(/\s+/g, ' ').trim();
+      if (!norm) return 0;
+      const iso = norm.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
+      if (iso) return new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]), 12, 0, 0).getTime();
+      const dmy = norm.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
+      if (dmy) return new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1]), 12, 0, 0).getTime();
+      const nums = norm.match(/\d+/g);
+      if (nums && nums.length >= 2) {
+        const day = Number(nums[0]); const year = Number(nums[nums.length - 1]);
+        for (const m of BANGLA_MONTHS) {
+          if (norm.includes(m.key) && day >= 1 && day <= 31 && year > 1900) return new Date(year, m.idx, day, 12, 0, 0).getTime();
+        }
+      }
+      const t = Date.parse(norm);
+      return Number.isFinite(t) ? t : 0;
+    }
+
+    function getSortTime(a) {
+      return Math.max(
+        Number(a?.updated_ts) || 0,
+        Number(a?.updatedTs) || 0,
+        parseDateMs(a?.updated_at || a?.updatedAt || ''),
+        Number(a?.ts) || 0,
+        Number(a?.pub_ts) || 0,
+        parseDateMs(a?.createdAt || a?.date || a?.pubDate || '')
+      );
+    }
+
+    function compareLatestFirst(a, b) {
+      const diff = getSortTime(b) - getSortTime(a);
+      if (diff !== 0) return diff;
+
+      const idA = Number(String(a?.id || '').replace(/\D+/g, '')) || 0;
+      const idB = Number(String(b?.id || '').replace(/\D+/g, '')) || 0;
+      if (idB !== idA) return idB - idA;
+
+      return (b?.order ?? -1) - (a?.order ?? -1);
+    }
 
     function applyBrandLogo() {
       const container = document.getElementById('brandLogoContainer');
@@ -920,14 +940,8 @@
       `).join('') : '<li class="subscriber-item">এখনো কোনো প্রতিনিধি কোড তৈরি হয়নি।</li>';
     }
 
-    window.toggleRepCode = (id) => {
-      saveRepCodes(loadRepCodes().map((c) => c.id === id ? { ...c, active: !c.active } : c));
-      renderReporterCodes();
-    };
-    window.deleteRepCode = (id) => {
-      saveRepCodes(loadRepCodes().filter((c) => c.id !== id));
-      renderReporterCodes();
-    };
+    window.toggleRepCode = (id) => { saveRepCodes(loadRepCodes().map((c) => c.id === id ? { ...c, active: !c.active } : c)); renderReporterCodes(); };
+    window.deleteRepCode = (id) => { saveRepCodes(loadRepCodes().filter((c) => c.id !== id)); renderReporterCodes(); };
 
     function renderReporterQueue() {
       updateRepQueueBadge();
@@ -965,17 +979,19 @@
       const queue = loadRepQueue();
       const target = queue.find((r) => String(r.id) === String(id));
       if (!target) return;
-      const now = new Date();
+      const nowMs = Date.now();
       const art = {
-        id: 'art-' + Date.now(),
+        id: 'art-' + nowMs,
         title: target.title,
         category: normCat(target.category || 'জাতীয়'),
         summary: `${target.summary}\n\n[প্রতিনিধি: ${target.reporter}, ${target.district}]`,
         image: target.images?.[0]?.dataUrl || '',
         pinned: false,
         approved: true,
-        createdAt: toIso(now),
-        ts: now.getTime(),
+        createdAt: toIso(new Date(nowMs)),
+        updatedAt: new Date(nowMs).toISOString(),
+        ts: nowMs,
+        updatedTs: nowMs,
         pendingSync: true
       };
       const articles = loadArticles();
@@ -987,10 +1003,7 @@
       renderPortal();
     };
 
-    window.deleteReporterItem = (id) => {
-      saveRepQueue(loadRepQueue().filter((r) => String(r.id) !== String(id)));
-      renderReporterQueue();
-    };
+    window.deleteReporterItem = (id) => { saveRepQueue(loadRepQueue().filter((r) => String(r.id) !== String(id))); renderReporterQueue(); };
 
     function switchAdminTab(tabName) {
       document.querySelectorAll('#adminDashTabs .dash-tab').forEach((b) => b.classList.toggle('active', b.dataset.adminTab === tabName));
@@ -1007,11 +1020,7 @@
       u.searchParams.set('feed', 'dsex-sim');
       return u.toString();
     }
-
-    function renderSimLink() {
-      const el = document.getElementById('simLinkDisplay');
-      if (el) el.textContent = buildSimulatedLiveUrl();
-    }
+    function renderSimLink() { const el = document.getElementById('simLinkDisplay'); if (el) el.textContent = buildSimulatedLiveUrl(); }
 
     function syncScoreModal() {
       const last = dsexPoints[dsexPoints.length - 1];
@@ -1029,7 +1038,7 @@
     }
 
     function applyLiveStreamPlayer(videoId) {
-      const id = String(videoId || '').trim() || 'IKEHqQdUw0Y';
+      const id = String(videoId || '').trim() || 'U_eIcscq3t4';
       const frame = document.getElementById('liveYoutubeFrame');
       if (frame) {
         const expectedSrc = `https://www.youtube.com/embed/${encodeURIComponent(id)}`;
@@ -1037,11 +1046,7 @@
       }
     }
 
-    function getArticleLink(id) {
-      const cleanId = encodeURIComponent(String(id || '').trim());
-      return `${window.location.origin}/news/${cleanId}`;
-    }
-
+    function getArticleLink(id) { return `${window.location.origin}/news/${encodeURIComponent(String(id || '').trim())}`; }
     function saveFbGroups(list) { try { localStorage.setItem(FB_GROUPS_KEY, JSON.stringify(list)); } catch {} }
     function loadFbGroups() {
       try {
@@ -1070,12 +1075,7 @@
         </li>
       `).join('');
     }
-
-    window.removeFbGroup = (id) => {
-      const next = loadFbGroups().filter((g) => String(g.id) !== String(id));
-      saveFbGroups(next.length ? next : DEFAULT_FB_GROUPS);
-      renderAdminFbGroups();
-    };
+    window.removeFbGroup = (id) => { const next = loadFbGroups().filter((g) => String(g.id) !== String(id)); saveFbGroups(next.length ? next : DEFAULT_FB_GROUPS); renderAdminFbGroups(); };
 
     async function copyTextToClipboard(text) {
       try { await navigator.clipboard.writeText(text); return true; }
@@ -1085,14 +1085,10 @@
         const ok = document.execCommand('copy'); document.body.removeChild(tmp); return ok;
       }
     }
-
     async function copyArticleLink(id, statusElId = '') {
       const url = getArticleLink(id);
       const copied = await copyTextToClipboard(url);
-      if (statusElId) {
-        const el = document.getElementById(statusElId);
-        if (el) el.textContent = copied ? `লিংক কপি হয়েছে: ${url}` : url;
-      }
+      if (statusElId) { const el = document.getElementById(statusElId); if (el) el.textContent = copied ? `লিংক কপি হয়েছে: ${url}` : url; }
     }
 
     window.openFbGroupModal = (id) => {
@@ -1113,26 +1109,8 @@
       document.getElementById('fbGroupModal').classList.add('open');
     };
 
-    function parseDateMs(raw = '') {
-      const norm = fromBn(String(raw || '')).replace(/,/g, ' ').replace(/\s+/g, ' ').trim();
-      if (!norm) return 0;
-      const iso = norm.match(/^(\d{4})[-/](\d{1,2})[-/](\d{1,2})/);
-      if (iso) return new Date(Number(iso[1]), Number(iso[2]) - 1, Number(iso[3]), 12, 0, 0).getTime();
-      const dmy = norm.match(/^(\d{1,2})[-/](\d{1,2})[-/](\d{4})/);
-      if (dmy) return new Date(Number(dmy[3]), Number(dmy[2]) - 1, Number(dmy[1]), 12, 0, 0).getTime();
-      const nums = norm.match(/\d+/g);
-      if (nums && nums.length >= 2) {
-        const day = Number(nums[0]); const year = Number(nums[nums.length - 1]);
-        for (const m of BANGLA_MONTHS) {
-          if (norm.includes(m.key) && day >= 1 && day <= 31 && year > 1900) return new Date(year, m.idx, day, 12, 0, 0).getTime();
-        }
-      }
-      const t = Date.parse(norm);
-      return Number.isFinite(t) ? t : 0;
-    }
-
     function getArticleIso(a) {
-      const ms = parseDateMs(a.createdAt || a.date || '');
+      const ms = getSortTime(a);
       if (ms > 0) return toIso(new Date(ms));
       const raw = fromBn(String(a.createdAt || a.date || ''));
       if (raw.includes('20') && raw.includes('ডিসে')) return '2026-12-20';
@@ -1264,7 +1242,7 @@
     }
 
     async function renderEnglishLab(forceAi = false) {
-      const approved = loadArticles().filter((a) => a.approved !== false);
+      const approved = loadArticles().filter((a) => a.approved !== false).sort(compareLatestFirst);
       const sel = document.getElementById('labArticleSelect');
       const prevVal = sel.value;
       if (approved.length) {
@@ -1364,7 +1342,11 @@
       const title = String(row.title || '').trim();
       const summary = String(row.content || row.summary || '').trim();
       if (!title && !summary) return null;
-      const dateStr = String(row.date || row.createdAt || row.publishedAt || row.f || '').trim();
+      const dateStr = String(row.date || row.createdAt || row.publishedAt || row.pubDate || row.f || '').trim();
+      const updatedStr = String(row.updatedAt || row.updated_at || row.modifiedAt || '').trim();
+      const pubTs = Number(row.pub_ts) || parseDateMs(dateStr);
+      const updatedTs = Number(row.updated_ts) || parseDateMs(updatedStr);
+      const effectiveTs = Math.max(pubTs, updatedTs);
       return {
         id: String(row.id ?? `sheet-${idx + 1}`),
         title: title || 'শিরোনামহীন সংবাদ',
@@ -1375,8 +1357,11 @@
         videoUrl: String(row.videoUrl || row.video || '').trim(),
         pinned: Boolean(row.pinned),
         approved: row.approved !== false,
-        createdAt: dateStr || '২৪ ডিসেম্বর ২০২৬',
-        ts: parseDateMs(dateStr),
+        createdAt: dateStr || '২৫ ডিসেম্বর ২০২৬',
+        updatedAt: updatedStr,
+        pub_ts: pubTs,
+        updated_ts: updatedTs,
+        ts: effectiveTs,
         order: idx,
         fromSheet: true
       };
@@ -1390,7 +1375,9 @@
         if (item && !deleted.has(String(item.id))) byId.set(String(item.id), item);
       });
       localRows.forEach((localItem) => {
-        if (localItem && localItem.pendingSync && !deleted.has(String(localItem.id)) && !byId.has(String(localItem.id))) {
+        if (!localItem || deleted.has(String(localItem.id))) return;
+        const existing = byId.get(String(localItem.id));
+        if (!existing || (localItem.pendingSync && getSortTime(localItem) >= getSortTime(existing))) {
           byId.set(String(localItem.id), localItem);
         }
       });
@@ -1399,22 +1386,41 @@
 
     async function syncFromCloud() {
       syncGoldRateFromCsv();
-      try {
-        const res = await fetch(`${APPS_SCRIPT_WEB_APP_URL}?t=${Date.now()}`, { cache: 'no-store' });
-        const data = await res.json();
-        const rows = Array.isArray(data.data) ? data.data : Array.isArray(data.articles) ? data.articles : [];
-        const normalized = rows.map(normalizeRow).filter((item) => item && !loadDeletedIds().has(String(item.id)));
-        if (normalized.length) {
-          const merged = mergeCloudAndLocal(normalized);
-          saveArticles(merged);
-          const timeStr = new Date().toLocaleTimeString('bn-BD');
-          document.getElementById('cloudSyncStatusText').textContent = `ক্লাউড সিঙ্ক সক্রিয় (${timeStr}): ${merged.length}টি সংবাদ লোড হয়েছে।`;
-          document.getElementById('cloudSyncBadge').textContent = 'LIVE CLOUD';
-        }
-        if (Array.isArray(data.goldRate) && data.goldRate.length) renderGoldRate(data.goldRate);
-        if (Array.isArray(data.panchika) && data.panchika.length) renderPanchika(data.panchika);
-        if (Array.isArray(data.rashi) && data.rashi.length) renderRashi(data.rashi);
-      } catch {
+      let loadedRows = [];
+      let sourceLabel = '';
+
+      if (API_ARTICLES_URL) {
+        try {
+          const res = await fetch(`${API_ARTICLES_URL}?limit=100&t=${Date.now()}`, { cache: 'no-store' });
+          if (res.ok) {
+            const data = await res.json();
+            const rows = Array.isArray(data) ? data : Array.isArray(data.articles) ? data.articles : Array.isArray(data.data) ? data.data : [];
+            loadedRows = rows.map(normalizeRow).filter((item) => item && !loadDeletedIds().has(String(item.id)));
+            if (loadedRows.length) sourceLabel = 'SQLITE API';
+          }
+        } catch {}
+      }
+
+      if (!loadedRows.length && APPS_SCRIPT_WEB_APP_URL) {
+        try {
+          const res = await fetch(`${APPS_SCRIPT_WEB_APP_URL}?t=${Date.now()}`, { cache: 'no-store' });
+          const data = await res.json();
+          const rows = Array.isArray(data.data) ? data.data : Array.isArray(data.articles) ? data.articles : [];
+          loadedRows = rows.map(normalizeRow).filter((item) => item && !loadDeletedIds().has(String(item.id)));
+          if (loadedRows.length) sourceLabel = 'LIVE CLOUD';
+          if (Array.isArray(data.goldRate) && data.goldRate.length) renderGoldRate(data.goldRate);
+          if (Array.isArray(data.panchika) && data.panchika.length) renderPanchika(data.panchika);
+          if (Array.isArray(data.rashi) && data.rashi.length) renderRashi(data.rashi);
+        } catch {}
+      }
+
+      if (loadedRows.length) {
+        const merged = mergeCloudAndLocal(loadedRows).sort(compareLatestFirst);
+        saveArticles(merged);
+        const timeStr = new Date().toLocaleTimeString('bn-BD');
+        document.getElementById('cloudSyncStatusText').textContent = `সিঙ্ক সক্রিয় (${timeStr}): ${merged.length}টি সংবাদ (নতুন সবার ওপরে)।`;
+        document.getElementById('cloudSyncBadge').textContent = sourceLabel || 'SYNCED';
+      } else {
         document.getElementById('cloudSyncStatusText').textContent = 'লোকাল ক্যাশ থেকে সংবাদ দেখানো হচ্ছে।';
         document.getElementById('cloudSyncBadge').textContent = 'OFFLINE';
       }
@@ -1436,7 +1442,14 @@
     function renderPortal() {
       const all = loadArticles();
       const approved = all.filter((a) => a.approved !== false);
-      document.getElementById('tickerText').textContent = approved.length ? approved.map((a) => `● ${a.title}`).join('   |   ') : '● দৈনিক কবলা-৭১';
+      const todayIso = toIso(new Date());
+
+      const sortedApproved = [...approved].sort(compareLatestFirst);
+      const todayTickerItems = sortedApproved.filter((a) => getArticleIso(a) === todayIso);
+      const tickerItems = todayTickerItems.length ? todayTickerItems : sortedApproved.slice(0, 5);
+      document.getElementById('tickerText').textContent = tickerItems.length
+        ? tickerItems.map((a) => `● ${a.title}`).join('   |   ')
+        : '● দৈনিক কবলা-৭১';
 
       const labSection = document.getElementById('englishLabSection');
       const newsContainer = document.getElementById('newsContainer');
@@ -1456,7 +1469,6 @@
       if (activeCategory === 'বিনোদন') subNav.classList.remove('hidden');
       else { subNav.classList.add('hidden'); activeSubCategory = 'সব'; }
 
-      const todayIso = toIso(new Date());
       const targetIso = activeDateMode === 'today' ? todayIso : activeNewsDate;
 
       const filtered = all.filter((item) => {
@@ -1467,7 +1479,7 @@
         return catOk && subOk && dateOk && statusOk;
       });
 
-      filtered.sort((a, b) => (b.ts || parseDateMs(b.createdAt)) - (a.ts || parseDateMs(a.createdAt)) || (a.order ?? 999) - (b.order ?? 999));
+      filtered.sort(compareLatestFirst);
 
       const dateText = activeDateMode === 'all' ? 'সব তারিখ' : `তারিখ: ${targetIso}`;
       document.getElementById('statusText').textContent =
@@ -1533,16 +1545,11 @@
     function openArticleFromHash() {
       const h = window.location.hash || '';
       if (h === '#reporter-drop') { openReporterDrop(false); return; }
-
       const pathMatch = window.location.pathname.match(/^\/news\/([^/]+)$/);
       if (pathMatch) {
         const pathId = decodeURIComponent(pathMatch[1]);
-        if (pathId && loadArticles().some((a) => String(a.id) === pathId)) {
-          openModal(pathId);
-          return;
-        }
+        if (pathId && loadArticles().some((a) => String(a.id) === pathId)) { openModal(pathId); return; }
       }
-
       if (!h.startsWith('#news-')) return;
       const id = decodeURIComponent(h.slice(6));
       if (id && loadArticles().some((a) => String(a.id) === id)) openModal(id);
@@ -1573,10 +1580,11 @@
     };
 
     window.toggleApprove = (id) => {
+      const nowMs = Date.now();
       let updated = null;
       const next = loadArticles().map((a) => {
         if (String(a.id) !== String(id)) return a;
-        updated = { ...a, approved: a.approved === false, pendingSync: true };
+        updated = { ...a, approved: a.approved === false, updatedAt: new Date(nowMs).toISOString(), updatedTs: nowMs, ts: nowMs, pendingSync: true };
         return updated;
       });
       saveArticles(next);
@@ -1592,10 +1600,7 @@
       saveArticles(loadArticles().filter((a) => String(a.id) !== key));
       if (target) pushArticleToCloud('delete', target);
       else pushArticleToCloud('delete', { id: key });
-      if (currentModalId === key) {
-        document.getElementById('detailModal').classList.remove('open');
-        currentModalId = '';
-      }
+      if (currentModalId === key) { document.getElementById('detailModal').classList.remove('open'); currentModalId = ''; }
       renderPortal();
     };
 
@@ -1670,9 +1675,7 @@
         badge.className = 'live-badge';
         badge.textContent = 'LIVE DSE';
       }
-      renderMarketGraph();
-      renderStockList();
-      syncScoreModal();
+      renderMarketGraph(); renderStockList(); syncScoreModal();
     }
 
     function updateGoldCalc() {
@@ -1705,15 +1708,11 @@
     document.getElementById('saveCustomLogoBtn').addEventListener('click', () => {
       const url = document.getElementById('customLogoUrlInput').value.trim();
       const status = document.getElementById('customLogoStatus');
-      if (url && !/^https?:\/\//i.test(url)) {
-        status.textContent = 'সঠিক http/https লোগো URL দিন।';
-        return;
-      }
+      if (url && !/^https?:\/\//i.test(url)) { status.textContent = 'সঠিক http/https লোগো URL দিন।'; return; }
       try { localStorage.setItem(CUSTOM_LOGO_KEY, url); } catch {}
       applyBrandLogo();
       status.textContent = url ? 'কাস্টম লোগো সংরক্ষিত হয়েছে।' : 'ডিফল্ট কবলা-৭১ লোগো সেট হয়েছে।';
     });
-
     document.getElementById('resetCustomLogoBtn').addEventListener('click', () => {
       try { localStorage.removeItem(CUSTOM_LOGO_KEY); } catch {}
       applyBrandLogo();
@@ -1726,54 +1725,39 @@
       if (window.location.hash === '#reporter-drop') history.replaceState(null, '', window.location.pathname + window.location.search);
     });
     document.getElementById('repLockBtn').addEventListener('click', () => {
-      verifiedReporterCode = '';
-      document.getElementById('repCodeInput').value = '';
-      document.getElementById('reporterDropForm').classList.add('hidden');
-      document.getElementById('reporterAuthBox').classList.remove('hidden');
+      verifiedReporterCode = ''; document.getElementById('repCodeInput').value = '';
+      document.getElementById('reporterDropForm').classList.add('hidden'); document.getElementById('reporterAuthBox').classList.remove('hidden');
     });
-
     document.getElementById('repUnlockBtn').addEventListener('click', async () => {
       const code = document.getElementById('repCodeInput').value.trim();
       const msg = document.getElementById('repAuthMsg');
       if (!code) { msg.textContent = 'পাসওয়ার্ড/কোড দিন।'; return; }
-
       if (REPORTER_API_URL) {
         msg.textContent = 'যাচাই হচ্ছে...';
         try {
-          const res = await fetch(`${REPORTER_API_URL}/auth`, {
-            method: 'POST', headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({ code })
-          });
+          const res = await fetch(`${REPORTER_API_URL}/auth`, { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ code }) });
           if (!res.ok) { msg.textContent = 'অবৈধ বা নিষ্ক্রিয় প্রতিনিধি কোড।'; return; }
-          verifiedReporterCode = code;
-          msg.textContent = '';
-          document.getElementById('reporterAuthBox').classList.add('hidden');
-          document.getElementById('reporterDropForm').classList.remove('hidden');
+          verifiedReporterCode = code; msg.textContent = '';
+          document.getElementById('reporterAuthBox').classList.add('hidden'); document.getElementById('reporterDropForm').classList.remove('hidden');
         } catch { msg.textContent = 'সার্ভারে সংযোগ করা যায়নি।'; }
         return;
       }
-
-      verifiedReporterCode = code;
-      msg.textContent = '';
+      verifiedReporterCode = code; msg.textContent = '';
       document.getElementById('repDropStatus').textContent = 'ডেমো মোড: সার্ভার URL না থাকায় লোকাল কিউতে জমা হবে।';
-      document.getElementById('reporterAuthBox').classList.add('hidden');
-      document.getElementById('reporterDropForm').classList.remove('hidden');
+      document.getElementById('reporterAuthBox').classList.add('hidden'); document.getElementById('reporterDropForm').classList.remove('hidden');
     });
 
     document.getElementById('repPhotos').addEventListener('change', async (e) => {
       const files = Array.from(e.target.files || []).slice(0, 3);
       const preview = document.getElementById('repPhotoPreview');
-      preview.innerHTML = '';
-      repEncodedImages = [];
+      preview.innerHTML = ''; repEncodedImages = [];
       for (const f of files) {
         if (f.size > 3 * 1024 * 1024) continue;
         const dataUrl = await new Promise((resolve) => {
           const r = new FileReader(); r.onload = () => resolve(String(r.result || '')); r.readAsDataURL(f);
         });
         repEncodedImages.push({ name: f.name, dataUrl });
-        const img = document.createElement('img');
-        img.src = dataUrl; img.alt = f.name;
-        preview.appendChild(img);
+        const img = document.createElement('img'); img.src = dataUrl; img.alt = f.name; preview.appendChild(img);
       }
     });
 
@@ -1781,39 +1765,24 @@
       e.preventDefault();
       const st = document.getElementById('repDropStatus');
       const entry = {
-        id: 'rep-' + Date.now(),
-        reporter: document.getElementById('repName').value.trim(),
-        district: document.getElementById('repDistrict').value.trim(),
-        category: document.getElementById('repCategory').value,
-        title: document.getElementById('repTitle').value.trim(),
-        summary: document.getElementById('repBody').value.trim(),
-        images: repEncodedImages,
-        status: 'pending',
-        submittedAt: new Date().toISOString()
+        id: 'rep-' + Date.now(), reporter: document.getElementById('repName').value.trim(),
+        district: document.getElementById('repDistrict').value.trim(), category: document.getElementById('repCategory').value,
+        title: document.getElementById('repTitle').value.trim(), summary: document.getElementById('repBody').value.trim(),
+        images: repEncodedImages, status: 'pending', submittedAt: new Date().toISOString()
       };
-      const queue = loadRepQueue(); queue.unshift(entry); saveRepQueue(queue);
-      updateRepQueueBadge();
-
+      const queue = loadRepQueue(); queue.unshift(entry); saveRepQueue(queue); updateRepQueueBadge();
       if (REPORTER_API_URL) {
         try {
-          const fd = new FormData();
-          fd.append('code', verifiedReporterCode);
+          const fd = new FormData(); fd.append('code', verifiedReporterCode);
           Object.entries(entry).forEach(([k, v]) => fd.append(k, typeof v === 'string' ? v : JSON.stringify(v)));
           const res = await fetch(`${REPORTER_API_URL}/submit`, { method: 'POST', body: fd });
           st.textContent = res.ok ? '✅ সংবাদ ও ছবি সার্ভারে জমা হয়েছে।' : '⚠️ সার্ভারে ত্রুটি, লোকাল কিউতে রাখা হয়েছে।';
         } catch { st.textContent = '⚠️ নেটওয়ার্ক সমস্যা, লোকাল কিউতে সংরক্ষিত হয়েছে।'; }
-      } else {
-        st.textContent = '✅ লোকাল কিউতে জমা হয়েছে (ক্রস-ব্রাউজারের জন্য REPORTER_API_URL দিন)।';
-      }
-      e.target.reset();
-      document.getElementById('repPhotoPreview').innerHTML = '';
-      repEncodedImages = [];
+      } else { st.textContent = '✅ লোকাল কিউতে জমা হয়েছে।'; }
+      e.target.reset(); document.getElementById('repPhotoPreview').innerHTML = ''; repEncodedImages = [];
     });
 
-    document.getElementById('adminDashTabs').addEventListener('click', (e) => {
-      const b = e.target.closest('.dash-tab');
-      if (b) switchAdminTab(b.dataset.adminTab);
-    });
+    document.getElementById('adminDashTabs').addEventListener('click', (e) => { const b = e.target.closest('.dash-tab'); if (b) switchAdminTab(b.dataset.adminTab); });
     document.getElementById('syncReporterQueueBtn').addEventListener('click', renderReporterQueue);
     document.getElementById('generateRepCodeForm').addEventListener('submit', (e) => {
       e.preventDefault();
@@ -1821,15 +1790,10 @@
       const district = document.getElementById('repCodeDistrictInput').value.trim();
       const plainCode = 'REP-' + Math.random().toString(36).slice(2, 8).toUpperCase();
       const codes = loadRepCodes();
-      codes.unshift({
-        id: 'rc-' + Date.now(),
-        name, district, active: true,
-        createdAt: new Date().toLocaleDateString('bn-BD')
-      });
+      codes.unshift({ id: 'rc-' + Date.now(), name, district, active: true, createdAt: new Date().toLocaleDateString('bn-BD') });
       saveRepCodes(codes);
-      document.getElementById('generatedCodeBanner').textContent = `নতুন কোড (শুধু একবার দেখানো হচ্ছে—কপি করে পাঠান): ${plainCode}`;
-      e.target.reset();
-      renderReporterCodes();
+      document.getElementById('generatedCodeBanner').textContent = `নতুন কোড: ${plainCode}`;
+      e.target.reset(); renderReporterCodes();
     });
 
     document.addEventListener('click', async (e) => {
@@ -1841,7 +1805,7 @@
       const fbBtn = e.target.closest('[data-fb-url]');
       if (fbBtn) {
         const ok = await copyTextToClipboard(fbBtn.dataset.fbCaption || '');
-        document.getElementById('fbShareStatusMsg').textContent = ok ? 'ক্যাপশন ও লিংক কপি হয়েছে। খোলা গ্রুপে পেস্ট করে পোস্ট করুন।' : 'গ্রুপ খুলছে; লিংক কপি করে পেস্ট করুন।';
+        document.getElementById('fbShareStatusMsg').textContent = ok ? 'ক্যাপশন ও লিংক কপি হয়েছে। খোলা গ্রুপে পেস্ট করে পোস্ট করুন।' : 'গ্রুপ খুলছে।';
         window.open(fbBtn.dataset.fbUrl, '_blank', 'noopener,noreferrer');
       }
     });
@@ -1858,34 +1822,27 @@
     });
     document.getElementById('modalCopyScoreBtn').addEventListener('click', async () => {
       const last = dsexPoints[dsexPoints.length - 1];
-      const text = `DSEX: ${last.toFixed(2)} | DS30: ${ds30Score.toFixed(2)} | Turnover: ৳${turnoverCr.toFixed(2)} Cr`;
-      const ok = await copyTextToClipboard(text);
+      const ok = await copyTextToClipboard(`DSEX: ${last.toFixed(2)} | DS30: ${ds30Score.toFixed(2)} | Turnover: ৳${turnoverCr.toFixed(2)} Cr`);
       document.getElementById('modalCopyScoreMsg').textContent = ok ? 'লাইভ স্কোর কপি হয়েছে!' : '';
     });
-
     document.getElementById('stockTabs').addEventListener('click', (e) => {
       const btn = e.target.closest('.stock-tab'); if (!btn) return;
       activeStockFilter = btn.dataset.filter;
       document.querySelectorAll('#stockTabs .stock-tab').forEach((b) => b.classList.toggle('active', b === btn));
       renderStockList();
     });
-
     document.getElementById('addFbGroupForm').addEventListener('submit', (e) => {
       e.preventDefault();
       const name = document.getElementById('fbGroupNameInput').value.trim();
       const url = document.getElementById('fbGroupUrlInput').value.trim();
       if (!name || !url) return;
       const list = loadFbGroups();
-      if (!list.some((g) => g.name.trim().toLowerCase() === name.toLowerCase())) {
-        list.unshift({ id: 'grp-' + Date.now(), name, url }); saveFbGroups(list);
-      }
+      if (!list.some((g) => g.name.trim().toLowerCase() === name.toLowerCase())) { list.unshift({ id: 'grp-' + Date.now(), name, url }); saveFbGroups(list); }
       e.target.reset(); renderAdminFbGroups();
     });
-
     document.getElementById('modalFbGroupBtn').addEventListener('click', () => { if (currentModalId) openFbGroupModal(currentModalId); });
     document.getElementById('closeFbGroupModalBtn').addEventListener('click', () => document.getElementById('fbGroupModal').classList.remove('open'));
     document.getElementById('fbGroupModal').addEventListener('click', (e) => { if (e.target.id === 'fbGroupModal') e.currentTarget.classList.remove('open'); });
-
     document.getElementById('categoryNav').addEventListener('click', (e) => {
       const btn = e.target.closest('.nav-btn'); if (!btn) return;
       document.querySelectorAll('#categoryNav .nav-btn').forEach((b) => b.classList.remove('active'));
@@ -1943,7 +1900,7 @@
 
     document.getElementById('articleForm').addEventListener('submit', (e) => {
       e.preventDefault();
-      const arr = loadArticles(); const now = new Date();
+      const arr = loadArticles(); const nowMs = Date.now(); const nowIso = new Date(nowMs).toISOString();
       let targetArticle = null; let actionType = 'create';
       if (editingId) {
         actionType = 'update';
@@ -1957,6 +1914,7 @@
             summary: document.getElementById('summaryInput').value.trim(),
             pinned: document.getElementById('pinnedInput').checked,
             approved: document.getElementById('approvedInput').checked,
+            updatedAt: nowIso, updated_at: nowIso, updatedTs: nowMs, updated_ts: nowMs, ts: nowMs,
             pendingSync: true
           };
           return targetArticle;
@@ -1965,14 +1923,16 @@
         editingId = null; document.getElementById('cancelEditBtn').classList.add('hidden');
       } else {
         targetArticle = {
-          id: 'art-' + Date.now(),
+          id: 'art-' + nowMs,
           title: document.getElementById('titleInput').value.trim(),
           category: normCat(document.getElementById('categoryInput').value),
           image: cleanImg(document.getElementById('imageInput').value),
           summary: document.getElementById('summaryInput').value.trim(),
           pinned: document.getElementById('pinnedInput').checked,
           approved: document.getElementById('approvedInput').checked,
-          createdAt: toIso(now), ts: now.getTime(), pendingSync: true
+          createdAt: toIso(new Date(nowMs)), updatedAt: nowIso,
+          ts: nowMs, updatedTs: nowMs, pub_ts: nowMs, updated_ts: nowMs,
+          pendingSync: true
         };
         arr.unshift(targetArticle);
         saveArticles(arr);
