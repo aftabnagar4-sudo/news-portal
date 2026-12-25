@@ -1,4 +1,4 @@
-Const express = require('express');
+const express = require('express');
 const cors = require('cors');
 const crypto = require('crypto');
 const fs = require('fs');
@@ -275,7 +275,6 @@ async function resolveArticleById(rawId) {
   const cleanId = sanitizeSlugId(rawId);
   const numericId = Number(cleanId);
 
-  // ১. সবার আগে Google Sheet / Apps Script থেকে খুঁজুন
   if (cleanId) {
     const gasArticle = await findArticleInAppsScript(cleanId);
     if (gasArticle) {
@@ -283,7 +282,6 @@ async function resolveArticleById(rawId) {
     }
   }
 
-  // ২. এরপর অনুমোদিত প্রতিনিধি সাবমিশন থেকে খুঁজুন
   let article = null;
   if (Number.isInteger(numericId) && numericId > 0) {
     const sub = await getAsync(
@@ -315,7 +313,6 @@ async function resolveArticleById(rawId) {
     }
   }
 
-  // ৩. সর্বশেষে SQLite (শুধু প্রথম আলোর পুরনো এন্ট্রি বাদ দিয়ে)
   if (!article && Number.isInteger(numericId) && numericId > 0) {
     article = await getAsync(
       `SELECT * FROM articles WHERE id = ? AND (source IS NULL OR source NOT LIKE '%প্রথম আলো%')`,
@@ -892,4 +889,3 @@ app.get('*', (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server running on port ${PORT}`);
 });
- এটা সারভার জেএস
