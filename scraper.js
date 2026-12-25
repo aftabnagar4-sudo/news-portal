@@ -11,10 +11,10 @@ let scraperHashCode = (code) =>
 
 try {
   const scraper = require('./scraper');
-  if (scraper.db) {
+  if (scraper && scraper.db) {
     scraperDb = scraper.db;
   }
-  if (typeof scraper.hashCode === 'function') {
+  if (scraper && typeof scraper.hashCode === 'function') {
     scraperHashCode = scraper.hashCode;
   }
 } catch (err) {
@@ -173,7 +173,9 @@ async function fetchAppsScriptRows(forceRefresh = false) {
 }
 
 function buildGasId(row, idx) {
-  const raw = sanitizeSlugId(row?.id ?? row?.articleId ?? row?.slug ?? extractLinkId(row?.link || row?.url || ''));
+  const raw = sanitizeSlugId(
+    row?.id ?? row?.articleId ?? row?.slug ?? extractLinkId(row?.link || row?.url || '')
+  );
   if (raw) {
     return raw.startsWith('gas-') ? raw : `gas-${raw}`;
   }
@@ -925,6 +927,13 @@ app.get('*', (req, res) => {
   return res.status(404).send('index.html পাওয়া যায়নি');
 });
 
-app.listen(PORT, '0.0.0.0', () => {
+const server = app.listen(PORT, '0.0.0.0', () => {
   console.log(`Server running on port ${PORT}`);
+});
+
+server.on('error', (err) => {
+  console.error('HTTP Server error:', err.code || err.message, err);
+  if (err.code === 'EADDRINUSE' || err.code === 'EACCES') {
+    process.exit(1);
+  }
 });
