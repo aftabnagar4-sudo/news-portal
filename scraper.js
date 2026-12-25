@@ -27,10 +27,7 @@ const db = new sqlite3.Database(dbPath, (err) => {
 });
 
 function hashCode(code) {
-  return crypto
-    .createHash('sha256')
-    .update(String(code || '').trim())
-    .digest('hex');
+  return crypto.createHash('sha256').update(String(code || '').trim()).digest('hex');
 }
 
 function sanitizeUrl(rawUrl) {
@@ -38,9 +35,7 @@ function sanitizeUrl(rawUrl) {
   if (!value) return '';
   try {
     const parsed = new URL(value);
-    return parsed.protocol === 'http:' || parsed.protocol === 'https:'
-      ? parsed.toString()
-      : '';
+    return parsed.protocol === 'http:' || parsed.protocol === 'https:' ? parsed.toString() : '';
   } catch {
     return '';
   }
@@ -50,7 +45,6 @@ function parsePubTimestamp(rawDate, fallbackMs) {
   if (!rawDate) return fallbackMs;
   const parsed = Date.parse(String(rawDate).trim());
   if (!Number.isFinite(parsed)) return fallbackMs;
-  // ভবিষ্যতের ভুল টাইমজোন/ক্লক স্কিউ ঠেকাতে ২৪ ঘণ্টার বেশি সামনে গেলে fallback ব্যবহার
   if (parsed > Date.now() + 24 * 60 * 60 * 1000) return fallbackMs;
   return parsed;
 }
@@ -65,18 +59,15 @@ function extractImage(item) {
     item['media:thumbnail'] && item['media:thumbnail'].$ && item['media:thumbnail'].$.url,
     typeof item.image === 'string' ? item.image : ''
   ];
-
   for (const c of candidates) {
     const safe = sanitizeUrl(c);
     if (safe) return safe;
   }
-
   const html =
     (typeof item.contentEncoded === 'string' ? item.contentEncoded : '') ||
     (typeof item['content:encoded'] === 'string' ? item['content:encoded'] : '') ||
     (typeof item.content === 'string' ? item.content : '') ||
     (typeof item.description === 'string' ? item.description : '');
-
   const match = html.match(/<img[^>]+src=["']([^"']+)["']/i);
   return match ? sanitizeUrl(match[1]) : '';
 }
@@ -115,13 +106,9 @@ db.serialize(() => {
       ensureColumn('articles', 'updated_ts INTEGER DEFAULT 0');
       ensureColumn('articles', 'created_at TEXT');
       ensureColumn('articles', 'updated_at TEXT');
-
-      // পুরনো রো-গুলোতে pub_ts / updated_ts ব্যাকফিল
       db.run(`UPDATE articles SET pub_ts = id * 1000 WHERE pub_ts IS NULL OR pub_ts = 0`);
       db.run(`UPDATE articles SET updated_ts = pub_ts WHERE updated_ts IS NULL OR updated_ts = 0`);
-      db.run(
-        `CREATE INDEX IF NOT EXISTS idx_articles_newest ON articles (isBreaking DESC, updated_ts DESC, pub_ts DESC, id DESC)`
-      );
+      db.run(`CREATE INDEX IF NOT EXISTS idx_articles_newest ON articles (updated_ts DESC, pub_ts DESC, id DESC)`);
     }
   );
 
@@ -162,15 +149,11 @@ const FEEDS = [
 
 function insertArticle(article, itemIndex = 0) {
   return new Promise((resolve) => {
-    const rawTitle =
-      typeof article.title === 'string'
-        ? article.title
-        : (article.title && article.title._) || '';
+    const rawTitle = typeof article.title === 'string' ? article.title : (article.title && article.title._) || '';
     const title = String(rawTitle).replace(/\s+/g, ' ').trim();
     const link = sanitizeUrl(typeof article.link === 'string' ? article.link : '');
     const isBreaking = article.isBreaking ? 1 : 0;
     const image = sanitizeUrl(article.image);
-
     if (!title || !link) return resolve({ inserted: false, updated: false });
 
     const nowMs = Date.now() - itemIndex * 1000;
@@ -220,15 +203,12 @@ async function scrapeFeeds() {
   if (isScraping) return;
   isScraping = true;
   console.log(`[${new Date().toISOString()}] Starting RSS scrape...`);
-
   try {
     for (const feedInfo of FEEDS) {
       try {
         const feed = await parser.parseURL(feedInfo.url);
         const items = Array.isArray(feed.items) ? feed.items : [];
         let touched = 0;
-
-        // ফিডের প্রথম আইটেম সবচেয়ে নতুন ধরে ক্রম বজায় রাখা
         for (let i = 0; i < items.length; i++) {
           const item = items[i];
           const res = await insertArticle(
@@ -244,7 +224,6 @@ async function scrapeFeeds() {
           );
           if (res.inserted || res.updated) touched++;
         }
-
         console.log(`Scraped ${feedInfo.source} (${feedInfo.category}): ${touched} items.`);
       } catch (err) {
         console.error(`Failed to scrape ${feedInfo.source}:`, err.message);
@@ -264,9 +243,8 @@ function getLatestArticles(limit = 50, category = '') {
       sql += ` WHERE category = ?`;
       params.push(category);
     }
-    sql += ` ORDER BY isBreaking DESC, updated_ts DESC, pub_ts DESC, id DESC LIMIT ?`;
+    sql += ` ORDER BY updated_ts DESC, pub_ts DESC, id DESC LIMIT ?`;
     params.push(safeLimit);
-
     db.all(sql, params, (err, rows) => {
       if (err) return reject(err);
       resolve(rows || []);
