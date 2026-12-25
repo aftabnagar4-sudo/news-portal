@@ -735,7 +735,7 @@
     const LIVE_YOUTUBE_VIDEO_ID = 'U_eIcscq3t4';
     const MARKET_FEED_URL = '';
     const FACEBOOK_PAGE_URL = 'https://www.facebook.com/profile.php?id=61597522931186';
-    const STORAGE_KEY = 'dainik_kobla_71_articles_v20';
+    const STORAGE_KEY = 'dainik_kobla_71_articles_v21';
     const DELETED_IDS_KEY = 'dainik_kobla_71_deleted_ids_v1';
     const SUBSCRIBERS_KEY = 'dainik_kobla_71_subscribers_v1';
     const FB_GROUPS_KEY = 'dainik_kobla_71_fb_groups_v2';
@@ -856,17 +856,23 @@
     }
 
     function getSortTime(a) {
+      const fromId = Number(String(a?.id || '').replace(/\D+/g, ''));
+      const idTs = String(a?.id || '').startsWith('art-') && Number.isFinite(fromId) ? fromId : 0;
       return Math.max(
         Number(a?.updated_ts) || 0,
         Number(a?.updatedTs) || 0,
         parseDateMs(a?.updated_at || a?.updatedAt || ''),
         Number(a?.ts) || 0,
+        idTs,
         Number(a?.pub_ts) || 0,
         parseDateMs(a?.createdAt || a?.date || a?.pubDate || '')
       );
     }
 
     function compareLatestFirst(a, b) {
+      const pendingDiff = Number(Boolean(b?.pendingSync)) - Number(Boolean(a?.pendingSync));
+      if (pendingDiff !== 0) return pendingDiff;
+
       const diff = getSortTime(b) - getSortTime(a);
       if (diff !== 0) return diff;
 
@@ -874,6 +880,7 @@
       const idB = Number(String(b?.id || '').replace(/\D+/g, '')) || 0;
       if (idB !== idA) return idB - idA;
 
+      if (a?.fromSheet && b?.fromSheet) return (a?.order ?? 999999) - (b?.order ?? 999999);
       return (b?.order ?? -1) - (a?.order ?? -1);
     }
 
@@ -884,11 +891,8 @@
       let savedUrl = '';
       try { savedUrl = (localStorage.getItem(CUSTOM_LOGO_KEY) || '').trim(); } catch {}
       if (input) input.value = savedUrl;
-      if (savedUrl && /^https?:\/\//i.test(savedUrl)) {
-        container.innerHTML = `<img src="${esc(savedUrl)}" alt="দৈনিক কবলা-৭১ লোগো" />`;
-      } else {
-        container.innerHTML = DEFAULT_LOGO_SVG;
-      }
+      if (savedUrl && /^https?:\/\//i.test(savedUrl)) container.innerHTML = `<img src="${esc(savedUrl)}" alt="দৈনিক কবলা-৭১ লোগো" />`;
+      else container.innerHTML = DEFAULT_LOGO_SVG;
     }
 
     function loadDeletedIds() {
@@ -897,7 +901,6 @@
         return new Set(Array.isArray(arr) ? arr.map(String) : []);
       } catch { return new Set(); }
     }
-
     function saveDeletedId(id) {
       const set = loadDeletedIds();
       set.add(String(id));
@@ -950,9 +953,7 @@
       if (!listEl) return;
       const queue = loadRepQueue();
       if (statusEl) {
-        statusEl.textContent = REPORTER_API_URL
-          ? `সার্ভার Endpoint সংযুক্ত: ${REPORTER_API_URL}`
-          : 'সার্ভার Endpoint সেট করা নেই—শুধু এই ব্রাউজারের লোকাল কিউ দেখানো হচ্ছে।';
+        statusEl.textContent = REPORTER_API_URL ? `সার্ভার Endpoint সংযুক্ত: ${REPORTER_API_URL}` : 'সার্ভার Endpoint সেট করা নেই—শুধু এই ব্রাউজারের লোকাল কিউ দেখানো হচ্ছে।';
       }
       listEl.innerHTML = queue.length ? queue.map((item) => {
         const firstImg = item.images?.[0]?.dataUrl || '';
@@ -975,11 +976,12 @@
       }).join('') : '<li class="subscriber-item">কিউতে কোনো প্রতিনিধি সংবাদ নেই।</li>';
     }
 
-    window.approveReporterItem = (id) => {
+    window.approveReporterItem = async (id) => {
       const queue = loadRepQueue();
       const target = queue.find((r) => String(r.id) === String(id));
       if (!target) return;
       const nowMs = Date.now();
+      const nowIso = new Date(nowMs).toISOString();
       const art = {
         id: 'art-' + nowMs,
         title: target.title,
@@ -989,14 +991,17 @@
         pinned: false,
         approved: true,
         createdAt: toIso(new Date(nowMs)),
-        updatedAt: new Date(nowMs).toISOString(),
+        updatedAt: nowIso,
         ts: nowMs,
         updatedTs: nowMs,
+        pub_ts: nowMs,
+        updated_ts: nowMs,
         pendingSync: true
       };
       const articles = loadArticles();
       articles.unshift(art);
       saveArticles(articles);
+      await pushArticleToServer('create', art);
       pushArticleToCloud('create', art);
       saveRepQueue(queue.map((r) => String(r.id) === String(id) ? { ...r, status: 'approved' } : r));
       renderReporterQueue();
@@ -1126,6 +1131,18 @@
     }
     function saveArticles(arr) { try { localStorage.setItem(STORAGE_KEY, JSON.stringify(arr)); } catch {} }
 
+    async function pushArticleToServer(action, article) {
+      if (!API_ARTICLES_URL) return false;
+      try {
+        const res = await fetch(API_ARTICLES_URL, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify({ action, article })
+        });
+        return res.ok;
+      } catch { return false; }
+    }
+
     async function pushArticleToCloud(action, article) {
       const statusEl = document.getElementById('saveStatusMsg');
       if (!APPS_SCRIPT_WEB_APP_URL) return;
@@ -1135,7 +1152,7 @@
           headers: { 'Content-Type': 'text/plain;charset=utf-8' },
           body: JSON.stringify({ action, article })
         });
-        if (statusEl) statusEl.textContent = 'লোকাল ও ক্লাউডে সিঙ্ক পাঠানো হয়েছে।';
+        if (statusEl) statusEl.textContent = 'সার্ভার ও ক্লাউডে সিঙ্ক পাঠানো হয়েছে।';
       } catch {
         if (statusEl) statusEl.textContent = 'লোকালি সংরক্ষিত হয়েছে (ক্লাউড POST ব্যর্থ)।';
       }
@@ -1348,14 +1365,14 @@
       const updatedTs = Number(row.updated_ts) || parseDateMs(updatedStr);
       const effectiveTs = Math.max(pubTs, updatedTs);
       return {
-        id: String(row.id ?? `sheet-${idx + 1}`),
+        id: String(row.id ?? row.external_id ?? `sheet-${idx + 1}`),
         title: title || 'শিরোনামহীন সংবাদ',
         category: normCat(row.category || 'জাতীয়') || 'জাতীয়',
         subCategory: normCat(row.subCategory || row.subcategory || ''),
         summary,
         image: cleanImg(row.image || ''),
         videoUrl: String(row.videoUrl || row.video || '').trim(),
-        pinned: Boolean(row.pinned),
+        pinned: Boolean(row.pinned || row.isBreaking),
         approved: row.approved !== false,
         createdAt: dateStr || '২৫ ডিসেম্বর ২০২৬',
         updatedAt: updatedStr,
@@ -1579,25 +1596,30 @@
       document.getElementById('dashboardPanel').scrollIntoView({ behavior: 'smooth' });
     };
 
-    window.toggleApprove = (id) => {
+    window.toggleApprove = async (id) => {
       const nowMs = Date.now();
+      const nowIso = new Date(nowMs).toISOString();
       let updated = null;
       const next = loadArticles().map((a) => {
         if (String(a.id) !== String(id)) return a;
-        updated = { ...a, approved: a.approved === false, updatedAt: new Date(nowMs).toISOString(), updatedTs: nowMs, ts: nowMs, pendingSync: true };
+        updated = { ...a, approved: a.approved === false, updatedAt: nowIso, updated_at: nowIso, updatedTs: nowMs, updated_ts: nowMs, ts: nowMs, pendingSync: true };
         return updated;
       });
       saveArticles(next);
-      if (updated) pushArticleToCloud('update', updated);
+      if (updated) {
+        await pushArticleToServer('update', updated);
+        pushArticleToCloud('update', updated);
+      }
       renderPortal();
     };
 
-    window.deleteArticle = (id) => {
+    window.deleteArticle = async (id) => {
       const key = String(id ?? '').trim();
       if (!key) return;
       const target = loadArticles().find((a) => String(a.id) === key);
       saveDeletedId(key);
       saveArticles(loadArticles().filter((a) => String(a.id) !== key));
+      await pushArticleToServer('delete', target || { id: key });
       if (target) pushArticleToCloud('delete', target);
       else pushArticleToCloud('delete', { id: key });
       if (currentModalId === key) { document.getElementById('detailModal').classList.remove('open'); currentModalId = ''; }
@@ -1898,7 +1920,7 @@
     document.getElementById('showApprovedBtn').addEventListener('click', () => { adminViewMode = 'approved'; renderPortal(); });
     document.getElementById('showPendingBtn').addEventListener('click', () => { adminViewMode = 'pending'; renderPortal(); });
 
-    document.getElementById('articleForm').addEventListener('submit', (e) => {
+    document.getElementById('articleForm').addEventListener('submit', async (e) => {
       e.preventDefault();
       const arr = loadArticles(); const nowMs = Date.now(); const nowIso = new Date(nowMs).toISOString();
       let targetArticle = null; let actionType = 'create';
@@ -1937,7 +1959,10 @@
         arr.unshift(targetArticle);
         saveArticles(arr);
       }
-      if (targetArticle) pushArticleToCloud(actionType, targetArticle);
+      if (targetArticle) {
+        await pushArticleToServer(actionType, targetArticle);
+        pushArticleToCloud(actionType, targetArticle);
+      }
       e.target.reset(); renderPortal();
     });
 
