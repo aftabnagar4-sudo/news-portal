@@ -33,22 +33,41 @@ function hashCode(code) {
     .digest('hex');
 }
 
+function sanitizeUrl(rawUrl) {
+  const value = String(rawUrl || '').trim();
+  if (!value) return '';
+  try {
+    const parsed = new URL(value);
+    if (parsed.protocol === 'http:' || parsed.protocol === 'https:') {
+      return parsed.toString();
+    }
+    return '';
+  } catch {
+    return '';
+  }
+}
+
+function normalizeIsoDate(rawDate) {
+  if (!rawDate) return new Date().toISOString();
+  const parsed = Date.parse(String(rawDate).trim());
+  return Number.isFinite(parsed) ? new Date(parsed).toISOString() : new Date().toISOString();
+}
+
 function extractImage(item) {
   if (!item) return '';
-  if (item.enclosure && item.enclosure.url) return String(item.enclosure.url);
-  if (item.mediaContent && item.mediaContent.$ && item.mediaContent.$.url) {
-    return String(item.mediaContent.$.url);
+  const candidates = [
+    item.enclosure && item.enclosure.url,
+    item.mediaContent && item.mediaContent.$ && item.mediaContent.$.url,
+    item['media:content'] && item['media:content'].$ && item['media:content'].$.url,
+    item.mediaThumbnail && item.mediaThumbnail.$ && item.mediaThumbnail.$.url,
+    item['media:thumbnail'] && item['media:thumbnail'].$ && item['media:thumbnail'].$.url,
+    typeof item.image === 'string' ? item.image : ''
+  ];
+
+  for (const candidate of candidates) {
+    const safe = sanitizeUrl(candidate);
+    if (safe) return safe;
   }
-  if (item['media:content'] && item['media:content'].$ && item['media:content'].$.url) {
-    return String(item['media:content'].$.url);
-  }
-  if (item.mediaThumbnail && item.mediaThumbnail.$ && item.mediaThumbnail.$.url) {
-    return String(item.mediaThumbnail.$.url);
-  }
-  if (item['media:thumbnail'] && item['media:thumbnail'].$ && item['media:thumbnail'].$.url) {
-    return String(item['media:thumbnail'].$.url);
-  }
-  if (item.image && typeof item.image === 'string') return item.image;
 
   const html =
     (typeof item.contentEncoded === 'string' ? item.contentEncoded : '') ||
@@ -57,7 +76,15 @@ function extractImage(item) {
     (typeof item.description === 'string' ? item.description : '');
 
   const match = html.match(/<img[^>]+src=["']([^"']+)["']/i);
-  return match ? match[1] : '';
+  return match ? sanitizeUrl(match[1]) : '';
+}
+
+function ensureColumn(table, columnDef) {
+  db.run(`ALTER TABLE ${table} ADD COLUMN ${columnDef}`, (err) => {
+    if (err && !/duplicate column name/i.test(err.message)) {
+      console.error(`ALTER TABLE ${table} (${columnDef}) error:`, err.message);
+    }
+  });
 }
 
 db.serialize(() => {
@@ -70,13 +97,20 @@ db.serialize(() => {
       category TEXT,
       pubDate TEXT,
       isBreaking INTEGER DEFAULT 0,
-      image TEXT
+      image TEXT,
+      created_at TEXT,
+      updated_at TEXT
     )`,
     (err) => {
       if (err) {
         console.error('Error creating articles table:', err.message);
       } else {
-        db.run(`ALTER TABLE articles ADD COLUMN image TEXT`, () => {});
+        ensureColumn('articles', 'image TEXT');
+        ensureColumn('articles', 'created_at TEXT');
+        ensureColumn('articles', 'updated_at TEXT');
+        db.run(
+          `CREATE INDEX IF NOT EXISTS idx_articles_sort ON articles (isBreaking DESC, updated_at DESC, pubDate DESC, id DESC)`
+        );
       }
     }
   );
@@ -128,71 +162,129 @@ const FEEDS = [
 
 function insertArticle(article) {
   return new Promise((resolve) => {
-    const rawTitle = typeof article.title === 'string' ? article.title : (article.title && article.title._) || '';
+    const rawTitle =
+      typeof article.title === 'string'
+        ? article.title
+        : (article.title && article.title._) || '';
     const rawLink = typeof article.link === 'string' ? article.link : '';
-    const title = String(rawTitle).trim();
-    const link = String(rawLink).trim();
-    const pubDate = article.pubDate || article.isoDate || new Date().toISOString();
+    const title = String(rawTitle).replace(/\s+/g, ' ').trim();
+    const link = sanitizeUrl(rawLink);
+    const pubDate = normalizeIsoDate(article.pubDate || article.isoDate);
     const isBreaking = article.isBreaking ? 1 : 0;
-    const image = String(article.image || '').trim();
+    const image = sanitizeUrl(article.image);
+    const nowIso = new Date().toISOString();
 
     if (!title || !link) {
-      return resolve(false);
+      return resolve({ inserted: false, updated: false });
     }
 
     db.run(
-      `INSERT OR IGNORE INTO articles (title, link, source, category, pubDate, isBreaking, image)
-       VALUES (?, ?, ?, ?, ?, ?, ?)`,
-      [title, link, article.source, article.category, pubDate, isBreaking, image],
+      `INSERT INTO articles (title, link, source, category, pubDate, isBreaking, image, created_at, updated_at)
+       VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)
+       ON CONFLICT(title) DO UPDATE SET
+         link = excluded.link,
+         source = excluded.source,
+         category = excluded.category,
+         pubDate = CASE
+           WHEN excluded.pubDate > articles.pubDate THEN excluded.pubDate
+           ELSE articles.pubDate
+         END,
+         image = CASE
+           WHEN excluded.image != '' THEN excluded.image
+           ELSE articles.image
+         END,
+         updated_at = CASE
+           WHEN excluded.pubDate > articles.pubDate OR (excluded.image != '' AND excluded.image != articles.image)
+           THEN excluded.updated_at
+           ELSE articles.updated_at
+         END`,
+      [title, link, article.source, article.category, pubDate, isBreaking, image, nowIso, nowIso],
       function (err) {
         if (err) {
-          console.error(`Insert error (${article.source}):`, err.message);
-          return resolve(false);
+          console.error(`Insert/update error (${article.source}):`, err.message);
+          return resolve({ inserted: false, updated: false });
         }
-        resolve(this.changes > 0);
+        const changed = this.changes > 0;
+        resolve({ inserted: changed, updated: changed });
       }
     );
   });
 }
 
+let isScraping = false;
+
 async function scrapeFeeds() {
+  if (isScraping) {
+    console.log('Previous RSS scrape still running; skipping overlapping run.');
+    return;
+  }
+  isScraping = true;
   console.log(`[${new Date().toISOString()}] Starting RSS scrape...`);
 
-  for (const feedInfo of FEEDS) {
-    try {
-      const feed = await parser.parseURL(feedInfo.url);
-      const items = Array.isArray(feed.items) ? feed.items : [];
-      let addedCount = 0;
+  try {
+    for (const feedInfo of FEEDS) {
+      try {
+        const feed = await parser.parseURL(feedInfo.url);
+        const items = Array.isArray(feed.items) ? feed.items : [];
+        let touchedCount = 0;
 
-      for (const item of items) {
-        const inserted = await insertArticle({
-          title: item.title,
-          link: item.link,
-          source: feedInfo.source,
-          category: feedInfo.category,
-          pubDate: item.pubDate || item.isoDate,
-          image: extractImage(item)
-        });
-        if (inserted) addedCount++;
+        for (const item of items) {
+          const result = await insertArticle({
+            title: item.title,
+            link: item.link,
+            source: feedInfo.source,
+            category: feedInfo.category,
+            pubDate: item.pubDate || item.isoDate,
+            image: extractImage(item)
+          });
+          if (result.inserted || result.updated) touchedCount++;
+        }
+
+        console.log(
+          `Scraped ${feedInfo.source} (${feedInfo.category}): ${touchedCount} new/updated items.`
+        );
+      } catch (err) {
+        console.error(`Failed to scrape ${feedInfo.source} (${feedInfo.url}):`, err.message);
       }
-
-      console.log(`Scraped ${feedInfo.source} (${feedInfo.category}): ${addedCount} new items added.`);
-    } catch (err) {
-      console.error(`Failed to scrape ${feedInfo.source} (${feedInfo.url}):`, err.message);
     }
+  } finally {
+    isScraping = false;
   }
 }
 
-setTimeout(() => {
+function getLatestArticles(limit = 50, category = '') {
+  return new Promise((resolve, reject) => {
+    const safeLimit = Math.max(1, Math.min(Number(limit) || 50, 200));
+    const params = [];
+    let sql = `SELECT * FROM articles`;
+    if (category) {
+      sql += ` WHERE category = ?`;
+      params.push(category);
+    }
+    sql += ` ORDER BY isBreaking DESC, COALESCE(updated_at, pubDate) DESC, pubDate DESC, id DESC LIMIT ?`;
+    params.push(safeLimit);
+
+    db.all(sql, params, (err, rows) => {
+      if (err) return reject(err);
+      resolve(rows || []);
+    });
+  });
+}
+
+const initialTimer = setTimeout(() => {
   scrapeFeeds().catch((err) => console.error('Initial scrape error:', err.message));
 }, 3000);
 
-cron.schedule('*/15 * * * *', () => {
-  scrapeFeeds();
+const cronTask = cron.schedule('*/15 * * * *', () => {
+  scrapeFeeds().catch((err) => console.error('Cron scrape error:', err.message));
 });
 
 function shutdown(signal) {
   console.log(`Received ${signal}. Closing database...`);
+  clearTimeout(initialTimer);
+  if (cronTask && typeof cronTask.stop === 'function') {
+    cronTask.stop();
+  }
   db.close((err) => {
     if (err) {
       console.error('Error closing database:', err.message);
@@ -208,5 +300,6 @@ module.exports = {
   db,
   hashCode,
   insertArticle,
+  getLatestArticles,
   runScraper: scrapeFeeds
 };
