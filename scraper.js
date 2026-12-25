@@ -6,7 +6,7 @@ const sqlite3 = require('sqlite3').verbose();
 const crypto = require('crypto');
 
 const app = express();
-const PORT = Number(process.env.PORT) || 3000;
+const PORT = Number(process.env.PORT) || 10000;
 
 app.use(express.json({ limit: '6mb' }));
 
@@ -290,7 +290,6 @@ app.get('/news/:id', (req, res) => res.sendFile(htmlPath));
 app.get('/market', (req, res) => res.sendFile(htmlPath));
 app.get('/', (req, res) => res.sendFile(htmlPath));
 
-// Global error guards so transient errors don't silently crash the process
 process.on('uncaughtException', (err) => {
   console.error('Uncaught Exception:', err);
 });
