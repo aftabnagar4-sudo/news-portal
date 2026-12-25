@@ -5,21 +5,8 @@ const fs = require('fs');
 const path = require('path');
 const sqlite3 = require('sqlite3').verbose();
 
-let scraperDb = null;
-let scraperHashCode = (code) =>
+const scraperHashCode = (code) =>
   crypto.createHash('sha256').update(String(code || '').trim()).digest('hex');
-
-try {
-  const scraper = require('./scraper');
-  if (scraper && scraper.db) {
-    scraperDb = scraper.db;
-  }
-  if (scraper && typeof scraper.hashCode === 'function') {
-    scraperHashCode = scraper.hashCode;
-  }
-} catch (err) {
-  console.error('Scraper load error:', err.message);
-}
 
 const app = express();
 const PORT = Number(process.env.PORT) || 3000;
@@ -54,11 +41,9 @@ app.use(
 );
 
 const dbPath = process.env.SQLITE_PATH || './news.db';
-const db =
-  scraperDb ||
-  new sqlite3.Database(dbPath, (err) => {
-    if (err) console.error('SQLite connection error:', err.message);
-  });
+const db = new sqlite3.Database(dbPath, (err) => {
+  if (err) console.error('SQLite connection error:', err.message);
+});
 
 function runAsync(sql, params = []) {
   return new Promise((resolve, reject) => {
