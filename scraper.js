@@ -6,9 +6,14 @@ const sqlite3 = require('sqlite3').verbose();
 const crypto = require('crypto');
 
 const app = express();
-const PORT = process.env.PORT || 3000;
+const PORT = Number(process.env.PORT) || 3000;
 
 app.use(express.json({ limit: '6mb' }));
+
+// Health check endpoint for Render
+app.get('/healthz', (req, res) => {
+  res.status(200).json({ ok: true, uptime: process.uptime() });
+});
 
 const parser = new Parser({
   timeout: 15000,
@@ -24,15 +29,14 @@ const parser = new Parser({
   }
 });
 
-const dbPath = process.env.SQLITE_PATH || './news.db';
+const dbPath = process.env.SQLITE_PATH || path.join(__dirname, 'news.db');
 const db = new sqlite3.Database(dbPath, (err) => {
-  if (err) console.error('SQLite connection error:', err.message);
-  else console.log('Connected to SQLite database at:', dbPath);
+  if (err) {
+    console.error('SQLite connection error:', err.message);
+  } else {
+    console.log('Connected to SQLite database at:', dbPath);
+  }
 });
-
-function hashCode(code) {
-  return crypto.createHash('sha256').update(String(code || '').trim()).digest('hex');
-}
 
 function sanitizeUrl(rawUrl) {
   const value = String(rawUrl || '').trim();
@@ -286,9 +290,23 @@ app.get('/news/:id', (req, res) => res.sendFile(htmlPath));
 app.get('/market', (req, res) => res.sendFile(htmlPath));
 app.get('/', (req, res) => res.sendFile(htmlPath));
 
-setTimeout(() => scrapeFeeds().catch(() => {}), 3000);
-cron.schedule('*/15 * * * *', () => scrapeFeeds());
+// Global error guards so transient errors don't silently crash the process
+process.on('uncaughtException', (err) => {
+  console.error('Uncaught Exception:', err);
+});
+process.on('unhandledRejection', (reason) => {
+  console.error('Unhandled Rejection:', reason);
+});
 
-app.listen(PORT, () => {
-  console.log(`Dainik Kobla-71 server running on port ${PORT}`);
+const server = app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Dainik Kobla-71 server running on 0.0.0.0:${PORT}`);
+  setTimeout(() => scrapeFeeds().catch(() => {}), 3000);
+  cron.schedule('*/15 * * * *', () => scrapeFeeds());
+});
+
+server.on('error', (err) => {
+  console.error('HTTP Server error:', err.code || err.message, err);
+  if (err.code === 'EADDRINUSE' || err.code === 'EACCES') {
+    process.exit(1);
+  }
 });
