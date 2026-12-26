@@ -11,15 +11,15 @@
       --crimson: #b91c1c;
       --crimson-dark: #7f1d1d;
       --bg: #f4efe6;
-      --card: rgba(255, 255, 255, 0.88);
+      --card: rgba(255, 255, 255, 0.72);
       --text: #111827;
       --muted: #4b5563;
-      --border: rgba(180, 150, 100, 0.35);
+      --border: rgba(180, 150, 100, 0.38);
       --green: #14532d;
       --red: #991b1b;
       --gold: #b45309;
       --fb: #1877f2;
-      --doc-bg: url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Instrument_of_Surrender_%281971%29.jpg/1200px-Instrument_of_Surrender_%281971%29.jpg');
+      --doc-bg: url('/surrender-1971.jpg');
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
@@ -55,15 +55,15 @@
       z-index: -1;
       background: linear-gradient(
         180deg,
-        rgba(245, 238, 222, 0.72) 0%,
-        rgba(245, 238, 222, 0.58) 50%,
-        rgba(245, 238, 222, 0.76) 100%
+        rgba(245, 238, 222, 0.42) 0%,
+        rgba(245, 238, 222, 0.30) 50%,
+        rgba(245, 238, 222, 0.48) 100%
       );
       pointer-events: none;
     }
 
     header {
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.82);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       color: #111827;
@@ -141,7 +141,7 @@
     .ticker-bar:hover .ticker-text, .ticker-text.paused { animation-play-state: paused; }
     @keyframes tickerSlowMove { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
-    nav { background: rgba(255, 255, 255, 0.78); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    nav { background: rgba(255, 255, 255, 0.76); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .nav-list {
       max-width: 1160px; margin: 0 auto; padding: 0 16px; display: flex; gap: 6px;
       overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
@@ -155,7 +155,7 @@
 
     .container { max-width: 1160px; margin: 18px auto; padding: 0 16px; }
     .sync-banner {
-      background: rgba(255, 255, 255, 0.86);
+      background: rgba(255, 255, 255, 0.78);
       backdrop-filter: blur(10px);
       -webkit-backdrop-filter: blur(10px);
       border: 1px solid var(--border);
@@ -192,10 +192,10 @@
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
     }
     .visitor-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .stat-pill { background: rgba(248, 250, 252, 0.9); border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 8px; text-align: center; }
+    .stat-pill { background: rgba(248, 250, 252, 0.88); border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 8px; text-align: center; }
     .stat-pill strong { display: block; font-size: 1.15rem; font-weight: 800; color: #111827; }
     .stat-pill span { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
-    .subscribe-form-box { background: rgba(240, 253, 244, 0.92); border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
+    .subscribe-form-box { background: rgba(240, 253, 244, 0.88); border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
     .bell-btn { width: 100%; padding: 12px 16px; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
     .subscribe-feedback { font-size: 0.84rem; font-weight: 700; color: #14532d; min-height: 20px; }
 
@@ -217,42 +217,42 @@
     .market-val { font-size: 1.2rem; font-weight: 800; color: #111827; }
     .market-pos { color: var(--green); font-weight: 700; font-size: 0.85rem; }
     .market-neg { color: var(--red); font-weight: 700; font-size: 0.85rem; }
-    .chart-holder { width: 100%; height: 110px; background: rgba(248, 250, 252, 0.9); border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px; }
+    .chart-holder { width: 100%; height: 110px; background: rgba(248, 250, 252, 0.88); border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px; }
     .chart-holder canvas { width: 100%; height: 100%; display: block; }
     .market-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
     .market-actions button { padding: 5px 9px; font-size: 0.76rem; }
     .sim-link-mini {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem;
-      background: rgba(248, 250, 252, 0.92); border: 1px solid #cbd5e1; color: #111827;
+      background: rgba(248, 250, 252, 0.9); border: 1px solid #cbd5e1; color: #111827;
       padding: 5px 8px; border-radius: 6px; word-break: break-all;
     }
     .stock-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
     .stock-tab { padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; background: #f1f5f9; color: #111827; }
     .stock-tab.active { background: #111827; color: #fff; }
     .stock-list { list-style: none; display: flex; flex-direction: column; gap: 6px; max-height: 195px; overflow-y: auto; }
-    .stock-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 8px; background: rgba(248, 250, 252, 0.9); border: 1px solid #e5e7eb; font-size: 0.8rem; }
+    .stock-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 8px; background: rgba(248, 250, 252, 0.88); border: 1px solid #e5e7eb; font-size: 0.8rem; }
     .stock-up { color: var(--green); font-weight: 800; }
     .stock-down { color: var(--red); font-weight: 800; }
 
     .panchika-items { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; }
     .panchika-items li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed #d1d5db; padding-bottom: 5px; }
     .gold-price-val { color: var(--gold) !important; font-weight: 800; }
-    .bhori-calc-box { background: rgba(255, 251, 235, 0.92); border: 1px solid #fde68a; border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; color: #78350f; display: flex; flex-direction: column; gap: 6px; }
+    .bhori-calc-box { background: rgba(255, 251, 235, 0.9); border: 1px solid #fde68a; border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; color: #78350f; display: flex; flex-direction: column; gap: 6px; }
     .bhori-calc-controls { display: flex; gap: 6px; align-items: center; }
     .gold-source-note { font-size: 0.76rem; color: var(--muted); }
     .gold-source-note a { color: #111827; font-weight: 700; text-decoration: none; }
     .gold-source-note a:hover { text-decoration: underline; }
-    .planet-note { background: rgba(255, 247, 237, 0.92); border: 1px solid #fed7aa; border-left: 3px solid #ea580c; border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; color: #431407; }
-    .rashi-result { font-size: 0.88rem; color: #374151; background: rgba(249, 250, 251, 0.92); padding: 10px; border-radius: 8px; border-left: 3px solid var(--crimson); }
+    .planet-note { background: rgba(255, 247, 237, 0.9); border: 1px solid #fed7aa; border-left: 3px solid #ea580c; border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; color: #431407; }
+    .rashi-result { font-size: 0.88rem; color: #374151; background: rgba(249, 250, 251, 0.9); padding: 10px; border-radius: 8px; border-left: 3px solid var(--crimson); }
 
     .status-bar {
       display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;
-      background: rgba(255, 255, 255, 0.8); padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+      background: rgba(255, 255, 255, 0.76); padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
       backdrop-filter: blur(8px);
     }
     .status-meta { font-size: 0.92rem; color: #111827; font-weight: 700; }
     .subcat-bar, .date-filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
-    .subcat-btn { background: rgba(255, 255, 255, 0.9); color: #111827; border: 1px solid var(--border); padding: 6px 13px; font-size: 0.85rem; border-radius: 999px; }
+    .subcat-btn { background: rgba(255, 255, 255, 0.88); color: #111827; border: 1px solid var(--border); padding: 6px 13px; font-size: 0.85rem; border-radius: 999px; }
     .subcat-btn.active { background: #111827; color: #fff; border-color: #111827; }
     .date-filter-bar input[type="date"] { width: auto; min-width: 155px; padding: 6px 10px; font-size: 0.85rem; border-radius: 999px; border: 1px solid #d1d5db; }
 
@@ -298,7 +298,7 @@
     .admin-controls { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 
     .english-coach-box {
-      background: rgba(240, 253, 244, 0.94);
+      background: rgba(240, 253, 244, 0.92);
       backdrop-filter: blur(10px);
       border: 1px solid #bbf7d0; border-radius: 14px;
       padding: 18px; margin-top: 18px; display: flex; flex-direction: column; gap: 12px;
@@ -319,7 +319,7 @@
     .practice-feedback { background: #fff; border-left: 3px solid var(--green); border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; color: #1f2937; }
 
     .panel {
-      background: rgba(255, 255, 255, 0.92);
+      background: rgba(255, 255, 255, 0.9);
       backdrop-filter: blur(12px);
       -webkit-backdrop-filter: blur(12px);
       border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 24px;
@@ -359,7 +359,7 @@
     .modal-box { background: #fff; max-width: 720px; width: 100%; max-height: 88vh; overflow-y: auto; border-radius: 14px; padding: 22px; }
 
     footer {
-      background: rgba(255, 255, 255, 0.88);
+      background: rgba(255, 255, 255, 0.85);
       backdrop-filter: blur(10px);
       color: #111827; border-top: 2px solid var(--border); margin-top: 40px; padding: 24px 16px;
     }
@@ -693,7 +693,7 @@
         <div class="panel" style="padding:14px;margin-bottom:14px;background:#f8fafc;">
           <strong style="display:block;margin-bottom:8px;">হেডার / ড্যাশবোর্ড লোগো পরিবর্তন (ঐচ্ছিক URL)</strong>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input id="customLogoUrlInput" type="url" placeholder="নতুন লোগো PNG/SVG URL" style="flex:1;min-width:220px;" />
+            <input id="customLogoUrlInput" type="text" placeholder="নতুন লোগো PNG/SVG URL বা /path" style="flex:1;min-width:220px;" />
             <button type="button" id="saveCustomLogoBtn" class="btn-primary">লোগো সেভ</button>
             <button type="button" id="resetCustomLogoBtn" class="btn-outline">ডিফল্ট লোগো</button>
           </div>
@@ -701,9 +701,9 @@
         </div>
 
         <div class="panel" style="padding:14px;margin-bottom:14px;background:#fffbeb;">
-          <strong style="display:block;margin-bottom:8px;">পুরো পেজের দলিল ব্যাকগ্রাউন্ড পরিবর্তন (ঐচ্ছিক URL)</strong>
+          <strong style="display:block;margin-bottom:8px;">পুরো পেজের দলিল ব্যাকগ্রাউন্ড পরিবর্তন (ঐচ্ছিক URL বা /path)</strong>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            <input id="customBgUrlInput" type="url" placeholder="১৯৭১ দলিলের ইমেজ URL দিন" style="flex:1;min-width:220px;" />
+            <input id="customBgUrlInput" type="text" placeholder="/surrender-1971.jpg বা ইমেজ URL দিন" style="flex:1;min-width:220px;" />
             <button type="button" id="saveCustomBgBtn" class="btn-primary">ব্যাকগ্রাউন্ড সেভ</button>
             <button type="button" id="resetCustomBgBtn" class="btn-outline">ডিফল্ট দলিল</button>
           </div>
@@ -852,7 +852,7 @@
     const REP_CODES_KEY = 'dainik_kobla_71_reporter_codes_v1';
     const CUSTOM_LOGO_KEY = 'dainik_kobla_71_custom_logo_v1';
     const CUSTOM_BG_KEY = 'dainik_kobla_71_custom_bg_v1';
-    const DEFAULT_BG_URL = 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Instrument_of_Surrender_%281971%29.jpg/1200px-Instrument_of_Surrender_%281971%29.jpg';
+    const DEFAULT_BG_URL = '/surrender-1971.jpg';
     const DASHBOARD_PIN = 'Murtoza@1971';
     const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
 
@@ -863,7 +863,8 @@
     ];
 
     const DEFAULT_GOLD_RATES = { k22: 202079, k21: 190998, k18: 163716, traditional: 136014 };
-    const DEFAULT_LOGO_SVG = document.getElementById('brandLogoSvg').outerHTML;
+    const logoSvgEl = document.getElementById('brandLogoSvg');
+    const DEFAULT_LOGO_SVG = logoSvgEl ? logoSvgEl.outerHTML : '';
 
     let liveGoldRates = { ...DEFAULT_GOLD_RATES };
     let livePanchikaRow = null;
@@ -926,7 +927,7 @@
     const VOCAB_SETS = {
       'জাতীয়': [[ { word: 'fog', bn: 'কুয়াশা' }, { word: 'severity', bn: 'তীব্রতা' }, { word: 'commuter', bn: 'যাত্রী' }, { word: 'administration', bn: 'প্রশাসন' }, { word: 'advisory', bn: 'সতর্কতা' }, { word: 'visibility', bn: 'দৃশ্যমানতা' } ]],
       'আন্তর্জাতিক': [[ { word: 'diplomacy', bn: 'কূটনীতি' }, { word: 'summit', bn: 'শীর্ষ সম্মেলন' }, { word: 'sanction', bn: 'নিষেধাজ্ঞা' }, { word: 'envoy', bn: 'দূত' }, { word: 'treaty', bn: 'চুক্তি' }, { word: 'global', bn: 'বৈশ্বিক' } ]],
-      'প্রবাসী জীবন': [[ { word: 'remittance', bn: 'রেমিট্যান্স' }, { word: 'expatriate', bn: 'প্রবাসী' }, { word: 'permit', bn: 'অনুমতিপত্র' }, { word: 'welfare', bn: 'কল্যাণ' }, { word: 'consulate', bn: 'কনস্যুলেট' }, { word: 'integration', bn: 'অন্তর্ভুক্তি' } ]],
+      'প্রবাসী জীবন': [[ { word: 'remittance', bn: 'রেমিট্যান্স' }, { word: 'expatriate', bn: 'প্রবাসী' }, { word: 'permit', bn: 'অনুমতিপত্র' }, { word: 'welfare', bn: 'কল্যাণ' }, { word: 'consulate', bn: 'কনস্যুলেট' }, { word: 'integration', bn: 'অন্তর্ুক্তি' } ]],
       'খেলা': [[ { word: 'fixture', bn: 'খেলার সূচি' }, { word: 'squad', bn: 'দল' }, { word: 'wicket', bn: 'উইকেট' }, { word: 'qualifier', bn: 'বাছাইপর্ব' }, { word: 'trophy', bn: 'ট্রফি' }, { word: 'captaincy', bn: 'অধিনায়কত্ব' } ]],
       'মুক্তমত': [[ { word: 'opinion', bn: 'মতামত' }, { word: 'debate', bn: 'বিতর্ক' }, { word: 'column', bn: 'নিবন্ধ' }, { word: 'discourse', bn: 'আলোচনা' }, { word: 'insight', bn: 'অন্তর্দৃষ্টি' }, { word: 'viewpoint', bn: 'দৃষ্টিভঙ্গি' } ]],
       'বিনোদন': [[ { word: 'premiere', bn: 'প্রথম প্রদর্শনী' }, { word: 'mystery', bn: 'রহস্য' }, { word: 'wonder', bn: 'বিস্ময়' }, { word: 'script', bn: 'চিত্রনাট্য' }, { word: 'audience', bn: 'দর্শক' }, { word: 'critique', bn: 'সমালোচনা' } ]],
@@ -941,6 +942,7 @@
     const esc = (s) => String(s || '').replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
     const hasBangla = (s) => /[\u0980-\u09FF]/.test(String(s || ''));
     const cleanText = (v) => String(v ?? '').trim();
+    const isValidAssetUrl = (u) => /^(https?:\/\/|\/)[^\s"'()]+$/i.test(String(u || '').trim());
     const cleanImg = (u) => {
       const s = String(u || '').trim();
       const m = s.match(/\]\((https?:\/\/[^)]+)\)/);
@@ -1002,7 +1004,7 @@
       let savedUrl = '';
       try { savedUrl = (localStorage.getItem(CUSTOM_LOGO_KEY) || '').trim(); } catch {}
       if (input) input.value = savedUrl;
-      if (savedUrl && /^https?:\/\//i.test(savedUrl)) container.innerHTML = `<img src="${esc(savedUrl)}" alt="দৈনিক কবলা-৭১ লোগো" />`;
+      if (savedUrl && isValidAssetUrl(savedUrl)) container.innerHTML = `<img src="${esc(savedUrl)}" alt="দৈনিক কবলা-৭১ লোগো" />`;
       else container.innerHTML = DEFAULT_LOGO_SVG;
     }
 
@@ -1011,7 +1013,7 @@
       try { savedUrl = (localStorage.getItem(CUSTOM_BG_KEY) || '').trim(); } catch {}
       const input = document.getElementById('customBgUrlInput');
       if (input) input.value = savedUrl;
-      const activeUrl = (savedUrl && /^https?:\/\//i.test(savedUrl)) ? savedUrl : DEFAULT_BG_URL;
+      const activeUrl = (savedUrl && isValidAssetUrl(savedUrl)) ? savedUrl : DEFAULT_BG_URL;
       document.documentElement.style.setProperty('--doc-bg', `url("${activeUrl}")`);
     }
 
@@ -1861,7 +1863,7 @@
     document.getElementById('saveCustomLogoBtn').addEventListener('click', () => {
       const url = document.getElementById('customLogoUrlInput').value.trim();
       const status = document.getElementById('customLogoStatus');
-      if (url && !/^https?:\/\//i.test(url)) { status.textContent = 'সঠিক http/https লোগো URL দিন।'; return; }
+      if (url && !isValidAssetUrl(url)) { status.textContent = 'সঠিক http/https বা /path লোগো URL দিন।'; return; }
       try { localStorage.setItem(CUSTOM_LOGO_KEY, url); } catch {}
       applyBrandLogo();
       status.textContent = url ? 'কাস্টম লোগো সংরক্ষিত হয়েছে।' : 'ডিফল্ট কবলা-৭১ লোগো সেট হয়েছে।';
@@ -1875,7 +1877,7 @@
     document.getElementById('saveCustomBgBtn').addEventListener('click', () => {
       const url = document.getElementById('customBgUrlInput').value.trim();
       const status = document.getElementById('customBgStatus');
-      if (url && !/^https?:\/\//i.test(url)) { status.textContent = 'সঠিক http/https ইমেজ URL দিন।'; return; }
+      if (url && !isValidAssetUrl(url)) { status.textContent = 'সঠিক http/https বা /path ইমেজ URL দিন।'; return; }
       try { localStorage.setItem(CUSTOM_BG_KEY, url); } catch {}
       applyCustomBackground();
       status.textContent = url ? 'ব্যাকগ্রাউন্ড দলিল পরিবর্তন হয়েছে।' : 'ডিফল্ট ৭১-এর দলিল সেট হয়েছে।';
