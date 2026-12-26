@@ -10,35 +10,68 @@
       --navy-dark: #ffffff;
       --crimson: #b91c1c;
       --crimson-dark: #7f1d1d;
-      --bg: #f4f6f9;
-      --card: #ffffff;
+      --bg: #f4efe6;
+      --card: rgba(255, 255, 255, 0.88);
       --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
+      --muted: #4b5563;
+      --border: rgba(180, 150, 100, 0.35);
       --green: #14532d;
       --red: #991b1b;
       --gold: #b45309;
       --fb: #1877f2;
+      --doc-bg: url('https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Instrument_of_Surrender_%281971%29.jpg/1200px-Instrument_of_Surrender_%281971%29.jpg');
     }
 
     * { box-sizing: border-box; margin: 0; padding: 0; }
     html { overflow-y: scroll; }
     body {
       font-family: system-ui, -apple-system, "Noto Sans Bengali", Arial, sans-serif;
-      background: var(--bg);
+      background-color: var(--bg);
       color: var(--text);
       line-height: 1.6;
       min-height: 100vh;
+      position: relative;
+    }
+
+    /* পুরো পেজ জুড়ে ১৯৭১-এর দলিলের ফিক্সড ব্যাকগ্রাউন্ড */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -2;
+      background-image: var(--doc-bg);
+      background-size: cover;
+      background-position: center top;
+      background-repeat: no-repeat;
+      background-attachment: fixed;
+      filter: sepia(0.25) contrast(1.03);
+    }
+
+    /* ব্যাকগ্রাউন্ডের ওপর হালকা ওভারলে যাতে লেখাগুলো স্পষ্ট থাকে */
+    body::after {
+      content: "";
+      position: fixed;
+      inset: 0;
+      z-index: -1;
+      background: linear-gradient(
+        180deg,
+        rgba(245, 238, 222, 0.72) 0%,
+        rgba(245, 238, 222, 0.58) 50%,
+        rgba(245, 238, 222, 0.76) 100%
+      );
+      pointer-events: none;
     }
 
     header {
-      background: #ffffff;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
       color: #111827;
       position: sticky;
       top: 0;
       z-index: 50;
-      border-bottom: 2px solid #e5e7eb;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.06);
+      border-bottom: 2px solid var(--border);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.08);
     }
 
     .topbar {
@@ -50,7 +83,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      background: #ffffff;
+      background: transparent;
     }
 
     .brand { display: flex; align-items: center; gap: 14px; min-width: 0; flex: 1 1 320px; }
@@ -63,7 +96,7 @@
       overflow: visible;
       box-shadow: none;
       border: none;
-      background: #ffffff;
+      background: transparent;
       display: flex;
       align-items: center;
     }
@@ -76,18 +109,18 @@
       display: block;
     }
     .brand-meta { min-width: 0; }
-    .brand p { font-size: 0.84rem; color: #374151; font-weight: 600; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .brand p { font-size: 0.84rem; color: #1f2937; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
 
     .header-actions { display: flex; gap: 6px; flex-wrap: wrap; align-items: center; }
 
     button { cursor: pointer; border: none; border-radius: 8px; font-family: inherit; font-weight: 600; transition: 0.18s ease; }
-    .btn-primary { background: var(--crimson); color: #fff; padding: 8px 12px; font-size: 0.85rem; white-space: nowrap; }
+    .btn-primary { background: var(--crimson); color: #fff; padding: 8px 12px; font-size: 0.85rem; white-space: nowrap; box-shadow: 0 2px 6px rgba(185, 28, 28, 0.25); }
     .btn-primary:hover { background: var(--crimson-dark); }
     .btn-secondary { background: #111827; color: #fff; padding: 8px 12px; font-size: 0.85rem; white-space: nowrap; }
     .btn-subscribe { background: #14532d; color: #fff; padding: 8px 12px; font-size: 0.85rem; white-space: nowrap; }
     .btn-subscribe.subscribed { background: #b45309; }
     .btn-link { background: #111827; color: #fff; padding: 7px 11px; font-size: 0.82rem; white-space: nowrap; }
-    .btn-outline { background: #fff; color: var(--text); border: 1px solid var(--border); padding: 6px 11px; font-size: 0.82rem; }
+    .btn-outline { background: rgba(255, 255, 255, 0.9); color: var(--text); border: 1px solid #cbd5e1; padding: 6px 11px; font-size: 0.82rem; }
     .btn-danger { background: #fee2e2; color: #991b1b; padding: 6px 11px; font-size: 0.82rem; }
     .btn-fb { background: var(--fb); color: #fff; padding: 6px 10px; font-size: 0.82rem; }
 
@@ -101,14 +134,14 @@
       .nav-btn { padding: 8px 10px; font-size: 0.82rem; }
     }
 
-    .ticker-bar { background: var(--crimson); color: #fff; display: flex; align-items: center; overflow: hidden; min-height: 36px; }
+    .ticker-bar { background: rgba(185, 28, 28, 0.94); color: #fff; display: flex; align-items: center; overflow: hidden; min-height: 36px; }
     .ticker-label { background: #7f1d1d; padding: 7px 14px; font-size: 0.84rem; font-weight: 800; white-space: nowrap; }
     .ticker-viewport { flex: 1; min-width: 0; overflow: hidden; white-space: nowrap; padding: 7px 0; }
     .ticker-text { display: inline-block; padding-left: 24px; animation: tickerSlowMove 90s linear infinite; font-size: 0.9rem; font-weight: 600; }
     .ticker-bar:hover .ticker-text, .ticker-text.paused { animation-play-state: paused; }
     @keyframes tickerSlowMove { 0% { transform: translateX(0); } 100% { transform: translateX(-100%); } }
 
-    nav { background: #ffffff; border-top: 1px solid #e5e7eb; border-bottom: 1px solid #e5e7eb; }
+    nav { background: rgba(255, 255, 255, 0.78); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
     .nav-list {
       max-width: 1160px; margin: 0 auto; padding: 0 16px; display: flex; gap: 6px;
       overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch;
@@ -118,20 +151,30 @@
       flex-shrink: 0; background: transparent; color: #111827; padding: 11px 14px;
       font-size: 0.92rem; font-weight: 700; border-radius: 0; border-bottom: 3px solid transparent; white-space: nowrap;
     }
-    .nav-btn.active { color: var(--crimson); border-bottom-color: var(--crimson); background: #fef2f2; }
+    .nav-btn.active { color: var(--crimson); border-bottom-color: var(--crimson); background: rgba(254, 242, 242, 0.85); }
 
     .container { max-width: 1160px; margin: 18px auto; padding: 0 16px; }
     .sync-banner {
-      background: #f8fafc; border: 1px solid #cbd5e1; color: #111827; border-radius: 12px;
+      background: rgba(255, 255, 255, 0.86);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      color: #111827; border-radius: 12px;
       padding: 9px 14px; margin-bottom: 16px; font-size: 0.84rem; font-weight: 600;
       display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
     }
 
     .live-community-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; margin-bottom: 22px; }
     @media (max-width: 860px) { .live-community-grid { grid-template-columns: 1fr; } }
 
-    .live-stream-card { background: #0f172a; color: #f8fafc; border-radius: 14px; overflow: hidden; border: 1px solid #1e293b; }
-    .live-stream-head { padding: 12px 16px; background: #111827; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .live-stream-card {
+      background: rgba(15, 23, 42, 0.92);
+      backdrop-filter: blur(10px);
+      color: #f8fafc; border-radius: 14px; overflow: hidden; border: 1px solid #334155;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+    }
+    .live-stream-head { padding: 12px 16px; background: rgba(17, 24, 39, 0.95); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .live-pulse-tag { display: inline-flex; align-items: center; gap: 6px; background: #dc2626; color: #fff; font-size: 0.78rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; }
     .live-player-wrap { width: 100%; aspect-ratio: 16 / 9; max-height: 260px; background: #020617; }
@@ -140,17 +183,31 @@
     .live-stream-foot a { color: #93c5fd; text-decoration: none; font-weight: 600; }
     .live-stream-foot a:hover { text-decoration: underline; }
 
-    .subscribe-visitor-card { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px; }
+    .subscribe-visitor-card {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 18px; display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+      box-shadow: 0 6px 20px rgba(0, 0, 0, 0.07);
+    }
     .visitor-stats-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
-    .stat-pill { background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 8px; text-align: center; }
+    .stat-pill { background: rgba(248, 250, 252, 0.9); border: 1px solid #e2e8f0; border-radius: 10px; padding: 10px 8px; text-align: center; }
     .stat-pill strong { display: block; font-size: 1.15rem; font-weight: 800; color: #111827; }
     .stat-pill span { font-size: 0.76rem; color: var(--muted); font-weight: 600; }
-    .subscribe-form-box { background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
+    .subscribe-form-box { background: rgba(240, 253, 244, 0.92); border: 1px solid #bbf7d0; border-radius: 12px; padding: 16px; text-align: center; display: flex; flex-direction: column; gap: 10px; }
     .bell-btn { width: 100%; padding: 12px 16px; font-size: 1rem; display: inline-flex; align-items: center; justify-content: center; gap: 8px; }
     .subscribe-feedback { font-size: 0.84rem; font-weight: 700; color: #14532d; min-height: 20px; }
 
     .info-widgets { display: grid; grid-template-columns: repeat(auto-fit, minmax(275px, 1fr)); gap: 18px; margin-bottom: 22px; }
-    .widget-box { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px; }
+    .widget-box {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid var(--border);
+      border-radius: 14px; padding: 16px; display: flex; flex-direction: column; gap: 8px;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
+    }
     .widget-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
     .widget-head h2 { font-size: 1rem; font-weight: 800; color: #111827; }
     .live-badge { background: #dcfce7; color: #166534; font-size: 0.74rem; font-weight: 800; padding: 2px 8px; border-radius: 999px; }
@@ -160,43 +217,53 @@
     .market-val { font-size: 1.2rem; font-weight: 800; color: #111827; }
     .market-pos { color: var(--green); font-weight: 700; font-size: 0.85rem; }
     .market-neg { color: var(--red); font-weight: 700; font-size: 0.85rem; }
-    .chart-holder { width: 100%; height: 110px; background: #f8fafc; border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px; }
+    .chart-holder { width: 100%; height: 110px; background: rgba(248, 250, 252, 0.9); border: 1px solid #e2e8f0; border-radius: 10px; padding: 6px; }
     .chart-holder canvas { width: 100%; height: 100%; display: block; }
     .market-actions { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 2px; }
     .market-actions button { padding: 5px 9px; font-size: 0.76rem; }
     .sim-link-mini {
       font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 0.72rem;
-      background: #f8fafc; border: 1px solid #cbd5e1; color: #111827;
+      background: rgba(248, 250, 252, 0.92); border: 1px solid #cbd5e1; color: #111827;
       padding: 5px 8px; border-radius: 6px; word-break: break-all;
     }
     .stock-tabs { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 4px; }
     .stock-tab { padding: 4px 10px; border-radius: 999px; font-size: 0.76rem; background: #f1f5f9; color: #111827; }
     .stock-tab.active { background: #111827; color: #fff; }
     .stock-list { list-style: none; display: flex; flex-direction: column; gap: 6px; max-height: 195px; overflow-y: auto; }
-    .stock-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 8px; background: #f8fafc; border: 1px solid #e5e7eb; font-size: 0.8rem; }
+    .stock-row { display: flex; justify-content: space-between; align-items: center; gap: 6px; padding: 6px 8px; border-radius: 8px; background: rgba(248, 250, 252, 0.9); border: 1px solid #e5e7eb; font-size: 0.8rem; }
     .stock-up { color: var(--green); font-weight: 800; }
     .stock-down { color: var(--red); font-weight: 800; }
 
     .panchika-items { list-style: none; display: flex; flex-direction: column; gap: 6px; font-size: 0.85rem; }
-    .panchika-items li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed #e5e7eb; padding-bottom: 5px; }
+    .panchika-items li { display: flex; justify-content: space-between; gap: 8px; border-bottom: 1px dashed #d1d5db; padding-bottom: 5px; }
     .gold-price-val { color: var(--gold) !important; font-weight: 800; }
-    .bhori-calc-box { background: #fffbeb; border: 1px solid #fde68a; border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; color: #78350f; display: flex; flex-direction: column; gap: 6px; }
+    .bhori-calc-box { background: rgba(255, 251, 235, 0.92); border: 1px solid #fde68a; border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; color: #78350f; display: flex; flex-direction: column; gap: 6px; }
     .bhori-calc-controls { display: flex; gap: 6px; align-items: center; }
     .gold-source-note { font-size: 0.76rem; color: var(--muted); }
     .gold-source-note a { color: #111827; font-weight: 700; text-decoration: none; }
     .gold-source-note a:hover { text-decoration: underline; }
-    .planet-note { background: #fff7ed; border: 1px solid #fed7aa; border-left: 3px solid #ea580c; border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; color: #431407; }
-    .rashi-result { font-size: 0.88rem; color: #374151; background: #f9fafb; padding: 10px; border-radius: 8px; border-left: 3px solid var(--crimson); }
+    .planet-note { background: rgba(255, 247, 237, 0.92); border: 1px solid #fed7aa; border-left: 3px solid #ea580c; border-radius: 8px; padding: 8px 10px; font-size: 0.82rem; color: #431407; }
+    .rashi-result { font-size: 0.88rem; color: #374151; background: rgba(249, 250, 251, 0.92); padding: 10px; border-radius: 8px; border-left: 3px solid var(--crimson); }
 
-    .status-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; }
-    .status-meta { font-size: 0.95rem; color: #374151; font-weight: 600; }
+    .status-bar {
+      display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px;
+      background: rgba(255, 255, 255, 0.8); padding: 8px 14px; border-radius: 10px; border: 1px solid var(--border);
+      backdrop-filter: blur(8px);
+    }
+    .status-meta { font-size: 0.92rem; color: #111827; font-weight: 700; }
     .subcat-bar, .date-filter-bar { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 14px; }
-    .subcat-btn { background: #fff; color: #111827; border: 1px solid var(--border); padding: 6px 13px; font-size: 0.85rem; border-radius: 999px; }
+    .subcat-btn { background: rgba(255, 255, 255, 0.9); color: #111827; border: 1px solid var(--border); padding: 6px 13px; font-size: 0.85rem; border-radius: 999px; }
     .subcat-btn.active { background: #111827; color: #fff; border-color: #111827; }
     .date-filter-bar input[type="date"] { width: auto; min-width: 155px; padding: 6px 10px; font-size: 0.85rem; border-radius: 999px; border: 1px solid #d1d5db; }
 
     .news-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(310px, 1fr)); gap: 20px; }
-    .news-card { background: var(--card); border-radius: 14px; overflow: hidden; border: 1px solid var(--border); display: flex; flex-direction: column; }
+    .news-card {
+      background: var(--card);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-radius: 14px; overflow: hidden; border: 1px solid var(--border); display: flex; flex-direction: column;
+      box-shadow: 0 4px 16px rgba(0, 0, 0, 0.07);
+    }
     .news-card.pinned { border: 2px solid var(--crimson); }
     .card-media { width: 100%; aspect-ratio: 16 / 9; max-height: 210px; background: #0f172a; overflow: hidden; }
     .card-media img, .card-media iframe, .card-media video { width: 100%; height: 100%; object-fit: cover; display: block; border: 0; }
@@ -204,7 +271,7 @@
     .card-tags { display: flex; justify-content: space-between; gap: 8px; font-size: 0.82rem; color: var(--crimson-dark); font-weight: 700; }
     .card-date { color: var(--muted); font-weight: 500; font-size: 0.8rem; }
     .card-title { font-size: 1.15rem; font-weight: 800; line-height: 1.45; }
-    .card-summary { font-size: 0.94rem; color: #374151; white-space: pre-line; }
+    .card-summary { font-size: 0.94rem; color: #1f2937; white-space: pre-line; }
     .card-summary.collapsed {
       display: -webkit-box;
       -webkit-line-clamp: 4;
@@ -223,7 +290,7 @@
       margin-top: -2px;
     }
     .see-more-btn:hover { background: #fee2e2; }
-    .card-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .card-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid #e5e7eb; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .read-link { color: var(--crimson); font-weight: 700; font-size: 0.88rem; background: transparent; padding: 0; }
     .learn-link { color: var(--green); font-weight: 700; font-size: 0.82rem; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 8px; border-radius: 999px; }
     .share-link-btn { color: #111827; font-weight: 700; font-size: 0.82rem; background: #f8fafc; border: 1px solid #cbd5e1; padding: 4px 8px; border-radius: 999px; }
@@ -231,7 +298,9 @@
     .admin-controls { display: flex; gap: 6px; flex-wrap: wrap; margin-top: 8px; }
 
     .english-coach-box {
-      background: #f0fdf4; border: 1px solid #bbf7d0; border-radius: 14px;
+      background: rgba(240, 253, 244, 0.94);
+      backdrop-filter: blur(10px);
+      border: 1px solid #bbf7d0; border-radius: 14px;
       padding: 18px; margin-top: 18px; display: flex; flex-direction: column; gap: 12px;
     }
     .english-coach-head { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 8px; }
@@ -249,7 +318,13 @@
     }
     .practice-feedback { background: #fff; border-left: 3px solid var(--green); border-radius: 8px; padding: 10px 12px; font-size: 0.88rem; color: #1f2937; }
 
-    .panel { background: var(--card); border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 24px; }
+    .panel {
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border: 1px solid var(--border); border-radius: 14px; padding: 20px; margin-bottom: 24px;
+      box-shadow: 0 6px 22px rgba(0, 0, 0, 0.08);
+    }
     .dash-tabs { display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 14px; }
     .dash-tab { background: #f1f5f9; color: #111827; padding: 8px 14px; border-radius: 8px; font-size: 0.85rem; }
     .dash-tab.active { background: #111827; color: #fff; }
@@ -279,11 +354,15 @@
     .score-box small { color: #9ca3af; display: block; font-size: 0.78rem; }
     .score-box strong { font-size: 1.2rem; }
 
-    .modal-backdrop { position: fixed; inset: 0; background: rgba(17, 24, 39, 0.65); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
+    .modal-backdrop { position: fixed; inset: 0; background: rgba(17, 24, 39, 0.72); backdrop-filter: blur(4px); display: none; align-items: center; justify-content: center; padding: 16px; z-index: 100; }
     .modal-backdrop.open { display: flex; }
     .modal-box { background: #fff; max-width: 720px; width: 100%; max-height: 88vh; overflow-y: auto; border-radius: 14px; padding: 22px; }
 
-    footer { background: #ffffff; color: #111827; border-top: 2px solid #e5e7eb; margin-top: 40px; padding: 24px 16px; }
+    footer {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(10px);
+      color: #111827; border-top: 2px solid var(--border); margin-top: 40px; padding: 24px 16px;
+    }
     .footer-inner { max-width: 1160px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; }
     .hidden { display: none !important; }
   </style>
@@ -554,7 +633,7 @@
         <button type="button" class="dash-tab active" data-admin-tab="compose">✍️ সংবাদ লিখুন</button>
         <button type="button" class="dash-tab" data-admin-tab="reporterQueue">📥 প্রতিনিধি কিউ (<span id="repQueueCount">0</span>)</button>
         <button type="button" class="dash-tab" data-admin-tab="reporterCodes">🔑 প্রতিনিধি কোড</button>
-        <button type="button" class="dash-tab" data-admin-tab="community">👥 সাবস্ক্রাইবার ও FB গ্রুপ</button>
+        <button type="button" class="dash-tab" data-admin-tab="community">👥 সাবস্ক্রাইবার, লোগো ও FB গ্রুপ</button>
       </div>
 
       <div id="adminTab-compose">
@@ -619,6 +698,16 @@
             <button type="button" id="resetCustomLogoBtn" class="btn-outline">ডিফল্ট লোগো</button>
           </div>
           <div id="customLogoStatus" style="font-size:0.82rem;color:var(--green);font-weight:700;margin-top:6px;"></div>
+        </div>
+
+        <div class="panel" style="padding:14px;margin-bottom:14px;background:#fffbeb;">
+          <strong style="display:block;margin-bottom:8px;">পুরো পেজের দলিল ব্যাকগ্রাউন্ড পরিবর্তন (ঐচ্ছিক URL)</strong>
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            <input id="customBgUrlInput" type="url" placeholder="১৯৭১ দলিলের ইমেজ URL দিন" style="flex:1;min-width:220px;" />
+            <button type="button" id="saveCustomBgBtn" class="btn-primary">ব্যাকগ্রাউন্ড সেভ</button>
+            <button type="button" id="resetCustomBgBtn" class="btn-outline">ডিফল্ট দলিল</button>
+          </div>
+          <div id="customBgStatus" style="font-size:0.82rem;color:var(--green);font-weight:700;margin-top:6px;"></div>
         </div>
 
         <div class="panel" style="padding:14px;margin-bottom:14px;background:#f0fdf4;">
@@ -762,6 +851,8 @@
     const REP_QUEUE_KEY = 'dainik_kobla_71_reporter_queue_v1';
     const REP_CODES_KEY = 'dainik_kobla_71_reporter_codes_v1';
     const CUSTOM_LOGO_KEY = 'dainik_kobla_71_custom_logo_v1';
+    const CUSTOM_BG_KEY = 'dainik_kobla_71_custom_bg_v1';
+    const DEFAULT_BG_URL = 'https://upload.wikimedia.org/wikipedia/commons/thumb/1/15/Instrument_of_Surrender_%281971%29.jpg/1200px-Instrument_of_Surrender_%281971%29.jpg';
     const DASHBOARD_PIN = 'Murtoza@1971';
     const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
 
@@ -913,6 +1004,15 @@
       if (input) input.value = savedUrl;
       if (savedUrl && /^https?:\/\//i.test(savedUrl)) container.innerHTML = `<img src="${esc(savedUrl)}" alt="দৈনিক কবলা-৭১ লোগো" />`;
       else container.innerHTML = DEFAULT_LOGO_SVG;
+    }
+
+    function applyCustomBackground() {
+      let savedUrl = '';
+      try { savedUrl = (localStorage.getItem(CUSTOM_BG_KEY) || '').trim(); } catch {}
+      const input = document.getElementById('customBgUrlInput');
+      if (input) input.value = savedUrl;
+      const activeUrl = (savedUrl && /^https?:\/\//i.test(savedUrl)) ? savedUrl : DEFAULT_BG_URL;
+      document.documentElement.style.setProperty('--doc-bg', `url("${activeUrl}")`);
     }
 
     function loadDeletedIds() {
@@ -1772,6 +1872,20 @@
       document.getElementById('customLogoStatus').textContent = 'ডিফল্ট কবলা-৭১ লোগো রিসেট হয়েছে।';
     });
 
+    document.getElementById('saveCustomBgBtn').addEventListener('click', () => {
+      const url = document.getElementById('customBgUrlInput').value.trim();
+      const status = document.getElementById('customBgStatus');
+      if (url && !/^https?:\/\//i.test(url)) { status.textContent = 'সঠিক http/https ইমেজ URL দিন।'; return; }
+      try { localStorage.setItem(CUSTOM_BG_KEY, url); } catch {}
+      applyCustomBackground();
+      status.textContent = url ? 'ব্যাকগ্রাউন্ড দলিল পরিবর্তন হয়েছে।' : 'ডিফল্ট ৭১-এর দলিল সেট হয়েছে।';
+    });
+    document.getElementById('resetCustomBgBtn').addEventListener('click', () => {
+      try { localStorage.removeItem(CUSTOM_BG_KEY); } catch {}
+      applyCustomBackground();
+      document.getElementById('customBgStatus').textContent = 'ডিফল্ট ৭১-এর দলিল রিসেট হয়েছে।';
+    });
+
     document.getElementById('footerReporterDropLink').addEventListener('click', (e) => { e.preventDefault(); openReporterDrop(true); });
     document.getElementById('closeReporterDropBtn').addEventListener('click', () => {
       document.getElementById('reporterDropSection').classList.add('hidden');
@@ -1945,7 +2059,7 @@
       if (document.getElementById('pinPasswordInput').value.trim() === DASHBOARD_PIN) {
         dashboardUnlocked = true; document.getElementById('pinModal').classList.remove('open');
         document.getElementById('dashboardPanel').classList.remove('hidden'); document.getElementById('adminFilterBar').classList.remove('hidden');
-        switchAdminTab('compose'); applyBrandLogo(); renderAdminFbGroups(); renderReporterQueue(); renderReporterCodes(); renderPortal();
+        switchAdminTab('compose'); applyBrandLogo(); applyCustomBackground(); renderAdminFbGroups(); renderReporterQueue(); renderReporterCodes(); renderPortal();
       } else document.getElementById('pinErrorMsg').textContent = 'ভুল পাসওয়ার্ড';
     });
     document.getElementById('showApprovedBtn').addEventListener('click', () => { adminViewMode = 'approved'; renderPortal(); });
@@ -2021,6 +2135,7 @@
     setInterval(() => { document.getElementById('liveTimeBadge').textContent = new Date().toLocaleTimeString('bn-BD'); }, 1000);
     setInterval(() => { if (simRunning) refreshMarketFeed(); }, 5000);
     applyBrandLogo();
+    applyCustomBackground();
     applyLiveStreamPlayer(LIVE_YOUTUBE_VIDEO_ID);
     renderSimLink();
     updateRepQueueBadge();
