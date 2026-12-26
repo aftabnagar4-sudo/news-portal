@@ -204,7 +204,25 @@
     .card-tags { display: flex; justify-content: space-between; gap: 8px; font-size: 0.82rem; color: var(--crimson-dark); font-weight: 700; }
     .card-date { color: var(--muted); font-weight: 500; font-size: 0.8rem; }
     .card-title { font-size: 1.15rem; font-weight: 800; line-height: 1.45; }
-    .card-summary { font-size: 0.94rem; color: #374151; }
+    .card-summary { font-size: 0.94rem; color: #374151; white-space: pre-line; }
+    .card-summary.collapsed {
+      display: -webkit-box;
+      -webkit-line-clamp: 4;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+    .see-more-btn {
+      align-self: flex-start;
+      background: #fef2f2;
+      color: var(--crimson);
+      border: 1px solid #fecaca;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.82rem;
+      font-weight: 700;
+      margin-top: -2px;
+    }
+    .see-more-btn:hover { background: #fee2e2; }
     .card-footer { margin-top: auto; padding-top: 12px; border-top: 1px solid #f1f5f9; display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
     .read-link { color: var(--crimson); font-weight: 700; font-size: 0.88rem; background: transparent; padding: 0; }
     .learn-link { color: var(--green); font-weight: 700; font-size: 0.82rem; background: #f0fdf4; border: 1px solid #bbf7d0; padding: 4px 8px; border-radius: 999px; }
@@ -1458,6 +1476,13 @@
       }, AUTO_SYNC_INTERVAL_MS);
     }
 
+    window.toggleSeeMore = (btn, id) => {
+      const p = document.getElementById(`summary-${id}`);
+      if (!p) return;
+      const isCollapsed = p.classList.toggle('collapsed');
+      btn.textContent = isCollapsed ? 'আরও পড়ুন ▾' : 'কম দেখুন ▴';
+    };
+
     function renderPortal() {
       const all = loadArticles();
       const approved = all.filter((a) => a.approved !== false);
@@ -1509,7 +1534,9 @@
         return;
       }
 
-      newsContainer.innerHTML = filtered.map((a) => `
+      newsContainer.innerHTML = filtered.map((a) => {
+        const isLong = String(a.summary || '').length > 180 || String(a.summary || '').includes('\n');
+        return `
         <article class="news-card ${a.pinned ? 'pinned' : ''}" id="card-${esc(a.id)}">
           ${a.image ? `<div class="card-media"><img src="${esc(a.image)}" alt="${esc(a.title)}" loading="lazy" /></div>` : ''}
           <div class="card-body">
@@ -1518,7 +1545,8 @@
               <span class="card-date">${esc(a.createdAt || '')}</span>
             </div>
             <h3 class="card-title">${esc(a.title)}</h3>
-            <p class="card-summary">${esc(a.summary)}</p>
+            <p class="card-summary ${isLong ? 'collapsed' : ''}" id="summary-${esc(a.id)}">${esc(a.summary)}</p>
+            ${isLong ? `<button type="button" class="see-more-btn" onclick="toggleSeeMore(this, '${esc(a.id)}')">আরও পড়ুন ▾</button>` : ''}
             <div class="card-footer">
               <button type="button" class="read-link" onclick="openModal('${esc(a.id)}')">বিস্তারিত পড়ুন →</button>
               <button type="button" class="learn-link" onclick="openEnglishCoachFor('${esc(a.id)}')">🎓 ইংরেজি</button>
@@ -1534,7 +1562,8 @@
             ` : ''}
           </div>
         </article>
-      `).join('');
+      `;
+      }).join('');
     }
 
     window.openModal = async (id) => {
