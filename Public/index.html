@@ -33,7 +33,6 @@
       position: relative;
     }
 
-    /* পুরো পেজ জুড়ে ১৯৭১-এর দলিলের ফিক্সড ব্যাকগ্রাউন্ড */
     body::before {
       content: "";
       position: fixed;
@@ -47,7 +46,6 @@
       filter: sepia(0.25) contrast(1.03);
     }
 
-    /* ব্যাকগ্রাউন্ডের ওপর হালকা ওভারলে যাতে লেখাগুলো স্পষ্ট থাকে */
     body::after {
       content: "";
       position: fixed;
@@ -178,7 +176,8 @@
     .live-pulse-tag { display: inline-flex; align-items: center; gap: 6px; background: #dc2626; color: #fff; font-size: 0.78rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; }
     .live-player-wrap { width: 100%; aspect-ratio: 16 / 9; max-height: 260px; background: #020617; }
-    .live-player-wrap iframe { width: 100%; height: 100%; border: 0; display: block; }
+    .live-player-wrap iframe,
+    .live-player-wrap video { width: 100%; height: 100%; border: 0; display: block; object-fit: cover; }
     .live-stream-foot { padding: 10px 16px; font-size: 0.85rem; color: #cbd5e1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
     .live-stream-foot a { color: #93c5fd; text-decoration: none; font-weight: 600; }
     .live-stream-foot a:hover { text-decoration: underline; }
@@ -498,17 +497,18 @@
           <span class="live-pulse-tag"><span class="live-dot"></span> বিশেষ ভিডিও</span>
           <strong id="liveStreamHeading">একটি কবিতা লেখা হবে।</strong>
         </div>
-        <div class="live-player-wrap" style="display:flex;align-items:center;justify-content:center;padding:16px;text-align:center;">
-          <div>
-            <p style="margin-bottom:10px;font-weight:700;">ফেসবুক শেয়ার লিংক সরাসরি প্লেয়ারে ব্লক হতে পারে।</p>
-            <a class="btn-fb" href="https://www.facebook.com/share/v/1HPEYT4ryc/" target="_blank" rel="noopener noreferrer" style="display:inline-block;text-decoration:none;border-radius:8px;padding:10px 16px;">
-              ▶ ফেসবুকে লাইভ টকশো দেখুন
-            </a>
-          </div>
+        <div class="live-player-wrap">
+          <iframe
+            id="liveYoutubeFrame"
+            src="https://www.youtube.com/embed/IKEHqQdUw0Y"
+            title="বিশেষ ভিডিও"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen
+          ></iframe>
         </div>
         <div class="live-stream-foot">
           <span id="liveStreamSubtext">আবৃত্তি ও বিশেষ ভিডিও আর্কাইভ</span>
-          <a href="https://www.facebook.com/share/v/1HPEYT4ryc/" target="_blank" rel="noopener noreferrer">@দৈনিককবলা৭১</a>
+          <a href="https://www.facebook.com/share/v/1HPEYT4ryc/" target="_blank" rel="noopener noreferrer">ফেসবুকে দেখুন →</a>
         </div>
       </div>
 
@@ -932,7 +932,7 @@
     const VOCAB_SETS = {
       'জাতীয়': [[ { word: 'fog', bn: 'কুয়াশা' }, { word: 'severity', bn: 'তীব্রতা' }, { word: 'commuter', bn: 'যাত্রী' }, { word: 'administration', bn: 'প্রশাসন' }, { word: 'advisory', bn: 'সতর্কতা' }, { word: 'visibility', bn: 'দৃশ্যমানতা' } ]],
       'আন্তর্জাতিক': [[ { word: 'diplomacy', bn: 'কূটনীতি' }, { word: 'summit', bn: 'শীর্ষ সম্মেলন' }, { word: 'sanction', bn: 'নিষেধাজ্ঞা' }, { word: 'envoy', bn: 'দূত' }, { word: 'treaty', bn: 'চুক্তি' }, { word: 'global', bn: 'বৈশ্বিক' } ]],
-      'প্রবাসী জীবন': [[ { word: 'remittance', bn: 'রেমিট্যান্স' }, { word: 'expatriate', bn: 'প্রবাসী' }, { word: 'permit', bn: 'অনুমতিপত্র' }, { word: 'welfare', bn: 'কল্যাণ' }, { word: 'consulate', bn: 'কনস্যুলেট' }, { word: 'integration', bn: 'অন্তর্ুক্তি' } ]],
+      'প্রবাসী জীবন': [[ { word: 'remittance', bn: 'রেমিট্যান্স' }, { word: 'expatriate', bn: 'প্রবাসী' }, { word: 'permit', bn: 'অনুমতিপত্র' }, { word: 'welfare', bn: 'কল্যাণ' }, { word: 'consulate', bn: 'কনস্যুলেট' }, { word: 'integration', bn: 'অন্তর্ভুক্তি' } ]],
       'খেলা': [[ { word: 'fixture', bn: 'খেলার সূচি' }, { word: 'squad', bn: 'দল' }, { word: 'wicket', bn: 'উইকেট' }, { word: 'qualifier', bn: 'বাছাইপর্ব' }, { word: 'trophy', bn: 'ট্রফি' }, { word: 'captaincy', bn: 'অধিনায়কত্ব' } ]],
       'মুক্তমত': [[ { word: 'opinion', bn: 'মতামত' }, { word: 'debate', bn: 'বিতর্ক' }, { word: 'column', bn: 'নিবন্ধ' }, { word: 'discourse', bn: 'আলোচনা' }, { word: 'insight', bn: 'অন্তর্দৃষ্টি' }, { word: 'viewpoint', bn: 'দৃষ্টিভঙ্গি' } ]],
       'বিনোদন': [[ { word: 'premiere', bn: 'প্রথম প্রদর্শনী' }, { word: 'mystery', bn: 'রহস্য' }, { word: 'wonder', bn: 'বিস্ময়' }, { word: 'script', bn: 'চিত্রনাট্য' }, { word: 'audience', bn: 'দর্শক' }, { word: 'critique', bn: 'সমালোচনা' } ]],
