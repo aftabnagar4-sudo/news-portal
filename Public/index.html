@@ -166,21 +166,35 @@
     .live-community-grid { display: grid; grid-template-columns: 1.55fr 1fr; gap: 18px; margin-bottom: 22px; }
     @media (max-width: 860px) { .live-community-grid { grid-template-columns: 1fr; } }
 
-    .live-stream-card {
+    .media-hub-card {
       background: rgba(15, 23, 42, 0.92);
       backdrop-filter: blur(10px);
       color: #f8fafc; border-radius: 14px; overflow: hidden; border: 1px solid #334155;
       box-shadow: 0 6px 20px rgba(0, 0, 0, 0.14);
+      display: flex; flex-direction: column; justify-content: space-between;
     }
-    .live-stream-head { padding: 12px 16px; background: rgba(17, 24, 39, 0.95); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .media-hub-head { padding: 12px 16px; background: rgba(17, 24, 39, 0.95); display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
     .live-pulse-tag { display: inline-flex; align-items: center; gap: 6px; background: #dc2626; color: #fff; font-size: 0.78rem; font-weight: 800; padding: 3px 10px; border-radius: 999px; }
     .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #fff; }
-    .live-player-wrap { width: 100%; aspect-ratio: 16 / 9; max-height: 260px; background: #020617; }
-    .live-player-wrap iframe,
-    .live-player-wrap video { width: 100%; height: 100%; border: 0; display: block; object-fit: cover; }
-    .live-stream-foot { padding: 10px 16px; font-size: 0.85rem; color: #cbd5e1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
-    .live-stream-foot a { color: #93c5fd; text-decoration: none; font-weight: 600; }
-    .live-stream-foot a:hover { text-decoration: underline; }
+    .media-hub-body { padding: 16px; display: flex; flex-direction: column; gap: 12px; }
+    .media-hub-desc { font-size: 0.88rem; color: #cbd5e1; }
+    .media-actions-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 10px; }
+    .action-tile {
+      display: flex; align-items: center; justify-content: center; gap: 8px;
+      text-decoration: none; padding: 11px 12px; border-radius: 10px; font-weight: 700; font-size: 0.86rem;
+      color: #fff; background: #1e293b; border: 1px solid #475569; text-align: center;
+    }
+    .action-tile:hover { background: #334155; }
+    .action-tile.yt { background: #991b1b; border-color: #ef4444; }
+    .action-tile.yt:hover { background: #7f1d1d; }
+    .action-tile.live { background: #14532d; border-color: #22c55e; }
+    .action-tile.live:hover { background: #166534; }
+    .yt-downloader-bar { display: flex; gap: 8px; flex-wrap: wrap; }
+    .yt-downloader-bar input { flex: 1; min-width: 200px; background: #0f172a; color: #f8fafc; border-color: #475569; }
+    .media-hub-status { font-size: 0.8rem; color: #86efac; min-height: 18px; }
+    .media-hub-foot { padding: 10px 16px; background: rgba(17, 24, 39, 0.75); font-size: 0.84rem; color: #cbd5e1; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px; }
+    .media-hub-foot a { color: #93c5fd; text-decoration: none; font-weight: 600; }
+    .media-hub-foot a:hover { text-decoration: underline; }
 
     .subscribe-visitor-card {
       background: var(--card);
@@ -492,22 +506,35 @@
     </section>
 
     <section class="live-community-grid">
-      <div class="live-stream-card">
-        <div class="live-stream-head">
-          <span class="live-pulse-tag"><span class="live-dot"></span> বিশেষ ভিডিও</span>
+      <div class="media-hub-card">
+        <div class="media-hub-head">
+          <span class="live-pulse-tag"><span class="live-dot"></span> ইউটিউব ও লাইভ টকশো</span>
           <strong id="liveStreamHeading">একটি কবিতা লেখা হবে।</strong>
         </div>
-        <div class="live-player-wrap">
-          <iframe
-            id="liveYoutubeFrame"
-            src="https://www.youtube.com/embed/IKEHqQdUw0Y"
-            title="বিশেষ ভিডিও"
-            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
-            allowfullscreen
-          ></iframe>
+        <div class="media-hub-body">
+          <p class="media-hub-desc">
+            পেজ থেকে ভিডিও প্লেয়ার সরানো হয়েছে। নিচের অপশন থেকে সরাসরি ইউটিউবে ভিডিও খুলুন, ডাউনলোড লিংক/টুল ব্যবহার করুন অথবা লাইভ টকশোতে যুক্ত হন।
+          </p>
+          <div class="media-actions-grid">
+            <a id="youtubeWatchLink" class="action-tile yt" href="https://www.youtube.com/watch?v=IKEHqQdUw0Y" target="_blank" rel="noopener noreferrer">
+              ▶ ইউটিউবে ভিডিও দেখুন
+            </a>
+            <a id="liveTalkshowLink" class="action-tile live" href="https://www.youtube.com/@dainikkobla71/live" target="_blank" rel="noopener noreferrer">
+              🎙️ লাইভ টকশো
+            </a>
+            <button type="button" id="openDownloaderToolBtn" class="action-tile">
+              ⬇ ভিডিও ডাউনলোড অপশন
+            </button>
+          </div>
+          <div class="yt-downloader-bar">
+            <input id="ytDownloadUrlInput" type="url" value="https://www.youtube.com/watch?v=IKEHqQdUw0Y" placeholder="YouTube ভিডিও লিংক দিন..." />
+            <button type="button" id="copyYtLinkBtn" class="btn-outline">লিংক কপি</button>
+            <a id="externalDownloaderLink" class="btn-primary" href="https://y2mate.nu" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;text-decoration:none;">ডাউনলোডার খুলুন</a>
+          </div>
+          <div id="mediaHubStatus" class="media-hub-status"></div>
         </div>
-        <div class="live-stream-foot">
-          <span id="liveStreamSubtext">আবৃত্তি ও বিশেষ ভিডিও আর্কাইভ</span>
+        <div class="media-hub-foot">
+          <span id="liveStreamSubtext">আবৃত্তি আর্কাইভ ও লাইভ টকশো সেন্টার</span>
           <a href="https://www.facebook.com/share/v/1HPEYT4ryc/" target="_blank" rel="noopener noreferrer">ফেসবুকে দেখুন →</a>
         </div>
       </div>
@@ -695,6 +722,16 @@
       </div>
 
       <div id="adminTab-community" class="hidden">
+        <div class="panel" style="padding:14px;margin-bottom:14px;background:#f0fdf4;">
+          <strong style="display:block;margin-bottom:8px;">লাইভ টকশো ও ইউটিউব ডাউনলোড লিংক</strong>
+          <div class="form-grid">
+            <input id="customTalkshowUrlInput" type="url" placeholder="লাইভ টকশোর URL (https://...)" />
+            <input id="customDownloaderUrlInput" type="url" placeholder="ডাউনলোডার টুলের URL (ঐচ্ছিক)" />
+            <button type="button" id="saveMediaHubBtn" class="btn-primary">মিডিয়া লিংক সেভ</button>
+          </div>
+          <div id="mediaHubSaveStatus" style="font-size:0.82rem;color:var(--green);font-weight:700;margin-top:6px;"></div>
+        </div>
+
         <div class="panel" style="padding:14px;margin-bottom:14px;background:#f8fafc;">
           <strong style="display:block;margin-bottom:8px;">হেডার / ড্যাশবোর্ড লোগো পরিবর্তন (ঐচ্ছিক URL)</strong>
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -847,6 +884,8 @@
     const REPORTER_API_URL = '';
     const GOLD_RATE_CSV_URL = '';
     const LIVE_YOUTUBE_VIDEO_ID = 'IKEHqQdUw0Y';
+    const DEFAULT_TALKSHOW_URL = 'https://www.youtube.com/@dainikkobla71/live';
+    const DEFAULT_DOWNLOADER_URL = 'https://y2mate.nu';
     const MARKET_FEED_URL = '';
     const FACEBOOK_PAGE_URL = 'https://www.facebook.com/profile.php?id=61597522931186';
     const STORAGE_KEY = 'dainik_kobla_71_articles_v21';
@@ -857,6 +896,8 @@
     const REP_CODES_KEY = 'dainik_kobla_71_reporter_codes_v1';
     const CUSTOM_LOGO_KEY = 'dainik_kobla_71_custom_logo_v1';
     const CUSTOM_BG_KEY = 'dainik_kobla_71_custom_bg_v1';
+    const CUSTOM_TALKSHOW_KEY = 'dainik_kobla_71_talkshow_url_v1';
+    const CUSTOM_DOWNLOADER_KEY = 'dainik_kobla_71_downloader_url_v1';
     const DEFAULT_BG_URL = '/surrender-1971.jpg';
     const DASHBOARD_PIN = 'Murtoza@1971';
     const AUTO_SYNC_INTERVAL_MS = 5 * 60 * 1000;
@@ -1022,6 +1063,30 @@
       document.documentElement.style.setProperty('--doc-bg', `url("${activeUrl}")`);
     }
 
+    function applyMediaHubLinks(videoId) {
+      const id = String(videoId || '').trim() || 'IKEHqQdUw0Y';
+      let talkshowUrl = DEFAULT_TALKSHOW_URL;
+      let downloaderUrl = DEFAULT_DOWNLOADER_URL;
+      try {
+        talkshowUrl = (localStorage.getItem(CUSTOM_TALKSHOW_KEY) || '').trim() || DEFAULT_TALKSHOW_URL;
+        downloaderUrl = (localStorage.getItem(CUSTOM_DOWNLOADER_KEY) || '').trim() || DEFAULT_DOWNLOADER_URL;
+      } catch {}
+
+      const ytWatch = document.getElementById('youtubeWatchLink');
+      const liveTalk = document.getElementById('liveTalkshowLink');
+      const dlInput = document.getElementById('ytDownloadUrlInput');
+      const extDl = document.getElementById('externalDownloaderLink');
+      const talkInp = document.getElementById('customTalkshowUrlInput');
+      const dlInp = document.getElementById('customDownloaderUrlInput');
+
+      if (ytWatch) ytWatch.href = `https://www.youtube.com/watch?v=${encodeURIComponent(id)}`;
+      if (liveTalk) liveTalk.href = talkshowUrl;
+      if (dlInput && !dlInput.dataset.userEdited) dlInput.value = `https://www.youtube.com/watch?v=${id}`;
+      if (extDl) extDl.href = downloaderUrl;
+      if (talkInp) talkInp.value = talkshowUrl;
+      if (dlInp) dlInp.value = downloaderUrl;
+    }
+
     function loadDeletedIds() {
       try {
         const arr = JSON.parse(localStorage.getItem(DELETED_IDS_KEY) || '[]');
@@ -1167,15 +1232,6 @@
       document.getElementById('modalTopMover').textContent = top
         ? `শীর্ষ মুভার: ${top.symbol} (৳ ${top.ltp.toFixed(1)}, ${top.pct >= 0 ? '+' : ''}${top.pct.toFixed(2)}%)`
         : '';
-    }
-
-    function applyLiveStreamPlayer(videoId) {
-      const id = String(videoId || '').trim() || 'IKEHqQdUw0Y';
-      const frame = document.getElementById('liveYoutubeFrame');
-      if (frame) {
-        const expectedSrc = `https://www.youtube.com/embed/${encodeURIComponent(id)}`;
-        if (frame.getAttribute('src') !== expectedSrc) frame.setAttribute('src', expectedSrc);
-      }
     }
 
     function getArticleLink(id) { return `${window.location.origin}/news/${encodeURIComponent(String(id || '').trim())}`; }
@@ -1865,6 +1921,37 @@
         : '<li class="subscriber-item">কোনো সাবস্ক্রাইবার নেই</li>';
     }
 
+    document.getElementById('ytDownloadUrlInput').addEventListener('input', (e) => {
+      e.target.dataset.userEdited = '1';
+    });
+    document.getElementById('copyYtLinkBtn').addEventListener('click', async () => {
+      const url = document.getElementById('ytDownloadUrlInput').value.trim();
+      const ok = await copyTextToClipboard(url);
+      document.getElementById('mediaHubStatus').textContent = ok ? `লিংক কপি হয়েছে: ${url}` : 'লিংক কপি করা যায়নি।';
+    });
+    document.getElementById('openDownloaderToolBtn').addEventListener('click', async () => {
+      const url = document.getElementById('ytDownloadUrlInput').value.trim();
+      const dlBase = document.getElementById('externalDownloaderLink').href;
+      await copyTextToClipboard(url);
+      document.getElementById('mediaHubStatus').textContent = 'ভিডিও লিংক কপি হয়েছে—ডাউনলোডার ট্যাবে পেস্ট করুন।';
+      window.open(dlBase, '_blank', 'noopener,noreferrer');
+    });
+    document.getElementById('saveMediaHubBtn').addEventListener('click', () => {
+      const talkUrl = document.getElementById('customTalkshowUrlInput').value.trim();
+      const dlUrl = document.getElementById('customDownloaderUrlInput').value.trim();
+      const st = document.getElementById('mediaHubSaveStatus');
+      if (talkUrl && !isValidAssetUrl(talkUrl)) { st.textContent = 'সঠিক লাইভ টকশোর URL দিন।'; return; }
+      if (dlUrl && !isValidAssetUrl(dlUrl)) { st.textContent = 'সঠিক ডাউনলোডার URL দিন।'; return; }
+      try {
+        if (talkUrl) localStorage.setItem(CUSTOM_TALKSHOW_KEY, talkUrl);
+        else localStorage.removeItem(CUSTOM_TALKSHOW_KEY);
+        if (dlUrl) localStorage.setItem(CUSTOM_DOWNLOADER_KEY, dlUrl);
+        else localStorage.removeItem(CUSTOM_DOWNLOADER_KEY);
+      } catch {}
+      applyMediaHubLinks(LIVE_YOUTUBE_VIDEO_ID);
+      st.textContent = 'লাইভ টকশো ও ডাউনলোডার লিংক সংরক্ষিত হয়েছে।';
+    });
+
     document.getElementById('saveCustomLogoBtn').addEventListener('click', () => {
       const url = document.getElementById('customLogoUrlInput').value.trim();
       const status = document.getElementById('customLogoStatus');
@@ -2066,7 +2153,7 @@
       if (document.getElementById('pinPasswordInput').value.trim() === DASHBOARD_PIN) {
         dashboardUnlocked = true; document.getElementById('pinModal').classList.remove('open');
         document.getElementById('dashboardPanel').classList.remove('hidden'); document.getElementById('adminFilterBar').classList.remove('hidden');
-        switchAdminTab('compose'); applyBrandLogo(); applyCustomBackground(); renderAdminFbGroups(); renderReporterQueue(); renderReporterCodes(); renderPortal();
+        switchAdminTab('compose'); applyBrandLogo(); applyCustomBackground(); applyMediaHubLinks(LIVE_YOUTUBE_VIDEO_ID); renderAdminFbGroups(); renderReporterQueue(); renderReporterCodes(); renderPortal();
       } else document.getElementById('pinErrorMsg').textContent = 'ভুল পাসওয়ার্ড';
     });
     document.getElementById('showApprovedBtn').addEventListener('click', () => { adminViewMode = 'approved'; renderPortal(); });
@@ -2143,7 +2230,7 @@
     setInterval(() => { if (simRunning) refreshMarketFeed(); }, 5000);
     applyBrandLogo();
     applyCustomBackground();
-    applyLiveStreamPlayer(LIVE_YOUTUBE_VIDEO_ID);
+    applyMediaHubLinks(LIVE_YOUTUBE_VIDEO_ID);
     renderSimLink();
     updateRepQueueBadge();
     document.getElementById('rashiSelector').dispatchEvent(new Event('change'));
